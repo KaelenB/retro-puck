@@ -18,9 +18,11 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
 
+from retropuck.sources.nst.columns import TEAM_STAT_COLUMNS, describe
+
 metadata = MetaData()
 
-SCHEMAS = ("raw", "nhl", "xref", "coverage")
+SCHEMAS = ("raw", "nhl", "xref", "coverage", "nst")
 
 # --- raw -------------------------------------------------------------------------------------
 
@@ -359,6 +361,44 @@ team_alias = Table(
     ),
     schema="xref",
     comment="Maps source team names to NHL team ids.",
+)
+
+team_alias_unmatched = Table(
+    "team_alias_unmatched",
+    metadata,
+    Column("source", Text, primary_key=True, comment="Data source, e.g. nst."),
+    Column("source_name", Text, primary_key=True, comment="Team name the source used."),
+    Column("season_id", Integer, primary_key=True, comment="Season it appeared in."),
+    Column(
+        "first_seen",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        comment="When the importer first failed to resolve it.",
+    ),
+    schema="xref",
+    comment="Source team names with no team_alias match. Add aliases, never guess.",
+)
+
+# --- nst -------------------------------------------------------------------------------------
+
+nst_team_season = Table(
+    "team_season",
+    metadata,
+    Column("season_id", Integer, primary_key=True, autoincrement=False, comment="Season."),
+    Column("game_type", SmallInteger, primary_key=True, comment="2 regular season, 3 playoffs."),
+    Column("situation", Text, primary_key=True, comment="NST sit, e.g. 5v5, all, pp, 5v4."),
+    Column(
+        "team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        primary_key=True,
+        index=True,
+        comment="NHL team id, resolved from the NST team name.",
+    ),
+    Column("team_name", Text, nullable=False, comment="Team name as NST shows it."),
+    *[Column(c, Float, comment=describe(c)) for c in TEAM_STAT_COLUMNS],
+    schema="nst",
+    comment="NST team season totals (counts, score=all, both venues) per situation.",
 )
 
 # --- coverage --------------------------------------------------------------------------------

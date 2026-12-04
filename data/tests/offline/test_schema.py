@@ -7,7 +7,7 @@ from retropuck.db.partitions import ensure_season_partitions
 from retropuck.db.tables import metadata
 from tests.conftest import alembic_config
 
-SCHEMAS = ("raw", "nhl", "xref", "coverage")
+SCHEMAS = ("raw", "nhl", "xref", "coverage", "nst")
 
 
 def test_upgrade_creates_schemas(db_conn: Connection) -> None:
