@@ -108,6 +108,36 @@ retro-puck/
 - NHL: iterate season by season through schedule, then game, then boxscore, play-by-play, and shifts, with throttling, resumable from `raw`.
 - NST: Kaelen exports CSVs per season, situation, and table into a dropbox folder, and `import nst <folder>` loads them idempotently (by sha256).
 
+## Extra considerations
+
+**Data and modeling**
+- **Player identity.** NST exports use names, not ids. Real collisions exist: there are two Sebastian Ahos and two Elias Petterssons, and names change spelling (Alex/Alexander, accents). Resolve by name plus team plus season plus position, and send anything ambiguous to the `unmatched` report.
+- **Franchise continuity.** Team ids and abbreviations change with relocations and renames (Atlanta to Winnipeg, Phoenix to Arizona to Utah, Utah Hockey Club to Utah Mammoth). Franchise is a separate entity from team-season.
+- **Uneven history.** Basic box scores go back decades. Real-time stats (hits, blocks, giveaways) start in 2005-06, NST xG in 2007-08, and play-by-play coordinates and shift charts are reliable from about 2010-11. `season_coverage` records this per feature.
+- **Game types.** Game ids encode season, type (1 preseason, 2 regular, 3 playoffs, 4 All-Star) and number. Special events like 4 Nations or the Olympics need their own flag so they don't pollute season stats.
+- **Stat corrections.** The NHL revises scoring after games. Re-fetch final games after 48 hours and keep both payloads, deduplicated by sha256.
+- **Time zones.** Store start times in UTC plus the local game date. "Tonight's games" uses Eastern time, as the NHL does.
+- **xG sources differ.** NST's xG and any future in-house model will disagree. Every xG column records its source.
+
+**Operations**
+- **Backups.** The OptiPlex is a single point of failure. Run a nightly `pg_dump` with weekly off-machine copies (to the desktop or cloud storage). Raw payloads are slow to re-fetch politely.
+- **Disk.** Raw play-by-play for every season since 2010 is roughly 10 to 20 GB of JSON. Postgres compresses it, but plan for at least 100 GB free, including backups.
+- **Self-hosted runner safety.** The runner executes code from the repo, so it must only serve this private repo, run as an unprivileged user, and never run workflows from forks.
+- **Secrets.** Database credentials and the package token live in GitHub Actions secrets and a root-only `.env` on the OptiPlex, never in the repo.
+- **Dependency updates.** Renovate (or Dependabot) opens grouped weekly PRs, which the same required checks gate.
+- **Monitoring.** An import run log table, an API `/health` endpoint, and nightly drift issues from the live tests.
+
+**Legal and product**
+- **NST terms.** NST data is for personal analysis. If the app becomes public, ask NST for permission and credit them on every NST-derived view. Never redistribute raw NST tables.
+- **NHL marks.** Team logos, player headshots and NHL branding are trademarked. Retro cards and recaps use original art, colors and type inspired by the era, not logos or any specific game's look.
+- **Public exposure.** If the app is shared beyond your network, use a Cloudflare Tunnel with Cloudflare Access in front of it rather than opening ports.
+
+**Tooling caveats (checked 2026-12-04)**
+- TypeScript 7 (the native compiler) has no programmatic API yet, so ESLint's TypeScript rules run on TypeScript 6 alongside it until TS 7.1.
+- Create React App is retired. The web app moves to Vite 8.
+- Python is pinned to 3.14. Move to 3.15 once polars, psycopg and pydantic ship wheels for it.
+- GitHub Pages on a private repo needs a paid plan, which is why the docs site is served from the OptiPlex.
+
 ## Left to the builder
 
 The exact pydantic field lists (derived from real fixtures), index choices, table naming conventions, and whether to use testcontainers or docker-compose for test Postgres. The API and web work is a separate design once data is flowing.
