@@ -95,4 +95,51 @@ NST_ENDPOINTS: list[NstEndpoint] = [
             "draftteam": "ALL",
         },
     ),
+    NstEndpoint(
+        "teamtable_20232024_5v5_counts",
+        "teamtable",
+        {
+            "fromseason": "20232024",
+            "thruseason": "20232024",
+            "stype": "2",
+            "sit": "5v5",
+            "score": "all",
+            "rate": "n",
+            "team": "all",
+            "loc": "B",
+            "gpf": "410",
+            "fd": "",
+            "td": "",
+        },
+    ),
+    *[
+        NstEndpoint(
+            f"playerteams_20232024_5v5_{label}",
+            "playerteams",
+            {
+                "fromseason": "20232024",
+                "thruseason": "20232024",
+                "stype": "2",
+                "sit": "5v5",
+                "score": "all",
+                "stdoi": stdoi,
+                "rate": "n",
+                "team": "ALL",
+                "pos": pos,
+                "loc": "B",
+                "toi": "0",
+                "gpfilt": "none",
+                "fd": "",
+                "td": "",
+                "tgp": "410",
+                "lines": "single",
+                "draftteam": "ALL",
+            },
+        )
+        for label, stdoi, pos in (
+            ("std_skaters", "std", "S"),
+            ("oi_skaters", "oi", "S"),
+            ("goalies", "g", "G"),
+        )
+    ],
 ]

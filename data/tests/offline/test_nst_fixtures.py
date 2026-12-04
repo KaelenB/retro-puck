@@ -11,7 +11,7 @@ KEY = "fedcba9876543210fedcba9876543210"
 
 def test_endpoint_names_unique_and_keyless() -> None:
     names = [e.name for e in NST_ENDPOINTS]
-    assert len(names) == len(set(names)) == 6
+    assert len(names) == len(set(names)) == 10
     assert all("key" not in e.params for e in NST_ENDPOINTS)
 
 
