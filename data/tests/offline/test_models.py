@@ -1,0 +1,47 @@
+from pathlib import Path
+
+import pytest
+
+from retropuck.fixtures import FIXTURE_DIR
+from retropuck.sources.nhl.models import Boxscore, PlayByPlay, model_for_fixture
+from retropuck.sources.nhl.models.base import toi_to_seconds
+
+FIXTURES = sorted(FIXTURE_DIR.glob("*.json"))
+
+
+def load(name: str) -> str:
+    return (FIXTURE_DIR / f"{name}.json").read_text()
+
+
+def test_fixtures_present() -> None:
+    assert len(FIXTURES) >= 13
+
+
+@pytest.mark.parametrize("path", FIXTURES, ids=lambda p: p.stem)
+def test_fixture_parses_strict(path: Path) -> None:
+    model = model_for_fixture(path.stem)
+    model.model_validate_json(path.read_text())
+
+
+def test_unknown_key_rejected_in_strict_mode() -> None:
+    raw = load("boxscore_regular").replace('"gameType":', '"brandNewKey": 1, "gameType":', 1)
+    with pytest.raises(ValueError, match="brandNewKey"):
+        Boxscore.model_validate_json(raw)
+
+
+def test_event_without_coordinates_loads_null_xy() -> None:
+    pbp = PlayByPlay.model_validate_json(load("pbp_old_20082009"))
+    shots = [p for p in pbp.plays if p.type_desc_key == "shot-on-goal"]
+    assert shots
+    assert all(p.details is not None and p.details.x_coord is None for p in shots)
+
+
+def test_shootout_plays_are_period_5_so() -> None:
+    pbp = PlayByPlay.model_validate_json(load("pbp_shootout"))
+    so = [p for p in pbp.plays if p.period_descriptor.period_type == "SO"]
+    assert so and all(p.period_descriptor.number == 5 for p in so)
+
+
+@pytest.mark.parametrize(("toi", "seconds"), [("17:23", 1043), ("00:00", 0), ("65:12", 3912)])
+def test_toi_to_seconds(toi: str, seconds: int) -> None:
+    assert toi_to_seconds(toi) == seconds

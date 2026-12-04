@@ -1,5 +1,9 @@
 """Shared fixtures: a throwaway Postgres database migrated to head for each test session."""
 
+import os
+
+# Source models read this at import time; tests always validate strictly.
+os.environ["RETROPUCK_STRICT"] = "1"
 import secrets
 from collections.abc import Iterator
 from pathlib import Path
