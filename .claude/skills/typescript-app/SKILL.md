@@ -21,10 +21,15 @@ check the official release notes linked below. Facts here were checked on 2026-1
 - API: Hono on Node, Kysely for queries, types from `@kaelenb/retropuck-db`.
 - Lint/format: **ESLint 10** flat config (`eslint.config.ts`) with typescript-eslint;
   Prettier for formatting (ESLint does not format). Tests: Vitest.
+- Workspace setup: root `typescript` is the npm alias `npm:@typescript/typescript6` (bin `tsc6`,
+  used by typescript-eslint) and `@typescript/native` is `npm:typescript@7` (bin `tsc`, used for
+  builds and checks). ESLint's TS config needs `jiti`. Node runs `.ts` scripts directly
+  (type stripping), so script imports use `.ts` extensions.
 
 ## Conventions
 
-- Never hand-edit `packages/db-types`; regenerate with `make types` after a migration.
+- Never hand-edit `packages/db-types/src`; regenerate with `make types` after a migration or a
+  source model change, and commit the output (the `types-fresh` check compares it).
 - The API is read-only over Postgres. Writes happen only in the Python data layer.
 - Validate every request param at the edge (Hono validator + zod); never trust query strings.
 - Keep responses small and cacheable: send `Cache-Control`/ETag, paginate, query summary
