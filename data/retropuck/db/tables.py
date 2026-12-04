@@ -1,0 +1,359 @@
+"""SQLAlchemy Core table definitions. Alembic migrations are the source of truth for DDL;
+these objects mirror them for queries and loads, and must be kept in sync."""
+
+from sqlalchemy import (
+    CHAR,
+    BigInteger,
+    Boolean,
+    Column,
+    Date,
+    Float,
+    ForeignKey,
+    Integer,
+    MetaData,
+    SmallInteger,
+    Table,
+    Text,
+    UniqueConstraint,
+)
+from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
+
+metadata = MetaData()
+
+SCHEMAS = ("raw", "nhl", "xref", "coverage")
+
+# --- raw -------------------------------------------------------------------------------------
+
+nhl_payload = Table(
+    "nhl_payload",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True, comment="Surrogate key."),
+    Column("endpoint", Text, nullable=False, comment="Logical endpoint name, e.g. boxscore."),
+    Column("params", JSONB, nullable=False, comment="Query/path parameters used."),
+    Column("url", Text, nullable=False, comment="Full request URL."),
+    Column(
+        "fetched_at",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        comment="When the response was received (UTC).",
+    ),
+    Column("sha256", CHAR(64), nullable=False, comment="SHA-256 of the response body bytes."),
+    Column("body", JSONB, nullable=False, comment="Response body as received."),
+    UniqueConstraint("url", "sha256", name="uq_nhl_payload_url_sha256"),
+    schema="raw",
+    comment="Every NHL API response, stored before parsing so data can be re-parsed offline.",
+)
+
+# --- nhl -------------------------------------------------------------------------------------
+
+season = Table(
+    "season",
+    metadata,
+    Column(
+        "season_id",
+        Integer,
+        primary_key=True,
+        autoincrement=False,
+        comment="NHL season id, e.g. 20242025.",
+    ),
+    Column("start_date", Date, comment="First regular-season game date."),
+    Column("end_date", Date, comment="Last regular-season game date."),
+    Column("regular_season_games", SmallInteger, comment="Games per team in the regular season."),
+    schema="nhl",
+    comment="NHL seasons.",
+)
+
+franchise = Table(
+    "franchise",
+    metadata,
+    Column(
+        "franchise_id", Integer, primary_key=True, autoincrement=False, comment="NHL franchise id."
+    ),
+    Column("full_name", Text, nullable=False, comment="Current franchise name."),
+    schema="nhl",
+    comment="Franchises; persist across relocations and renames.",
+)
+
+team = Table(
+    "team",
+    metadata,
+    Column("team_id", Integer, primary_key=True, autoincrement=False, comment="NHL team id."),
+    Column(
+        "franchise_id",
+        Integer,
+        ForeignKey("nhl.franchise.franchise_id"),
+        index=True,
+        comment="Owning franchise.",
+    ),
+    Column("full_name", Text, nullable=False, comment="Team name, e.g. Toronto Maple Leafs."),
+    schema="nhl",
+    comment="Teams as identified by the NHL API.",
+)
+
+team_season = Table(
+    "team_season",
+    metadata,
+    Column("team_id", Integer, ForeignKey("nhl.team.team_id"), primary_key=True, comment="Team."),
+    Column(
+        "season_id",
+        Integer,
+        ForeignKey("nhl.season.season_id"),
+        primary_key=True,
+        index=True,
+        comment="Season.",
+    ),
+    Column("abbrev", CHAR(3), nullable=False, comment="Tri-code used that season, e.g. TOR."),
+    Column("conference", Text, comment="Conference name that season."),
+    Column("division", Text, comment="Division name that season."),
+    schema="nhl",
+    comment="Per-season team attributes (abbreviation and alignment change over time).",
+)
+
+player = Table(
+    "player",
+    metadata,
+    Column("player_id", Integer, primary_key=True, autoincrement=False, comment="NHL player id."),
+    Column("first_name", Text, nullable=False, comment="First name (default locale)."),
+    Column("last_name", Text, nullable=False, comment="Last name (default locale)."),
+    Column("birth_date", Date, comment="Date of birth."),
+    Column("shoots_catches", CHAR(1), comment="L or R."),
+    Column("position", CHAR(1), comment="C, L, R, D or G."),
+    Column("height_cm", SmallInteger, comment="Height in centimetres."),
+    Column("weight_kg", SmallInteger, comment="Weight in kilograms."),
+    schema="nhl",
+    comment="Players.",
+)
+
+game = Table(
+    "game",
+    metadata,
+    Column(
+        "game_id",
+        Integer,
+        primary_key=True,
+        autoincrement=False,
+        comment="NHL game id: season start year, 2-digit type, 4-digit number.",
+    ),
+    Column(
+        "season_id",
+        Integer,
+        ForeignKey("nhl.season.season_id"),
+        nullable=False,
+        index=True,
+        comment="Season.",
+    ),
+    Column(
+        "game_type",
+        SmallInteger,
+        nullable=False,
+        comment="1 preseason, 2 regular season, 3 playoffs, 4 All-Star.",
+    ),
+    Column("game_date", Date, nullable=False, comment="Local game date as published by the NHL."),
+    Column("start_time_utc", TIMESTAMP(timezone=True), comment="Scheduled start (UTC)."),
+    Column("venue", Text, comment="Arena name."),
+    Column(
+        "home_team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        nullable=False,
+        index=True,
+        comment="Home team.",
+    ),
+    Column(
+        "away_team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        nullable=False,
+        index=True,
+        comment="Away team.",
+    ),
+    Column("game_state", Text, nullable=False, comment="NHL gameState, e.g. FUT, LIVE, OFF, PPD."),
+    Column("home_score", SmallInteger, comment="Final home goals (null until final)."),
+    Column("away_score", SmallInteger, comment="Final away goals (null until final)."),
+    Column("last_period_type", Text, comment="REG, OT or SO for finished games."),
+    Column(
+        "special_event",
+        Text,
+        comment="Special event name, e.g. Global Series; game_type decides stats.",
+    ),
+    schema="nhl",
+    comment="Games, from schedule and boxscore endpoints.",
+)
+
+skater_game_stats = Table(
+    "skater_game_stats",
+    metadata,
+    Column("game_id", Integer, ForeignKey("nhl.game.game_id"), primary_key=True, comment="Game."),
+    Column(
+        "player_id",
+        Integer,
+        ForeignKey("nhl.player.player_id"),
+        primary_key=True,
+        index=True,
+        comment="Skater.",
+    ),
+    Column(
+        "team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        nullable=False,
+        index=True,
+        comment="Team the skater played for in this game.",
+    ),
+    Column("toi_seconds", Integer, comment="Time on ice in seconds."),
+    Column("goals", SmallInteger, comment="Goals (excludes shootout)."),
+    Column("assists", SmallInteger, comment="Assists."),
+    Column("points", SmallInteger, comment="Points."),
+    Column("plus_minus", SmallInteger, comment="Plus/minus."),
+    Column("pim", SmallInteger, comment="Penalty minutes."),
+    Column("hits", SmallInteger, comment="Hits (tracked since 2005-06)."),
+    Column("blocks", SmallInteger, comment="Blocked shots (tracked since 2005-06)."),
+    Column("shots", SmallInteger, comment="Shots on goal."),
+    Column("pp_goals", SmallInteger, comment="Power-play goals."),
+    Column("faceoff_win_pct", Float, comment="Faceoff win fraction 0-1, null if none taken."),
+    schema="nhl",
+    comment="Per-game skater box score lines.",
+)
+
+goalie_game_stats = Table(
+    "goalie_game_stats",
+    metadata,
+    Column("game_id", Integer, ForeignKey("nhl.game.game_id"), primary_key=True, comment="Game."),
+    Column(
+        "player_id",
+        Integer,
+        ForeignKey("nhl.player.player_id"),
+        primary_key=True,
+        index=True,
+        comment="Goalie.",
+    ),
+    Column(
+        "team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        nullable=False,
+        index=True,
+        comment="Team the goalie played for in this game.",
+    ),
+    Column("toi_seconds", Integer, comment="Time on ice in seconds."),
+    Column("shots_against", SmallInteger, comment="Shots against."),
+    Column("saves", SmallInteger, comment="Saves."),
+    Column("goals_against", SmallInteger, comment="Goals against."),
+    Column("decision", CHAR(1), comment="W, L or O; null if no decision."),
+    Column("starter", Boolean, comment="Whether the goalie started."),
+    schema="nhl",
+    comment="Per-game goalie box score lines.",
+)
+
+play_event = Table(
+    "play_event",
+    metadata,
+    Column(
+        "game_id", Integer, primary_key=True, autoincrement=False, comment="Game (partition key)."
+    ),
+    Column(
+        "event_id",
+        Integer,
+        primary_key=True,
+        autoincrement=False,
+        comment="NHL eventId, unique within a game.",
+    ),
+    Column("sort_order", Integer, nullable=False, comment="NHL sortOrder within the game."),
+    Column("period", SmallInteger, nullable=False, comment="Period number (5 = shootout in REG)."),
+    Column("period_type", Text, nullable=False, comment="REG, OT or SO."),
+    Column("time_in_period_s", Integer, nullable=False, comment="Elapsed seconds in period."),
+    Column(
+        "situation_code",
+        CHAR(4),
+        comment="NHL situationCode: away goalie, away skaters, home skaters, home goalie.",
+    ),
+    Column("type_desc", Text, nullable=False, comment="Event type, e.g. shot-on-goal, goal."),
+    Column("x", SmallInteger, comment="X coordinate in feet; null when not recorded."),
+    Column("y", SmallInteger, comment="Y coordinate in feet; null when not recorded."),
+    Column("zone", CHAR(1), comment="O, D or N relative to the event owner."),
+    Column("event_owner_team_id", Integer, comment="Team credited with the event."),
+    Column("player_1_id", Integer, comment="Primary player (shooter, scorer, hitter, winner)."),
+    Column("player_2_id", Integer, comment="Secondary player (assist 1, hittee, loser)."),
+    Column("player_3_id", Integer, comment="Tertiary player (assist 2)."),
+    Column("goalie_id", Integer, comment="Goalie in net for shot events."),
+    Column("shot_type", Text, comment="Shot type, e.g. wrist, snap, slap."),
+    Column("details", JSONB, comment="Remaining event details as received."),
+    schema="nhl",
+    postgresql_partition_by="RANGE (game_id)",
+    comment="Play-by-play events. Range-partitioned by game_id, one partition per season.",
+)
+
+shift = Table(
+    "shift",
+    metadata,
+    Column(
+        "game_id", Integer, primary_key=True, autoincrement=False, comment="Game (partition key)."
+    ),
+    Column("shift_id", Integer, primary_key=True, autoincrement=False, comment="NHL shift id."),
+    Column("player_id", Integer, nullable=False, comment="Player on the ice."),
+    Column("team_id", Integer, nullable=False, comment="Player's team."),
+    Column("period", SmallInteger, nullable=False, comment="Period number."),
+    Column("start_s", Integer, nullable=False, comment="Shift start, seconds into period."),
+    Column("end_s", Integer, nullable=False, comment="Shift end, seconds into period."),
+    Column("duration_s", Integer, nullable=False, comment="Shift length in seconds."),
+    schema="nhl",
+    postgresql_partition_by="RANGE (game_id)",
+    comment="Shift charts. Range-partitioned by game_id, one partition per season.",
+)
+
+# --- xref ------------------------------------------------------------------------------------
+
+player_alias = Table(
+    "player_alias",
+    metadata,
+    Column("source", Text, primary_key=True, comment="Data source, e.g. nst."),
+    Column("source_name", Text, primary_key=True, comment="Player name as the source spells it."),
+    Column("source_team", Text, primary_key=True, comment="Team as the source spells it."),
+    Column("season_id", Integer, primary_key=True, comment="Season of the source row."),
+    Column(
+        "player_id",
+        Integer,
+        ForeignKey("nhl.player.player_id"),
+        index=True,
+        comment="Resolved NHL player id; null while unresolved.",
+    ),
+    schema="xref",
+    comment="Maps source player names to NHL ids. Ambiguous names stay null, never guessed.",
+)
+
+team_alias = Table(
+    "team_alias",
+    metadata,
+    Column("source", Text, primary_key=True, comment="Data source, e.g. nst."),
+    Column("source_name", Text, primary_key=True, comment="Team name as the source spells it."),
+    Column(
+        "team_id",
+        Integer,
+        ForeignKey("nhl.team.team_id"),
+        nullable=False,
+        index=True,
+        comment="Resolved NHL team id.",
+    ),
+    schema="xref",
+    comment="Maps source team names to NHL team ids.",
+)
+
+# --- coverage --------------------------------------------------------------------------------
+
+season_coverage = Table(
+    "season_coverage",
+    metadata,
+    Column(
+        "season_id",
+        Integer,
+        ForeignKey("nhl.season.season_id"),
+        primary_key=True,
+        comment="Season.",
+    ),
+    Column("source", Text, primary_key=True, comment="Data source, e.g. nhl or nst."),
+    Column("feature", Text, primary_key=True, comment="Feature key, e.g. xg, coordinates."),
+    Column("available", Boolean, nullable=False, comment="Whether the feature has data."),
+    Column("note", Text, comment="Why unavailable or partial."),
+    schema="coverage",
+    comment="Which features have data in which seasons; the app hides unavailable ones.",
+)

@@ -1,0 +1,28 @@
+from retropuck.sources.nhl.models.base import NhlModel
+
+
+class ShiftRow(NhlModel):
+    id: int
+    game_id: int
+    player_id: int
+    team_id: int
+    team_abbrev: str
+    team_name: str
+    first_name: str
+    last_name: str
+    period: int
+    shift_number: int
+    start_time: str
+    end_time: str
+    duration: str | None
+    detail_code: int
+    event_number: int
+    event_description: str | None
+    event_details: str | None
+    hex_value: str
+    type_code: int
+
+
+class ShiftCharts(NhlModel):
+    data: list[ShiftRow]
+    total: int

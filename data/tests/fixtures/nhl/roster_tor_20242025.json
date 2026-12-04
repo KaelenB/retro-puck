@@ -1,0 +1,1069 @@
+{
+  "defensemen": [
+    {
+      "birthCity": {
+        "default": "Edmonton"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1994-05-25",
+      "birthStateProvince": {
+        "default": "AB"
+      },
+      "firstName": {
+        "default": "Matt"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476988.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8476988,
+      "lastName": {
+        "default": "Benning"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 55,
+      "weightInKilograms": 92,
+      "weightInPounds": 203
+    },
+    {
+      "birthCity": {
+        "default": "Laval"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1998-09-19",
+      "birthStateProvince": {
+        "default": "QC"
+      },
+      "firstName": {
+        "default": "Simon"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481122.png",
+      "heightInCentimeters": 193,
+      "heightInInches": 76,
+      "id": 8481122,
+      "lastName": {
+        "default": "Benoit"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 2,
+      "weightInKilograms": 96,
+      "weightInPounds": 211
+    },
+    {
+      "birthCity": {
+        "default": "Colorado Springs"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1996-11-26",
+      "birthStateProvince": {
+        "default": "CO"
+      },
+      "firstName": {
+        "default": "Brandon"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8478443.png",
+      "heightInCentimeters": 196,
+      "heightInInches": 77,
+      "id": 8478443,
+      "lastName": {
+        "default": "Carlo"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 25,
+      "weightInKilograms": 100,
+      "weightInPounds": 220
+    },
+    {
+      "birthCity": {
+        "default": "Karlskrona"
+      },
+      "birthCountry": "SWE",
+      "birthDate": "1991-07-17",
+      "firstName": {
+        "default": "Oliver"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8475171.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8475171,
+      "lastName": {
+        "default": "Ekman-Larsson"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 95,
+      "weightInKilograms": 87,
+      "weightInPounds": 192
+    },
+    {
+      "birthCity": {
+        "default": "Kirkkonummi",
+        "sv": "Kyrkslätt"
+      },
+      "birthCountry": "FIN",
+      "birthDate": "1992-03-31",
+      "firstName": {
+        "default": "Jani"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8475825.png",
+      "heightInCentimeters": 201,
+      "heightInInches": 79,
+      "id": 8475825,
+      "lastName": {
+        "de": "Hakanpaa",
+        "default": "Hakanpää",
+        "es": "Hakanpaa",
+        "fi": "Hakanpaa",
+        "sv": "Hakanpaa"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 28,
+      "weightInKilograms": 102,
+      "weightInPounds": 225
+    },
+    {
+      "birthCity": {
+        "default": "Mikkeli",
+        "sv": "Sankt Michel"
+      },
+      "birthCountry": "FIN",
+      "birthDate": "2001-01-18",
+      "firstName": {
+        "default": "Mikko"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481614.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8481614,
+      "lastName": {
+        "default": "Kokkonen"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 84,
+      "weightInKilograms": 91,
+      "weightInPounds": 200
+    },
+    {
+      "birthCity": {
+        "default": "Eau Claire"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1993-10-12",
+      "birthStateProvince": {
+        "default": "WI"
+      },
+      "firstName": {
+        "default": "Jake"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476931.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8476931,
+      "lastName": {
+        "default": "McCabe"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 22,
+      "weightInKilograms": 96,
+      "weightInPounds": 212
+    },
+    {
+      "birthCity": {
+        "default": "Alton"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1994-01-05",
+      "birthStateProvince": {
+        "default": "IL"
+      },
+      "firstName": {
+        "default": "Dakota"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8477541.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8477541,
+      "lastName": {
+        "default": "Mermis"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 36,
+      "weightInKilograms": 89,
+      "weightInPounds": 197
+    },
+    {
+      "birthCity": {
+        "default": "Moncton"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1997-01-25",
+      "birthStateProvince": {
+        "default": "NB"
+      },
+      "firstName": {
+        "default": "Philippe"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8479026.png",
+      "heightInCentimeters": 196,
+      "heightInInches": 77,
+      "id": 8479026,
+      "lastName": {
+        "default": "Myers"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 51,
+      "weightInKilograms": 99,
+      "weightInPounds": 219
+    },
+    {
+      "birthCity": {
+        "default": "Oulu",
+        "sv": "Uleåborg"
+      },
+      "birthCountry": "FIN",
+      "birthDate": "2002-03-25",
+      "firstName": {
+        "default": "Topi"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482158.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8482158,
+      "lastName": {
+        "default": "Niemela"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 47,
+      "weightInKilograms": 81,
+      "weightInPounds": 179
+    },
+    {
+      "birthCity": {
+        "default": "Vancouver"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1994-03-09",
+      "birthStateProvince": {
+        "default": "BC"
+      },
+      "firstName": {
+        "default": "Morgan"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476853.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8476853,
+      "lastName": {
+        "default": "Rielly"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 44,
+      "weightInKilograms": 102,
+      "weightInPounds": 225
+    },
+    {
+      "birthCity": {
+        "default": "Beaconsfield"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1998-03-16",
+      "birthStateProvince": {
+        "default": "QC"
+      },
+      "firstName": {
+        "default": "Marshall"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8483546.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8483546,
+      "lastName": {
+        "default": "Rifai"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 83,
+      "weightInKilograms": 97,
+      "weightInPounds": 213
+    },
+    {
+      "birthCity": {
+        "default": "Toronto"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1989-12-20",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "cs": "Christopher",
+        "de": "Christopher",
+        "default": "Chris",
+        "es": "Christopher",
+        "fi": "Christopher",
+        "sk": "Christopher",
+        "sv": "Christopher"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8475690.png",
+      "heightInCentimeters": 191,
+      "heightInInches": 75,
+      "id": 8475690,
+      "lastName": {
+        "default": "Tanev"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 8,
+      "weightInKilograms": 90,
+      "weightInPounds": 199
+    },
+    {
+      "birthCity": {
+        "default": "Sherbrooke"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "2002-03-20",
+      "birthStateProvince": {
+        "default": "QC"
+      },
+      "firstName": {
+        "default": "William"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482174.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8482174,
+      "lastName": {
+        "default": "Villeneuve"
+      },
+      "positionCode": "D",
+      "shootsCatches": "R",
+      "sweaterNumber": 76,
+      "weightInKilograms": 83,
+      "weightInPounds": 183
+    },
+    {
+      "birthCity": {
+        "default": "Worcester"
+      },
+      "birthCountry": "USA",
+      "birthDate": "2001-01-05",
+      "birthStateProvince": {
+        "default": "MA"
+      },
+      "firstName": {
+        "default": "Cade"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481570.png",
+      "heightInCentimeters": 201,
+      "heightInInches": 79,
+      "id": 8481570,
+      "lastName": {
+        "default": "Webber"
+      },
+      "positionCode": "D",
+      "shootsCatches": "L",
+      "sweaterNumber": 52,
+      "weightInKilograms": 96,
+      "weightInPounds": 212
+    }
+  ],
+  "forwards": [
+    {
+      "birthCity": {
+        "default": "Slate Hill"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1999-06-04",
+      "birthStateProvince": {
+        "default": "NY"
+      },
+      "firstName": {
+        "cs": "Nicholas",
+        "de": "Nicholas",
+        "default": "Nick",
+        "es": "Nicholas",
+        "fi": "Nicholas",
+        "sk": "Nicholas",
+        "sv": "Nicholas"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481720.png",
+      "heightInCentimeters": 180,
+      "heightInInches": 71,
+      "id": 8481720,
+      "lastName": {
+        "default": "Abruzzese"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 26,
+      "weightInKilograms": 83,
+      "weightInPounds": 183
+    },
+    {
+      "birthCity": {
+        "default": "Winnipeg"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1995-03-02",
+      "birthStateProvince": {
+        "default": "MB"
+      },
+      "firstName": {
+        "default": "Max"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8477503.png",
+      "heightInCentimeters": 178,
+      "heightInInches": 70,
+      "id": 8477503,
+      "lastName": {
+        "default": "Domi"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 11,
+      "weightInKilograms": 95,
+      "weightInPounds": 209
+    },
+    {
+      "birthCity": {
+        "default": "Espoo",
+        "sv": "Esbo"
+      },
+      "birthCountry": "FIN",
+      "birthDate": "2002-01-10",
+      "firstName": {
+        "default": "Roni"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482130.png",
+      "heightInCentimeters": 178,
+      "heightInInches": 70,
+      "id": 8482130,
+      "lastName": {
+        "default": "Hirvonen"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 33,
+      "weightInKilograms": 81,
+      "weightInPounds": 178
+    },
+    {
+      "birthCity": {
+        "cs": "Västeras",
+        "default": "Vasteras",
+        "fi": "Västerås",
+        "sk": "Västeras",
+        "sv": "Västerås"
+      },
+      "birthCountry": "SWE",
+      "birthDate": "1999-03-09",
+      "firstName": {
+        "default": "Pontus"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8480995.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8480995,
+      "lastName": {
+        "default": "Holmberg"
+      },
+      "positionCode": "R",
+      "shootsCatches": "L",
+      "sweaterNumber": 29,
+      "weightInKilograms": 91,
+      "weightInPounds": 201
+    },
+    {
+      "birthCity": {
+        "default": "Gavle"
+      },
+      "birthCountry": "SWE",
+      "birthDate": "1991-09-25",
+      "firstName": {
+        "default": "Calle"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8475714.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8475714,
+      "lastName": {
+        "cs": "Järnkrok",
+        "default": "Jarnkrok",
+        "fi": "Järnkrok",
+        "sk": "Järnkrok"
+      },
+      "positionCode": "C",
+      "shootsCatches": "R",
+      "sweaterNumber": 19,
+      "weightInKilograms": 87,
+      "weightInPounds": 191
+    },
+    {
+      "birthCity": {
+        "default": "Regina"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1998-07-10",
+      "birthStateProvince": {
+        "default": "SK"
+      },
+      "firstName": {
+        "default": "Reese"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481147.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8481147,
+      "lastName": {
+        "default": "Johnson"
+      },
+      "positionCode": "C",
+      "shootsCatches": "R",
+      "sweaterNumber": 71,
+      "weightInKilograms": 88,
+      "weightInPounds": 193
+    },
+    {
+      "birthCity": {
+        "default": "Chomutov"
+      },
+      "birthCountry": "CZE",
+      "birthDate": "1995-01-12",
+      "firstName": {
+        "default": "David"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8480144.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8480144,
+      "lastName": {
+        "cs": "Kämpf",
+        "default": "Kampf",
+        "fi": "Kämpf",
+        "sk": "Kämpf",
+        "sv": "Kämpf"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 64,
+      "weightInKilograms": 88,
+      "weightInPounds": 193
+    },
+    {
+      "birthCity": {
+        "default": "Phoenix"
+      },
+      "birthCountry": "USA",
+      "birthDate": "2002-10-17",
+      "birthStateProvince": {
+        "default": "AZ"
+      },
+      "firstName": {
+        "default": "Matthew"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482720.png",
+      "heightInCentimeters": 191,
+      "heightInInches": 75,
+      "id": 8482720,
+      "lastName": {
+        "default": "Knies"
+      },
+      "positionCode": "L",
+      "shootsCatches": "L",
+      "sweaterNumber": 23,
+      "weightInKilograms": 103,
+      "weightInPounds": 227
+    },
+    {
+      "birthCity": {
+        "default": "Oakville"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1994-05-30",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "default": "Scott"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476872.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8476872,
+      "lastName": {
+        "default": "Laughton"
+      },
+      "positionCode": "L",
+      "shootsCatches": "L",
+      "sweaterNumber": 24,
+      "weightInKilograms": 87,
+      "weightInPounds": 191
+    },
+    {
+      "birthCity": {
+        "default": "Kitchener"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1996-04-13",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "default": "Steven"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8478904.png",
+      "heightInCentimeters": 193,
+      "heightInInches": 76,
+      "id": 8478904,
+      "lastName": {
+        "default": "Lorentz"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 18,
+      "weightInKilograms": 98,
+      "weightInPounds": 216
+    },
+    {
+      "birthCity": {
+        "default": "Turku",
+        "sv": "Åbo"
+      },
+      "birthCountry": "FIN",
+      "birthDate": "2000-10-14",
+      "firstName": {
+        "default": "Matias"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481711.png",
+      "heightInCentimeters": 180,
+      "heightInInches": 71,
+      "id": 8481711,
+      "lastName": {
+        "default": "Maccelli"
+      },
+      "positionCode": "L",
+      "shootsCatches": "L",
+      "weightInKilograms": 84,
+      "weightInPounds": 185
+    },
+    {
+      "birthCity": {
+        "default": "Markham"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1997-05-05",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "cs": "Mitchell",
+        "de": "Mitchell",
+        "default": "Mitch",
+        "es": "Mitchell",
+        "fi": "Mitchell",
+        "sk": "Mitchell",
+        "sv": "Mitchell"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8478483.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8478483,
+      "lastName": {
+        "default": "Marner"
+      },
+      "positionCode": "R",
+      "shootsCatches": "R",
+      "sweaterNumber": 16,
+      "weightInKilograms": 82,
+      "weightInPounds": 180
+    },
+    {
+      "birthCity": {
+        "default": "San Ramon"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1997-09-17",
+      "birthStateProvince": {
+        "default": "CA"
+      },
+      "firstName": {
+        "default": "Auston"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8479318.png",
+      "heightInCentimeters": 191,
+      "heightInInches": 75,
+      "id": 8479318,
+      "lastName": {
+        "default": "Matthews"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 34,
+      "weightInKilograms": 98,
+      "weightInPounds": 217
+    },
+    {
+      "birthCity": {
+        "default": "Wainwright"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1996-06-15",
+      "birthStateProvince": {
+        "default": "AB"
+      },
+      "firstName": {
+        "default": "Bobby"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482259.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8482259,
+      "lastName": {
+        "default": "McMann"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 74,
+      "weightInKilograms": 98,
+      "weightInPounds": 215
+    },
+    {
+      "birthCity": {
+        "default": "Calgary"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1998-03-02",
+      "birthStateProvince": {
+        "default": "AB"
+      },
+      "firstName": {
+        "cs": "Alexander",
+        "de": "Alexander",
+        "default": "Alex",
+        "fi": "Alexander",
+        "sk": "Alexander",
+        "sv": "Alexander"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8479423.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8479423,
+      "lastName": {
+        "default": "Nylander"
+      },
+      "positionCode": "L",
+      "shootsCatches": "R",
+      "sweaterNumber": 92,
+      "weightInKilograms": 93,
+      "weightInPounds": 205
+    },
+    {
+      "birthCity": {
+        "default": "Calgary"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1996-05-01",
+      "birthStateProvince": {
+        "default": "AB"
+      },
+      "firstName": {
+        "default": "William"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8477939.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8477939,
+      "lastName": {
+        "default": "Nylander"
+      },
+      "positionCode": "R",
+      "shootsCatches": "R",
+      "sweaterNumber": 88,
+      "weightInKilograms": 92,
+      "weightInPounds": 202
+    },
+    {
+      "birthCity": {
+        "default": "New Canaan"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1988-11-20",
+      "birthStateProvince": {
+        "default": "CT"
+      },
+      "firstName": {
+        "default": "Max"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8474157.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8474157,
+      "lastName": {
+        "default": "Pacioretty"
+      },
+      "positionCode": "L",
+      "shootsCatches": "L",
+      "sweaterNumber": 67,
+      "weightInKilograms": 98,
+      "weightInPounds": 217
+    },
+    {
+      "birthCity": {
+        "default": "Dartmouth"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "2002-02-02",
+      "birthStateProvince": {
+        "default": "NS"
+      },
+      "firstName": {
+        "default": "Jacob"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8484901.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8484901,
+      "lastName": {
+        "default": "Quillan"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 61,
+      "weightInKilograms": 93,
+      "weightInPounds": 204
+    },
+    {
+      "birthCity": {
+        "default": "Winnipeg"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1987-01-20",
+      "birthStateProvince": {
+        "default": "MB"
+      },
+      "firstName": {
+        "default": "Ryan"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8471817.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8471817,
+      "lastName": {
+        "default": "Reaves"
+      },
+      "positionCode": "R",
+      "shootsCatches": "R",
+      "sweaterNumber": 75,
+      "weightInKilograms": 102,
+      "weightInPounds": 225
+    },
+    {
+      "birthCity": {
+        "default": "Pasadena"
+      },
+      "birthCountry": "USA",
+      "birthDate": "2001-09-11",
+      "birthStateProvince": {
+        "default": "CA"
+      },
+      "firstName": {
+        "default": "Nick"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8481582.png",
+      "heightInCentimeters": 175,
+      "heightInInches": 69,
+      "id": 8481582,
+      "lastName": {
+        "default": "Robertson"
+      },
+      "positionCode": "L",
+      "shootsCatches": "L",
+      "sweaterNumber": 89,
+      "weightInKilograms": 81,
+      "weightInPounds": 178
+    },
+    {
+      "birthCity": {
+        "default": "Saint Paul"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1999-12-10",
+      "birthStateProvince": {
+        "default": "MN"
+      },
+      "firstName": {
+        "default": "Alex"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482634.png",
+      "heightInCentimeters": 183,
+      "heightInInches": 72,
+      "id": 8482634,
+      "lastName": {
+        "default": "Steeves"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 46,
+      "weightInKilograms": 92,
+      "weightInPounds": 202
+    },
+    {
+      "birthCity": {
+        "default": "Mississauga"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1990-09-20",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "default": "John"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8475166.png",
+      "heightInCentimeters": 185,
+      "heightInInches": 73,
+      "id": 8475166,
+      "lastName": {
+        "default": "Tavares"
+      },
+      "positionCode": "C",
+      "shootsCatches": "L",
+      "sweaterNumber": 91,
+      "weightInKilograms": 96,
+      "weightInPounds": 211
+    }
+  ],
+  "goalies": [
+    {
+      "birthCity": {
+        "cs": "Kazaň",
+        "default": "Kazan",
+        "sk": "Kazaň"
+      },
+      "birthCountry": "RUS",
+      "birthDate": "2001-10-31",
+      "firstName": {
+        "default": "Artur"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8482515.png",
+      "heightInCentimeters": 188,
+      "heightInInches": 74,
+      "id": 8482515,
+      "lastName": {
+        "default": "Akhtyamov"
+      },
+      "positionCode": "G",
+      "shootsCatches": "L",
+      "sweaterNumber": 70,
+      "weightInKilograms": 77,
+      "weightInPounds": 170
+    },
+    {
+      "birthCity": {
+        "default": "Jarfalla"
+      },
+      "birthCountry": "SWE",
+      "birthDate": "2001-08-19",
+      "firstName": {
+        "default": "Dennis"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8483710.png",
+      "heightInCentimeters": 201,
+      "heightInInches": 79,
+      "id": 8483710,
+      "lastName": {
+        "default": "Hildeby"
+      },
+      "positionCode": "G",
+      "shootsCatches": "L",
+      "sweaterNumber": 35,
+      "weightInKilograms": 102,
+      "weightInPounds": 224
+    },
+    {
+      "birthCity": {
+        "default": "Thunder Bay"
+      },
+      "birthCountry": "CAN",
+      "birthDate": "1994-05-25",
+      "birthStateProvince": {
+        "default": "ON"
+      },
+      "firstName": {
+        "default": "Matt"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476899.png",
+      "heightInCentimeters": 196,
+      "heightInInches": 77,
+      "id": 8476899,
+      "lastName": {
+        "default": "Murray"
+      },
+      "positionCode": "G",
+      "shootsCatches": "L",
+      "sweaterNumber": 30,
+      "weightInKilograms": 100,
+      "weightInPounds": 220
+    },
+    {
+      "birthCity": {
+        "default": "Edison"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1994-01-20",
+      "birthStateProvince": {
+        "default": "NJ"
+      },
+      "firstName": {
+        "default": "Anthony"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8476932.png",
+      "heightInCentimeters": 198,
+      "heightInInches": 78,
+      "id": 8476932,
+      "lastName": {
+        "default": "Stolarz"
+      },
+      "positionCode": "G",
+      "shootsCatches": "L",
+      "sweaterNumber": 41,
+      "weightInKilograms": 110,
+      "weightInPounds": 243
+    },
+    {
+      "birthCity": {
+        "default": "Dardenne Prairie"
+      },
+      "birthCountry": "USA",
+      "birthDate": "1998-07-12",
+      "birthStateProvince": {
+        "default": "MO"
+      },
+      "firstName": {
+        "default": "Joseph"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/20242025/TOR/8479361.png",
+      "heightInCentimeters": 191,
+      "heightInInches": 75,
+      "id": 8479361,
+      "lastName": {
+        "default": "Woll"
+      },
+      "positionCode": "G",
+      "shootsCatches": "L",
+      "sweaterNumber": 60,
+      "weightInKilograms": 93,
+      "weightInPounds": 206
+    }
+  ]
+}
