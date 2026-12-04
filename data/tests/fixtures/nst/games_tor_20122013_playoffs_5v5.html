@@ -1,0 +1,571 @@
+<head>
+<title>Games - Natural Stat Trick</title> <link rel="stylesheet" href="style.css?20221027"> 
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-8142307985704945">
+<meta charset="UTF-8">
+<style>
+tr:nth-child(even) {
+
+    background: #FFFFFF;
+
+}
+tbody>tr:nth-child(odd) {
+
+    background: #F9F9F9;
+
+}
+tr {
+
+    border: 0px;
+
+    border-bottom: 1px solid lightgray;
+
+}
+tbody>tr:hover {
+
+    background-color: #D4B3B3;
+
+}thead>tr {
+
+    border-bottom: 1px solid black;
+
+	position: sticky;
+
+	top: 0;
+	background: white;
+	z-index: 2;
+}
+input.colfiltertg ~div.colfilter { display:none; }
+
+input.colfiltertg:checked ~div.colfilter { display: block; } 
+
+input.colfiltertg { display: none; }
+div.colfilter {
+	float: left;
+	//line-height: 1.3em;
+}
+label.button {
+	display: flex;
+	margin-bottom: 5px;
+	margin-right: 5px;
+	//line-height: 1.3em;
+}
+input.cf { display: none; }
+
+input.cf:checked ~div>div>span>label.button[for=cf] { color: #6E0000; border-color: #6E0000;}
+
+input.cf ~div>table>colgroup>col.cf { visibility:collapse;}
+
+input.cf:checked ~div>table>colgroup>col.cf { visibility:visible;}
+input.ff { display: none; }
+
+input.ff:checked ~div>div>span>label.button[for=ff] { color: #6E0000; border-color: #6E0000;}
+
+input.ff ~div>table>colgroup>col.ff { visibility:collapse;}
+
+input.ff:checked ~div>table>colgroup>col.ff { visibility:visible;}
+input.sf { display: none; }
+
+input.sf:checked ~div>div>span>label.button[for=sf] { color: #6E0000; border-color: #6E0000;}
+
+input.sf ~div>table>colgroup>col.sf { visibility:collapse;}
+
+input.sf:checked ~div>table>colgroup>col.sf { visibility:visible;}
+input.gf { display: none; }
+
+input.gf:checked ~div>div>span>label.button[for=gf] { color: #6E0000; border-color: #6E0000;}
+
+input.gf ~div>table>colgroup>col.gf { visibility:collapse;}
+
+input.gf:checked ~div>table>colgroup>col.gf { visibility:visible;}
+input.xgf { display: none; }
+
+input.xgf:checked ~div>div>span>label.button[for=xgf] { color: #6E0000; border-color: #6E0000;}
+
+input.xgf ~div>table>colgroup>col.xgf { visibility:collapse;}
+
+input.xgf:checked ~div>table>colgroup>col.xgf { visibility:visible;}
+input.sc { display: none; }
+
+input.sc:checked ~div>div>span>label.button[for=sc] { color: #6E0000; border-color: #6E0000;}
+
+input.sc ~div>table>colgroup>col.sc { visibility:collapse;}
+
+input.sc:checked ~div>table>colgroup>col.sc { visibility:visible;}
+input.hd { display: none; }
+
+input.hd:checked ~div>div>span>label.button[for=hd] { color: #6E0000; border-color: #6E0000;}
+
+input.hd ~div>table>colgroup>col.hd { visibility:collapse;}
+
+input.hd:checked ~div>table>colgroup>col.hd { visibility:visible;}
+input.hds { display: none; }
+
+input.hds:checked ~div>div>span>label.button[for=hds] { color: #6E0000; border-color: #6E0000;}
+
+input.hds ~div>table>colgroup>col.hds { visibility:collapse;}
+
+input.hds:checked ~div>table>colgroup>col.hds { visibility:visible;}
+input.hdsc { display: none; }
+
+input.hdsc:checked ~div>div>span>label.button[for=hdsc] { color: #6E0000; border-color: #6E0000;}
+
+input.hdsc ~div>table>colgroup>col.hdsc { visibility:collapse;}
+
+input.hdsc:checked ~div>table>colgroup>col.hdsc { visibility:visible;}
+input.md { display: none; }
+
+input.md:checked ~div>div>span>label.button[for=md] { color: #6E0000; border-color: #6E0000;}
+
+input.md ~div>table>colgroup>col.md { visibility:collapse;}
+
+input.md:checked ~div>table>colgroup>col.md { visibility:visible;}
+input.mds { display: none; }
+
+input.mds:checked ~div>div>span>label.button[for=mds] { color: #6E0000; border-color: #6E0000;}
+
+input.mds ~div>table>colgroup>col.mds { visibility:collapse;}
+
+input.mds:checked ~div>table>colgroup>col.mds { visibility:visible;}
+input.mdsc { display: none; }
+
+input.mdsc:checked ~div>div>span>label.button[for=mdsc] { color: #6E0000; border-color: #6E0000;}
+
+input.mdsc ~div>table>colgroup>col.mdsc { visibility:collapse;}
+
+input.mdsc:checked ~div>table>colgroup>col.mdsc { visibility:visible;}
+input.ld { display: none; }
+
+input.ld:checked ~div>div>span>label.button[for=ld] { color: #6E0000; border-color: #6E0000;}
+
+input.ld ~div>table>colgroup>col.ld { visibility:collapse;}
+
+input.ld:checked ~div>table>colgroup>col.ld { visibility:visible;}
+input.lds { display: none; }
+
+input.lds:checked ~div>div>span>label.button[for=lds] { color: #6E0000; border-color: #6E0000;}
+
+input.lds ~div>table>colgroup>col.lds { visibility:collapse;}
+
+input.lds:checked ~div>table>colgroup>col.lds { visibility:visible;}
+input.ldsc { display: none; }
+
+input.ldsc:checked ~div>div>span>label.button[for=ldsc] { color: #6E0000; border-color: #6E0000;}
+
+input.ldsc ~div>table>colgroup>col.ldsc { visibility:collapse;}
+
+input.ldsc:checked ~div>table>colgroup>col.ldsc { visibility:visible;}
+input.pdo { display: none; }
+
+input.pdo:checked ~div>div>span>label.button[for=pdo] { color: #6E0000; border-color: #6E0000;}
+
+input.pdo ~div>table>colgroup>col.pdo { visibility:collapse;}
+
+input.pdo:checked ~div>table>colgroup>col.pdo { visibility:visible;}
+input.atd { display: none; }
+
+input.atd:checked ~div>div>span>label.button[for=atd] { color: #6E0000; border-color: #6E0000;}
+
+input.atd ~div>table>colgroup>col.atd { visibility:collapse;}
+
+input.atd:checked ~div>table>colgroup>col.atd { visibility:visible;}
+</style>
+<link rel="stylesheet" href="sortable-main/sortable.css" />
+<script type="text/javascript" charset="utf8" src="sortable-main/sortable.min.js"></script>
+<script type="text/javascript" charset="utf8" src="search.js"></script>
+<script type="text/javascript" charset="utf8" src="copy.js"></script>
+</head>
+<div style="position:relative; min-height:100%"><script>
+$(window).scroll(function(e){ 
+$el = $('.headertxtsticky'); 
+if ($(this).scrollTop() > 92 && $el.css('display') != 'block'){ 
+  $('.headertxtsticky').css({'display': 'block'}); 
+}
+if ($(this).scrollTop() < 92 && $el.css('display') == 'block')
+{
+  $('.headertxtsticky').css({'display': 'none'}); 
+} 
+});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-55321726-1', 'auto');
+ga('require', 'displayfeatures');
+ga('send', 'pageview');
+</script>
+<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+<div class="headertxtsticky" id=headertxtsticky>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none">Natural Stat Trick</a>
+</div>
+<div class=headertxt id=headertxt>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none;"><img src="/images/newlogo.png"></a>
+ <div style="float:right; display: inline-table; min-height: 40px; text-align: right; padding: 5px; font-size: 0.5em;"><a class=menu href="/login.php">Login</a><br>
+</div>
+<div class=menubox><ul class=menu><li class=menu><a href="#" class=menu>Games</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="games.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="games.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="games.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="games.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="games.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="games.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="games.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="games.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="games.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="games.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="games.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="games.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="games.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="games.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="games.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="games.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="games.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="games.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="games.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="games.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="games.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="games.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="games.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="games.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="games.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="games.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="games.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="games.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="games.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="games.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="games.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="games.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+<li><a href="games.php" class=menu>All&nbsp;Teams</a></li></ul></li>
+<li class=menu><a href="#" class=menu>Players</a><ul class=menu><li><a href="playerteams.php?stdoi=oi" class=menu>On-Ice</a></li><li><a href="playerteams.php?stdoi=std" class=menu>Individual</a></li><li><a href="playerteams.php?stdoi=g" class=menu>Goalies</a></li><li><a href="playerteams.php?stdoi=bio" class=menu>Bios</a></li><li><a href="pairings.php" class=menu>Defensive&nbsp;Pairs</a></li><li><a href="playercompare.php" class=menu>Compare</a></li><li><a href="playerlist.php" class=menu>Player&nbsp;Index</a></li><li><a href="linestats.php" class=menu>Line&nbsp;Tool</a></li><li><a href="shiftperformance.php" class=menu>Shift&nbsp;Performance</a></li></ul></li><li class=menu><a href="#" class=menu>Teams</a><ul class=menu><li><a href="#" class=menu>Team&nbsp;Reports</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="teamreport.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="teamreport.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="teamreport.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="teamreport.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="teamreport.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="teamreport.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="teamreport.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="teamreport.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="teamreport.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="teamreport.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="teamreport.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="teamreport.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="teamreport.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="teamreport.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="teamreport.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="teamreport.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="teamreport.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="teamreport.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="teamreport.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="teamreport.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="teamreport.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="teamreport.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="teamreport.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="teamreport.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="teamreport.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="teamreport.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="teamreport.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="teamreport.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="teamreport.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="teamreport.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="teamreport.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="teamreport.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+</ul></li>
+<li><a href="teamtable.php" class=menu>Season&nbsp;Stats</a></li><li><a href="standings.php" class=menu>Standings</a></li></ul></li><li class=menu><a href="#" class=menu>Tools</a><ul class=menu><li>Available&nbsp;to&nbsp;Early<br>Access&nbsp;Subcribers:<br><font size=-2 color=#585858><i>&nbsp;&nbsp;&nbsp;Rolling&nbsp;Average&nbsp;Charts</i></font></li></ul></li><li class=menu><a href="#" class=menu>Trivia</a><ul class=menu><li><a href="teamstreaks.php" class=menu>Team&nbsp;Streaks</a></li><li><a href="altstandings.php" class=menu>Alternate&nbsp;Standings</a></li><li><a href="playernumbers.php" class=menu>Player&nbsp;Numbers</a></li></ul></li></ul>
+</div>
+</div>
+<div style="margin:5px; padding:5px; min-height:25px;"><div style=" display: inline-block; ">
+<a href="game.php?season=20262027&game=20448&view=limited" style="text-decoration:none"><div class=boxscore>
+Panthers&nbsp;&nbsp;&nbsp;<span style="float: right;">2</span>
+<br>Maple Leafs&nbsp;&nbsp;&nbsp;<span style="float: right;">1</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20449&view=limited" style="text-decoration:none"><div class=boxscore>
+Devils&nbsp;&nbsp;&nbsp;<span style="float: right;">5</span>
+<br>Senators&nbsp;&nbsp;&nbsp;<span style="float: right;">1</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20450&view=limited" style="text-decoration:none"><div class=boxscore>
+Avalanche&nbsp;&nbsp;&nbsp;<span style="float: right;">4</span>
+<br>Red Wings&nbsp;&nbsp;&nbsp;<span style="float: right;">0</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20451&view=limited" style="text-decoration:none"><div class=boxscore>
+Sharks&nbsp;&nbsp;&nbsp;<span style="float: right;">3</span>
+<br>Rangers&nbsp;&nbsp;&nbsp;<span style="float: right;">10</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20452&view=limited" style="text-decoration:none"><div class=boxscore>
+Islanders&nbsp;&nbsp;&nbsp;<span style="float: right;">3</span>
+<br>Flyers&nbsp;&nbsp;&nbsp;<span style="float: right;">2</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20453&view=limited" style="text-decoration:none"><div class=boxscore>
+Blue Jackets&nbsp;&nbsp;&nbsp;<span style="float: right;">3</span>
+<br>Hurricanes&nbsp;&nbsp;&nbsp;<span style="float: right;">2</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20454&view=limited" style="text-decoration:none"><div class=boxscore>
+Blackhawks&nbsp;&nbsp;&nbsp;<span style="float: right;">0</span>
+<br>Predators&nbsp;&nbsp;&nbsp;<span style="float: right;">6</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20455&view=limited" style="text-decoration:none"><div class=boxscore>
+Sabres&nbsp;&nbsp;&nbsp;<span style="float: right;">4</span>
+<br>Flames&nbsp;&nbsp;&nbsp;<span style="float: right;">0</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20456&view=limited" style="text-decoration:none"><div class=boxscore>
+Capitals&nbsp;&nbsp;&nbsp;<span style="float: right;">2</span>
+<br>Oilers&nbsp;&nbsp;&nbsp;<span style="float: right;">4</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20457&view=limited" style="text-decoration:none"><div class=boxscore>
+Stars&nbsp;&nbsp;&nbsp;<span style="float: right;">3</span>
+<br>Kraken&nbsp;&nbsp;&nbsp;<span style="float: right;">4</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20458&view=limited" style="text-decoration:none"><div class=boxscore>
+Mammoth&nbsp;&nbsp;&nbsp;<span style="float: right;">1</span>
+<br>Golden Knights&nbsp;&nbsp;&nbsp;<span style="float: right;">6</span>
+<br><center>Final</center>
+</div>
+</a>
+<a href="game.php?season=20262027&game=20459&view=limited" style="text-decoration:none"><div class=boxscore>
+Wild&nbsp;&nbsp;&nbsp;<span style="float: right;">5</span>
+<br>Kings&nbsp;&nbsp;&nbsp;<span style="float: right;">3</span>
+<br><center>Final</center>
+</div>
+</a>
+</div>
+</div>
+<div style="width: 100%; overflow: auto;">
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Header Responsive -->
+ <center>
+<ins class="adsbygoogle"
+     style="display:block;min-width:400px;max-width:970px;width:100%;height:90px"
+     data-ad-client="ca-pub-8142307985704945"
+     data-ad-slot="8680455719"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+ </center>
+</div>
+<div style="padding-bottom:50px;"><div class="content nh"><form>
+From <select id='fromseason' name='fromseason' onchange="UpdateThruSeason()"><option value='20072008'>2007-2008</option><option value='20082009'>2008-2009</option><option value='20092010'>2009-2010</option><option value='20102011'>2010-2011</option><option value='20112012'>2011-2012</option><option value='20122013' selected>2013</option><option value='20132014'>2013-2014</option><option value='20142015'>2014-2015</option><option value='20152016'>2015-2016</option><option value='20162017'>2016-2017</option><option value='20172018'>2017-2018</option><option value='20182019'>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+Thru <select id='thruseason' name='thruseason'><option value='20072008' disabled>2007-2008</option><option value='20082009' disabled>2008-2009</option><option value='20092010' disabled>2009-2010</option><option value='20102011' disabled>2010-2011</option><option value='20112012' disabled>2011-2012</option><option value='20122013' selected>2013</option><option value='20132014'>2013-2014</option><option value='20142015'>2014-2015</option><option value='20152016' disabled>2015-2016</option><option value='20162017' disabled>2016-2017</option><option value='20172018' disabled>2017-2018</option><option value='20182019' disabled>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+<script>
+function UpdateThruSeason() {
+			var fromseas = document.getElementById('fromseason');
+			var thruseas = document.getElementById('thruseason');
+			var fromindex = fromseas.selectedIndex;
+			var thruindex = thruseas.selectedIndex;
+			
+			if (thruindex < fromindex) {
+				thruindex = fromindex;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			} else if (thruindex - fromindex > 2) {
+				thruindex = fromindex + 2;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			}
+			
+			for (i = 0; i < document.getElementById('thruseason').options.length; i++) { 
+				if (i < fromindex) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else if (i > fromindex + 2) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else {
+					document.getElementById('thruseason').options[i].disabled = '';
+				}
+			}
+		}
+</script>
+<select name='stype'><option value='1'>Pre-Season</option><option value='2'>Regular Season</option><option value='3' selected>Playoffs</option></select>
+<select name='sit'><option value='all'>All Strengths</option><option value='ev'>Even Strength</option><option value='5v5' selected>5v5</option><option value='sva'>5v5 Score & Venue Adjusted</option><option value='pp'>Power Play</option><option value='5v4'>5 on 4 PP</option><option value='pk'>Penalty Kill</option><option value='4v5'>4 on 5 PK</option><option value='3v3'>3 on 3</option><option value='enf'>With Empty Net</option><option value='ena'>Against Empty Net</option></select>
+<select name='loc'>
+<option value='B' selected>Home & Away</option>
+<option value='H'>Home</option>
+<option value='A'>Away</option>
+</select>
+<select name='team'>
+<option value='All'>All Teams</option>
+<option value='ANA'>Anaheim Ducks</option>
+<option value='BOS'>Boston Bruins</option>
+<option value='BUF'>Buffalo Sabres</option>
+<option value='CAR'>Carolina Hurricanes</option>
+<option value='CBJ'>Columbus Blue Jackets</option>
+<option value='CGY'>Calgary Flames</option>
+<option value='CHI'>Chicago Blackhawks</option>
+<option value='COL'>Colorado Avalanche</option>
+<option value='DAL'>Dallas Stars</option>
+<option value='DET'>Detroit Red Wings</option>
+<option value='EDM'>Edmonton Oilers</option>
+<option value='FLA'>Florida Panthers</option>
+<option value='L.A'>Los Angeles Kings</option>
+<option value='MIN'>Minnesota Wild</option>
+<option value='MTL'>Montreal Canadiens</option>
+<option value='N.J'>New Jersey Devils</option>
+<option value='NSH'>Nashville Predators</option>
+<option value='NYI'>New York Islanders</option>
+<option value='NYR'>New York Rangers</option>
+<option value='OTT'>Ottawa Senators</option>
+<option value='PHI'>Philadelphia Flyers</option>
+<option value='PHX'>Phoenix Coyotes</option>
+<option value='PIT'>Pittsburgh Penguins</option>
+<option value='S.J'>San Jose Sharks</option>
+<option value='STL'>St Louis Blues</option>
+<option value='T.B'>Tampa Bay Lightning</option>
+<option value='TOR' selected>Toronto Maple Leafs</option>
+<option value='VAN'>Vancouver Canucks</option>
+<option value='WPG'>Winnipeg Jets</option>
+<option value='WSH'>Washington Capitals</option>
+</select> VS <select name='team2'>
+<option value='All' selected>All Teams</option>
+<option value='ANA'>Anaheim Ducks</option>
+<option value='BOS'>Boston Bruins</option>
+<option value='BUF'>Buffalo Sabres</option>
+<option value='CAR'>Carolina Hurricanes</option>
+<option value='CBJ'>Columbus Blue Jackets</option>
+<option value='CGY'>Calgary Flames</option>
+<option value='CHI'>Chicago Blackhawks</option>
+<option value='COL'>Colorado Avalanche</option>
+<option value='DAL'>Dallas Stars</option>
+<option value='DET'>Detroit Red Wings</option>
+<option value='EDM'>Edmonton Oilers</option>
+<option value='FLA'>Florida Panthers</option>
+<option value='L.A'>Los Angeles Kings</option>
+<option value='MIN'>Minnesota Wild</option>
+<option value='MTL'>Montreal Canadiens</option>
+<option value='N.J'>New Jersey Devils</option>
+<option value='NSH'>Nashville Predators</option>
+<option value='NYI'>New York Islanders</option>
+<option value='NYR'>New York Rangers</option>
+<option value='OTT'>Ottawa Senators</option>
+<option value='PHI'>Philadelphia Flyers</option>
+<option value='PHX'>Phoenix Coyotes</option>
+<option value='PIT'>Pittsburgh Penguins</option>
+<option value='S.J'>San Jose Sharks</option>
+<option value='STL'>St Louis Blues</option>
+<option value='T.B'>Tampa Bay Lightning</option>
+<option value='TOR'>Toronto Maple Leafs</option>
+<option value='VAN'>Vancouver Canucks</option>
+<option value='WPG'>Winnipeg Jets</option>
+<option value='WSH'>Washington Capitals</option>
+</select>
+<select name='rate'>
+<option value='n' selected>Counts</option>
+<option value='y'>Rates</option>
+</select>
+<input type="submit" value="Submit"></form><input type="checkbox" class="cf button" name="cf" id="cf" value="y" checked>
+<input type="checkbox" class="ff button" name="ff" id="ff" value="y" checked>
+<input type="checkbox" class="sf button" name="sf" id="sf" value="y" checked>
+<input type="checkbox" class="gf button" name="gf" id="gf" value="y" checked>
+<input type="checkbox" class="xgf button" name="xgf" id="xgf" value="y" checked>
+<input type="checkbox" class="sc button" name="sc" id="sc" value="y" checked>
+<input type="checkbox" class="hd button" name="hd" id="hd" value="y" checked>
+<input type="checkbox" class="hds button" name="hds" id="hds" value="y">
+<input type="checkbox" class="hdsc button" name="hdsc" id="hdsc" value="y" checked>
+<input type="checkbox" class="md button" name="md" id="md" value="y">
+<input type="checkbox" class="mds button" name="mds" id="mds" value="y">
+<input type="checkbox" class="mdsc button" name="mdsc" id="mdsc" value="y">
+<input type="checkbox" class="ld button" name="ld" id="ld" value="y">
+<input type="checkbox" class="lds button" name="lds" id="lds" value="y">
+<input type="checkbox" class="ldsc button" name="ldsc" id="ldsc" value="y">
+<input type="checkbox" class="pdo button" name="pdo" id="pdo" value="y" checked>
+<input type="checkbox" class="atd button" name="atd" id="atd" value="y">
+<label for="colfiltertg" id="colfilterlb"><img src="images/108px-Hamburger_icon.svg.png" style="height: 1em; position: relative; top: 2px;">Show/Hide Columns</label>
+<div><input type="checkbox" class="colfiltertg" id="colfiltertg">
+<div class=colfilter><span class="\buttonspan"><label class="button" for="cf">Corsi</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ff">Fenwick</label>
+</span>
+<span class="\buttonspan"><label class="button" for="sf">Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="gf">Goals</label>
+</span>
+<span class="\buttonspan"><label class="button" for="xgf">Expected Goals</label>
+</span>
+<span class="\buttonspan"><label class="button" for="sc">Scoring Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hd">High Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hds">High Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hdsc">High Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="md">Medium Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="mds">Medium Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="mdsc">Medium Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ld">Low Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="lds">Low Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ldsc">Low Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="pdo">PDO</label>
+</span>
+<span class="\buttonspan"><label class="button" for="atd">Attendance</label>
+</span>
+</div>
+</div>
+<div style="max-height:85%; overflow:scroll">
+<table id=teams class="display sortable" style="width:max-content">
+<colgroup><col span=2>
+<col>
+<col class=time>
+<col class=cf span=3>
+<col class=ff span=3>
+<col class=sf span=3>
+<col class=gf span=3>
+<col class=xgf span=3>
+<col class=sc span=3>
+<col class=hd span=3>
+<col class=hds span=3>
+<col class=hdsc span=5>
+<col class=md span=3>
+<col class=mds span=3>
+<col class=mdsc span=5>
+<col class=ld span=3>
+<col class=lds span=3>
+<col class=ldsc span=5>
+<col class=pdo span=3>
+<col class=atd>
+</colgroup><thead>
+<tr>
+<th style="width:100px; position:sticky; left:0; background:inherit;">Game</th>
+<th style="position:sticky; left:100px; background:inherit; width:1;">Team</th><th></th>
+<th class=time>TOI</th>
+<th class=cf>CF</th>
+<th class=cf>CA</th><th class=cf>CF%</th>
+<th class=ff>FF</th>
+<th class=ff>FA</th><th class=ff>FF%</th>
+<th class=sf>SF</th>
+<th class=sf>SA</th><th class=sf>SF%</th>
+<th class=gf>GF</th>
+<th class=gf>GA</th><th class=gf>GF%</th>
+<th class=xgf>xGF</th>
+<th class=xgf>xGA</th><th class=xgf>xGF%</th>
+<th class=sc>SCF</th>
+<th class=sc>SCA</th><th class=sc>SCF%</th>
+<th class=hd>HDCF</th>
+<th class=hd>HDCA</th><th class=hd>HDCF%</th>
+<th class=hds>HDSF</th>
+<th class=hds>HDSA</th><th class=hds>HDSF%</th>
+<th class=hdsc>HDGF</th>
+<th class=hdsc>HDGA</th><th class=hdsc>HDGF%</th>
+<th class='hdsc'>HDSH%</th>
+<th class='hdsc'>HDSV%</th>
+<th class=md>MDCF</th>
+<th class=md>MDCA</th><th class=md>MDCF%</th>
+<th class=mds>MDSF</th>
+<th class=mds>MDSA</th><th class=mds>MDSF%</th>
+<th class=mdsc>MDGF</th>
+<th class=mdsc>MDGA</th><th class=mdsc>MDGF%</th>
+<th class='mdsc'>MDSH%</th>
+<th class='mdsc'>MDSV%</th>
+<th class=ld>LDCF</th>
+<th class=ld>LDCA</th><th class=ld>LDCF%</th>
+<th class=lds>LDSF</th>
+<th class=lds>LDSA</th><th class=lds>LDSF%</th>
+<th class=ldsc>LDGF</th>
+<th class=ldsc>LDGA</th><th class=ldsc>LDGF%</th>
+<th class='ldsc'>LDSH%</th>
+<th class='ldsc'>LDSV%</th>
+<th class=pdo>SH%</th>
+<th class=pdo>SV%</th><th class=pdo>PDO</th>
+<th class=atd>Attendance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-01 - Maple Leafs 1, Bruins 4</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30141&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30141">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="45.9">45:54</td>
+<td>25</td><td>49</td><td>33.78</td><td>19</td><td>36</td><td>34.55</td><td>16</td><td>25</td><td>39.02</td><td>0</td><td>3</td><td>0.00</td><td>0.76</td><td>1.66</td><td>31.46</td><td>10</td><td>19</td><td>34.48</td><td>4</td><td>7</td><td>36.36</td><td>3</td><td>6</td><td>33.33</td><td>0</td><td>1</td><td>0.00</td><td>0.00</td><td>83.33</td><td>6</td><td>12</td><td>33.33</td><td>3</td><td>4</td><td>42.86</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>100.00</td><td>13</td><td>28</td><td>31.71</td><td>9</td><td>14</td><td>39.13</td><td>0</td><td>2</td><td>0.00</td><td>0.00</td><td>85.71</td><td>0.00</td><td>88.00</td><td>0.880</td><td>17565</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-04 - Maple Leafs 4, Bruins 2</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30142&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30142">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="49.166666666667">49:10</td>
+<td>47</td><td>61</td><td>43.52</td><td>35</td><td>45</td><td>43.75</td><td>27</td><td>33</td><td>45.00</td><td>3</td><td>2</td><td>60.00</td><td>2.81</td><td>2.24</td><td>55.65</td><td>28</td><td>24</td><td>53.85</td><td>16</td><td>9</td><td>64.00</td><td>13</td><td>8</td><td>61.90</td><td>2</td><td>1</td><td>66.67</td><td>15.38</td><td>87.50</td><td>12</td><td>15</td><td>44.44</td><td>7</td><td>11</td><td>38.89</td><td>1</td><td>1</td><td>50.00</td><td>14.29</td><td>90.91</td><td>18</td><td>34</td><td>34.62</td><td>7</td><td>13</td><td>35.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>100.00</td><td>11.11</td><td>93.94</td><td>1.051</td><td>17565</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-06 - Bruins 5, Maple Leafs 2</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30143&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30143">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="42.683333333333">42:41</td>
+<td>49</td><td>54</td><td>47.57</td><td>35</td><td>44</td><td>44.30</td><td>28</td><td>33</td><td>45.90</td><td>0</td><td>3</td><td>0.00</td><td>1.37</td><td>1.96</td><td>41.19</td><td>14</td><td>20</td><td>41.18</td><td>3</td><td>6</td><td>33.33</td><td>3</td><td>4</td><td>42.86</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>100.00</td><td>11</td><td>14</td><td>44.00</td><td>6</td><td>8</td><td>42.86</td><td>0</td><td>2</td><td>0.00</td><td>0.00</td><td>75.00</td><td>33</td><td>31</td><td>51.56</td><td>19</td><td>20</td><td>48.72</td><td>0</td><td>1</td><td>0.00</td><td>0.00</td><td>95.00</td><td>0.00</td><td>90.91</td><td>0.909</td><td>19746</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-08 - Bruins 4, Maple Leafs 3</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30144&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30144">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="57.75">57:45</td>
+<td>76</td><td>73</td><td>51.01</td><td>59</td><td>49</td><td>54.63</td><td>42</td><td>33</td><td>56.00</td><td>3</td><td>2</td><td>60.00</td><td>3.15</td><td>2.65</td><td>54.25</td><td>35</td><td>35</td><td>50.00</td><td>9</td><td>11</td><td>45.00</td><td>6</td><td>8</td><td>42.86</td><td>1</td><td>1</td><td>50.00</td><td>16.67</td><td>87.50</td><td>26</td><td>24</td><td>52.00</td><td>16</td><td>8</td><td>66.67</td><td>1</td><td>1</td><td>50.00</td><td>6.25</td><td>87.50</td><td>39</td><td>32</td><td>54.93</td><td>19</td><td>16</td><td>54.29</td><td>1</td><td>0</td><td>100.00</td><td>5.26</td><td>100.00</td><td>7.14</td><td>93.94</td><td>1.011</td><td>19708</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-10 - Maple Leafs 2, Bruins 1</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30145&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30145">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="50.816666666667">50:49</td>
+<td>47</td><td>68</td><td>40.87</td><td>36</td><td>49</td><td>42.35</td><td>28</td><td>37</td><td>43.08</td><td>1</td><td>1</td><td>50.00</td><td>1.89</td><td>3.13</td><td>37.60</td><td>22</td><td>31</td><td>41.51</td><td>8</td><td>12</td><td>40.00</td><td>7</td><td>10</td><td>41.18</td><td>1</td><td>0</td><td>100.00</td><td>14.29</td><td>100.00</td><td>14</td><td>19</td><td>42.42</td><td>7</td><td>8</td><td>46.67</td><td>0</td><td>1</td><td>0.00</td><td>0.00</td><td>87.50</td><td>20</td><td>35</td><td>36.36</td><td>11</td><td>18</td><td>37.93</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>100.00</td><td>3.57</td><td>97.30</td><td>1.009</td><td>17565</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-12 - Bruins 1, Maple Leafs 2</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30146&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30146">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="52.983333333333">52:59</td>
+<td>49</td><td>66</td><td>42.61</td><td>34</td><td>49</td><td>40.96</td><td>23</td><td>26</td><td>46.94</td><td>2</td><td>0</td><td>100.00</td><td>1.51</td><td>2.13</td><td>41.52</td><td>20</td><td>27</td><td>42.55</td><td>8</td><td>10</td><td>44.44</td><td>6</td><td>5</td><td>54.55</td><td>1</td><td>0</td><td>100.00</td><td>16.67</td><td>100.00</td><td>12</td><td>17</td><td>41.38</td><td>6</td><td>4</td><td>60.00</td><td>1</td><td>0</td><td>100.00</td><td>16.67</td><td>100.00</td><td>28</td><td>36</td><td>43.75</td><td>11</td><td>17</td><td>39.29</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>100.00</td><td>8.70</td><td>100.00</td><td>1.087</td><td>19591</td></tr>
+<tr>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;"> <b>2013-05-13 - Maple Leafs 4, Bruins 5</b></td><td class=lh style="position:sticky; left:100px; z-index: 1; background:inherit;">Toronto Maple Leafs</td>
+<td><a href="game.php?season=20122013&game=30147&view=limited">Limited&nbsp;Report</a><br><a href="game.php?season=20122013&game=30147">Full&nbsp;Report</a><br><a href="game.php?season=20122013&game=30140">Series&nbsp;Report</a></td><td data-sort="55.116666666667">55:07</td>
+<td>34</td><td>60</td><td>36.17</td><td>30</td><td>46</td><td>39.47</td><td>20</td><td>31</td><td>39.22</td><td>3</td><td>3</td><td>50.00</td><td>1.7</td><td>2.93</td><td>36.69</td><td>19</td><td>24</td><td>44.19</td><td>7</td><td>11</td><td>38.89</td><td>7</td><td>10</td><td>41.18</td><td>2</td><td>1</td><td>66.67</td><td>28.57</td><td>90.00</td><td>12</td><td>13</td><td>48.00</td><td>6</td><td>7</td><td>46.15</td><td>0</td><td>1</td><td>0.00</td><td>0.00</td><td>85.71</td><td>12</td><td>35</td><td>25.53</td><td>6</td><td>14</td><td>30.00</td><td>1</td><td>1</td><td>50.00</td><td>16.67</td><td>92.86</td><td>15.00</td><td>90.32</td><td>1.053</td><td>17565</td></tr>
+</tbody>
+</table>
+</div>
+<input style="margin-right: 5px" type="button" value="Copy (Visible)" onclick="copyTable('teams','1','copy')"><input style="margin-right: 5px" type="button" value="CSV (Visible)" onclick="copyTable('teams','1','csv')"><input style="margin-right: 5px" type="button" value="Copy (All)" onclick="copyTable('teams','0','copy')"><input style="margin-right: 5px" type="button" value="CSV (All)" onclick="copyTable('teams','0','csv')"></div>
+<div class=footer id=footer>
+<div style="float:right; padding: 0.4em;"><a class=menu href="/glossary.php" style="vertical-align:middle;">Glossary</a> <a class=menu href="/contact.php" style="vertical-align:middle;">Contact</a> <a class=menu href="/privacy.php" style="vertical-align:middle;">Privacy</a> <a class=menu href="/scraping.php" style="vertical-align:middle;">Scraping</a> <a href="https://www.patreon.com/NaturalStatTrick"><img src="/images/become_a_patron_button.png" style="vertical-align:middle;"></a>
+<a href="https://bsky.app/profile/naturalstattrick.com"><img src="/images/bsky_social.png" style="vertical-align:middle;"></a>
+</div>
+</div>
+</div></body><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64baabb5bf3c125',t:'MTc5NjM5NjI4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64baabb5bf3c125',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>

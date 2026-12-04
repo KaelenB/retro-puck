@@ -13,3 +13,8 @@ def database_url() -> str:
 def strict_models() -> bool:
     """Source models reject unknown keys when RETROPUCK_STRICT=1 (set by the test suite)."""
     return os.environ.get("RETROPUCK_STRICT") == "1"
+
+
+def nst_api_key() -> str | None:
+    """Natural Stat Trick data API key. Secret: never log, store or commit it."""
+    return os.environ.get("NST_API_KEY") or None

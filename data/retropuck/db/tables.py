@@ -44,6 +44,29 @@ nhl_payload = Table(
     comment="Every NHL API response, stored before parsing so data can be re-parsed offline.",
 )
 
+nst_payload = Table(
+    "nst_payload",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True, comment="Surrogate key."),
+    Column("page", Text, nullable=False, comment="NST data API page, e.g. teamtable."),
+    Column("params", JSONB, nullable=False, comment="Query parameters used, without the key."),
+    Column("url", Text, nullable=False, comment="Request URL with the key parameter removed."),
+    Column(
+        "fetched_at",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        comment="When the response was received (UTC).",
+    ),
+    Column("sha256", CHAR(64), nullable=False, comment="SHA-256 of the response body bytes."),
+    Column("content_type", Text, comment="Response Content-Type header."),
+    Column("body", Text, nullable=False, comment="Response body as received (decoded text)."),
+    UniqueConstraint("url", "sha256", name="uq_nst_payload_url_sha256"),
+    schema="raw",
+    comment=(
+        "Every Natural Stat Trick data API response, stored before parsing. Never holds the key."
+    ),
+)
+
 # --- nhl -------------------------------------------------------------------------------------
 
 season = Table(

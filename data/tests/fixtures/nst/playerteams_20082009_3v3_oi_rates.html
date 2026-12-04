@@ -1,0 +1,955 @@
+<head>
+<title>Player Season Totals - Natural Stat Trick</title><link rel="stylesheet" type="text/css" href="/DataTables-1.10.3/media/css/jquery.dataTables.css">
+<link rel="stylesheet" type="text/css" href="/DataTables-1.10.3/extensions/Buttons/css/buttons.dataTables.min.css">
+ <link rel="stylesheet" href="style.css?20221027"> 
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-8142307985704945">
+<meta charset="UTF-8">
+<style>input.filtertg ~div.filter { display:none; }
+input.filtertg:checked ~div.filter { display: block; } 
+input.filtertg:checked + #filterlb:after { content:"More Filters [-]"; } 
+input.filtertg + #filterlb:after { content:"More Filters [+]"; } 
+input.filtertg { display: none; }
+input.gpnone:checked ~span>label.button[for=gpnone] { color: #6E0000; border-color: #6E0000;}input.gpdate ~div.tgpdate { display:none; }
+input.gpdate:checked ~div.tgpdate { display: block; }
+input.gpdate:checked ~span>label.button[for=gpdate] { color: #6E0000; border-color: #6E0000;}input.gpteam ~div.ttgp { display:none; }
+input.gpteam:checked ~div.ttgp { display: block; }
+input.gpteam:checked ~span>label.button[for=gpteam] { color: #6E0000; border-color: #6E0000;}input.lnmulti:checked ~span>label.button[for=lnmulti] { color: #6E0000; border-color: #6E0000;}input.lnsingle:checked ~span>label.button[for=lnsingle] { color: #6E0000; border-color: #6E0000;}input.gpnone { display: none; }
+input.gpdate { display: none; }
+input.gpteam { display: none; }
+input.lnmulti { display: none; }
+input.lnsingle { display: none; }
+input.rookie { display: none; }
+input.rookie:checked ~span>label.button[for=rookie] { color: #6E0000; border-color: #6E0000;}</style>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/media/js/jquery.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/media/js/jquery.dataTables.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.colVis.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.html5.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.flash.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/FixedColumns/js/dataTables.fixedColumns.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/FixedHeader/js/dataTables.fixedHeader.js"></script>
+<script>
+ $(document).ready( function () {
+
+var t = $('#players').DataTable({dom: 'Bfrtip',
+
+scrollX: true,
+
+scrollY: '70vh',
+
+scrollCollapse: true,
+
+order: [[ 8, 'desc' ]],
+
+buttons: [{extend: 'collection',
+text: 'Show/Hide Columns',
+
+buttons: [{extend: 'columnToggle',text: 'Corsi',columns: ['.cf']},
+
+{extend: 'columnToggle',text: 'Fenwick',columns: ['.ff']},
+
+{extend: 'columnToggle',text: 'Shots',columns: ['.sf']},
+
+{extend: 'columnToggle',text: 'Goals',columns: ['.gf']},
+
+{extend: 'columnToggle',text: 'Expected Goals',columns: ['.xgf']},
+
+{extend: 'columnToggle',text: 'Scoring Chances',columns: ['.sc']},
+
+{extend: 'columnToggle',text: 'High Danger Chances',columns: ['.hd']},
+
+{extend: 'columnToggle',text: 'High Danger Scoring',columns: ['.hds']},
+
+{extend: 'columnToggle',text: 'Medium Danger Chances',columns: ['.md']},
+
+{extend: 'columnToggle',text: 'Medium Danger Scoring',columns: ['.mds']},
+
+{extend: 'columnToggle',text: 'Low Danger Chances',columns: ['.ld']},
+
+{extend: 'columnToggle',text: 'Low Danger Scoring',columns: ['.lds']},
+
+{extend: 'columnToggle',text: 'PDO',columns: ['.pdo']},
+
+{extend: 'columnToggle',text: 'Deployment',columns: ['.fo']}]}],
+
+paging:false,
+searching:false,
+
+columnDefs: [
+
+     { "orderable": false, "targets": 0 },
+
+	{ "visible": false, "targets": ['md','mds','ld','lds'] },
+
+	{render: function ( data, type, full, meta ) {
+ return type === 'display' ? Math.floor(Math.abs(data)) + ":" + (Math.floor((Math.abs(data) * 60) % 60) < 10 ? "0" : "") + Math.floor((Math.abs(data) * 60) % 60) :
+	data; 
+	}
+	, targets: 'time' }
+]
+});
+
+	t.on( 'order.dt search.dt', function () {
+
+	t.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+cell.innerHTML = i+1;
+} );
+} ).draw();
+
+new $.fn.dataTable.Buttons( t, {
+ buttons: [{extend: 'copy',
+ text: 'Copy (Visible)',
+ exportOptions: {
+ columns: ':visible',
+ orthogonal: 'data'
+ }
+ },
+ {extend: 'csv',
+ text: 'CSV (Visible)',
+ exportOptions: {
+ columns: ':visible',
+ orthogonal: 'data'
+ }
+ },
+ {extend: 'copy',
+ text: 'Copy (All)',
+ exportOptions: {
+ orthogonal: 'data'
+ }
+ },
+ {extend: 'csv',
+ text: 'CSV (All)',
+ exportOptions: {
+ orthogonal: 'data'
+ }
+ }]
+ } );
+ 
+	new $.fn.dataTable.FixedColumns( t, {
+		leftColumns: 2
+	} );
+
+ t.buttons( 1, null ).container().appendTo(
+ t.table().container()
+ );
+	
+} );
+</script>
+</head><div style="position:relative; min-height:100%"><script>
+$(window).scroll(function(e){ 
+$el = $('.headertxtsticky'); 
+if ($(this).scrollTop() > 92 && $el.css('display') != 'block'){ 
+  $('.headertxtsticky').css({'display': 'block'}); 
+}
+if ($(this).scrollTop() < 92 && $el.css('display') == 'block')
+{
+  $('.headertxtsticky').css({'display': 'none'}); 
+} 
+});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-55321726-1', 'auto');
+ga('require', 'displayfeatures');
+ga('send', 'pageview');
+</script>
+<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+<div class="headertxtsticky" id=headertxtsticky>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none">Natural Stat Trick</a>
+</div>
+<div class=headertxt id=headertxt>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none;"><img src="/images/newlogo.png"></a>
+ <div style="float:right; display: inline-table; min-height: 40px; text-align: right; padding: 5px; font-size: 0.5em;"><a class=menu href="/login.php">Login</a><br>
+</div>
+<div class=menubox><ul class=menu><li class=menu><a href="#" class=menu>Games</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="games.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="games.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="games.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="games.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="games.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="games.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="games.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="games.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="games.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="games.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="games.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="games.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="games.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="games.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="games.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="games.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="games.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="games.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="games.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="games.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="games.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="games.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="games.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="games.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="games.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="games.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="games.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="games.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="games.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="games.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="games.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="games.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+<li><a href="games.php" class=menu>All&nbsp;Teams</a></li></ul></li>
+<li class=menu><a href="#" class=menu>Players</a><ul class=menu><li><a href="playerteams.php?stdoi=oi" class=menu>On-Ice</a></li><li><a href="playerteams.php?stdoi=std" class=menu>Individual</a></li><li><a href="playerteams.php?stdoi=g" class=menu>Goalies</a></li><li><a href="playerteams.php?stdoi=bio" class=menu>Bios</a></li><li><a href="pairings.php" class=menu>Defensive&nbsp;Pairs</a></li><li><a href="playercompare.php" class=menu>Compare</a></li><li><a href="playerlist.php" class=menu>Player&nbsp;Index</a></li><li><a href="linestats.php" class=menu>Line&nbsp;Tool</a></li><li><a href="shiftperformance.php" class=menu>Shift&nbsp;Performance</a></li></ul></li><li class=menu><a href="#" class=menu>Teams</a><ul class=menu><li><a href="#" class=menu>Team&nbsp;Reports</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="teamreport.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="teamreport.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="teamreport.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="teamreport.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="teamreport.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="teamreport.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="teamreport.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="teamreport.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="teamreport.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="teamreport.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="teamreport.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="teamreport.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="teamreport.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="teamreport.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="teamreport.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="teamreport.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="teamreport.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="teamreport.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="teamreport.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="teamreport.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="teamreport.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="teamreport.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="teamreport.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="teamreport.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="teamreport.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="teamreport.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="teamreport.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="teamreport.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="teamreport.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="teamreport.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="teamreport.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="teamreport.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+</ul></li>
+<li><a href="teamtable.php" class=menu>Season&nbsp;Stats</a></li><li><a href="standings.php" class=menu>Standings</a></li></ul></li><li class=menu><a href="#" class=menu>Tools</a><ul class=menu><li>Available&nbsp;to&nbsp;Early<br>Access&nbsp;Subcribers:<br><font size=-2 color=#585858><i>&nbsp;&nbsp;&nbsp;Rolling&nbsp;Average&nbsp;Charts</i></font></li></ul></li><li class=menu><a href="#" class=menu>Trivia</a><ul class=menu><li><a href="teamstreaks.php" class=menu>Team&nbsp;Streaks</a></li><li><a href="altstandings.php" class=menu>Alternate&nbsp;Standings</a></li><li><a href="playernumbers.php" class=menu>Player&nbsp;Numbers</a></li></ul></li></ul>
+</div>
+</div>
+<div style="margin:5px; padding:5px; min-height:25px;"></div>
+<div style="width: 100%; overflow: auto;">
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Header Responsive -->
+ <center>
+<ins class="adsbygoogle"
+     style="display:block;min-width:400px;max-width:970px;width:100%;height:90px"
+     data-ad-client="ca-pub-8142307985704945"
+     data-ad-slot="8680455719"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+ </center>
+</div>
+<div style="padding-bottom:50px;"><div class="content nh"><form>
+<div style='display: inline-block;'>
+<div>
+From <select id='fromseason' name='fromseason' onchange="UpdateThruSeason()"><option value='20072008'>2007-2008</option><option value='20082009' selected>2008-2009</option><option value='20092010'>2009-2010</option><option value='20102011'>2010-2011</option><option value='20112012'>2011-2012</option><option value='20122013'>2013</option><option value='20132014'>2013-2014</option><option value='20142015'>2014-2015</option><option value='20152016'>2015-2016</option><option value='20162017'>2016-2017</option><option value='20172018'>2017-2018</option><option value='20182019'>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+Thru <select id='thruseason' name='thruseason'><option value='20072008' disabled>2007-2008</option><option value='20082009' selected>2008-2009</option><option value='20092010'>2009-2010</option><option value='20102011'>2010-2011</option><option value='20112012' disabled>2011-2012</option><option value='20122013' disabled>2013</option><option value='20132014' disabled>2013-2014</option><option value='20142015' disabled>2014-2015</option><option value='20152016' disabled>2015-2016</option><option value='20162017' disabled>2016-2017</option><option value='20172018' disabled>2017-2018</option><option value='20182019' disabled>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+<script>
+function UpdateThruSeason() {
+			var fromseas = document.getElementById('fromseason');
+			var thruseas = document.getElementById('thruseason');
+			var fromindex = fromseas.selectedIndex;
+			var thruindex = thruseas.selectedIndex;
+			
+			if (thruindex < fromindex) {
+				thruindex = fromindex;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			} else if (thruindex - fromindex > 2) {
+				thruindex = fromindex + 2;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			}
+			
+			for (i = 0; i < document.getElementById('thruseason').options.length; i++) { 
+				if (i < fromindex) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else if (i > fromindex + 2) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else {
+					document.getElementById('thruseason').options[i].disabled = '';
+				}
+			}
+		}
+</script>
+<select name='stype'><option value='1'>Pre-Season</option><option value='2' selected>Regular Season</option><option value='3'>Playoffs</option></select>
+<select name='sit'><option value='all'>All Strengths</option><option value='ev'>Even Strength</option><option value='5v5'>5v5</option><option value='sva'>5v5 Score & Venue Adjusted</option><option value='pp'>Power Play</option><option value='5v4'>5 on 4 PP</option><option value='pk'>Penalty Kill</option><option value='4v5'>4 on 5 PK</option><option value='3v3' selected>3 on 3</option><option value='enf'>With Empty Net</option><option value='ena'>Against Empty Net</option></select>
+<select name='score'><option value='all' selected>All Scores</option><option value='tied'>Tied</option><option value='u'>Leading</option><option value='d'>Trailing</option><option value='w1'>Within 1</option><option value='u1'>Up 1</option><option value='d1'>Down 1</option></select>
+<select name='stdoi'>
+<option value='oi' selected>On-Ice</option>
+<option value='std'>Individual</option>
+<option value='g'>Goalies</option>
+<option value='bio'>Bios</option>
+</select>
+<select name='rate'>
+<option value='n'>Counts</option>
+<option value='y' selected>Rates</option>
+<option value='r'>Relative</option>
+</select>
+</div>
+<div><input type=checkbox class=filtertg id=filtertg> <label for=filtertg id=filterlb></label>
+<div class=filter> <select name='team'>
+<option value='ALL' selected>All Teams</option>
+<option value='ANA'>Anaheim Ducks</option>
+<option value='ATL'>Atlanta Thrashers</option>
+<option value='BOS'>Boston Bruins</option>
+<option value='BUF'>Buffalo Sabres</option>
+<option value='CAR'>Carolina Hurricanes</option>
+<option value='CBJ'>Columbus Blue Jackets</option>
+<option value='CGY'>Calgary Flames</option>
+<option value='CHI'>Chicago Blackhawks</option>
+<option value='COL'>Colorado Avalanche</option>
+<option value='DAL'>Dallas Stars</option>
+<option value='DET'>Detroit Red Wings</option>
+<option value='EDM'>Edmonton Oilers</option>
+<option value='FLA'>Florida Panthers</option>
+<option value='L.A'>Los Angeles Kings</option>
+<option value='MIN'>Minnesota Wild</option>
+<option value='MTL'>Montreal Canadiens</option>
+<option value='N.J'>New Jersey Devils</option>
+<option value='NSH'>Nashville Predators</option>
+<option value='NYI'>New York Islanders</option>
+<option value='NYR'>New York Rangers</option>
+<option value='OTT'>Ottawa Senators</option>
+<option value='PHI'>Philadelphia Flyers</option>
+<option value='PHX'>Phoenix Coyotes</option>
+<option value='PIT'>Pittsburgh Penguins</option>
+<option value='S.J'>San Jose Sharks</option>
+<option value='STL'>St Louis Blues</option>
+<option value='T.B'>Tampa Bay Lightning</option>
+<option value='TOR'>Toronto Maple Leafs</option>
+<option value='VAN'>Vancouver Canucks</option>
+<option value='WSH'>Washington Capitals</option>
+</select>
+<select name='pos'>
+<option value='S' selected>Skaters</option>
+<option value='F'>Forwards</option>
+<option value='C'>Center</option>
+<option value='L'>Left Wing</option>
+<option value='R'>Right Wing</option>
+<option value='D'>Defensemen</option>
+<option value='G'>Goalies</option>
+</select>
+<select name='loc'>
+<option value='B' selected>Home & Away</option>
+<option value='H'>Home</option>
+<option value='A'>Away</option>
+</select>
+Min <input type="text" name="toi" value="0" size="4"> TOI
+<br>Game Range: <input type="radio" class="gpnone button" name="gpfilt" value="none" id="gpnone" checked><input type="radio" class="gpdate button" name="gpfilt" value="gpdate" id="gpdate"><input type="radio" class="gpteam button" name="gpfilt" value="gpteam" id="gpteam"><span class=buttonspan><label class=button for=gpnone>None</label>
+<label class=button for=gpdate>By Date</label>
+<label class=button for=gpteam>By Team Games</label>
+</span><div class=tgpdate>From <input class=tgpdate type="date" name="fd" value="" size="10">
+ Through <input class=tgpdate type="date" name="td" value="" size="10"></div>
+<div class=ttgp>Last <input class=ttgp type="text" name="tgp" value="410" size="2"> Team Games</div>
+<br><input type="radio" class="lnmulti button" name="lines" value="multi" id="lnmulti"><input type="radio" class="lnsingle button" name="lines" value="single" id="lnsingle" checked><span class=buttonspan><label class=button for=lnsingle>Combine</label>
+<label class=button for=lnmulti>Split</label>
+</span>results for multi-team playersDrafted By <select name='draftteam'><option value='ALL' selected>Any</option><option value='None'>Undrafted</option><option value='ANA'>Anaheim Ducks</option><option value='ARI'>Arizona Coyotes / Phoenix Coyotes / Winnipeg Jets (Original)</option><option value='BOS'>Boston Bruins</option><option value='BUF'>Buffalo Sabres</option><option value='CAR'>Carolina Hurricanes / Hartford Whalers</option><option value='CBJ'>Columbus Blue Jackets</option><option value='CGY'>Calgary Flames</option><option value='CHI'>Chicago Blackhawks</option><option value='COL'>Colorado Avalanche / Quebec Nordiques</option><option value='DAL'>Dallas Stars / Minnesota North Stars</option><option value='DET'>Detroit Red Wings</option><option value='EDM'>Edmonton Oilers</option><option value='FLA'>Florida Panthers</option><option value='L.A'>Los Angeles Kings</option><option value='MIN'>Minnesota Wild</option><option value='MTL'>Montreal Canadiens</option><option value='N.J'>New Jersey Devils</option><option value='NSH'>Nashville Predators</option><option value='NYI'>New York Islanders</option><option value='NYR'>New York Rangers</option><option value='OTT'>Ottawa Senators</option><option value='PHI'>Philadelphia Flyers</option><option value='PIT'>Pittsburgh Penguins</option><option value='S.J'>San Jose Sharks</option><option value='STL'>St Louis Blues</option><option value='T.B'>Tampa Bay Lightning</option><option value='TOR'>Toronto Maple Leafs</option><option value='VAN'>Vancouver Canucks</option><option value='VGK'>Vegas Golden Knights</option><option value='WPG'>Winnipeg Jets / Atlanta Thrashers</option><option value='WSH'>Washington Capitals</option></select></div>
+</div>
+</div>
+<input style="vertical-align: top;" type="submit" value="Submit"></form><h2>All Teams</h2>
+ <div> <table id=players class=display>
+<thead>
+<tr><th></th>
+<th class=lh>Player</th>
+<th>Team</th>
+<th>Position</th>
+<th>GP</th>
+<th class='time'>TOI</th>
+<th class='time'>TOI/GP</th>
+<th class='cf'>CF/60</th><th class='cf'>CA/60</th><th class='cf'>CF%</th>
+<th class='ff'>FF/60</th><th class='ff'>FA/60</th><th class='ff'>FF%</th>
+<th class='sf'>SF/60</th><th class='sf'>SA/60</th><th class='sf'>SF%</th>
+<th class='gf'>GF/60</th><th class='gf'>GA/60</th><th class='gf'>GF%</th>
+<th class='xgf'>xGF/60</th><th class='xgf'>xGA/60</th><th class='xgf'>xGF%</th>
+<th class='sc'>SCF/60</th><th class='sc'>SCA/60</th><th class='sc'>SCF%</th>
+<th class='hd'>HDCF/60</th><th class='hd'>HDCA/60</th><th class='hd'>HDCF%</th>
+<th class='hds'>HDGF/60</th><th class='hds'>HDGA/60</th><th class='hds'>HDGF%</th>
+<th class='md'>MDCF/60</th><th class='md'>MDCA/60</th><th class='md'>MDCF%</th>
+<th class='mds'>MDGF/60</th><th class='mds'>MDGA/60</th><th class='mds'>MDGF%</th>
+<th class='ld'>LDCF/60</th><th class='ld'>LDCA/60</th><th class='ld'>LDCF%</th>
+<th class='lds'>LDGF/60</th><th class='lds'>LDGA/60</th><th class='lds'>LDGF%</th>
+<th class='pdo'>On-Ice SH%</th><th class='pdo'>On-Ice SV%</th><th class='pdo'>PDO</th>
+<th class='fo'>Off.&nbsp;Zone Starts/60</th><th class='fo'>Neu.&nbsp;Zone Starts/60</th><th class='fo'>Def.&nbsp;Zone Starts/60</th><th class='fo'>On&nbsp;The&nbsp;Fly Starts/60</th><th class='fo'>Off.&nbsp;Zone Start %</th>
+<th class='fo'>Off.&nbsp;Zone Faceoffs/60</th><th class='fo'>Neu.&nbsp;Zone Faceoffs/60</th><th class='fo'>Def.&nbsp;Zone Faceoffs/60</th><th class='fo'>Off.&nbsp;Zone Faceoff %</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8445739&sit=3v3&stype=2">Patrice Brisebois</a></td>
+<td>MTL</td>
+<td>D</td>
+<td>62</td><td>0.8</td><td>0.012903225806452</td><td>150</td><td>75</td><td>66.67</td><td>75</td><td>75</td><td>50.00</td><td>75</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>5.76</td><td>5.74</td><td>50.11</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>108.33</td><td>108.33</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>75</td><td>0</td><td>75</td><td>0</td><td>50.00</td>
+<td>75</td><td>0</td><td>75</td><td>50.00</td>
+</tr>
+<tr><td>2</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8449645&sit=3v3&stype=2">Mike Modano</a></td>
+<td>DAL</td>
+<td>C</td>
+<td>80</td><td>0.55</td><td>0.006875</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>109.09</td><td>0</td><td>0</td><td>-</td><td>0</td><td>109.09</td><td>0</td><td>-</td></tr>
+<tr><td>3</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8455919&sit=3v3&stype=2">Craig Conroy</a></td>
+<td>CGY</td>
+<td>C</td>
+<td>82</td><td>0.18333333333333</td><td>0.0022357723577236</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>327.27</td><td>0</td><td>0</td><td>-</td><td>0</td><td>327.27</td><td>0</td><td>-</td></tr>
+<tr><td>4</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8457063&sit=3v3&stype=2">Nicklas Lidstrom</a></td>
+<td>DET</td>
+<td>D</td>
+<td>78</td><td>0.5</td><td>0.0064102564102564</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>120</td><td>0</td><td>0</td><td>-</td><td>0</td><td>120</td><td>0</td><td>-</td></tr>
+<tr><td>5</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8457981&sit=3v3&stype=2">Teemu Selanne</a></td>
+<td>ANA</td>
+<td>R</td>
+<td>65</td><td>0.26666666666667</td><td>0.0041025641025641</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>225</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>225</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>6</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8458172&sit=3v3&stype=2">Darryl Sydor</a></td>
+<td>DAL, PIT</td>
+<td>D</td>
+<td>73</td><td>0.46666666666667</td><td>0.0063926940639269</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>128.57</td><td>0</td><td>0</td><td>-</td><td>0</td><td>128.57</td><td>0</td><td>-</td></tr>
+<tr><td>7</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8458517&sit=3v3&stype=2">Scott Niedermayer</a></td>
+<td>ANA</td>
+<td>D</td>
+<td>82</td><td>0.76666666666667</td><td>0.009349593495935</td><td>156.52</td><td>0</td><td>100.00</td><td>156.52</td><td>0</td><td>100.00</td><td>156.52</td><td>0</td><td>100.00</td><td>156.52</td><td>0</td><td>100.00</td><td>9.9</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>226.09</td><td>0</td><td>100.00</td><td>226.09</td><td>0</td><td>100.00</td><td>100.00</td>
+<td>-</td><td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>78.26</td><td>-</td>
+<td>78.26</td><td>0</td><td>78.26</td><td>50.00</td>
+</tr>
+<tr><td>8</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8458529&sit=3v3&stype=2">Alex Kovalev</a></td>
+<td>MTL</td>
+<td>R</td>
+<td>78</td><td>0.11666666666667</td><td>0.0014957264957265</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>0</td><td>0</td><td>514.29</td><td>0.00</td>
+</tr>
+<tr><td>9</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8458637&sit=3v3&stype=2">Sean O'Donnell</a></td>
+<td>L.A</td>
+<td>D</td>
+<td>82</td><td>0.5</td><td>0.0060975609756098</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>120</td><td>0</td><td>0</td><td>-</td><td>0</td><td>120</td><td>0</td><td>-</td></tr>
+<tr><td>10</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8459053&sit=3v3&stype=2">Adrian Aucoin</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>81</td><td>1.0333333333333</td><td>0.012757201646091</td><td>58.06</td><td>58.06</td><td>50.00</td><td>58.06</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>3.05</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>77.42</td><td>0</td><td>100.00</td><td>77.42</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>100.00</td>
+<td>-</td><td>1.00</td>
+<td>0</td><td>58.06</td><td>58.06</td><td>0</td><td>0.00</td>
+<td>0</td><td>174.19</td><td>58.06</td><td>0.00</td>
+</tr>
+<tr><td>11</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8459424&sit=3v3&stype=2">Chris Pronger</a></td>
+<td>ANA</td>
+<td>D</td>
+<td>82</td><td>0.98333333333333</td><td>0.011991869918699</td><td>122.03</td><td>0</td><td>100.00</td><td>61.02</td><td>0</td><td>100.00</td><td>61.02</td><td>0</td><td>100.00</td><td>61.02</td><td>0</td><td>100.00</td><td>5.09</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>88.14</td><td>0</td><td>100.00</td><td>88.14</td><td>0</td><td>100.00</td><td>100.00</td>
+<td>-</td><td>1.00</td>
+<td>0</td><td>61.02</td><td>0</td><td>0</td><td>-</td>
+<td>0</td><td>61.02</td><td>61.02</td><td>0.00</td>
+</tr>
+<tr><td>12</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8459442&sit=3v3&stype=2">Saku Koivu</a></td>
+<td>MTL</td>
+<td>C</td>
+<td>65</td><td>0.11666666666667</td><td>0.0017948717948718</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>514.29</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>514.29</td><td>0.00</td>
+</tr>
+<tr><td>13</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8459587&sit=3v3&stype=2">Todd Marchant</a></td>
+<td>ANA</td>
+<td>C</td>
+<td>72</td><td>0.5</td><td>0.0069444444444444</td><td>240</td><td>0</td><td>100.00</td><td>240</td><td>0</td><td>100.00</td><td>240</td><td>0</td><td>100.00</td><td>240</td><td>0</td><td>100.00</td><td>15.18</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>346.67</td><td>0</td><td>100.00</td><td>346.67</td><td>0</td><td>100.00</td><td>100.00</td>
+<td>-</td><td>1.00</td>
+<td>0</td><td>0</td><td>120</td><td>120</td><td>0.00</td>
+<td>0</td><td>0</td><td>120</td><td>0.00</td>
+</tr>
+<tr><td>14</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8459670&sit=3v3&stype=2">Kimmo Timonen</a></td>
+<td>PHI</td>
+<td>D</td>
+<td>77</td><td>0.5</td><td>0.0064935064935065</td><td>120</td><td>0</td><td>100.00</td><td>120</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>2.37</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>173.33</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>120</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>15</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8460465&sit=3v3&stype=2">Petr Sykora</a></td>
+<td>PIT</td>
+<td>R</td>
+<td>76</td><td>0.91666666666667</td><td>0.012061403508772</td><td>130.91</td><td>65.45</td><td>66.67</td><td>65.45</td><td>65.45</td><td>50.00</td><td>65.45</td><td>65.45</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>6.03</td><td>0.75</td><td>88.93</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>94.55</td><td>94.55</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>65.45</td><td>0</td><td>0</td><td>-</td><td>0</td><td>65.45</td><td>0</td><td>-</td></tr>
+<tr><td>16</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8460492&sit=3v3&stype=2">Ed Jovanovski</a></td>
+<td>PHX</td>
+<td>D</td>
+<td>82</td><td>0.26666666666667</td><td>0.0032520325203252</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>225</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>225</td><td>0.00</td>
+</tr>
+<tr><td>17</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8462036&sit=3v3&stype=2">Daymond Langkow</a></td>
+<td>CGY</td>
+<td>C</td>
+<td>73</td><td>0.41666666666667</td><td>0.0057077625570776</td><td>144</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>208</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>18</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8462042&sit=3v3&stype=2">Jarome Iginla</a></td>
+<td>CGY</td>
+<td>R</td>
+<td>82</td><td>0.98333333333333</td><td>0.011991869918699</td><td>122.03</td><td>61.02</td><td>66.67</td><td>61.02</td><td>61.02</td><td>50.00</td><td>61.02</td><td>61.02</td><td>50.00</td><td>61.02</td><td>61.02</td><td>50.00</td><td>3.21</td><td>2.62</td><td>55.02</td><td>61.02</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>81.36</td><td>0</td><td>100.00</td><td>81.36</td><td>0</td><td>100.00</td><td>88.14</td><td>88.14</td><td>50.00</td><td>0</td><td>88.14</td><td>0.00</td><td>100.00</td>
+<td>0.00</td>
+<td>1.000</td>
+<td>0</td><td>61.02</td><td>61.02</td><td>61.02</td><td>0.00</td>
+<td>0</td><td>61.02</td><td>61.02</td><td>0.00</td>
+</tr>
+<tr><td>19</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8462129&sit=3v3&stype=2">Michal Handzus</a></td>
+<td>L.A</td>
+<td>C</td>
+<td>82</td><td>1.0333333333333</td><td>0.01260162601626</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>116.13</td><td>0</td><td>0</td><td>-</td><td>0</td><td>116.13</td><td>0</td><td>-</td></tr>
+<tr><td>20</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8462196&sit=3v3&stype=2">Stephane Robidas</a></td>
+<td>DAL</td>
+<td>D</td>
+<td>72</td><td>0.1</td><td>0.0013888888888889</td><td>600</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>600</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>21</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8464979&sit=3v3&stype=2">Marco Sturm</a></td>
+<td>BOS</td>
+<td>L</td>
+<td>19</td><td>1.5833333333333</td><td>0.083333333333333</td><td>75.79</td><td>151.58</td><td>33.33</td><td>37.89</td><td>113.68</td><td>25.00</td><td>37.89</td><td>75.79</td><td>33.33</td><td>0</td><td>0</td><td>-</td><td>0.44</td><td>2.35</td><td>15.85</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>54.74</td><td>164.21</td><td>25.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>37.89</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>37.89</td><td>0</td><td>37.89</td><td>50.00</td>
+</tr>
+<tr><td>22</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8464981&sit=3v3&stype=2">Cory Sarich</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>76</td><td>0.26666666666667</td><td>0.0035087719298246</td><td>0</td><td>225</td><td>0.00</td><td>0</td><td>225</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>13.41</td><td>0.00</td><td>0</td><td>225</td><td>0.00</td><td>0</td><td>225</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>225</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>225</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>23</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8464989&sit=3v3&stype=2">Matt Cullen</a></td>
+<td>CAR</td>
+<td>C</td>
+<td>69</td><td>1.0333333333333</td><td>0.014975845410628</td><td>116.13</td><td>58.06</td><td>66.67</td><td>116.13</td><td>58.06</td><td>66.67</td><td>116.13</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>1.85</td><td>1.15</td><td>61.74</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>167.74</td><td>83.87</td><td>66.67</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>0</td><td>0</td><td>58.06</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>58.06</td><td>0.00</td>
+</tr>
+<tr><td>24</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8465009&sit=3v3&stype=2">Zdeno Chara</a></td>
+<td>BOS</td>
+<td>D</td>
+<td>80</td><td>1.5833333333333</td><td>0.019791666666667</td><td>75.79</td><td>151.58</td><td>33.33</td><td>37.89</td><td>113.68</td><td>25.00</td><td>37.89</td><td>75.79</td><td>33.33</td><td>0</td><td>0</td><td>-</td><td>0.44</td><td>2.35</td><td>15.85</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>54.74</td><td>164.21</td><td>25.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>37.89</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>37.89</td><td>0</td><td>37.89</td><td>50.00</td>
+</tr>
+<tr><td>25</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8466215&sit=3v3&stype=2">Joe Corvo</a></td>
+<td>CAR</td>
+<td>D</td>
+<td>81</td><td>0.86666666666667</td><td>0.010699588477366</td><td>69.23</td><td>69.23</td><td>50.00</td><td>69.23</td><td>69.23</td><td>50.00</td><td>69.23</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0.56</td><td>1.37</td><td>28.89</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>100</td><td>100</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>0</td><td>0</td><td>69.23</td><td>0.00</td>
+</tr>
+<tr><td>26</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8466378&sit=3v3&stype=2">Martin St. Louis</a></td>
+<td>T.B</td>
+<td>R</td>
+<td>82</td><td>0.21666666666667</td><td>0.0026422764227642</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>27</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8466392&sit=3v3&stype=2">Todd White</a></td>
+<td>ATL</td>
+<td>C</td>
+<td>82</td><td>0.21666666666667</td><td>0.0026422764227642</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>28</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8466393&sit=3v3&stype=2">Pascal Dupuis</a></td>
+<td>PIT</td>
+<td>R</td>
+<td>71</td><td>0.63333333333333</td><td>0.0089201877934272</td><td>284.21</td><td>0</td><td>100.00</td><td>189.47</td><td>0</td><td>100.00</td><td>94.74</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>4.38</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>273.68</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>94.74</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>94.74</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>29</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467329&sit=3v3&stype=2">Vincent Lecavalier</a></td>
+<td>T.B</td>
+<td>C</td>
+<td>77</td><td>0.21666666666667</td><td>0.0028138528138528</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>30</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467334&sit=3v3&stype=2">Manny Malhotra</a></td>
+<td>CBJ</td>
+<td>C</td>
+<td>77</td><td>0.26666666666667</td><td>0.0034632034632035</td><td>225</td><td>0</td><td>100.00</td><td>225</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>13.41</td><td>0</td><td>100.00</td><td>225</td><td>0</td><td>100.00</td><td>225</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>225</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>225</td><td>0.00</td>
+</tr>
+<tr><td>31</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467344&sit=3v3&stype=2">Robyn Regehr</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>75</td><td>1.0333333333333</td><td>0.013777777777778</td><td>58.06</td><td>58.06</td><td>50.00</td><td>58.06</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>3.05</td><td>0</td><td>100.00</td><td>58.06</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>77.42</td><td>0</td><td>100.00</td><td>77.42</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>100.00</td>
+<td>-</td><td>1.00</td>
+<td>0</td><td>58.06</td><td>58.06</td><td>0</td><td>0.00</td>
+<td>0</td><td>174.19</td><td>58.06</td><td>0.00</td>
+</tr>
+<tr><td>32</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467346&sit=3v3&stype=2">Simon Gagne</a></td>
+<td>PHI</td>
+<td>L</td>
+<td>79</td><td>0.58333333333333</td><td>0.0073839662447257</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>2.45</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>148.57</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>102.86</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>33</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467389&sit=3v3&stype=2">Brad Richards</a></td>
+<td>DAL</td>
+<td>C</td>
+<td>56</td><td>0.25</td><td>0.0044642857142857</td><td>240</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>240</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>34</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467439&sit=3v3&stype=2">Jaroslav Spacek</a></td>
+<td>BUF</td>
+<td>D</td>
+<td>80</td><td>0.11666666666667</td><td>0.0014583333333333</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>514.29</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>35</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467496&sit=3v3&stype=2">Andrei Markov</a></td>
+<td>MTL</td>
+<td>D</td>
+<td>78</td><td>0.68333333333333</td><td>0.0087606837606838</td><td>175.61</td><td>87.8</td><td>66.67</td><td>87.8</td><td>87.8</td><td>50.00</td><td>87.8</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>6.75</td><td>6.72</td><td>50.11</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>126.83</td><td>126.83</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>87.8</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>87.8</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>36</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467856&sit=3v3&stype=2">Brian Rafalski</a></td>
+<td>DET</td>
+<td>D</td>
+<td>78</td><td>0.5</td><td>0.0064102564102564</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>120</td><td>0</td><td>0</td><td>-</td><td>0</td><td>120</td><td>0</td><td>-</td></tr>
+<tr><td>37</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467875&sit=3v3&stype=2">Daniel Sedin</a></td>
+<td>VAN</td>
+<td>L</td>
+<td>82</td><td>0.28333333333333</td><td>0.0034552845528455</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>17.68</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>305.88</td><td>0.00</td><td>0</td><td>305.88</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>38</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467876&sit=3v3&stype=2">Henrik Sedin</a></td>
+<td>VAN</td>
+<td>C</td>
+<td>82</td><td>0.28333333333333</td><td>0.0034552845528455</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>17.68</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>305.88</td><td>0.00</td><td>0</td><td>305.88</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>39</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8467899&sit=3v3&stype=2">Martin Havlat</a></td>
+<td>CHI</td>
+<td>R</td>
+<td>81</td><td>0.033333333333333</td><td>0.00041152263374486</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>1800</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>40</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468083&sit=3v3&stype=2">Henrik Zetterberg</a></td>
+<td>DET</td>
+<td>L</td>
+<td>77</td><td>0.5</td><td>0.0064935064935065</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>120</td><td>0</td><td>0</td><td>-</td><td>0</td><td>120</td><td>0</td><td>-</td></tr>
+<tr><td>41</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468498&sit=3v3&stype=2">Brooks Orpik</a></td>
+<td>PIT</td>
+<td>D</td>
+<td>79</td><td>0.95</td><td>0.012025316455696</td><td>63.16</td><td>126.32</td><td>33.33</td><td>63.16</td><td>63.16</td><td>50.00</td><td>63.16</td><td>63.16</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>1</td><td>0.74</td><td>57.48</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>91.23</td><td>91.23</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>0</td><td>63.16</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>63.16</td><td>0.00</td>
+</tr>
+<tr><td>42</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468526&sit=3v3&stype=2">Jarret Stoll</a></td>
+<td>L.A</td>
+<td>C</td>
+<td>74</td><td>0.16666666666667</td><td>0.0022522522522523</td><td>0</td><td>360</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>360</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>43</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468577&sit=3v3&stype=2">Niclas Wallin</a></td>
+<td>CAR</td>
+<td>D</td>
+<td>64</td><td>0.066666666666667</td><td>0.0010416666666667</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>900</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>44</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468695&sit=3v3&stype=2">Matthew Lombardi</a></td>
+<td>CGY, PHX</td>
+<td>C</td>
+<td>69</td><td>0.53333333333333</td><td>0.0077294685990338</td><td>0</td><td>112.5</td><td>0.00</td><td>0</td><td>112.5</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>6.7</td><td>0.00</td><td>0</td><td>112.5</td><td>0.00</td><td>0</td><td>112.5</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>112.5</td><td>0</td><td>112.5</td><td>0</td><td>50.00</td>
+<td>112.5</td><td>0</td><td>112.5</td><td>50.00</td>
+</tr>
+<tr><td>45</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8468927&sit=3v3&stype=2">Steve Montador</a></td>
+<td>ANA, BOS</td>
+<td>D</td>
+<td>78</td><td>0.91666666666667</td><td>0.011752136752137</td><td>65.45</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>65.45</td><td>0</td><td>0</td><td>-</td><td>0</td><td>65.45</td><td>0</td><td>-</td></tr>
+<tr><td>46</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469462&sit=3v3&stype=2">Tuomo Ruutu</a></td>
+<td>CAR</td>
+<td>L</td>
+<td>79</td><td>0.35</td><td>0.0044303797468354</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>171.43</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>47</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469469&sit=3v3&stype=2">R.J. Umberger</a></td>
+<td>CBJ</td>
+<td>C</td>
+<td>82</td><td>0.6</td><td>0.0073170731707317</td><td>0</td><td>100</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>144.44</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>100</td><td>0</td><td>0</td><td>-</td><td>0</td><td>100</td><td>0</td><td>-</td></tr>
+<tr><td>48</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469477&sit=3v3&stype=2">Lukas Krajicek</a></td>
+<td>T.B</td>
+<td>D</td>
+<td>71</td><td>0.21666666666667</td><td>0.0030516431924883</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>49</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469492&sit=3v3&stype=2">Fedor Tyutin</a></td>
+<td>CBJ</td>
+<td>D</td>
+<td>82</td><td>0.7</td><td>0.0085365853658537</td><td>85.71</td><td>85.71</td><td>50.00</td><td>85.71</td><td>85.71</td><td>50.00</td><td>0</td><td>85.71</td><td>0.00</td><td>0</td><td>85.71</td><td>0.00</td><td>5.11</td><td>4.51</td><td>53.13</td><td>85.71</td><td>85.71</td><td>50.00</td><td>85.71</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>114.29</td><td>0.00</td><td>0</td><td>114.29</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>0</td><td>0</td><td>85.71</td><td>0</td><td>0.00</td>
+<td>85.71</td><td>85.71</td><td>85.71</td><td>50.00</td>
+</tr>
+<tr><td>50</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469506&sit=3v3&stype=2">Jason Pominville</a></td>
+<td>BUF</td>
+<td>R</td>
+<td>82</td><td>0.11666666666667</td><td>0.0014227642276423</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>514.29</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>514.29</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>51</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469521&sit=3v3&stype=2">Tomas Plekanec</a></td>
+<td>MTL</td>
+<td>C</td>
+<td>80</td><td>0.68333333333333</td><td>0.0085416666666667</td><td>175.61</td><td>87.8</td><td>66.67</td><td>87.8</td><td>87.8</td><td>50.00</td><td>87.8</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>6.75</td><td>6.72</td><td>50.11</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>126.83</td><td>126.83</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>87.8</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>87.8</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>52</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469598&sit=3v3&stype=2">Kevin Bieksa</a></td>
+<td>VAN</td>
+<td>D</td>
+<td>72</td><td>0.28333333333333</td><td>0.0039351851851852</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>211.76</td><td>0.00</td><td>0</td><td>17.68</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>305.88</td><td>0.00</td><td>0</td><td>305.88</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>211.76</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>53</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8469619&sit=3v3&stype=2">Dennis Seidenberg</a></td>
+<td>CAR</td>
+<td>D</td>
+<td>70</td><td>0.51666666666667</td><td>0.0073809523809524</td><td>116.13</td><td>0</td><td>100.00</td><td>116.13</td><td>0</td><td>100.00</td><td>116.13</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>2.77</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>167.74</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>0</td><td>0</td><td>0</td><td>116.13</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>54</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470041&sit=3v3&stype=2">Rick Nash</a></td>
+<td>CBJ</td>
+<td>R</td>
+<td>78</td><td>0.66666666666667</td><td>0.0085470085470085</td><td>0</td><td>180</td><td>0.00</td><td>0</td><td>90</td><td>0.00</td><td>0</td><td>90</td><td>0.00</td><td>0</td><td>90</td><td>0.00</td><td>0</td><td>4.73</td><td>0.00</td><td>0</td><td>90</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>120</td><td>0.00</td><td>0</td><td>120</td><td>0.00</td><td>0</td><td>130</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>90</td><td>90</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>55</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470054&sit=3v3&stype=2">Keith Ballard</a></td>
+<td>FLA</td>
+<td>D</td>
+<td>82</td><td>0.68333333333333</td><td>0.0083333333333333</td><td>87.8</td><td>175.61</td><td>33.33</td><td>87.8</td><td>87.8</td><td>50.00</td><td>0</td><td>87.8</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>6.72</td><td>6.75</td><td>49.89</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>126.83</td><td>126.83</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>87.8</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>87.8</td><td>0.00</td>
+</tr>
+<tr><td>56</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470110&sit=3v3&stype=2">Trevor Daley</a></td>
+<td>DAL</td>
+<td>D</td>
+<td>75</td><td>0.33333333333333</td><td>0.0044444444444444</td><td>180</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>180</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>57</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470137&sit=3v3&stype=2">Joni Pitkanen</a></td>
+<td>CAR</td>
+<td>D</td>
+<td>71</td><td>1.3166666666667</td><td>0.018544600938967</td><td>91.14</td><td>45.57</td><td>66.67</td><td>91.14</td><td>45.57</td><td>66.67</td><td>91.14</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>1.45</td><td>0.9</td><td>61.74</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>131.65</td><td>65.82</td><td>66.67</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>0</td><td>0</td><td>45.57</td><td>0.00</td>
+</tr>
+<tr><td>58</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470151&sit=3v3&stype=2">Jay Bouwmeester</a></td>
+<td>FLA</td>
+<td>D</td>
+<td>82</td><td>0.68333333333333</td><td>0.0083333333333333</td><td>87.8</td><td>175.61</td><td>33.33</td><td>87.8</td><td>87.8</td><td>50.00</td><td>0</td><td>87.8</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>6.72</td><td>6.75</td><td>49.89</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>126.83</td><td>126.83</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>0</td><td>0</td><td>87.8</td><td>0.00</td>
+</tr>
+<tr><td>59</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470281&sit=3v3&stype=2">Duncan Keith</a></td>
+<td>CHI</td>
+<td>D</td>
+<td>77</td><td>0.91666666666667</td><td>0.011904761904762</td><td>65.45</td><td>130.91</td><td>33.33</td><td>65.45</td><td>65.45</td><td>50.00</td><td>65.45</td><td>65.45</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.75</td><td>6.03</td><td>11.07</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>94.55</td><td>94.55</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>65.45</td><td>0</td><td>0</td><td>-</td><td>0</td><td>65.45</td><td>0</td><td>-</td></tr>
+<tr><td>60</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470543&sit=3v3&stype=2">Chris Kunitz</a></td>
+<td>ANA, PIT</td>
+<td>L</td>
+<td>82</td><td>0.8</td><td>0.0097560975609756</td><td>150</td><td>75</td><td>66.67</td><td>75</td><td>75</td><td>50.00</td><td>75</td><td>75</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>6.91</td><td>0.86</td><td>88.93</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>108.33</td><td>108.33</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>75</td><td>0</td><td>0</td><td>-</td><td>0</td><td>75</td><td>0</td><td>-</td></tr>
+<tr><td>61</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470596&sit=3v3&stype=2">Nathan Horton</a></td>
+<td>FLA</td>
+<td>R</td>
+<td>67</td><td>0.68333333333333</td><td>0.010199004975124</td><td>87.8</td><td>175.61</td><td>33.33</td><td>87.8</td><td>87.8</td><td>50.00</td><td>0</td><td>87.8</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>6.72</td><td>6.75</td><td>49.89</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>126.83</td><td>126.83</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>87.8</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>87.8</td><td>0.00</td>
+</tr>
+<tr><td>62</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470601&sit=3v3&stype=2">Braydon Coburn</a></td>
+<td>PHI</td>
+<td>D</td>
+<td>80</td><td>0.75</td><td>0.009375</td><td>80</td><td>80</td><td>50.00</td><td>80</td><td>80</td><td>50.00</td><td>0</td><td>80</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>1.58</td><td>0.64</td><td>71.11</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>115.56</td><td>115.56</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>80</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>63</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470602&sit=3v3&stype=2">Dion Phaneuf</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>80</td><td>0.31666666666667</td><td>0.0039583333333333</td><td>0</td><td>189.47</td><td>0.00</td><td>0</td><td>189.47</td><td>0.00</td><td>0</td><td>189.47</td><td>0.00</td><td>0</td><td>189.47</td><td>0.00</td><td>0</td><td>8.14</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>273.68</td><td>0.00</td><td>0</td><td>273.68</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>0</td><td>0</td><td>0</td><td>189.47</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>64</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470604&sit=3v3&stype=2">Jeff Carter</a></td>
+<td>PHI</td>
+<td>C</td>
+<td>82</td><td>0.8</td><td>0.0097560975609756</td><td>75</td><td>75</td><td>50.00</td><td>75</td><td>75</td><td>50.00</td><td>0</td><td>75</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>1.48</td><td>0.6</td><td>71.11</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>108.33</td><td>108.33</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>75</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>65</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470606&sit=3v3&stype=2">Dustin Brown</a></td>
+<td>L.A</td>
+<td>R</td>
+<td>80</td><td>0.26666666666667</td><td>0.0033333333333333</td><td>0</td><td>225</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>225</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>66</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470607&sit=3v3&stype=2">Brent Seabrook</a></td>
+<td>CHI</td>
+<td>D</td>
+<td>82</td><td>0.91666666666667</td><td>0.011178861788618</td><td>65.45</td><td>130.91</td><td>33.33</td><td>65.45</td><td>65.45</td><td>50.00</td><td>65.45</td><td>65.45</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.75</td><td>6.03</td><td>11.07</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>94.55</td><td>94.55</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>65.45</td><td>0</td><td>0</td><td>-</td><td>0</td><td>65.45</td><td>0</td><td>-</td></tr>
+<tr><td>67</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470612&sit=3v3&stype=2">Ryan Getzlaf</a></td>
+<td>ANA</td>
+<td>C</td>
+<td>81</td><td>0.96666666666667</td><td>0.011934156378601</td><td>62.07</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>62.07</td><td>62.07</td><td>0</td><td>0</td><td>100.00</td>
+<td>62.07</td><td>62.07</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>68</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470638&sit=3v3&stype=2">Patrice Bergeron</a></td>
+<td>BOS</td>
+<td>C</td>
+<td>64</td><td>1.5833333333333</td><td>0.024739583333333</td><td>75.79</td><td>151.58</td><td>33.33</td><td>37.89</td><td>113.68</td><td>25.00</td><td>37.89</td><td>75.79</td><td>33.33</td><td>0</td><td>0</td><td>-</td><td>0.44</td><td>2.35</td><td>15.85</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>54.74</td><td>164.21</td><td>25.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>37.89</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>37.89</td><td>0</td><td>37.89</td><td>50.00</td>
+</tr>
+<tr><td>69</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470640&sit=3v3&stype=2">Matt Carle</a></td>
+<td>PHI, T.B</td>
+<td>D</td>
+<td>76</td><td>0.88333333333333</td><td>0.011622807017544</td><td>0</td><td>135.85</td><td>0.00</td><td>0</td><td>135.85</td><td>0.00</td><td>0</td><td>135.85</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>2.17</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>196.23</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>67.92</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>70</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470662&sit=3v3&stype=2">Colin Fraser</a></td>
+<td>CHI</td>
+<td>C</td>
+<td>81</td><td>0.33333333333333</td><td>0.0041152263374486</td><td>0</td><td>180</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>180</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>71</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470699&sit=3v3&stype=2">Jan Hejda</a></td>
+<td>CBJ</td>
+<td>D</td>
+<td>82</td><td>0.41666666666667</td><td>0.0050813008130081</td><td>0</td><td>144</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>208</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>144</td><td>0</td><td>-</td></tr>
+<tr><td>72</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470724&sit=3v3&stype=2">Kyle Quincey</a></td>
+<td>L.A</td>
+<td>D</td>
+<td>72</td><td>0.63333333333333</td><td>0.0087962962962963</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>94.74</td><td>0</td><td>0</td><td>-</td><td>0</td><td>94.74</td><td>0</td><td>-</td></tr>
+<tr><td>73</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470828&sit=3v3&stype=2">Toby Enstrom</a></td>
+<td>ATL</td>
+<td>D</td>
+<td>82</td><td>0.21666666666667</td><td>0.0026422764227642</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>74</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8470966&sit=3v3&stype=2">Mark Giordano</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>58</td><td>0.58333333333333</td><td>0.010057471264368</td><td>0</td><td>205.71</td><td>0.00</td><td>0</td><td>205.71</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>10.55</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>102.86</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>148.57</td><td>0.00</td><td>0</td><td>148.57</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>102.86</td><td>0</td><td>0</td><td>102.86</td><td>100.00</td>
+<td>102.86</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>75</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471215&sit=3v3&stype=2">Evgeni Malkin</a></td>
+<td>PIT</td>
+<td>C</td>
+<td>82</td><td>1.35</td><td>0.016463414634146</td><td>133.33</td><td>88.89</td><td>60.00</td><td>88.89</td><td>88.89</td><td>50.00</td><td>88.89</td><td>88.89</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>4.8</td><td>1.03</td><td>82.33</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>128.4</td><td>128.4</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>44.44</td><td>0</td><td>44.44</td><td>-</td><td>0</td><td>44.44</td><td>0</td><td>-</td></tr>
+<tr><td>76</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471245&sit=3v3&stype=2">Dave Bolland</a></td>
+<td>CHI</td>
+<td>C</td>
+<td>81</td><td>0.55</td><td>0.0067901234567901</td><td>109.09</td><td>109.09</td><td>50.00</td><td>109.09</td><td>109.09</td><td>50.00</td><td>109.09</td><td>109.09</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>1.25</td><td>10.05</td><td>11.07</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>157.58</td><td>157.58</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>109.09</td><td>0</td><td>109.09</td><td>-</td><td>0</td><td>109.09</td><td>0</td><td>-</td></tr>
+<tr><td>77</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471263&sit=3v3&stype=2">Enver Lisin</a></td>
+<td>PHX</td>
+<td>R</td>
+<td>48</td><td>0.26666666666667</td><td>0.0055555555555556</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>225</td><td>0</td><td>0.00</td>
+<td>0</td><td>0</td><td>225</td><td>0.00</td>
+</tr>
+<tr><td>78</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471284&sit=3v3&stype=2">Andrej Sekera</a></td>
+<td>BUF</td>
+<td>D</td>
+<td>69</td><td>0.11666666666667</td><td>0.0016908212560386</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>514.29</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>514.29</td><td>0</td><td>0</td><td>100.00</td>
+</tr>
+<tr><td>79</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471385&sit=3v3&stype=2">Adam Pardy</a></td>
+<td>CGY</td>
+<td>D</td>
+<td>60</td><td>0.41666666666667</td><td>0.0069444444444444</td><td>144</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>208</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>80</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471504&sit=3v3&stype=2">Rene Bourque</a></td>
+<td>CGY</td>
+<td>R</td>
+<td>58</td><td>0.6</td><td>0.010344827586207</td><td>0</td><td>100</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>100</td><td>0</td><td>0</td><td>-</td><td>0</td><td>100</td><td>0</td><td>-</td></tr>
+<tr><td>81</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471675&sit=3v3&stype=2">Sidney Crosby</a></td>
+<td>PIT</td>
+<td>C</td>
+<td>77</td><td>1.15</td><td>0.014935064935065</td><td>156.52</td><td>52.17</td><td>75.00</td><td>104.35</td><td>0</td><td>100.00</td><td>52.17</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>2.41</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>150.72</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>-</td><td>0.00</td>
+<td>52.17</td><td>0</td><td>0</td><td>0</td><td>100.00</td>
+<td>52.17</td><td>0</td><td>52.17</td><td>50.00</td>
+</tr>
+<tr><td>82</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471702&sit=3v3&stype=2">Matt Niskanen</a></td>
+<td>DAL</td>
+<td>D</td>
+<td>80</td><td>0.7</td><td>0.00875</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>85.71</td><td>0</td><td>0</td><td>-</td><td>0</td><td>85.71</td><td>0</td><td>-</td></tr>
+<tr><td>83</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471724&sit=3v3&stype=2">Kris Letang</a></td>
+<td>PIT</td>
+<td>D</td>
+<td>74</td><td>1.7</td><td>0.022972972972973</td><td>141.18</td><td>70.59</td><td>66.67</td><td>105.88</td><td>35.29</td><td>75.00</td><td>70.59</td><td>35.29</td><td>66.67</td><td>0</td><td>0</td><td>-</td><td>2.19</td><td>0.41</td><td>84.15</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>152.94</td><td>50.98</td><td>75.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>0</td><td>0</td><td>35.29</td><td>-</td>
+<td>35.29</td><td>0</td><td>35.29</td><td>50.00</td>
+</tr>
+<tr><td>84</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8471729&sit=3v3&stype=2">Kris Russell</a></td>
+<td>CBJ</td>
+<td>D</td>
+<td>66</td><td>0.7</td><td>0.010606060606061</td><td>85.71</td><td>85.71</td><td>50.00</td><td>85.71</td><td>85.71</td><td>50.00</td><td>0</td><td>85.71</td><td>0.00</td><td>0</td><td>85.71</td><td>0.00</td><td>5.11</td><td>4.51</td><td>53.13</td><td>85.71</td><td>85.71</td><td>50.00</td><td>85.71</td><td>0</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>114.29</td><td>0.00</td><td>0</td><td>114.29</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>0.00</td>
+<td>0.00</td>
+<td>0</td><td>0</td><td>85.71</td><td>0</td><td>0.00</td>
+<td>85.71</td><td>85.71</td><td>85.71</td><td>50.00</td>
+</tr>
+<tr><td>85</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8474563&sit=3v3&stype=2">Drew Doughty</a></td>
+<td>L.A</td>
+<td>D</td>
+<td>81</td><td>1.3</td><td>0.016049382716049</td><td>0</td><td>46.15</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>92.31</td><td>0</td><td>0</td><td>-</td><td>0</td><td>92.31</td><td>0</td><td>-</td></tr>
+<tr><td>86</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8474567&sit=3v3&stype=2">Zach Bogosian</a></td>
+<td>ATL</td>
+<td>D</td>
+<td>47</td><td>0.21666666666667</td><td>0.0046099290780142</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>0</td><td>-</td><td>0</td><td>276.92</td><td>0</td><td>-</td></tr>
+<tr><td>87</td>
+<td class=lh><a href="playerreport.php?fromseason=20082009&thruseason=20082009&playerid=8474579&sit=3v3&stype=2">Luca Sbisa</a></td>
+<td>PHI</td>
+<td>D</td>
+<td>39</td><td>0.63333333333333</td><td>0.016239316239316</td><td>0</td><td>94.74</td><td>0.00</td><td>0</td><td>94.74</td><td>0.00</td><td>0</td><td>94.74</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>2.26</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0</td><td>136.84</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>-</td><td>100.00</td>
+<td>1.00</td>
+<td>0</td><td>0</td><td>0</td><td>94.74</td><td>-</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!--0--></div>
+<div class=footer id=footer>
+<div style="float:right; padding: 0.4em;"><a class=menu href="/glossary.php" style="vertical-align:middle;">Glossary</a> <a class=menu href="/contact.php" style="vertical-align:middle;">Contact</a> <a class=menu href="/privacy.php" style="vertical-align:middle;">Privacy</a> <a class=menu href="/scraping.php" style="vertical-align:middle;">Scraping</a> <a href="https://www.patreon.com/NaturalStatTrick"><img src="/images/become_a_patron_button.png" style="vertical-align:middle;"></a>
+<a href="https://bsky.app/profile/naturalstattrick.com"><img src="/images/bsky_social.png" style="vertical-align:middle;"></a>
+</div>
+</div>
+</div></body><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64baabcc997c125',t:'MTc5NjM5NjI4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64baabcc997c125',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>

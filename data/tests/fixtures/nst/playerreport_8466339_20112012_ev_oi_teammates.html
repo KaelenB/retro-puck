@@ -1,0 +1,639 @@
+<head>
+<link rel="stylesheet" type="text/css" href="/DataTables-1.10.3/media/css/jquery.dataTables.css">
+<link rel="stylesheet" type="text/css" href="/DataTables-1.10.3/extensions/Buttons/css/buttons.dataTables.min.css">
+ <link rel="stylesheet" href="style.css?20221027"> 
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-8142307985704945">
+<meta charset="UTF-8">
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/media/js/jquery.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/media/js/jquery.dataTables.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/media/js/time.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.colVis.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.html5.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/Buttons/js/buttons.flash.min.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/FixedColumns/js/dataTables.fixedColumns.js"></script>
+<script type="text/javascript" charset="utf8" src="/DataTables-1.10.3/extensions/FixedHeader/js/dataTables.fixedHeader.js"></script>
+<title>Scott Clemmensen - Teammates - On Ice - Natural Stat Trick</title><script>
+ $(document).ready( function () {
+
+	var w = $('#wowy').DataTable({dom: 'Bfrtip',
+
+	scrollX: true,
+
+	scrollY: '70vh',
+
+	scrollCollapse: true,
+
+	buttons: [{extend: 'collection',
+text: 'Show/Hide Columns',
+
+	buttons: [{extend: 'columnToggle',text: 'Corsi',columns: ['.cf']},
+
+	{extend: 'columnToggle',text: 'Fenwick',columns: ['.ff']},
+
+	{extend: 'columnToggle',text: 'Shots',columns: ['.sf']},
+
+	{extend: 'columnToggle',text: 'Goals',columns: ['.gf']},
+
+	{extend: 'columnToggle',text: 'Expected Goals',columns: ['.xgf']},
+
+	{extend: 'columnToggle',text: 'Scoring Chances',columns: ['.sc']},
+
+	{extend: 'columnToggle',text: 'Scoring Chance Scoring',columns: ['.scs']},
+
+	{extend: 'columnToggle',text: 'High Danger Chances',columns: ['.hd']},
+
+	{extend: 'columnToggle',text: 'High Danger Scoring',columns: ['.hds']},
+
+	{extend: 'columnToggle',text: 'Medium Danger Chances',columns: ['.md']},
+
+	{extend: 'columnToggle',text: 'Medium Danger Scoring',columns: ['.mds']},
+
+	{extend: 'columnToggle',text: 'Low Danger Chances',columns: ['.ld']},
+
+	{extend: 'columnToggle',text: 'Low Danger Scoring',columns: ['.lds']},
+
+	{extend: 'columnToggle',text: 'PDO',columns: ['.pdo']},
+
+	{extend: 'columnToggle',text: 'Deployment',columns: ['.fo']}]}],
+
+	paging:false,
+searching:false ,
+columnDefs: [
+
+	{ "visible": false, "targets": ['md','mds','ld','lds'] },
+
+	{ type: 'time-uni', targets: 'time' },
+{ render: function ( data, type, full, meta ) {
+	return type === 'display' ? Math.floor(Math.abs(data)) + ":" + (Math.floor((Math.abs(data) * 60) % 60) < 10 ? "0" : "") + Math.floor((Math.abs(data) * 60) % 60) :
+		data; 
+		}, targets: 'time' }
+]
+ });
+
+		new $.fn.dataTable.Buttons( w, {
+			buttons: [{extend: 'copy',
+				text: 'Copy (Visible)',
+				exportOptions: {
+					columns: ':visible',
+					orthogonal: 'data'
+				}
+			},
+				{extend: 'csv',
+				text: 'CSV (Visible)',
+				exportOptions: {
+					columns: ':visible',
+					orthogonal: 'data'
+				}
+			},
+				{extend: 'copy',
+				text: 'Copy (All)',
+				exportOptions: {
+					orthogonal: 'data'
+				}
+			},
+				{extend: 'csv',
+				text: 'CSV (All)',
+				exportOptions: {
+					orthogonal: 'data'
+				}
+			}]
+	} );
+	
+	new $.fn.dataTable.FixedColumns( w, {
+		leftColumns: 2
+	} );
+	
+	w.buttons( 1, null ).container().appendTo(
+	w.table().container()
+	);
+
+	} );
+</script>
+</head><div style="position:relative; min-height:100%"><script>
+$(window).scroll(function(e){ 
+$el = $('.headertxtsticky'); 
+if ($(this).scrollTop() > 92 && $el.css('display') != 'block'){ 
+  $('.headertxtsticky').css({'display': 'block'}); 
+}
+if ($(this).scrollTop() < 92 && $el.css('display') == 'block')
+{
+  $('.headertxtsticky').css({'display': 'none'}); 
+} 
+});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-55321726-1', 'auto');
+ga('require', 'displayfeatures');
+ga('send', 'pageview');
+</script>
+<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+<div class="headertxtsticky" id=headertxtsticky>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none">Natural Stat Trick</a>
+</div>
+<div class=headertxt id=headertxt>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none;"><img src="/images/newlogo.png"></a>
+ <div style="float:right; display: inline-table; min-height: 40px; text-align: right; padding: 5px; font-size: 0.5em;"><a class=menu href="/login.php">Login</a><br>
+</div>
+<div class=menubox><ul class=menu><li class=menu><a href="#" class=menu>Games</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="games.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="games.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="games.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="games.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="games.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="games.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="games.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="games.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="games.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="games.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="games.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="games.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="games.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="games.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="games.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="games.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="games.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="games.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="games.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="games.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="games.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="games.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="games.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="games.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="games.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="games.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="games.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="games.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="games.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="games.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="games.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="games.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+<li><a href="games.php" class=menu>All&nbsp;Teams</a></li></ul></li>
+<li class=menu><a href="#" class=menu>Players</a><ul class=menu><li><a href="playerteams.php?stdoi=oi" class=menu>On-Ice</a></li><li><a href="playerteams.php?stdoi=std" class=menu>Individual</a></li><li><a href="playerteams.php?stdoi=g" class=menu>Goalies</a></li><li><a href="playerteams.php?stdoi=bio" class=menu>Bios</a></li><li><a href="pairings.php" class=menu>Defensive&nbsp;Pairs</a></li><li><a href="playercompare.php" class=menu>Compare</a></li><li><a href="playerlist.php" class=menu>Player&nbsp;Index</a></li><li><a href="linestats.php" class=menu>Line&nbsp;Tool</a></li><li><a href="shiftperformance.php" class=menu>Shift&nbsp;Performance</a></li></ul></li><li class=menu><a href="#" class=menu>Teams</a><ul class=menu><li><a href="#" class=menu>Team&nbsp;Reports</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="teamreport.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="teamreport.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="teamreport.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="teamreport.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="teamreport.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="teamreport.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="teamreport.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="teamreport.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="teamreport.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="teamreport.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="teamreport.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="teamreport.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="teamreport.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="teamreport.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="teamreport.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="teamreport.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="teamreport.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="teamreport.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="teamreport.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="teamreport.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="teamreport.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="teamreport.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="teamreport.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="teamreport.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="teamreport.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="teamreport.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="teamreport.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="teamreport.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="teamreport.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="teamreport.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="teamreport.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="teamreport.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+</ul></li>
+<li><a href="teamtable.php" class=menu>Season&nbsp;Stats</a></li><li><a href="standings.php" class=menu>Standings</a></li></ul></li><li class=menu><a href="#" class=menu>Tools</a><ul class=menu><li>Available&nbsp;to&nbsp;Early<br>Access&nbsp;Subcribers:<br><font size=-2 color=#585858><i>&nbsp;&nbsp;&nbsp;Rolling&nbsp;Average&nbsp;Charts</i></font></li></ul></li><li class=menu><a href="#" class=menu>Trivia</a><ul class=menu><li><a href="teamstreaks.php" class=menu>Team&nbsp;Streaks</a></li><li><a href="altstandings.php" class=menu>Alternate&nbsp;Standings</a></li><li><a href="playernumbers.php" class=menu>Player&nbsp;Numbers</a></li></ul></li></ul>
+</div>
+</div>
+<div style="margin:5px; padding:5px; min-height:25px;"></div>
+<div style="width: 100%; overflow: auto;">
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Header Responsive -->
+ <center>
+<ins class="adsbygoogle"
+     style="display:block;min-width:400px;max-width:970px;width:100%;height:90px"
+     data-ad-client="ca-pub-8142307985704945"
+     data-ad-slot="8680455719"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+ </center>
+</div>
+<div style="padding-bottom:50px;"><div class="content nh">
+<h1>Scott Clemmensen<br><font size=+1>G - New Jersey Devils</font></h1><form>
+From <select id='fromseason' name='fromseason' onchange="UpdateThruSeason()"><option value='20072008'>2007-2008</option><option value='20082009'>2008-2009</option><option value='20092010'>2009-2010</option><option value='20102011'>2010-2011</option><option value='20112012' selected>2011-2012</option><option value='20122013'>2013</option><option value='20132014'>2013-2014</option><option value='20142015'>2014-2015</option><option value='20152016'>2015-2016</option><option value='20162017'>2016-2017</option><option value='20172018'>2017-2018</option><option value='20182019'>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+Thru <select id='thruseason' name='thruseason'><option value='20072008' disabled>2007-2008</option><option value='20082009' disabled>2008-2009</option><option value='20092010' disabled>2009-2010</option><option value='20102011' disabled>2010-2011</option><option value='20112012' selected>2011-2012</option><option value='20122013'>2013</option><option value='20132014'>2013-2014</option><option value='20142015' disabled>2014-2015</option><option value='20152016' disabled>2015-2016</option><option value='20162017' disabled>2016-2017</option><option value='20172018' disabled>2017-2018</option><option value='20182019' disabled>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024'>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+<script>
+function UpdateThruSeason() {
+			var fromseas = document.getElementById('fromseason');
+			var thruseas = document.getElementById('thruseason');
+			var fromindex = fromseas.selectedIndex;
+			var thruindex = thruseas.selectedIndex;
+			
+			if (thruindex < fromindex) {
+				thruindex = fromindex;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			} else if (thruindex - fromindex > 2) {
+				thruindex = fromindex + 2;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			}
+			
+			for (i = 0; i < document.getElementById('thruseason').options.length; i++) { 
+				if (i < fromindex) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else if (i > fromindex + 2) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else {
+					document.getElementById('thruseason').options[i].disabled = '';
+				}
+			}
+		}
+</script>
+<select name='stype'><option value='1'>Pre-Season</option><option value='2' selected>Regular Season</option><option value='3'>Playoffs</option></select>
+<select name='sit'><option value='all'>All Strengths</option><option value='ev' selected>Even Strength</option><option value='5v5'>5v5</option><option value='sva'>5v5 Score & Venue Adjusted</option><option value='pp'>Power Play</option><option value='5v4'>5 on 4 PP</option><option value='pk'>Penalty Kill</option><option value='4v5'>4 on 5 PK</option><option value='3v3'>3 on 3</option><option value='enf'>With Empty Net</option><option value='ena'>Against Empty Net</option></select>
+<select name='stdoi'>
+<option value='oi' selected>On-Ice</option>
+<option value='std'>Individual</option>
+</select>
+<select name='rate'>
+<option value='n' selected>Counts</option>
+<option value='y'>Rates</option>
+<option value='r'>Relative</option>
+</select>
+<select name='v'>
+<option value='p'>Player Summary</option>
+<option value='t' selected>Teammates</option>
+<option value='o'>Opposition</option>
+<option value='g'>Game Log</option>
+<option value='s'>Scoring</option>
+</select>
+<select name="playerid">
+<option value='8474641'>Adam Henrique</option>
+<option value='8476457'>Adam Larsson</option>
+<option value='8475248'>Alexander Urbom</option>
+<option value='8467412'>Alexei Ponikarovsky</option>
+<option value='8472382'>Andy Greene</option>
+<option value='8468501'>Anton Volchenkov</option>
+<option value='8473927'>Brad Mills</option>
+<option value='8460626'>Bryce Salvador</option>
+<option value='8470123'>Cam Janssen</option>
+<option value='8464977'>Dainius Zubrus</option>
+<option value='8470920'>David Clarkson</option>
+<option value='8460720'>Eric Boulton</option>
+<option value='8466182'>Henrik Tallinder</option>
+<option value='8469454'>Ilya Kovalchuk</option>
+<option value='8475185'>Jacob Josefson</option>
+<option value='8460704'>Johan Hedberg</option>
+<option value='8468520'>Kurtis Foster</option>
+<option value='8469623'>Marek Zidlicky</option>
+<option value='8471816'>Mark Fayne</option>
+<option value='8471748'>Mark Fraser</option>
+<option value='8455710'>Martin Brodeur</option>
+<option value='8475060'>Matt Taormina</option>
+<option value='8474582'>Mattias Tedenby</option>
+<option value='8473999'>Nick Palmieri</option>
+<option value='8460542'>Patrik Elias</option>
+<option value='8472394'>Peter Harrold</option>
+<option value='8460465'>Petr Sykora</option>
+<option value='8472355'>Rod Pelley</option>
+<option value='8473646'>Ryan Carter</option>
+<option value='8469542'>Stephane Veilleux</option>
+<option value='8472410'>Stephen Gionta</option>
+<option value='8470609'>Steve Bernier</option>
+<option value='8471365'>Steven Zalewski</option>
+<option value='8471636'>Tim Sestito</option>
+<option value='8471233'>Travis Zajac</option>
+<option value='8473592'>Vladimir Zharkov</option>
+<option value='8470610'>Zach Parise</option>
+<option value='8466339' selected>Scott Clemmensen</option>
+</select>
+<input type="submit" value="Submit"></form></div>
+<div class="content nh">
+<div>
+<h2>Teammates</h2>
+<table id=wowy class=wowy>
+<thead>
+<tr>
+<th class=lh>With</th><th>Position</th><th>Team</th><th class='time'>TOI With</th>
+<th class='time'>TOI Away</th>
+<th class='cf'>CF</th><th class='cf'>CA</th><th class='cf'>CF% With</th><th class='cf'>Clemmensen
+CF% Without</th><th class='cf'>CF% Without
+Clemmensen</th>
+<th class='ff'>FF</th><th class='ff'>FA</th><th class='ff'>FF% With</th><th class='ff'>Clemmensen
+FF% Without</th><th class='ff'>FF% Without
+Clemmensen</th>
+<th class='sf'>SF</th><th class='sf'>SA</th><th class='sf'>SF% With</th><th class='sf'>Clemmensen
+SF% Without</th><th class='sf'>SF% Without
+Clemmensen</th>
+<th class='gf'>GF</th><th class='gf'>GA</th><th class='gf'>GF% With</th><th class='gf'>Clemmensen
+GF% Without</th><th class='gf'>GF% Without
+Clemmensen</th>
+<th class='xgf'>xGF</th><th class='xgf'>xGA</th><th class='xgf'>xGF% With</th><th class='xgf'>Clemmensen
+xGF% Without</th><th class='xgf'>xGF% Without
+Clemmensen</th>
+<th class='sc'>SCF</th><th class='sc'>SCA</th><th class='sc'>SCF% With</th><th class='sc'>Clemmensen
+SCF% Without</th><th class='sc'>SCF% Without
+Clemmensen</th>
+<th class='scs'>SCGF</th><th class='scs'>SCGA</th><th class='scs'>SCGF% With</th><th class='scs'>Clemmensen
+SCGF% Without</th><th class='scs'>SCGF% Without
+Clemmensen</th>
+<th class='hd'>HDCF</th><th class='hd'>HDCA</th><th class='hd'>HDCF% With</th><th class='hd'>Clemmensen
+HDCF% Without</th><th class='hd'>HDCF% Without
+Clemmensen</th>
+<th class='hds'>HDGF</th><th class='hds'>HDGA</th><th class='hds'>HDGF% With</th><th class='hds'>Clemmensen
+HDGF% Without</th><th class='hds'>HDGF% Without
+Clemmensen</th>
+<th class='md'>MDCF</th><th class='md'>MDCA</th><th class='md'>MDCF% With</th><th class='md'>Clemmensen
+MDCF% Without</th><th class='md'>MDCF% Without
+Clemmensen</th>
+<th class='mds'>MDGF</th><th class='mds'>MDGA</th><th class='mds'>MDGF% With</th><th class='mds'>Clemmensen
+MDGF% Without</th><th class='mds'>MDGF% Without
+Clemmensen</th>
+<th class='ld'>LDCF</th><th class='ld'>LDCA</th><th class='ld'>LDCF% With</th><th class='ld'>Clemmensen
+LDCF% Without</th><th class='ld'>LDCF% Without
+Clemmensen</th>
+<th class='lds'>LDGF</th><th class='lds'>LDGA</th><th class='lds'>LDGF% With</th><th class='lds'>Clemmensen
+LDGF% Without</th><th class='lds'>LDGF% Without
+Clemmensen</th>
+<td class='pdo'>On-Ice SH%</td><td class='pdo'>On-Ice SV%</td><td class='pdo'>PDO</td>
+<th class='fo'>Off.&nbsp;Zone Starts</th><th class='fo'>Neu.&nbsp;Zone Starts</th><th class='fo'>Def.&nbsp;Zone Starts</th><th class='fo'>On&nbsp;The&nbsp;Fly Starts</th><th class='fo'>Off.&nbsp;Zone Start %</th>
+<th class='fo'>Off.&nbsp;Zone Faceoffs</th><th class='fo'>Neu.&nbsp;Zone Faceoffs</th><th class='fo'>Def.&nbsp;Zone Faceoffs</th><th class='fo'>Off.&nbsp;Zone Faceoff %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=lh>Ed Jovanovski</td>
+<td>D</td>
+<td>FLA</td>
+<td>204.38333333333</td><td>613.75</td><td>172</td><td>201</td><td>46.11</td><td>48.38</td><td>61.82</td><td>126</td><td>145</td><td>46.49</td><td>47.45</td><td>57.50</td><td>95</td><td>110</td><td>46.34</td><td>46.42</td><td>54.84</td><td>8</td><td>10</td><td>44.44</td><td>48.78</td><td>22.22</td><td>5.86</td><td>7.45</td><td>44.05</td><td>47.47</td><td>47.04</td><td>73</td><td>82</td><td>47.10</td><td>47.13</td><td>55.77</td><td>6</td><td>5</td><td>54.55</td><td>55.56</td><td>25.00</td><td>27</td><td>32</td><td>45.76</td><td>46.58</td><td>46.15</td><td>4</td><td>3</td><td>57.14</td><td>46.15</td><td>16.67</td><td>46</td><td>50</td><td>47.92</td><td>47.45</td><td>65.38</td><td>2</td><td>2</td><td>50.00</td><td>64.29</td><td>50.00</td><td>83</td><td>99</td><td>45.60</td><td>47.88</td><td>66.67</td><td>2</td><td>5</td><td>28.57</td><td>30.77</td><td>0.00</td><td>8.42</td>
+<td>90.91</td>
+<td>0.993</td>
+<td>0</td><td>4</td><td>0</td><td>0</td><td>-</td>
+<td>55</td><td>68</td><td>59</td><td>48.25</td>
+</tr>
+<tr>
+<td class=lh>Marco Sturm</td>
+<td>L</td>
+<td>FLA</td>
+<td>101.15</td><td>381.4</td><td>87</td><td>84</td><td>50.88</td><td>48.14</td><td>53.85</td><td>64</td><td>65</td><td>49.61</td><td>48.32</td><td>45.45</td><td>49</td><td>51</td><td>49.00</td><td>46.39</td><td>41.18</td><td>5</td><td>5</td><td>50.00</td><td>60.00</td><td>0.00</td><td>4.25</td><td>3.58</td><td>54.31</td><td>45.14</td><td>36.29</td><td>46</td><td>42</td><td>52.27</td><td>44.27</td><td>50.00</td><td>5</td><td>3</td><td>62.50</td><td>64.71</td><td>0.00</td><td>26</td><td>19</td><td>57.78</td><td>36.36</td><td>40.00</td><td>3</td><td>3</td><td>50.00</td><td>50.00</td><td>0.00</td><td>20</td><td>23</td><td>46.51</td><td>48.48</td><td>53.85</td><td>2</td><td>0</td><td>100.00</td><td>77.78</td><td>-</td><td>35</td><td>35</td><td>50.00</td><td>50.86</td><td>60.00</td><td>0</td><td>2</td><td>0.00</td><td>33.33</td><td>-</td><td>10.20</td>
+<td>90.20</td>
+<td>1.004</td>
+<td>0</td><td>4</td><td>0</td><td>0</td><td>-</td>
+<td>26</td><td>45</td><td>26</td><td>50.00</td>
+</tr>
+<tr>
+<td class=lh>Matt Bradley</td>
+<td>R</td>
+<td>FLA</td>
+<td>178.83333333333</td><td>672.78333333333</td><td>116</td><td>167</td><td>40.99</td><td>50.29</td><td>52.38</td><td>82</td><td>121</td><td>40.39</td><td>49.67</td><td>56.25</td><td>68</td><td>91</td><td>42.77</td><td>48.00</td><td>66.67</td><td>4</td><td>8</td><td>33.33</td><td>49.06</td><td>100.00</td><td>5.01</td><td>5.92</td><td>45.85</td><td>49.02</td><td>62.22</td><td>44</td><td>77</td><td>36.36</td><td>48.28</td><td>56.25</td><td>2</td><td>5</td><td>28.57</td><td>50.00</td><td>100.00</td><td>20</td><td>26</td><td>43.48</td><td>44.44</td><td>75.00</td><td>0</td><td>3</td><td>0.00</td><td>57.14</td><td>100.00</td><td>24</td><td>51</td><td>32.00</td><td>50.15</td><td>37.50</td><td>2</td><td>2</td><td>50.00</td><td>42.11</td><td>-</td><td>56</td><td>79</td><td>41.48</td><td>51.63</td><td>43.48</td><td>2</td><td>3</td><td>40.00</td><td>41.67</td><td>-</td><td>5.88</td>
+<td>91.21</td>
+<td>0.971</td>
+<td>0</td><td>8</td><td>0</td><td>0</td><td>-</td>
+<td>39</td><td>71</td><td>55</td><td>41.49</td>
+</tr>
+<tr>
+<td class=lh>Brian Campbell</td>
+<td>D</td>
+<td>FLA</td>
+<td>552.08333333333</td><td>766.11666666667</td><td>478</td><td>462</td><td>50.85</td><td>46.24</td><td>56.82</td><td>371</td><td>350</td><td>51.46</td><td>45.76</td><td>56.49</td><td>262</td><td>270</td><td>49.25</td><td>46.20</td><td>58.00</td><td>15</td><td>16</td><td>48.39</td><td>45.45</td><td>44.44</td><td>17.78</td><td>17.47</td><td>50.44</td><td>46.19</td><td>45.28</td><td>201</td><td>201</td><td>50.00</td><td>42.88</td><td>52.87</td><td>11</td><td>11</td><td>50.00</td><td>47.92</td><td>57.14</td><td>63</td><td>66</td><td>48.84</td><td>40.50</td><td>47.73</td><td>6</td><td>4</td><td>60.00</td><td>37.93</td><td>25.00</td><td>138</td><td>135</td><td>50.55</td><td>44.28</td><td>58.14</td><td>5</td><td>7</td><td>41.67</td><td>63.16</td><td>100.00</td><td>243</td><td>228</td><td>51.59</td><td>48.20</td><td>61.45</td><td>3</td><td>4</td><td>42.86</td><td>35.29</td><td>0.00</td><td>5.73</td>
+<td>94.07</td>
+<td>0.998</td>
+<td>0</td><td>33</td><td>1</td><td>0</td><td>0.00</td>
+<td>137</td><td>185</td><td>141</td><td>49.28</td>
+</tr>
+<tr>
+<td class=lh>John Madden</td>
+<td>C</td>
+<td>FLA</td>
+<td>161.3</td><td>547.28333333333</td><td>103</td><td>160</td><td>39.16</td><td>50.27</td><td>62.50</td><td>77</td><td>121</td><td>38.89</td><td>50.56</td><td>60.00</td><td>57</td><td>98</td><td>36.77</td><td>48.94</td><td>62.50</td><td>1</td><td>4</td><td>20.00</td><td>51.22</td><td>0.00</td><td>3.97</td><td>6.53</td><td>37.82</td><td>51.28</td><td>48.93</td><td>46</td><td>83</td><td>35.66</td><td>47.34</td><td>52.38</td><td>1</td><td>2</td><td>33.33</td><td>48.48</td><td>0.00</td><td>24</td><td>28</td><td>46.15</td><td>42.61</td><td>25.00</td><td>1</td><td>2</td><td>33.33</td><td>43.75</td><td>0.00</td><td>22</td><td>55</td><td>28.57</td><td>49.59</td><td>58.82</td><td>0</td><td>0</td><td>-</td><td>52.94</td><td>-</td><td>50</td><td>67</td><td>42.74</td><td>52.75</td><td>81.82</td><td>0</td><td>2</td><td>0.00</td><td>50.00</td><td>-</td><td>1.75</td>
+<td>95.92</td>
+<td>0.977</td>
+<td>0</td><td>11</td><td>0</td><td>0</td><td>-</td>
+<td>31</td><td>69</td><td>64</td><td>32.63</td>
+</tr>
+<tr>
+<td class=lh>Krys Barch</td>
+<td>R</td>
+<td>FLA</td>
+<td>143.9</td><td>767.5</td><td>93</td><td>127</td><td>42.27</td><td>49.35</td><td>46.88</td><td>73</td><td>91</td><td>44.51</td><td>49.14</td><td>42.31</td><td>56</td><td>64</td><td>46.67</td><td>47.34</td><td>37.50</td><td>2</td><td>2</td><td>50.00</td><td>40.68</td><td>50.00</td><td>4.09</td><td>4.78</td><td>46.12</td><td>50.57</td><td>46.97</td><td>45</td><td>55</td><td>45.00</td><td>46.97</td><td>54.55</td><td>2</td><td>2</td><td>50.00</td><td>41.46</td><td>50.00</td><td>13</td><td>20</td><td>39.39</td><td>48.54</td><td>75.00</td><td>2</td><td>1</td><td>66.67</td><td>42.86</td><td>50.00</td><td>32</td><td>35</td><td>47.76</td><td>46.22</td><td>0.00</td><td>0</td><td>1</td><td>0.00</td><td>40.00</td><td>-</td><td>40</td><td>67</td><td>37.38</td><td>51.24</td><td>36.84</td><td>0</td><td>0</td><td>-</td><td>37.50</td><td>-</td><td>3.57</td>
+<td>96.88</td>
+<td>1.004</td>
+<td>0</td><td>2</td><td>0</td><td>0</td><td>-</td>
+<td>25</td><td>65</td><td>27</td><td>48.08</td>
+</tr>
+<tr>
+<td class=lh>Mikael Samuelsson</td>
+<td>R</td>
+<td>FLA</td>
+<td>263.26666666667</td><td>734.11666666667</td><td>207</td><td>239</td><td>46.41</td><td>48.12</td><td>57.89</td><td>165</td><td>169</td><td>49.40</td><td>47.16</td><td>59.26</td><td>115</td><td>129</td><td>47.13</td><td>46.29</td><td>56.41</td><td>13</td><td>9</td><td>59.09</td><td>43.48</td><td>33.33</td><td>8.68</td><td>8</td><td>52.03</td><td>45.48</td><td>55.43</td><td>80</td><td>97</td><td>45.20</td><td>44.26</td><td>50.00</td><td>7</td><td>7</td><td>50.00</td><td>47.37</td><td>33.33</td><td>29</td><td>25</td><td>53.70</td><td>38.54</td><td>56.25</td><td>3</td><td>4</td><td>42.86</td><td>40.91</td><td>25.00</td><td>51</td><td>72</td><td>41.46</td><td>47.49</td><td>44.44</td><td>4</td><td>3</td><td>57.14</td><td>56.25</td><td>50.00</td><td>112</td><td>116</td><td>49.12</td><td>50.57</td><td>65.85</td><td>4</td><td>2</td><td>66.67</td><td>28.57</td><td>-</td><td>11.30</td>
+<td>93.02</td>
+<td>1.043</td>
+<td>1</td><td>18</td><td>0</td><td>0</td><td>100.00</td>
+<td>62</td><td>96</td><td>99</td><td>38.51</td>
+</tr>
+<tr>
+<td class=lh>Jerred Smithson</td>
+<td>C</td>
+<td>FLA</td>
+<td>32.35</td><td>133.9</td><td>32</td><td>27</td><td>54.24</td><td>57.71</td><td>38.46</td><td>26</td><td>20</td><td>56.52</td><td>57.71</td><td>38.10</td><td>18</td><td>15</td><td>54.55</td><td>59.69</td><td>33.33</td><td>1</td><td>2</td><td>33.33</td><td>50.00</td><td>-</td><td>1.41</td><td>1</td><td>58.52</td><td>52.96</td><td>28.31</td><td>15</td><td>11</td><td>57.69</td><td>56.00</td><td>33.33</td><td>1</td><td>2</td><td>33.33</td><td>42.86</td><td>-</td><td>6</td><td>4</td><td>60.00</td><td>50.00</td><td>25.00</td><td>1</td><td>2</td><td>33.33</td><td>20.00</td><td>-</td><td>9</td><td>7</td><td>56.25</td><td>59.09</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>100.00</td><td>-</td><td>14</td><td>14</td><td>50.00</td><td>59.43</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>100.00</td><td>-</td><td>5.56</td>
+<td>86.67</td>
+<td>0.922</td>
+<td>0</td><td>2</td><td>0</td><td>0</td><td>-</td>
+<td>11</td><td>13</td><td>8</td><td>57.89</td>
+</tr>
+<tr>
+<td class=lh>Mike Weaver</td>
+<td>D</td>
+<td>FLA</td>
+<td>461.96666666667</td><td>856.23333333333</td><td>343</td><td>450</td><td>43.25</td><td>50.78</td><td>44.00</td><td>254</td><td>343</td><td>42.55</td><td>51.17</td><td>41.79</td><td>190</td><td>259</td><td>42.32</td><td>50.31</td><td>37.50</td><td>21</td><td>21</td><td>50.00</td><td>43.64</td><td>0.00</td><td>15.51</td><td>17.49</td><td>47.01</td><td>48.45</td><td>35.36</td><td>132</td><td>187</td><td>41.38</td><td>48.24</td><td>47.50</td><td>16</td><td>14</td><td>53.33</td><td>45.00</td><td>0.00</td><td>48</td><td>67</td><td>41.74</td><td>44.86</td><td>35.29</td><td>8</td><td>9</td><td>47.06</td><td>40.91</td><td>0.00</td><td>84</td><td>120</td><td>41.18</td><td>50.00</td><td>56.52</td><td>8</td><td>5</td><td>61.54</td><td>50.00</td><td>0.00</td><td>177</td><td>232</td><td>43.28</td><td>53.15</td><td>46.15</td><td>5</td><td>7</td><td>41.67</td><td>33.33</td><td>-</td><td>11.05</td>
+<td>91.89</td>
+<td>1.029</td>
+<td>1</td><td>31</td><td>0</td><td>0</td><td>100.00</td>
+<td>88</td><td>173</td><td>149</td><td>37.13</td>
+</tr>
+<tr>
+<td class=lh>Tomas Kopecky</td>
+<td>R</td>
+<td>FLA</td>
+<td>344.31666666667</td><td>973.88333333333</td><td>284</td><td>319</td><td>47.10</td><td>48.53</td><td>49.49</td><td>207</td><td>244</td><td>45.90</td><td>48.97</td><td>43.66</td><td>144</td><td>195</td><td>42.48</td><td>49.30</td><td>47.37</td><td>9</td><td>13</td><td>40.91</td><td>48.00</td><td>16.67</td><td>9.05</td><td>12.75</td><td>41.52</td><td>50.03</td><td>28.94</td><td>94</td><td>134</td><td>41.23</td><td>47.41</td><td>46.67</td><td>8</td><td>6</td><td>57.14</td><td>46.43</td><td>20.00</td><td>34</td><td>57</td><td>37.36</td><td>46.22</td><td>31.58</td><td>5</td><td>5</td><td>50.00</td><td>41.38</td><td>25.00</td><td>60</td><td>77</td><td>43.80</td><td>48.01</td><td>57.69</td><td>3</td><td>1</td><td>75.00</td><td>51.85</td><td>0.00</td><td>171</td><td>162</td><td>51.35</td><td>48.88</td><td>50.00</td><td>1</td><td>7</td><td>12.50</td><td>50.00</td><td>0.00</td><td>6.25</td>
+<td>93.33</td>
+<td>0.996</td>
+<td>0</td><td>20</td><td>1</td><td>0</td><td>0.00</td>
+<td>82</td><td>116</td><td>113</td><td>42.05</td>
+</tr>
+<tr>
+<td class=lh>Stephen Weiss</td>
+<td>C</td>
+<td>FLA</td>
+<td>383.48333333333</td><td>899.7</td><td>333</td><td>351</td><td>48.68</td><td>47.79</td><td>55.56</td><td>254</td><td>275</td><td>48.02</td><td>48.14</td><td>60.92</td><td>189</td><td>200</td><td>48.59</td><td>46.60</td><td>60.94</td><td>21</td><td>15</td><td>58.33</td><td>41.38</td><td>28.57</td><td>14.59</td><td>14.25</td><td>50.60</td><td>46.72</td><td>41.93</td><td>134</td><td>153</td><td>46.69</td><td>45.51</td><td>55.93</td><td>19</td><td>13</td><td>59.38</td><td>41.67</td><td>33.33</td><td>37</td><td>53</td><td>41.11</td><td>44.54</td><td>46.15</td><td>9</td><td>9</td><td>50.00</td><td>38.10</td><td>0.00</td><td>97</td><td>100</td><td>49.24</td><td>46.08</td><td>63.64</td><td>10</td><td>4</td><td>71.43</td><td>46.67</td><td>100.00</td><td>167</td><td>168</td><td>49.85</td><td>49.48</td><td>59.62</td><td>2</td><td>2</td><td>50.00</td><td>36.84</td><td>0.00</td><td>11.11</td>
+<td>92.50</td>
+<td>1.036</td>
+<td>0</td><td>28</td><td>1</td><td>0</td><td>0.00</td>
+<td>103</td><td>122</td><td>105</td><td>49.52</td>
+</tr>
+<tr>
+<td class=lh>Marcel Goc</td>
+<td>C</td>
+<td>FLA</td>
+<td>270.38333333333</td><td>714.33333333333</td><td>242</td><td>230</td><td>51.27</td><td>46.88</td><td>65.71</td><td>185</td><td>161</td><td>53.47</td><td>46.06</td><td>67.44</td><td>128</td><td>123</td><td>51.00</td><td>45.01</td><td>64.29</td><td>13</td><td>6</td><td>68.42</td><td>45.10</td><td>33.33</td><td>9.7</td><td>7.48</td><td>56.47</td><td>43.22</td><td>76.12</td><td>93</td><td>89</td><td>51.10</td><td>42.75</td><td>71.43</td><td>7</td><td>5</td><td>58.33</td><td>48.78</td><td>33.33</td><td>29</td><td>28</td><td>50.88</td><td>39.68</td><td>76.47</td><td>2</td><td>2</td><td>50.00</td><td>44.00</td><td>25.00</td><td>64</td><td>61</td><td>51.20</td><td>44.48</td><td>66.67</td><td>5</td><td>3</td><td>62.50</td><td>56.25</td><td>50.00</td><td>126</td><td>115</td><td>52.28</td><td>50.17</td><td>70.00</td><td>4</td><td>0</td><td>100.00</td><td>30.00</td><td>-</td><td>10.16</td>
+<td>95.12</td>
+<td>1.053</td>
+<td>1</td><td>14</td><td>0</td><td>0</td><td>100.00</td>
+<td>64</td><td>100</td><td>101</td><td>38.79</td>
+</tr>
+<tr>
+<td class=lh>Mark Cullen</td>
+<td>C</td>
+<td>FLA</td>
+<td>13.233333333333</td><td>81.183333333333</td><td>13</td><td>12</td><td>52.00</td><td>42.33</td><td>50.00</td><td>9</td><td>9</td><td>50.00</td><td>41.53</td><td>45.45</td><td>6</td><td>7</td><td>46.15</td><td>44.32</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>40.00</td><td>100.00</td><td>0.24</td><td>0.24</td><td>49.60</td><td>45.53</td><td>67.85</td><td>4</td><td>6</td><td>40.00</td><td>39.13</td><td>66.67</td><td>0</td><td>0</td><td>-</td><td>40.00</td><td>100.00</td><td>1</td><td>1</td><td>50.00</td><td>42.31</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>66.67</td><td>100.00</td><td>3</td><td>5</td><td>37.50</td><td>37.21</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>-</td><td>8</td><td>5</td><td>61.54</td><td>43.90</td><td>16.67</td><td>0</td><td>0</td><td>-</td><td>40.00</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>1</td><td>5</td><td>3</td><td>25.00</td>
+</tr>
+<tr>
+<td class=lh>Tomas Fleischmann</td>
+<td>L</td>
+<td>FLA</td>
+<td>401.85</td><td>916.35</td><td>353</td><td>361</td><td>49.44</td><td>47.56</td><td>52.34</td><td>270</td><td>276</td><td>49.45</td><td>47.55</td><td>57.30</td><td>196</td><td>203</td><td>49.12</td><td>46.72</td><td>57.58</td><td>14</td><td>19</td><td>42.42</td><td>48.44</td><td>25.00</td><td>12.56</td><td>15.57</td><td>44.64</td><td>49.46</td><td>42.64</td><td>137</td><td>168</td><td>44.92</td><td>46.39</td><td>58.33</td><td>10</td><td>14</td><td>41.67</td><td>52.17</td><td>33.33</td><td>38</td><td>60</td><td>38.78</td><td>45.89</td><td>48.28</td><td>5</td><td>7</td><td>41.67</td><td>44.44</td><td>0.00</td><td>99</td><td>108</td><td>47.83</td><td>46.68</td><td>67.74</td><td>5</td><td>7</td><td>41.67</td><td>63.16</td><td>100.00</td><td>186</td><td>165</td><td>52.99</td><td>48.10</td><td>53.57</td><td>4</td><td>4</td><td>50.00</td><td>31.25</td><td>0.00</td><td>7.14</td>
+<td>90.64</td>
+<td>0.978</td>
+<td>0</td><td>25</td><td>0</td><td>0</td><td>-</td>
+<td>113</td><td>136</td><td>97</td><td>53.81</td>
+</tr>
+<tr>
+<td class=lh>Scottie Upshall</td>
+<td>R</td>
+<td>FLA</td>
+<td>39.583333333333</td><td>182.8</td><td>29</td><td>42</td><td>40.85</td><td>49.16</td><td>65.00</td><td>20</td><td>33</td><td>37.74</td><td>48.25</td><td>55.56</td><td>17</td><td>25</td><td>40.48</td><td>46.86</td><td>57.14</td><td>0</td><td>0</td><td>-</td><td>70.00</td><td>-</td><td>0.74</td><td>1.43</td><td>34.02</td><td>45.15</td><td>35.07</td><td>7</td><td>18</td><td>28.00</td><td>46.09</td><td>57.14</td><td>0</td><td>0</td><td>-</td><td>71.43</td><td>-</td><td>2</td><td>7</td><td>22.22</td><td>42.86</td><td>20.00</td><td>0</td><td>0</td><td>-</td><td>50.00</td><td>-</td><td>5</td><td>11</td><td>31.25</td><td>47.95</td><td>77.78</td><td>0</td><td>0</td><td>-</td><td>100.00</td><td>-</td><td>16</td><td>22</td><td>42.11</td><td>52.29</td><td>83.33</td><td>0</td><td>0</td><td>-</td><td>50.00</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>2</td><td>0</td><td>0</td><td>-</td>
+<td>12</td><td>13</td><td>8</td><td>60.00</td>
+</tr>
+<tr>
+<td class=lh>Sean Bergenheim</td>
+<td>L</td>
+<td>FLA</td>
+<td>243.73333333333</td><td>675.58333333333</td><td>221</td><td>204</td><td>52.00</td><td>47.87</td><td>64.10</td><td>167</td><td>149</td><td>52.85</td><td>48.51</td><td>61.40</td><td>112</td><td>106</td><td>51.38</td><td>48.00</td><td>59.09</td><td>10</td><td>10</td><td>50.00</td><td>52.00</td><td>22.22</td><td>8.57</td><td>6.57</td><td>56.63</td><td>47.67</td><td>52.40</td><td>88</td><td>80</td><td>52.38</td><td>44.79</td><td>56.41</td><td>6</td><td>9</td><td>40.00</td><td>56.10</td><td>22.22</td><td>25</td><td>29</td><td>46.30</td><td>41.81</td><td>55.56</td><td>3</td><td>6</td><td>33.33</td><td>45.83</td><td>16.67</td><td>63</td><td>51</td><td>55.26</td><td>46.47</td><td>57.14</td><td>3</td><td>3</td><td>50.00</td><td>70.59</td><td>33.33</td><td>116</td><td>108</td><td>51.79</td><td>51.24</td><td>69.44</td><td>3</td><td>1</td><td>75.00</td><td>28.57</td><td>-</td><td>8.93</td>
+<td>90.57</td>
+<td>0.995</td>
+<td>1</td><td>19</td><td>1</td><td>0</td><td>50.00</td>
+<td>55</td><td>94</td><td>77</td><td>41.67</td>
+</tr>
+<tr>
+<td class=lh>Tyson Strachan</td>
+<td>D</td>
+<td>FLA</td>
+<td>125.73333333333</td><td>321.13333333333</td><td>104</td><td>87</td><td>54.45</td><td>49.91</td><td>23.08</td><td>78</td><td>64</td><td>54.93</td><td>50.70</td><td>30.00</td><td>56</td><td>45</td><td>55.45</td><td>50.15</td><td>33.33</td><td>3</td><td>4</td><td>42.86</td><td>42.31</td><td>100.00</td><td>3.16</td><td>3.76</td><td>45.70</td><td>53.07</td><td>51.76</td><td>32</td><td>45</td><td>41.56</td><td>46.86</td><td>37.50</td><td>2</td><td>4</td><td>33.33</td><td>38.10</td><td>100.00</td><td>10</td><td>19</td><td>34.48</td><td>40.85</td><td>33.33</td><td>1</td><td>4</td><td>20.00</td><td>33.33</td><td>100.00</td><td>22</td><td>26</td><td>45.83</td><td>49.40</td><td>40.00</td><td>1</td><td>0</td><td>100.00</td><td>44.44</td><td>-</td><td>63</td><td>35</td><td>64.29</td><td>53.22</td><td>0.00</td><td>0</td><td>0</td><td>-</td><td>75.00</td><td>-</td><td>5.36</td>
+<td>91.11</td>
+<td>0.965</td>
+<td>0</td><td>1</td><td>0</td><td>0</td><td>-</td>
+<td>34</td><td>42</td><td>32</td><td>51.52</td>
+</tr>
+<tr>
+<td class=lh>Wojtek Wolski</td>
+<td>L</td>
+<td>FLA</td>
+<td>77.216666666667</td><td>245.56666666667</td><td>75</td><td>62</td><td>54.74</td><td>46.62</td><td>50.00</td><td>58</td><td>48</td><td>54.72</td><td>47.96</td><td>46.67</td><td>43</td><td>35</td><td>55.13</td><td>45.89</td><td>47.62</td><td>2</td><td>2</td><td>50.00</td><td>56.25</td><td>0.00</td><td>2.48</td><td>2.28</td><td>52.08</td><td>46.33</td><td>42.75</td><td>31</td><td>26</td><td>54.39</td><td>45.09</td><td>51.72</td><td>1</td><td>0</td><td>100.00</td><td>53.85</td><td>0.00</td><td>10</td><td>10</td><td>50.00</td><td>39.06</td><td>40.00</td><td>0</td><td>0</td><td>-</td><td>33.33</td><td>0.00</td><td>21</td><td>16</td><td>56.76</td><td>48.62</td><td>64.29</td><td>1</td><td>0</td><td>100.00</td><td>100.00</td><td>-</td><td>38</td><td>28</td><td>57.58</td><td>47.80</td><td>61.54</td><td>1</td><td>1</td><td>50.00</td><td>50.00</td><td>-</td><td>4.65</td>
+<td>94.29</td>
+<td>0.989</td>
+<td>0</td><td>3</td><td>0</td><td>0</td><td>-</td>
+<td>23</td><td>22</td><td>16</td><td>58.97</td>
+</tr>
+<tr>
+<td class=lh>Kris Versteeg</td>
+<td>R</td>
+<td>FLA</td>
+<td>365.75</td><td>838.15</td><td>325</td><td>331</td><td>49.54</td><td>46.66</td><td>53.85</td><td>252</td><td>250</td><td>50.20</td><td>45.88</td><td>59.74</td><td>190</td><td>185</td><td>50.67</td><td>44.50</td><td>61.40</td><td>15</td><td>13</td><td>53.57</td><td>44.83</td><td>50.00</td><td>12.16</td><td>12.8</td><td>48.70</td><td>46.86</td><td>43.05</td><td>137</td><td>139</td><td>49.64</td><td>44.02</td><td>55.77</td><td>13</td><td>12</td><td>52.00</td><td>50.00</td><td>60.00</td><td>42</td><td>52</td><td>44.68</td><td>44.44</td><td>42.86</td><td>6</td><td>7</td><td>46.15</td><td>47.62</td><td>33.33</td><td>95</td><td>87</td><td>52.20</td><td>43.78</td><td>64.52</td><td>7</td><td>5</td><td>58.33</td><td>52.94</td><td>100.00</td><td>160</td><td>162</td><td>49.69</td><td>47.89</td><td>56.52</td><td>2</td><td>1</td><td>66.67</td><td>31.58</td><td>0.00</td><td>7.89</td>
+<td>92.97</td>
+<td>1.009</td>
+<td>0</td><td>25</td><td>0</td><td>0</td><td>-</td>
+<td>98</td><td>114</td><td>95</td><td>50.78</td>
+</tr>
+<tr>
+<td class=lh>Mike Santorelli</td>
+<td>C</td>
+<td>FLA</td>
+<td>242.96666666667</td><td>846.66666666667</td><td>204</td><td>212</td><td>49.04</td><td>48.59</td><td>57.41</td><td>159</td><td>163</td><td>49.38</td><td>48.63</td><td>57.78</td><td>127</td><td>118</td><td>51.84</td><td>47.82</td><td>62.16</td><td>10</td><td>8</td><td>55.56</td><td>40.58</td><td>25.00</td><td>7.96</td><td>8.58</td><td>48.13</td><td>49.52</td><td>50.87</td><td>93</td><td>92</td><td>50.27</td><td>45.77</td><td>47.83</td><td>8</td><td>6</td><td>57.14</td><td>42.00</td><td>25.00</td><td>31</td><td>35</td><td>46.97</td><td>44.83</td><td>46.15</td><td>5</td><td>3</td><td>62.50</td><td>37.93</td><td>25.00</td><td>62</td><td>57</td><td>52.10</td><td>46.25</td><td>50.00</td><td>3</td><td>3</td><td>50.00</td><td>47.62</td><td>-</td><td>95</td><td>106</td><td>47.26</td><td>50.54</td><td>64.29</td><td>2</td><td>2</td><td>50.00</td><td>35.29</td><td>-</td><td>7.87</td>
+<td>93.22</td>
+<td>1.011</td>
+<td>0</td><td>3</td><td>0</td><td>0</td><td>-</td>
+<td>57</td><td>85</td><td>47</td><td>54.81</td>
+</tr>
+<tr>
+<td class=lh>Jack Skille</td>
+<td>R</td>
+<td>FLA</td>
+<td>74.216666666667</td><td>274.68333333333</td><td>53</td><td>71</td><td>42.74</td><td>48.18</td><td>30.77</td><td>42</td><td>58</td><td>42.00</td><td>50.98</td><td>31.03</td><td>30</td><td>38</td><td>44.12</td><td>51.70</td><td>33.33</td><td>2</td><td>9</td><td>18.18</td><td>50.00</td><td>0.00</td><td>2.32</td><td>3.39</td><td>40.63</td><td>51.45</td><td>18.28</td><td>28</td><td>35</td><td>44.44</td><td>44.55</td><td>21.05</td><td>2</td><td>7</td><td>22.22</td><td>52.94</td><td>0.00</td><td>11</td><td>13</td><td>45.83</td><td>39.39</td><td>0.00</td><td>1</td><td>5</td><td>16.67</td><td>41.67</td><td>0.00</td><td>17</td><td>22</td><td>43.59</td><td>47.06</td><td>40.00</td><td>1</td><td>2</td><td>33.33</td><td>80.00</td><td>-</td><td>20</td><td>33</td><td>37.74</td><td>51.95</td><td>41.18</td><td>0</td><td>2</td><td>0.00</td><td>50.00</td><td>-</td><td>6.67</td>
+<td>76.32</td>
+<td>0.830</td>
+<td>0</td><td>1</td><td>0</td><td>0</td><td>-</td>
+<td>19</td><td>29</td><td>19</td><td>50.00</td>
+</tr>
+<tr>
+<td class=lh>Tim Kennedy</td>
+<td>L</td>
+<td>FLA</td>
+<td>87.4</td><td>304.28333333333</td><td>60</td><td>85</td><td>41.38</td><td>49.36</td><td>69.44</td><td>37</td><td>64</td><td>36.63</td><td>48.91</td><td>66.67</td><td>22</td><td>47</td><td>31.88</td><td>50.80</td><td>64.00</td><td>0</td><td>4</td><td>0.00</td><td>48.28</td><td>0.00</td><td>1.44</td><td>3.49</td><td>29.17</td><td>49.56</td><td>51.43</td><td>26</td><td>38</td><td>40.63</td><td>48.29</td><td>50.00</td><td>0</td><td>3</td><td>0.00</td><td>62.50</td><td>0.00</td><td>5</td><td>16</td><td>23.81</td><td>46.15</td><td>55.56</td><td>0</td><td>1</td><td>0.00</td><td>55.56</td><td>0.00</td><td>21</td><td>22</td><td>48.84</td><td>49.65</td><td>40.00</td><td>0</td><td>2</td><td>0.00</td><td>71.43</td><td>-</td><td>31</td><td>41</td><td>43.06</td><td>47.91</td><td>80.95</td><td>0</td><td>1</td><td>0.00</td><td>30.77</td><td>-</td><td>0.00</td>
+<td>91.49</td>
+<td>0.915</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>17</td><td>28</td><td>18</td><td>48.57</td>
+</tr>
+<tr>
+<td class=lh>Bracken Kearns</td>
+<td>C</td>
+<td>FLA</td>
+<td>14.766666666667</td><td>82.883333333333</td><td>9</td><td>16</td><td>36.00</td><td>41.45</td><td>-</td><td>5</td><td>9</td><td>35.71</td><td>42.02</td><td>-</td><td>3</td><td>8</td><td>27.27</td><td>47.62</td><td>-</td><td>0</td><td>0</td><td>-</td><td>40.00</td><td>-</td><td>0.1</td><td>0.22</td><td>31.80</td><td>41.10</td><td>-</td><td>3</td><td>6</td><td>33.33</td><td>37.10</td><td>-</td><td>0</td><td>0</td><td>-</td><td>50.00</td><td>-</td><td>0</td><td>0</td><td>-</td><td>38.46</td><td>-</td><td>0</td><td>0</td><td>-</td><td>40.00</td><td>-</td><td>3</td><td>6</td><td>33.33</td><td>36.11</td><td>-</td><td>0</td><td>0</td><td>-</td><td>66.67</td><td>-</td><td>6</td><td>7</td><td>46.15</td><td>44.16</td><td>-</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>-</td><td>0.00</td>
+<td>100.00</td>
+<td>1.000</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>2</td><td>6</td><td>3</td><td>40.00</td>
+</tr>
+<tr>
+<td class=lh>Bill Thomas</td>
+<td>R</td>
+<td>FLA</td>
+<td>28.2</td><td>157.68333333333</td><td>26</td><td>21</td><td>55.32</td><td>43.52</td><td>68.18</td><td>18</td><td>17</td><td>51.43</td><td>42.92</td><td>61.11</td><td>15</td><td>13</td><td>53.57</td><td>44.58</td><td>57.14</td><td>0</td><td>1</td><td>0.00</td><td>28.57</td><td>-</td><td>0.47</td><td>0.75</td><td>38.64</td><td>42.06</td><td>45.57</td><td>7</td><td>9</td><td>43.75</td><td>43.51</td><td>42.86</td><td>0</td><td>0</td><td>-</td><td>20.00</td><td>-</td><td>1</td><td>3</td><td>25.00</td><td>36.73</td><td>50.00</td><td>0</td><td>0</td><td>-</td><td>0.00</td><td>-</td><td>6</td><td>6</td><td>50.00</td><td>47.56</td><td>33.33</td><td>0</td><td>0</td><td>-</td><td>25.00</td><td>-</td><td>16</td><td>10</td><td>61.54</td><td>40.27</td><td>80.00</td><td>0</td><td>1</td><td>0.00</td><td>33.33</td><td>-</td><td>0.00</td>
+<td>92.31</td>
+<td>0.923</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>9</td><td>7</td><td>7</td><td>56.25</td>
+</tr>
+<tr>
+<td class=lh>Shawn Matthias</td>
+<td>L</td>
+<td>FLA</td>
+<td>323.4</td><td>993.28333333333</td><td>272</td><td>273</td><td>49.91</td><td>47.50</td><td>44.00</td><td>196</td><td>210</td><td>48.28</td><td>48.08</td><td>37.25</td><td>143</td><td>162</td><td>46.89</td><td>47.60</td><td>39.02</td><td>9</td><td>15</td><td>37.50</td><td>49.32</td><td>0.00</td><td>10.26</td><td>11.61</td><td>46.91</td><td>48.23</td><td>35.52</td><td>90</td><td>119</td><td>43.06</td><td>46.58</td><td>44.83</td><td>7</td><td>7</td><td>50.00</td><td>48.21</td><td>0.00</td><td>28</td><td>54</td><td>34.15</td><td>46.72</td><td>33.33</td><td>2</td><td>4</td><td>33.33</td><td>45.45</td><td>0.00</td><td>62</td><td>65</td><td>48.82</td><td>46.50</td><td>52.94</td><td>5</td><td>3</td><td>62.50</td><td>52.17</td><td>0.00</td><td>156</td><td>135</td><td>53.61</td><td>48.17</td><td>38.46</td><td>1</td><td>8</td><td>11.11</td><td>53.33</td><td>-</td><td>6.29</td>
+<td>90.74</td>
+<td>0.970</td>
+<td>0</td><td>14</td><td>1</td><td>0</td><td>0.00</td>
+<td>78</td><td>106</td><td>87</td><td>47.27</td>
+</tr>
+<tr>
+<td class=lh>Evgeny Dadonov</td>
+<td>L</td>
+<td>FLA</td>
+<td>45.883333333333</td><td>180.51666666667</td><td>50</td><td>27</td><td>64.94</td><td>49.35</td><td>55.56</td><td>36</td><td>21</td><td>63.16</td><td>50.00</td><td>50.00</td><td>25</td><td>17</td><td>59.52</td><td>51.81</td><td>42.86</td><td>1</td><td>2</td><td>33.33</td><td>43.75</td><td>-</td><td>1.6</td><td>0.92</td><td>63.45</td><td>50.54</td><td>44.76</td><td>20</td><td>13</td><td>60.61</td><td>54.47</td><td>60.00</td><td>1</td><td>1</td><td>50.00</td><td>54.55</td><td>-</td><td>8</td><td>4</td><td>66.67</td><td>48.84</td><td>50.00</td><td>1</td><td>1</td><td>50.00</td><td>40.00</td><td>-</td><td>12</td><td>9</td><td>57.14</td><td>57.50</td><td>100.00</td><td>0</td><td>0</td><td>-</td><td>66.67</td><td>-</td><td>26</td><td>14</td><td>65.00</td><td>44.59</td><td>50.00</td><td>0</td><td>1</td><td>0.00</td><td>20.00</td><td>-</td><td>4.00</td>
+<td>88.24</td>
+<td>0.922</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>15</td><td>15</td><td>5</td><td>75.00</td>
+</tr>
+<tr>
+<td class=lh>Michal Repik</td>
+<td>R</td>
+<td>FLA</td>
+<td>70.65</td><td>271.01666666667</td><td>59</td><td>55</td><td>51.75</td><td>45.18</td><td>70.00</td><td>42</td><td>42</td><td>50.00</td><td>44.44</td><td>62.50</td><td>33</td><td>31</td><td>51.56</td><td>43.86</td><td>58.33</td><td>2</td><td>4</td><td>33.33</td><td>31.58</td><td>-</td><td>2.14</td><td>2.49</td><td>46.17</td><td>43.45</td><td>69.32</td><td>27</td><td>28</td><td>49.09</td><td>43.94</td><td>71.43</td><td>1</td><td>2</td><td>33.33</td><td>33.33</td><td>-</td><td>10</td><td>8</td><td>55.56</td><td>44.93</td><td>75.00</td><td>1</td><td>0</td><td>100.00</td><td>33.33</td><td>-</td><td>17</td><td>20</td><td>45.95</td><td>43.41</td><td>66.67</td><td>0</td><td>2</td><td>0.00</td><td>33.33</td><td>-</td><td>25</td><td>26</td><td>49.02</td><td>44.40</td><td>66.67</td><td>1</td><td>2</td><td>33.33</td><td>30.00</td><td>-</td><td>6.06</td>
+<td>87.10</td>
+<td>0.932</td>
+<td>0</td><td>1</td><td>1</td><td>0</td><td>0.00</td>
+<td>14</td><td>25</td><td>15</td><td>48.28</td>
+</tr>
+<tr>
+<td class=lh>Keaton Ellerby</td>
+<td>D</td>
+<td>FLA</td>
+<td>195.43333333333</td><td>446.76666666667</td><td>168</td><td>160</td><td>51.22</td><td>49.09</td><td>40.54</td><td>127</td><td>114</td><td>52.70</td><td>50.09</td><td>48.15</td><td>99</td><td>84</td><td>54.10</td><td>49.77</td><td>54.55</td><td>5</td><td>7</td><td>41.67</td><td>40.54</td><td>33.33</td><td>7.08</td><td>6.11</td><td>53.68</td><td>51.08</td><td>53.93</td><td>71</td><td>74</td><td>48.97</td><td>46.33</td><td>52.63</td><td>3</td><td>6</td><td>33.33</td><td>41.94</td><td>33.33</td><td>23</td><td>26</td><td>46.94</td><td>41.49</td><td>62.50</td><td>3</td><td>5</td><td>37.50</td><td>37.50</td><td>33.33</td><td>48</td><td>48</td><td>50.00</td><td>48.40</td><td>45.45</td><td>0</td><td>1</td><td>0.00</td><td>46.67</td><td>-</td><td>89</td><td>72</td><td>55.28</td><td>50.62</td><td>28.57</td><td>1</td><td>1</td><td>50.00</td><td>40.00</td><td>-</td><td>5.05</td>
+<td>91.67</td>
+<td>0.967</td>
+<td>0</td><td>3</td><td>0</td><td>0</td><td>-</td>
+<td>48</td><td>63</td><td>54</td><td>47.06</td>
+</tr>
+<tr>
+<td class=lh>Jason Garrison</td>
+<td>D</td>
+<td>FLA</td>
+<td>453.71666666667</td><td>834.8</td><td>386</td><td>404</td><td>48.86</td><td>47.34</td><td>60.00</td><td>286</td><td>317</td><td>47.43</td><td>47.86</td><td>64.00</td><td>200</td><td>233</td><td>46.19</td><td>47.42</td><td>66.23</td><td>19</td><td>15</td><td>55.88</td><td>42.37</td><td>66.67</td><td>16.31</td><td>15.81</td><td>50.78</td><td>45.91</td><td>45.30</td><td>142</td><td>179</td><td>44.24</td><td>46.94</td><td>53.85</td><td>14</td><td>12</td><td>53.85</td><td>47.50</td><td>66.67</td><td>52</td><td>66</td><td>44.07</td><td>44.22</td><td>54.84</td><td>6</td><td>7</td><td>46.15</td><td>47.83</td><td>50.00</td><td>90</td><td>113</td><td>44.33</td><td>48.33</td><td>52.94</td><td>8</td><td>5</td><td>61.54</td><td>47.06</td><td>100.00</td><td>215</td><td>191</td><td>52.96</td><td>46.93</td><td>66.67</td><td>4</td><td>3</td><td>57.14</td><td>29.41</td><td>-</td><td>9.50</td>
+<td>93.56</td>
+<td>1.031</td>
+<td>1</td><td>37</td><td>2</td><td>0</td><td>33.33</td>
+<td>121</td><td>161</td><td>125</td><td>49.19</td>
+</tr>
+<tr>
+<td class=lh>Colby Robak</td>
+<td>D</td>
+<td>FLA</td>
+<td>6.45</td><td>23.233333333333</td><td>9</td><td>6</td><td>60.00</td><td>55.56</td><td>35.71</td><td>7</td><td>6</td><td>53.85</td><td>64.29</td><td>41.67</td><td>5</td><td>5</td><td>50.00</td><td>66.67</td><td>50.00</td><td>1</td><td>2</td><td>33.33</td><td>0.00</td><td>-</td><td>0.14</td><td>0.37</td><td>28.01</td><td>60.21</td><td>63.75</td><td>1</td><td>4</td><td>20.00</td><td>48.28</td><td>50.00</td><td>1</td><td>2</td><td>33.33</td><td>0.00</td><td>-</td><td>0</td><td>3</td><td>0.00</td><td>44.44</td><td>0.00</td><td>0</td><td>2</td><td>0.00</td><td>0.00</td><td>-</td><td>1</td><td>1</td><td>50.00</td><td>50.00</td><td>57.14</td><td>1</td><td>0</td><td>100.00</td><td>-</td><td>-</td><td>7</td><td>2</td><td>77.78</td><td>60.87</td><td>16.67</td><td>0</td><td>0</td><td>-</td><td>-</td><td>-</td><td>20.00</td>
+<td>60.00</td>
+<td>0.800</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>-</td>
+<td>5</td><td>4</td><td>1</td><td>83.33</td>
+</tr>
+<tr>
+<td class=lh>Dmitry Kulikov</td>
+<td>D</td>
+<td>FLA</td>
+<td>290.46666666667</td><td>524.76666666667</td><td>231</td><td>272</td><td>45.92</td><td>46.08</td><td>42.86</td><td>176</td><td>201</td><td>46.68</td><td>44.93</td><td>42.42</td><td>127</td><td>154</td><td>45.20</td><td>44.16</td><td>38.64</td><td>11</td><td>10</td><td>52.38</td><td>45.95</td><td>0.00</td><td>8.09</td><td>10.01</td><td>44.70</td><td>44.47</td><td>35.58</td><td>92</td><td>103</td><td>47.18</td><td>43.33</td><td>40.48</td><td>10</td><td>5</td><td>66.67</td><td>50.00</td><td>0.00</td><td>29</td><td>39</td><td>42.65</td><td>45.45</td><td>31.58</td><td>4</td><td>2</td><td>66.67</td><td>54.55</td><td>0.00</td><td>63</td><td>64</td><td>49.61</td><td>42.11</td><td>47.83</td><td>6</td><td>3</td><td>66.67</td><td>45.45</td><td>0.00</td><td>109</td><td>144</td><td>43.08</td><td>47.89</td><td>46.51</td><td>1</td><td>5</td><td>16.67</td><td>35.71</td><td>0.00</td><td>8.66</td>
+<td>93.51</td>
+<td>1.022</td>
+<td>0</td><td>15</td><td>0</td><td>0</td><td>-</td>
+<td>61</td><td>98</td><td>95</td><td>39.10</td>
+</tr>
+<tr>
+<td class=lh>Erik Gudbranson</td>
+<td>D</td>
+<td>FLA</td>
+<td>349</td><td>918.18333333333</td><td>298</td><td>320</td><td>48.22</td><td>47.98</td><td>62.07</td><td>225</td><td>237</td><td>48.70</td><td>47.64</td><td>57.83</td><td>174</td><td>174</td><td>50.00</td><td>46.07</td><td>55.00</td><td>8</td><td>19</td><td>29.63</td><td>54.41</td><td>25.00</td><td>10.06</td><td>12.75</td><td>44.10</td><td>48.78</td><td>48.41</td><td>126</td><td>148</td><td>45.99</td><td>45.30</td><td>57.89</td><td>6</td><td>13</td><td>31.58</td><td>54.90</td><td>25.00</td><td>38</td><td>53</td><td>41.76</td><td>43.97</td><td>50.00</td><td>3</td><td>8</td><td>27.27</td><td>50.00</td><td>16.67</td><td>88</td><td>95</td><td>48.09</td><td>46.06</td><td>65.52</td><td>3</td><td>5</td><td>37.50</td><td>60.87</td><td>50.00</td><td>143</td><td>149</td><td>48.97</td><td>50.13</td><td>68.63</td><td>2</td><td>5</td><td>28.57</td><td>46.67</td><td>-</td><td>4.60</td>
+<td>89.08</td>
+<td>0.937</td>
+<td>0</td><td>14</td><td>1</td><td>0</td><td>0.00</td>
+<td>96</td><td>135</td><td>86</td><td>52.75</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!--3.1709649562836--></div>
+<div class=footer id=footer>
+<div style="float:right; padding: 0.4em;"><a class=menu href="/glossary.php" style="vertical-align:middle;">Glossary</a> <a class=menu href="/contact.php" style="vertical-align:middle;">Contact</a> <a class=menu href="/privacy.php" style="vertical-align:middle;">Privacy</a> <a class=menu href="/scraping.php" style="vertical-align:middle;">Scraping</a> <a href="https://www.patreon.com/NaturalStatTrick"><img src="/images/become_a_patron_button.png" style="vertical-align:middle;"></a>
+<a href="https://bsky.app/profile/naturalstattrick.com"><img src="/images/bsky_social.png" style="vertical-align:middle;"></a>
+</div>
+</div>
+</div></body><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64baa8699f2c125',t:'MTc5NjM5NjI3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64baa8699f2c125',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
