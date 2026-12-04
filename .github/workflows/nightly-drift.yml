@@ -1,0 +1,66 @@
+name: nightly-drift
+
+# Checks every catalog endpoint against its model on a GitHub-hosted runner (which can reach
+# nhle.com). On failure, opens or updates an issue labeled api-drift with the report.
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10:00 UTC = 03:00 Mountain
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nightly-drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: retropuck
+          POSTGRES_PASSWORD: retropuck
+          POSTGRES_DB: retropuck
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U retropuck" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://retropuck:retropuck@localhost:5432/retropuck
+    defaults:
+      run:
+        working-directory: data
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.0.0
+      - run: uv sync --frozen
+      - name: Live drift tests
+        id: live
+        run: |
+          set -o pipefail
+          uv run pytest -m live -q -rf --tb=short 2>&1 | tee "$RUNNER_TEMP/drift.txt"
+      - name: Open or update api-drift issue
+        if: failure() && steps.live.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The nightly drift check found NHL API changes. Run: $RUN_URL"
+            echo
+            echo '```'
+            tail -c 60000 "$RUNNER_TEMP/drift.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          existing=$(gh issue list --label api-drift --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "NHL API drift detected" --label api-drift \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
