@@ -143,6 +143,26 @@ class NstClient:
         payload_id = self._store(page, clean, public_url, sha, content_type, body)
         return NstPayload(payload_id, public_url, sha, content_type, body)
 
+    def get_cached(self, page: str, params: dict[str, str], *, refetch: bool = False) -> NstPayload:
+        """Newest stored payload for this keyless URL, spending no tokens; else fetch."""
+        clean = {k: v for k, v in params.items() if k != "key"}
+        if not refetch:
+            public_url = str(httpx.URL(f"{BASE_URL}/{page}.php", params=clean))
+            row = self._conn.execute(
+                select(
+                    nst_payload.c.id,
+                    nst_payload.c.sha256,
+                    nst_payload.c.content_type,
+                    nst_payload.c.body,
+                )
+                .where(nst_payload.c.url == public_url)
+                .order_by(nst_payload.c.fetched_at.desc(), nst_payload.c.id.desc())
+                .limit(1)
+            ).first()
+            if row is not None:
+                return NstPayload(row.id, public_url, row.sha256, row.content_type, row.body)
+        return self.get(page, clean)
+
     def _fetch(self, page: str, params: dict[str, str]) -> httpx.Response:
         url = f"{BASE_URL}/{page}.php"
         for attempt in range(MAX_RETRIES + 1):
