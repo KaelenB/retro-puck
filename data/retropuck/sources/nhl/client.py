@@ -74,6 +74,28 @@ class NhlClient:
         payload_id = self._store(endpoint, params or {}, full_url, sha, body)
         return RawPayload(id=payload_id, url=full_url, sha256=sha, body=body)
 
+    def get_cached(
+        self,
+        endpoint: str,
+        path: str,
+        params: dict[str, str] | None = None,
+        *,
+        base: Literal["web", "stats"] = "web",
+        refetch: bool = False,
+    ) -> RawPayload:
+        """Newest stored payload for this URL if any (no HTTP), else fetch."""
+        if not refetch:
+            url = str(httpx.URL(f"{BASE_URLS[base]}/{path.lstrip('/')}", params=params or {}))
+            row = self._conn.execute(
+                select(nhl_payload.c.id, nhl_payload.c.sha256, nhl_payload.c.body)
+                .where(nhl_payload.c.url == url)
+                .order_by(nhl_payload.c.fetched_at.desc(), nhl_payload.c.id.desc())
+                .limit(1)
+            ).first()
+            if row is not None:
+                return RawPayload(id=row.id, url=url, sha256=row.sha256, body=row.body)
+        return self.get(endpoint, path, params, base=base)
+
     def _throttle(self) -> None:
         if self._last_request is not None:
             wait = self._min_interval_s - (self._clock() - self._last_request)

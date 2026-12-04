@@ -11,6 +11,9 @@ dependencies = [
     "httpx>=0.28",
 ]
 
+[project.scripts]
+retropuck = "retropuck.cli:main"
+
 [dependency-groups]
 dev = ["pytest>=8.4", "ruff>=0.12", "pyright>=1.1.400"]
 

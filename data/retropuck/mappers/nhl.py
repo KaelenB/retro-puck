@@ -6,6 +6,7 @@ from retropuck.sources.nhl.models import Boxscore, PlayByPlay, Roster, ShiftChar
 from retropuck.sources.nhl.models.base import toi_to_seconds
 from retropuck.sources.nhl.models.boxscore import GameTeam, GoalieLine, SkaterLine
 from retropuck.sources.nhl.models.pbp import Play, PlayDetails
+from retropuck.sources.nhl.models.schedule import ScheduleGame, ScheduleTeam
 
 Row = dict[str, Any]
 
@@ -252,3 +253,46 @@ def map_players_from_roster(roster: Roster) -> list[Row]:
         }
         for p in [*roster.forwards, *roster.defensemen, *roster.goalies]
     ]
+
+
+def _schedule_team_name(t: ScheduleTeam) -> str:
+    return f"{t.place_name.default} {t.common_name.default}"
+
+
+def map_schedule_teams(g: ScheduleGame) -> list[Row]:
+    return [
+        {"team_id": t.id, "franchise_id": None, "full_name": _schedule_team_name(t)}
+        for t in (g.away_team, g.home_team)
+    ]
+
+
+def map_schedule_team_seasons(g: ScheduleGame) -> list[Row]:
+    return [
+        {
+            "team_id": t.id,
+            "season_id": g.season,
+            "abbrev": t.abbrev,
+            "conference": None,
+            "division": None,
+        }
+        for t in (g.away_team, g.home_team)
+    ]
+
+
+def map_schedule_game(g: ScheduleGame) -> Row:
+    final = g.game_state in ("OFF", "FINAL")
+    return {
+        "game_id": g.id,
+        "season_id": g.season,
+        "game_type": g.game_type,
+        "game_date": g.game_date,
+        "start_time_utc": g.start_time_utc,
+        "venue": g.venue.default,
+        "home_team_id": g.home_team.id,
+        "away_team_id": g.away_team.id,
+        "game_state": g.game_state,
+        "home_score": g.home_team.score if final else None,
+        "away_score": g.away_team.score if final else None,
+        "last_period_type": g.game_outcome.last_period_type if g.game_outcome else None,
+        "special_event": None,
+    }
