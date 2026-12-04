@@ -41,3 +41,28 @@ def test_record_refuses_body_containing_key(
 def test_committed_nst_fixtures_never_contain_a_key_param() -> None:
     for path in NST_FIXTURE_DIR.glob("*"):
         assert "key=" not in path.read_text(errors="ignore"), path.name
+
+
+def test_record_skips_unauthorized_pages(db_conn: Connection) -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        if "game.php" in str(req.url):
+            return httpx.Response(401)
+        return httpx.Response(200, text="<table></table>", headers={"content-type": "text/html"})
+
+    client = NstClient(
+        db_conn, key=KEY, transport=httpx.MockTransport(handler), sleep=lambda s: None
+    )
+    names = {NST_ENDPOINTS[0].name, NST_ENDPOINTS[1].name}
+    import retropuck.fixtures as fx
+
+    original = fx.NST_FIXTURE_DIR
+    fx.NST_FIXTURE_DIR = original.parent / "_tmp_test"
+    try:
+        written = record_nst(client, KEY, names)
+    finally:
+        for p in fx.NST_FIXTURE_DIR.glob("*"):
+            p.unlink()
+        if fx.NST_FIXTURE_DIR.exists():
+            fx.NST_FIXTURE_DIR.rmdir()
+        fx.NST_FIXTURE_DIR = original
+    assert len(written) == 1 and written[0].startswith(NST_ENDPOINTS[1].name)
