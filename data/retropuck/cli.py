@@ -2,10 +2,13 @@
 
 retropuck import nhl game <game_id> [--refetch]
 retropuck import nhl season <season_id> [--seed TOR] [--game-types 2 3]
+retropuck import nst season|backfill ...
+retropuck export-schemas <out_dir>
 """
 
 import argparse
 import sys
+from pathlib import Path
 
 from sqlalchemy import create_engine
 
@@ -17,6 +20,7 @@ from retropuck.importers.nst import (
     import_nst_season,
     season_range,
 )
+from retropuck.schemas import export_schemas
 from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient
 from retropuck.sources.nst.client import NstClient, redact
@@ -47,6 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     for p in (nst_season, nst_backfill):
         p.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
         p.add_argument("--situations", nargs="+", default=list(DEFAULT_SITUATIONS))
+    export = top.add_parser("export-schemas", help="write JSON Schema for the TS types package")
+    export.add_argument("out_dir", type=Path)
     return parser
 
 
@@ -90,6 +96,10 @@ def run_nst(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "export-schemas":
+        for path in export_schemas(args.out_dir):
+            print(path)
+        return 0
     if args.source == "nst":
         return run_nst(args)
     engine = create_engine(database_url())

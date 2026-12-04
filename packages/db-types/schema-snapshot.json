@@ -1,0 +1,800 @@
+{
+  "coverage.season_coverage": {
+    "available": {
+      "type": "boolean",
+      "nullable": false
+    },
+    "feature": {
+      "type": "text",
+      "nullable": false
+    },
+    "note": {
+      "type": "text",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "source": {
+      "type": "text",
+      "nullable": false
+    }
+  },
+  "nhl.franchise": {
+    "franchise_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "full_name": {
+      "type": "text",
+      "nullable": false
+    }
+  },
+  "nhl.game": {
+    "away_score": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "away_team_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "game_date": {
+      "type": "date",
+      "nullable": false
+    },
+    "game_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "game_state": {
+      "type": "text",
+      "nullable": false
+    },
+    "game_type": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "home_score": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "home_team_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "last_period_type": {
+      "type": "text",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "special_event": {
+      "type": "text",
+      "nullable": true
+    },
+    "start_time_utc": {
+      "type": "timestamp with time zone",
+      "nullable": true
+    },
+    "venue": {
+      "type": "text",
+      "nullable": true
+    }
+  },
+  "nhl.goalie_game_stats": {
+    "decision": {
+      "type": "character(1)",
+      "nullable": true
+    },
+    "game_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "goals_against": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "saves": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "shots_against": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "starter": {
+      "type": "boolean",
+      "nullable": true
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "toi_seconds": {
+      "type": "integer",
+      "nullable": true
+    }
+  },
+  "nhl.play_event": {
+    "details": {
+      "type": "jsonb",
+      "nullable": true
+    },
+    "event_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "event_owner_team_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "game_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "goalie_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "period": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "period_type": {
+      "type": "text",
+      "nullable": false
+    },
+    "player_1_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "player_2_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "player_3_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "shot_type": {
+      "type": "text",
+      "nullable": true
+    },
+    "situation_code": {
+      "type": "character(4)",
+      "nullable": true
+    },
+    "sort_order": {
+      "type": "integer",
+      "nullable": false
+    },
+    "time_in_period_s": {
+      "type": "integer",
+      "nullable": false
+    },
+    "type_desc": {
+      "type": "text",
+      "nullable": false
+    },
+    "x": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "y": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "zone": {
+      "type": "character(1)",
+      "nullable": true
+    }
+  },
+  "nhl.player": {
+    "birth_date": {
+      "type": "date",
+      "nullable": true
+    },
+    "first_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "height_cm": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "last_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "position": {
+      "type": "character(1)",
+      "nullable": true
+    },
+    "shoots_catches": {
+      "type": "character(1)",
+      "nullable": true
+    },
+    "weight_kg": {
+      "type": "smallint",
+      "nullable": true
+    }
+  },
+  "nhl.season": {
+    "end_date": {
+      "type": "date",
+      "nullable": true
+    },
+    "regular_season_games": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "start_date": {
+      "type": "date",
+      "nullable": true
+    }
+  },
+  "nhl.shift": {
+    "duration_s": {
+      "type": "integer",
+      "nullable": false
+    },
+    "end_s": {
+      "type": "integer",
+      "nullable": false
+    },
+    "game_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "period": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "shift_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "start_s": {
+      "type": "integer",
+      "nullable": false
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    }
+  },
+  "nhl.skater_game_stats": {
+    "assists": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "blocks": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "faceoff_win_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "game_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "goals": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "hits": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "pim": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "plus_minus": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "points": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "pp_goals": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "shots": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "toi_seconds": {
+      "type": "integer",
+      "nullable": true
+    }
+  },
+  "nhl.team": {
+    "franchise_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "full_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    }
+  },
+  "nhl.team_season": {
+    "abbrev": {
+      "type": "character(3)",
+      "nullable": false
+    },
+    "conference": {
+      "type": "text",
+      "nullable": true
+    },
+    "division": {
+      "type": "text",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    }
+  },
+  "nst.team_season": {
+    "ca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "cf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "cf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "fa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ff": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ff_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "game_type": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "gf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gp": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "l": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "otl": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "pdo": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "point_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "points": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "row": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scsa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scsf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scsf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scsh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "sf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "situation": {
+      "type": "text",
+      "nullable": false
+    },
+    "sv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "team_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "toi": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "w": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    }
+  },
+  "raw.nhl_payload": {
+    "body": {
+      "type": "jsonb",
+      "nullable": false
+    },
+    "endpoint": {
+      "type": "text",
+      "nullable": false
+    },
+    "fetched_at": {
+      "type": "timestamp with time zone",
+      "nullable": false
+    },
+    "id": {
+      "type": "bigint",
+      "nullable": false
+    },
+    "params": {
+      "type": "jsonb",
+      "nullable": false
+    },
+    "sha256": {
+      "type": "character(64)",
+      "nullable": false
+    },
+    "url": {
+      "type": "text",
+      "nullable": false
+    }
+  },
+  "raw.nst_payload": {
+    "body": {
+      "type": "text",
+      "nullable": false
+    },
+    "content_type": {
+      "type": "text",
+      "nullable": true
+    },
+    "fetched_at": {
+      "type": "timestamp with time zone",
+      "nullable": false
+    },
+    "id": {
+      "type": "bigint",
+      "nullable": false
+    },
+    "page": {
+      "type": "text",
+      "nullable": false
+    },
+    "params": {
+      "type": "jsonb",
+      "nullable": false
+    },
+    "sha256": {
+      "type": "character(64)",
+      "nullable": false
+    },
+    "url": {
+      "type": "text",
+      "nullable": false
+    }
+  },
+  "xref.player_alias": {
+    "player_id": {
+      "type": "integer",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "source": {
+      "type": "text",
+      "nullable": false
+    },
+    "source_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "source_team": {
+      "type": "text",
+      "nullable": false
+    }
+  },
+  "xref.team_alias": {
+    "source": {
+      "type": "text",
+      "nullable": false
+    },
+    "source_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "team_id": {
+      "type": "integer",
+      "nullable": false
+    }
+  },
+  "xref.team_alias_unmatched": {
+    "first_seen": {
+      "type": "timestamp with time zone",
+      "nullable": false
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "source": {
+      "type": "text",
+      "nullable": false
+    },
+    "source_name": {
+      "type": "text",
+      "nullable": false
+    }
+  }
+}

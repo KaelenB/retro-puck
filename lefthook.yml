@@ -11,3 +11,16 @@ pre-commit:
       glob: "*.py"
       run: uv run ruff check --fix {staged_files}
       stage_fixed: true
+    prettier:
+      glob: "*.{ts,tsx,js,json,css,html,md,yml,yaml}"
+      exclude:
+        - "data/**"
+        - "docs/superpowers/**"
+        - "packages/db-types/src/**"
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    eslint:
+      glob: "*.{ts,tsx}"
+      exclude:
+        - "packages/db-types/src/**"
+      run: npx eslint {staged_files}

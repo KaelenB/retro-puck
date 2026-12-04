@@ -27,6 +27,16 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - run: npm run lint
+        working-directory: .
+      - run: npm run format:check
+        working-directory: .
 
   typecheck:
     runs-on: ubuntu-latest
@@ -36,6 +46,14 @@ jobs:
       - uses: astral-sh/setup-uv@v8.0.0
       - run: uv sync --frozen
       - run: uv run pyright
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - run: npm run typecheck
+        working-directory: .
 
   test-data:
     runs-on: ubuntu-latest
@@ -58,3 +76,74 @@ jobs:
       - uses: astral-sh/setup-uv@v8.0.0
       - run: uv sync --frozen
       - run: uv run pytest -q
+
+  test-api-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  types-fresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: retropuck
+          POSTGRES_PASSWORD: retropuck
+          POSTGRES_DB: retropuck
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U retropuck" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://retropuck:retropuck@localhost:5432/retropuck
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.0.0
+      - run: uv sync --frozen
+        working-directory: data
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: make types
+      - name: Check generated types are committed
+        run: |
+          if [ -n "$(git status --porcelain packages/db-types)" ]; then
+            git status --porcelain packages/db-types
+            git diff packages/db-types | head -200
+            echo "::error::Generated types are stale. Run \`make types\` and commit."
+            exit 1
+          fi
+      - run: npm run build -w packages/db-types
+      - run: npm test -w packages/db-types
