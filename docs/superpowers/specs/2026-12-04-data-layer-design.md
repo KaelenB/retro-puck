@@ -19,7 +19,7 @@ retro-puck will become a hockey stats web app that combines the public NHL APIs 
 ## Non-goals (this phase)
 
 - No UI work beyond removing the Babylon.js 3D demo. Cards and recaps come later as original designs, not copies of any specific game's look.
-- No NST scraping and no automated NST requests at all. NST data enters only through CSV files that Kaelen exports by hand.
+- No scraping of the NST website. NST data comes only from NST's official keyed data API (`data.naturalstattrick.com`), within its token budget.
 - No full historical backfill. The importer is built and tested; running it across many seasons is the next phase.
 
 ## Anti-goals
@@ -30,7 +30,9 @@ retro-puck will become a hockey stats web app that combines the public NHL APIs 
 
 ## Constraints
 
-- NST has no public API and restricts automated access, so it is CSV-only.
+- NST provides an official data API at `data.naturalstattrick.com`, keyed per user (Kaelen's key was pending approval on 2026-12-04; sample URLs work meanwhile). Pages mirror the website's: `game.php`, `teamtable.php`, `playerreport.php`, `games.php` and `playerteams.php`, with the same query parameters plus `key`.
+- NST token budget: each page request costs 10 tokens. Standard tokens max out at 1800 and refill by 150 every 5 minutes, which works out to 15 requests per 5 minutes sustained. Burst tokens max out at 800 and refill completely every 5 minutes. NST hasn't said how the two pools interact, so the client charges every request to both buckets and waits rather than overdraw either. That's the conservative reading: at most 80 requests back to back, then 15 every 5 minutes.
+- The NST key is a secret, held in the `NST_API_KEY` env var or Actions secret. It never appears in the repo, fixtures, raw payload URLs, logs or issues.
 - The NHL APIs are undocumented and change without notice. The community reference (github.com/Zmalski/NHL-API-Reference) is the endpoint map.
 - The cloud workspace cannot reach nhle.com or naturalstattrick.com. Live tests run on Kaelen's home server (server-optiplex-3070) or desktop. Offline tests run anywhere.
 - Existing repo: Create React App + TypeScript + Babylon.js, started in 2023 (the 3D part is being cut).
@@ -50,14 +52,14 @@ retro-puck/
   data/                 Python 3.12 project (uv), owns the schema
     retropuck/
       sources/nhl/      endpoint clients + pydantic models, one module per endpoint family
-      sources/nst/      CSV models + polars parser
+      sources/nst/      token-bucket API client + table parsers (polars)
       db/               SQLAlchemy Core tables (raw, nhl, nst, xref, coverage)
       mappers/          source model -> rows (pure functions)
-      cli.py            `retropuck import nhl --season`, `retropuck import nst <folder>`
+      cli.py            `retropuck import nhl --season`, `retropuck import nst ...`
     migrations/         Alembic, committed
     tests/
       fixtures/nhl/     recorded JSON, named by endpoint + params
-      fixtures/nst/     sample CSV exports
+      fixtures/nst/     recorded NST API responses (key stripped)
       offline/          model, mapper, DB-load tests
       live/             drift tests (marker `live`, skipped by default)
   packages/db-types/    generated TypeScript package (never hand-edited)
@@ -68,7 +70,7 @@ retro-puck/
 
 ### Schema layers
 
-- **raw**: `raw.nhl_payload(id, endpoint, params jsonb, url, fetched_at, sha256, body jsonb)` and `raw.nst_file(id, filename, table_kind, season, situation, imported_at, sha256, body text)`. These are the source of truth for re-parsing.
+- **raw**: `raw.nhl_payload(id, endpoint, params jsonb, url, fetched_at, sha256, body jsonb)` and `raw.nst_payload(id, page, params jsonb, url, fetched_at, sha256, content_type, body text)`, where `url` and `params` never include the key. These are the source of truth for re-parsing.
 - **nhl**: `season`, `franchise`, `team` (by NHL team id, with abbreviations per season, because relocations like ARI to UTA happen), `player`, `game` (NHL game id, for example 2024020001, plus type, date, venue, home and away teams, final score, period count), `game_team_stats`, `skater_game_stats`, `goalie_game_stats`, `play_event` (game id, event index, period, time, type, x and y, involved players, situation code), `shift`, `standing_snapshot` (date, team).
 - **nst**: `team_season`, `skater_season`, `goalie_season`. Each is keyed by season, entity, situation (5v5, all, ev, pp, pk, and so on), stat type (individual or on-ice, for skaters), rate (counts or per 60), and score/venue adjustment. Columns are typed and named from NST headers (CF, CA, CF%, xGF, xGA, HDCF, PDO, GSAA, ...), normalized to snake_case.
 - **coverage**: `season_coverage(season, source, feature, available)`. All history is imported where it exists. Features such as NST xG (from 2007-08) or play coordinates are marked unavailable for older seasons, and the app hides them there instead of showing empty values.
@@ -79,7 +81,7 @@ retro-puck/
 - pytest throughout. `pytest` runs offline tests and needs only Docker for Postgres.
 - Each NHL endpoint we use has one or more fixtures and a pydantic model with `extra="forbid"` in tests: unknown keys fail, so drift shows up.
 - `pytest -m live` reads `tests/live/endpoints.py` (a curated list: a regular-season game, a playoff game, a game with a shootout, current and past rosters, standings, player landing, shift charts, a stats-API team summary). It fetches each with throttling, validates it, and prints a drift report. `--update-fixtures` rewrites the fixtures for review in a PR.
-- NST: fixtures are real CSVs Kaelen exports. The tests cover header detection, number parsing ("-" as null, percent columns), and alias resolution.
+- NST: fixtures are recorded from NST's sample URLs by the record-fixtures workflow, using the `NST_API_KEY` secret, with the key stripped. Tests cover the token bucket, key redaction, header detection, number parsing ("-" as null, percent columns), and alias resolution. Live NST drift checks spend 10 tokens per page, so they stay small.
 
 ### Generated TypeScript package
 
@@ -106,7 +108,7 @@ retro-puck/
 
 - Scope: all seasons the sources provide. Features that need newer data are flagged per season in `season_coverage`.
 - NHL: iterate season by season through schedule, then game, then boxscore, play-by-play, and shifts, with throttling, resumable from `raw`.
-- NST: Kaelen exports CSVs per season, situation, and table into a dropbox folder, and `import nst <folder>` loads them idempotently (by sha256).
+- NST: the importer walks seasons, situations and tables through the API client. At 15 requests per 5 minutes sustained, a full history backfill takes days, so it runs in the background on the OptiPlex, resumes from `raw.nst_payload`, and loads idempotently (by sha256).
 
 ## Extra considerations
 
@@ -128,7 +130,7 @@ retro-puck/
 - **Monitoring.** An import run log table, an API `/health` endpoint, and nightly drift issues from the live tests.
 
 **Legal and product**
-- **NST terms.** NST data is for personal analysis. If the app becomes public, ask NST for permission and credit them on every NST-derived view. Never redistribute raw NST tables.
+- **NST terms.** Follow the API key's terms. NST data is for personal analysis. If the app becomes public, ask NST for permission and credit them on every NST-derived view. Never redistribute raw NST tables.
 - **NHL marks.** Team logos, player headshots and NHL branding are trademarked. Retro cards and recaps use original art, colors and type inspired by the era, not logos or any specific game's look.
 - **Public exposure.** If the app is shared beyond your network, use a Cloudflare Tunnel with Cloudflare Access in front of it rather than opening ports.
 

@@ -1,7 +1,8 @@
 """Record NHL API fixtures for offline tests.
 
-Run where nhle.com is reachable (the record-fixtures GitHub workflow):
+Run where the APIs are reachable (the record-fixtures GitHub workflow):
     uv run python -m retropuck.fixtures record [--only NAME ...]
+    uv run python -m retropuck.fixtures record-nst [--only NAME ...]   # needs NST_API_KEY
 """
 
 import argparse
@@ -12,7 +13,7 @@ from typing import Any
 
 from sqlalchemy import create_engine
 
-from retropuck.settings import database_url
+from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient, NhlNotFound
 from retropuck.sources.nhl.endpoints import (
     ENDPOINTS,
@@ -20,8 +21,12 @@ from retropuck.sources.nhl.endpoints import (
     Endpoint,
     shootout_endpoints,
 )
+from retropuck.sources.nst.client import NstClient, redact
+from retropuck.sources.nst.endpoints import NST_ENDPOINTS, NstEndpoint
 
-FIXTURE_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "nhl"
+FIXTURE_ROOT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
+FIXTURE_DIR = FIXTURE_ROOT / "nhl"
+NST_FIXTURE_DIR = FIXTURE_ROOT / "nst"
 
 
 def fixture_path(endpoint: Endpoint) -> Path:
@@ -55,12 +60,56 @@ def record(client: NhlClient, only: set[str] | None = None) -> list[str]:
     return written
 
 
+def nst_extension(content_type: str | None) -> str:
+    ct = (content_type or "").lower()
+    if "json" in ct:
+        return "json"
+    if "csv" in ct:
+        return "csv"
+    if "html" in ct:
+        return "html"
+    return "txt"
+
+
+def nst_fixture_path(endpoint: NstEndpoint, content_type: str | None) -> Path:
+    return NST_FIXTURE_DIR / f"{endpoint.name}.{nst_extension(content_type)}"
+
+
+def record_nst(client: NstClient, key: str, only: set[str] | None = None) -> list[str]:
+    """Record NST fixtures. Refuses to write any body that contains the key."""
+    written: list[str] = []
+    for ep in NST_ENDPOINTS:
+        if only is not None and ep.name not in only:
+            continue
+        payload = client.get(ep.page, ep.params)
+        if key in payload.body:
+            raise RuntimeError(f"{ep.name}: response echoes the API key; not writing fixture")
+        path = nst_fixture_path(ep, payload.content_type)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(payload.body)
+        written.append(f"{ep.name} ({payload.content_type})")
+    return written
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="retropuck.fixtures")
     sub = parser.add_subparsers(dest="cmd", required=True)
     rec = sub.add_parser("record", help="record fixtures from the live NHL API")
     rec.add_argument("--only", nargs="*", help="endpoint names to record")
+    nst = sub.add_parser("record-nst", help="record NST data API fixtures (needs NST_API_KEY)")
+    nst.add_argument("--only", nargs="*", help="endpoint names to record")
     args = parser.parse_args(argv)
+    if args.cmd == "record-nst":
+        key = nst_api_key()
+        engine = create_engine(database_url())
+        try:
+            with engine.begin() as conn:
+                only_nst: set[str] | None = set(args.only) if args.only else None
+                print("\n".join(record_nst(NstClient(conn, key=key), key or "", only_nst)))
+        except Exception as exc:
+            print(redact(f"{type(exc).__name__}: {exc}", key), file=sys.stderr)
+            return 1
+        return 0
     if args.cmd == "record":
         engine = create_engine(database_url())
         with engine.begin() as conn:

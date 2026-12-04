@@ -28,7 +28,12 @@ were checked on 2026-12-04.
 - Bulk loads use Postgres COPY (psycopg `cursor.copy`), never row-by-row INSERT.
 - Every HTTP call goes through the shared throttled client (≥2 s between nhle.com requests)
   and stores the raw payload in `raw.nhl_payload` first.
-- Never send automated requests to naturalstattrick.com. NST enters only via exported CSVs.
+- NST: only the official keyed API (`https://data.naturalstattrick.com/<page>.php?...&key=`), only
+  through `retropuck.sources.nst.client.NstClient`. Its token bucket mirrors NST's budget:
+  10 tokens per request, standard tokens max 1800 (+150 every 5 min), burst tokens max 800
+  (fully refilled every 5 min). Never bypass it, never scrape www.naturalstattrick.com.
+- The NST key comes from `NST_API_KEY` only. Redact it from every stored URL, log line,
+  exception message, fixture and issue. Tests assert this.
 - Each column has a `comment=`; the docs site renders the schema reference from them.
 - Migrations: autogenerate, then read and hand-fix. Every migration needs a working downgrade.
 
@@ -45,3 +50,5 @@ were checked on 2026-12-04.
 - pytest: https://docs.pytest.org/en/stable/
 - pyright config: https://microsoft.github.io/pyright/#/configuration
 - NHL API endpoint map (community): https://github.com/Zmalski/NHL-API-Reference
+- NST data API: pages `game.php`, `teamtable.php`, `playerreport.php`, `games.php`,
+  `playerteams.php` on https://data.naturalstattrick.com (same query params as the website).
