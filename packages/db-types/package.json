@@ -1,0 +1,46 @@
+{
+  "name": "@kaelenb/retropuck-db",
+  "version": "0.0.0",
+  "description": "Generated TypeScript types for the retro-puck Postgres schema and NHL source models. Do not edit by hand; run `make types`.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaelenB/retro-puck.git",
+    "directory": "packages/db-types"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "schema-snapshot.json"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "kysely": ">=0.29.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "json-schema-to-typescript": "^16.0.0",
+    "kysely": "^0.29.9",
+    "kysely-codegen": "^0.20.0",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.2"
+  },
+  "retropuck": {
+    "alembicRevision": "0003"
+  }
+}
