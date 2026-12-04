@@ -1,0 +1,7 @@
+data/
+docs/superpowers/
+**/dist/
+packages/db-types/src/
+packages/db-types/schema-snapshot.json
+package-lock.json
+*.tsbuildinfo
