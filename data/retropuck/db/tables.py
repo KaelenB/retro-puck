@@ -174,7 +174,7 @@ game = Table(
     Column(
         "special_event",
         Text,
-        comment="Non-standard event (e.g. 4 Nations, Olympics) to exclude from season stats.",
+        comment="Special event name, e.g. Global Series; game_type decides stats.",
     ),
     schema="nhl",
     comment="Games, from schedule and boxscore endpoints.",

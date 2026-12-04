@@ -363,7 +363,7 @@ def upgrade() -> None:
             "special_event",
             sa.Text(),
             nullable=True,
-            comment="Non-standard event (e.g. 4 Nations, Olympics) to exclude from season stats.",
+            comment="Special event name, e.g. Global Series; game_type decides stats.",
         ),
         sa.ForeignKeyConstraint(
             ["away_team_id"],
