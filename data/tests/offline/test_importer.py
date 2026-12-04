@@ -114,7 +114,15 @@ def test_failed_game_is_reported_and_season_continues(db_conn: Connection) -> No
     assert 2024020888 in res.failures
 
 
-@pytest.mark.parametrize("argv", [["import", "nhl", "game", "1"], ["import", "nhl", "season", "1"]])
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["import", "nhl", "game", "1"],
+        ["import", "nhl", "season", "1"],
+        ["import", "nst", "season", "20232024", "--situations", "5v5"],
+        ["import", "nst", "backfill", "--to", "20242025", "--playoffs"],
+    ],
+)
 def test_cli_parses(argv: list[str]) -> None:
     from retropuck.cli import build_parser
 

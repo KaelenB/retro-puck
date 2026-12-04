@@ -9,13 +9,19 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "pydantic>=2.11",
     "httpx>=0.28",
+    "lxml>=6.2.1",
 ]
 
 [project.scripts]
 retropuck = "retropuck.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8.4", "ruff>=0.12", "pyright>=1.1.400"]
+dev = [
+    "pytest>=8.4",
+    "ruff>=0.12",
+    "pyright>=1.1.400",
+    "lxml-stubs>=0.5.1",
+]
 
 [build-system]
 requires = ["hatchling"]

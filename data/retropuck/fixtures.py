@@ -21,7 +21,7 @@ from retropuck.sources.nhl.endpoints import (
     Endpoint,
     shootout_endpoints,
 )
-from retropuck.sources.nst.client import NstClient, redact
+from retropuck.sources.nst.client import NstAuthError, NstClient, redact
 from retropuck.sources.nst.endpoints import NST_ENDPOINTS, NstEndpoint
 
 FIXTURE_ROOT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
@@ -81,7 +81,12 @@ def record_nst(client: NstClient, key: str, only: set[str] | None = None) -> lis
     for ep in NST_ENDPOINTS:
         if only is not None and ep.name not in only:
             continue
-        payload = client.get(ep.page, ep.params)
+        try:
+            payload = client.get(ep.page, ep.params)
+        except NstAuthError as exc:
+            # A pending key only works for NST's sample URLs; keep going with the rest.
+            print(f"skip {ep.name}: {exc}", file=sys.stderr)
+            continue
         if key in payload.body:
             raise RuntimeError(f"{ep.name}: response echoes the API key; not writing fixture")
         path = nst_fixture_path(ep, payload.content_type)

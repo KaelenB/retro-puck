@@ -1,6 +1,6 @@
 name: nightly-drift
 
-# Checks every catalog endpoint against its model on a GitHub-hosted runner (which can reach
+# Checks every NHL catalog endpoint against its model and NST table headers (10 tokens) on a GitHub-hosted runner (which can reach
 # nhle.com). On failure, opens or updates an issue labeled api-drift with the report.
 on:
   schedule:
@@ -41,6 +41,8 @@ jobs:
       - run: uv sync --frozen
       - name: Live drift tests
         id: live
+        env:
+          NST_API_KEY: ${{ secrets.NST_API_KEY }}
         run: |
           set -o pipefail
           uv run pytest -m live -q -rf --tb=short 2>&1 | tee "$RUNNER_TEMP/drift.txt"

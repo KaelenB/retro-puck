@@ -10,8 +10,16 @@ import sys
 from sqlalchemy import create_engine
 
 from retropuck.importers.nhl import import_game, import_season
-from retropuck.settings import database_url
+from retropuck.importers.nst import (
+    DEFAULT_SITUATIONS,
+    FIRST_NST_SEASON,
+    NstSeasonResult,
+    import_nst_season,
+    season_range,
+)
+from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient
+from retropuck.sources.nst.client import NstClient, redact
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -28,11 +36,62 @@ def build_parser() -> argparse.ArgumentParser:
     season.add_argument("season_id", type=int, help="e.g. 20242025")
     season.add_argument("--seed", default="TOR", help="team code to start discovery from")
     season.add_argument("--game-types", type=int, nargs="+", default=[2, 3])
+    nst = imp.add_parser("nst", help="import from the NST data API").add_subparsers(
+        dest="what", required=True
+    )
+    nst_season = nst.add_parser("season", help="import NST season tables")
+    nst_season.add_argument("season_id", type=int)
+    nst_backfill = nst.add_parser("backfill", help="import NST season tables for a range")
+    nst_backfill.add_argument("--from", dest="first", type=int, default=FIRST_NST_SEASON)
+    nst_backfill.add_argument("--to", dest="last", type=int, required=True)
+    for p in (nst_season, nst_backfill):
+        p.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
+        p.add_argument("--situations", nargs="+", default=list(DEFAULT_SITUATIONS))
     return parser
+
+
+def _print_nst(res: NstSeasonResult) -> None:
+    print(
+        f"nst {res.season_id} type={res.game_type}: {res.pages} pages, {res.rows} rows, "
+        f"{len(res.unmatched_teams)} unmatched teams, {len(res.failures)} failed"
+    )
+    for name in sorted(res.unmatched_teams):
+        print(f"  unmatched team: {name}", file=sys.stderr)
+    for label, err in res.failures.items():
+        print(f"  {label}: {err}", file=sys.stderr)
+
+
+def run_nst(args: argparse.Namespace) -> int:
+    key = nst_api_key()
+    engine = create_engine(database_url())
+    seasons = [args.season_id] if args.what == "season" else season_range(args.first, args.last)
+    failed = False
+    try:
+        with engine.connect() as conn:
+            client = NstClient(conn, key=key)
+            for season_id in seasons:
+                res = import_nst_season(
+                    conn,
+                    client,
+                    season_id,
+                    game_type=3 if args.playoffs else 2,
+                    situations=args.situations,
+                    commit_each=True,
+                    progress=lambda msg: print(msg, file=sys.stderr),
+                )
+                conn.commit()
+                _print_nst(res)
+                failed = failed or bool(res.failures)
+    except Exception as exc:
+        print(redact(f"{type(exc).__name__}: {exc}", key), file=sys.stderr)
+        return 1
+    return 1 if failed else 0
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.source == "nst":
+        return run_nst(args)
     engine = create_engine(database_url())
     with engine.connect() as conn:
         client = NhlClient(conn)
