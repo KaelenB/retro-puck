@@ -4,6 +4,7 @@ retropuck import nhl game <game_id> [--refetch]
 retropuck import nhl season <season_id> [--seed TOR] [--game-types 2 3]
 retropuck import nst season|backfill ...
 retropuck export-schemas <out_dir>
+retropuck ledger sync [--from S] [--to S]
 """
 
 import argparse
@@ -12,6 +13,7 @@ from pathlib import Path
 
 from sqlalchemy import create_engine
 
+from retropuck.acq.ledger import season_list, sync_ledger
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
     DEFAULT_SITUATIONS,
@@ -51,6 +53,12 @@ def build_parser() -> argparse.ArgumentParser:
     for p in (nst_season, nst_backfill):
         p.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
         p.add_argument("--situations", nargs="+", default=list(DEFAULT_SITUATIONS))
+    ledger = top.add_parser("ledger", help="acquisition ledger").add_subparsers(
+        dest="what", required=True
+    )
+    ledger_sync = ledger.add_parser("sync", help="add rows for every expected unit")
+    ledger_sync.add_argument("--from", dest="first", type=int, help="first season, e.g. 19171918")
+    ledger_sync.add_argument("--to", dest="last", type=int, help="last season, e.g. 20252026")
     export = top.add_parser("export-schemas", help="write JSON Schema for the TS types package")
     export.add_argument("out_dir", type=Path)
     return parser
@@ -94,12 +102,30 @@ def run_nst(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def run_ledger(args: argparse.Namespace) -> int:
+    engine = create_engine(database_url())
+    with engine.connect() as conn:
+        client = NhlClient(conn)
+        seasons = [
+            s
+            for s in season_list(client)
+            if (args.first is None or s >= args.first) and (args.last is None or s <= args.last)
+        ]
+        for season_id in seasons:
+            res = sync_ledger(conn, client, [season_id])
+            conn.commit()
+            print(f"season {season_id}: {res.inserted} new ledger rows", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "export-schemas":
         for path in export_schemas(args.out_dir):
             print(path)
         return 0
+    if args.command == "ledger":
+        return run_ledger(args)
     if args.source == "nst":
         return run_nst(args)
     engine = create_engine(database_url())

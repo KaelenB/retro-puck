@@ -1,0 +1,71 @@
+from typing import Any
+
+import httpx
+from sqlalchemy import Connection, select, text, update
+
+from retropuck.acq.ledger import NHL_GAME, NST_TEAMTABLE, nst_season_items, sync_ledger
+from retropuck.db import tables as t
+from retropuck.importers.nhl import import_game
+from tests.offline.test_importer import GAME, FixtureServer, client_for
+
+
+class LedgerServer(FixtureServer):
+    """FixtureServer plus the season list."""
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        if req.url.path.endswith("/v1/season"):
+            return httpx.Response(200, json=[20232024, 20242025])
+        return super().__call__(req)
+
+
+def _items(conn: Connection, dataset: str) -> list[Any]:
+    return list(
+        conn.execute(
+            select(t.work_item).where(t.work_item.c.dataset == dataset).order_by(t.work_item.c.key)
+        )
+    )
+
+
+def test_nst_items_before_2007_unavailable() -> None:
+    items = nst_season_items(20052006)
+    assert {i.status for i in items} == {"unavailable"}
+    assert all(i.note for i in items)
+
+
+def test_nst_items_count_and_cost() -> None:
+    items = nst_season_items(20242025)
+    assert len(items) == 14
+    assert {i.status for i in items} == {"missing"} and {i.cost for i in items} == {10}
+    assert "20242025|2|5v5" in {i.key for i in items}
+
+
+def test_sync_adds_final_games_only(db_conn: Connection) -> None:
+    res = sync_ledger(db_conn, client_for(db_conn, LedgerServer()), [20242025])
+    games = _items(db_conn, NHL_GAME)
+    assert [g.key for g in games] == [str(GAME)]  # the postponed game is not expected yet
+    assert games[0].cost == 3 and games[0].status == "missing"
+    assert len(_items(db_conn, NST_TEAMTABLE)) == 14
+    assert res.inserted == 15
+
+
+def test_sync_is_idempotent_and_keeps_status(db_conn: Connection) -> None:
+    client = client_for(db_conn, LedgerServer())
+    sync_ledger(db_conn, client, [20242025])
+    db_conn.execute(update(t.work_item).values(status="done", fulfilled_by="api"))
+    res = sync_ledger(db_conn, client, [20242025])
+    assert res.inserted == 0
+    statuses = db_conn.execute(text("select distinct status from acq.work_item")).scalars().all()
+    assert statuses == ["done"]
+
+
+def test_sync_marks_loaded_games_done(db_conn: Connection) -> None:
+    client = client_for(db_conn, LedgerServer())
+    import_game(db_conn, client, GAME)
+    sync_ledger(db_conn, client, [20242025])
+    [game] = _items(db_conn, NHL_GAME)
+    assert (game.status, game.fulfilled_by) == ("done", "api")
+
+
+def test_sync_all_seasons_uses_season_list(db_conn: Connection) -> None:
+    res = sync_ledger(db_conn, client_for(db_conn, LedgerServer()), None)
+    assert res.seasons == [20232024, 20242025]
