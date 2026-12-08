@@ -1,0 +1,74 @@
+# Deploying to the OptiPlex
+
+Every push to `master` that passes CI builds three images (`retro-puck-data`, `retro-puck-api`, `retro-puck-web`), pushes them to ghcr.io, and deploys them on the OptiPlex through a self-hosted GitHub Actions runner. The deploy pulls the images, runs `alembic upgrade head`, and only then restarts the stack. A failed migration stops the deploy, and the old containers keep running.
+
+The stack (`deploy/compose.yml`):
+
+| Service   | What it does                                                         |
+| --------- | -------------------------------------------------------------------- |
+| `db`      | Postgres 18, data in the `retro-puck_pgdata` volume                  |
+| `migrate` | One-shot `alembic upgrade head`, run by the deploy before `up`       |
+| `acquire` | `retropuck acquire`: the budget-aware runner, restarts automatically |
+| `api`     | Hono API on port 8787 (internal only)                                |
+| `web`     | nginx serving the app on `WEB_PORT` (default 8080), proxying `/api`  |
+
+Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton time into `/opt/retro-puck/backups` and keeps 14 days.
+
+## One-time setup on the OptiPlex
+
+1. Install Docker Engine with the Compose plugin: <https://docs.docker.com/engine/install/>.
+2. Create a dedicated user for the runner and let it use Docker. Membership in the `docker` group is root-equivalent, so use this account for nothing else.
+
+   ```bash
+   sudo useradd --create-home --shell /bin/bash ghrunner
+   sudo usermod -aG docker ghrunner
+   ```
+
+3. Register the runner: GitHub, then the repo's **Settings > Actions > Runners > New self-hosted runner** (Linux, x64). Follow the commands it shows as `ghrunner`. When `config.sh` asks for labels, add `optiplex`. Then install it as a service:
+
+   ```bash
+   sudo ./svc.sh install ghrunner
+   sudo ./svc.sh start
+   ```
+
+4. Create the config folder and secrets file:
+
+   ```bash
+   sudo mkdir -p /opt/retro-puck/backups
+   sudo cp deploy/.env.example /opt/retro-puck/.env   # from a checkout, or paste it
+   sudo chown -R ghrunner:ghrunner /opt/retro-puck
+   sudo chmod 600 /opt/retro-puck/.env
+   ```
+
+   Edit `/opt/retro-puck/.env`: set `POSTGRES_PASSWORD` (for example `openssl rand -hex 24`) and `NST_API_KEY`. Never commit this file.
+
+5. Run the first deploy: GitHub, **Actions > deploy > Run workflow** on `master`.
+6. Build the ledger once (this walks every season's schedule, about two hours at the NHL rate limit):
+
+   ```bash
+   cd /tmp && curl -fsSLO https://raw.githubusercontent.com/KaelenB/retro-puck/master/deploy/compose.yml
+   sudo -u ghrunner docker compose -p retro-puck -f compose.yml --env-file /opt/retro-puck/.env \
+     run -d --rm acquire ledger sync
+   ```
+
+   After that, `acquire` keeps it current on its own (hot refresh adds new games as they go final).
+
+7. Open `http://<optiplex>:8080` to see the Coverage page.
+
+## Hardening
+
+- The runner only serves this private repo. Workflows that use it (`deploy`, `backup`) run only from `master` pushes, a schedule or a manual dispatch, never from pull requests.
+- The `deploy` job uses the `production` environment. You can add a required reviewer or a branch rule to it in **Settings > Environments**.
+- Secrets live only in `/opt/retro-puck/.env` (mode 600). Images contain no secrets.
+- Nothing is exposed beyond `WEB_PORT`. Postgres and the API are on the Compose network only. Public access (for example a Cloudflare Tunnel) is a later decision.
+
+## Everyday commands
+
+```bash
+C="docker compose -p retro-puck"
+$C ps                      # status
+$C logs -f acquire         # watch the runner
+$C exec db psql -U retropuck   # SQL shell
+# Restore a backup into an empty database:
+$C exec -T db pg_restore -U retropuck -d retropuck --clean < /opt/retro-puck/backups/<file>.dump
+```

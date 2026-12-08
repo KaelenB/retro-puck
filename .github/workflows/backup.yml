@@ -1,0 +1,31 @@
+name: backup
+
+# Nightly pg_dump on the OptiPlex at 09:00 UTC (02:00 in Edmonton). Keeps 14 days.
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  pg-dump:
+    runs-on: [self-hosted, linux, optiplex]
+    timeout-minutes: 120
+    steps:
+      - name: Dump
+        run: |
+          set -euo pipefail
+          dir=/opt/retro-puck/backups
+          mkdir -p "$dir"
+          file="$dir/retropuck-$(date -u +%Y%m%dT%H%M%SZ).dump"
+          docker compose -p retro-puck exec -T db pg_dump -U retropuck -Fc retropuck > "$file.partial"
+          mv "$file.partial" "$file"
+          ls -lh "$file"
+      - name: Keep 14 days
+        run: find /opt/retro-puck/backups -name 'retropuck-*.dump' -mtime +14 -delete
