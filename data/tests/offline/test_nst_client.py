@@ -103,15 +103,17 @@ def test_redact_removes_key_everywhere() -> None:
 
 
 def test_get_stores_payload_without_key(db_conn: Connection) -> None:
-    seen: list[str] = []
+    seen: list[httpx.Request] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
-        seen.append(str(req.url))
+        seen.append(req)
         return html(req)
 
     client = make(db_conn, httpx.MockTransport(handler), FakeTime())
-    payload = client.get("game", {"season": "20172018", "game": "21138"})
-    assert seen and f"key={KEY}" in seen[0]
+    payload = client.get("game", {"season": "20172018", "game": "21138", "key": "stray"})
+    assert len(seen) == 1
+    assert seen[0].headers["nst-key"] == KEY  # the key travels in a header, never the URL
+    assert "key" not in seen[0].url.params and KEY not in str(seen[0].url)
     rows = db_conn.execute(text("select url, params::text, body from raw.nst_payload")).all()
     assert len(rows) == 1
     assert KEY not in rows[0].url and KEY not in rows[0].params
