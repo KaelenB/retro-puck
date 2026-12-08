@@ -8,7 +8,7 @@ from retropuck.acq.ledger import (
     GAME_TYPES,
     HOT_PRIORITY,
     NHL_GAME,
-    NST_TEAMTABLE,
+    NST_DATASETS,
     insert_items,
     nhl_game_item,
     nst_season_items,
@@ -70,7 +70,7 @@ def requeue_current_nst(conn: Connection, season_id: int, *, now: datetime) -> i
     for item in items:
         item.priority = HOT_PRIORITY
     touched = insert_items(conn, items)
-    current = (t.work_item.c.dataset == NST_TEAMTABLE) & (t.work_item.c.season_id == season_id)
+    current = t.work_item.c.dataset.in_(NST_DATASETS) & (t.work_item.c.season_id == season_id)
     touched += conn.execute(
         update(t.work_item)
         .where(

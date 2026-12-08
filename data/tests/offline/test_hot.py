@@ -6,7 +6,14 @@ import httpx
 from sqlalchemy import Connection, select, update
 
 from retropuck.acq.hot import HotRefresher, refresh_hot
-from retropuck.acq.ledger import HOT_PRIORITY, NHL_GAME, NST_TEAMTABLE, insert_items, nhl_game_item
+from retropuck.acq.ledger import (
+    HOT_PRIORITY,
+    NHL_GAME,
+    NST_GOALIES,
+    NST_TEAMTABLE,
+    insert_items,
+    nhl_game_item,
+)
 from retropuck.db import tables as t
 from retropuck.fixtures import FIXTURE_DIR
 from tests.offline.test_importer import client_for
@@ -61,16 +68,17 @@ def test_stale_current_season_nst_requeued(db_conn: Connection) -> None:
     refresh_hot(db_conn, client, now=NOW)
     db_conn.execute(
         update(t.work_item)
-        .where(t.work_item.c.dataset == NST_TEAMTABLE)
+        .where(t.work_item.c.source == "nst")
         .values(status="done", fulfilled_by="api", priority=10, updated_at=NOW)
     )
     refresh_hot(db_conn, client, now=NOW + timedelta(hours=2))
     assert {r.status for r in ledger(db_conn, NST_TEAMTABLE).values()} == {"done"}
     refresh_hot(db_conn, client, now=NOW + timedelta(hours=25))
-    rows = ledger(db_conn, NST_TEAMTABLE).values()
-    assert {(r.status, r.priority, r.season_id) for r in rows} == {
-        ("missing", HOT_PRIORITY, 20242025)
-    }
+    for dataset in (NST_TEAMTABLE, NST_GOALIES):
+        rows = ledger(db_conn, dataset).values()
+        assert {(r.status, r.priority, r.season_id) for r in rows} == {
+            ("missing", HOT_PRIORITY, 20242025)
+        }
 
 
 def test_old_season_nst_not_requeued(db_conn: Connection) -> None:

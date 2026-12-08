@@ -377,6 +377,540 @@
       "nullable": false
     }
   },
+  "nst.goalie_season": {
+    "avg_goal_distance": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "avg_shot_distance": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "game_type": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "goals_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gp": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gsaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hd_goals_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hd_saves": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hd_shots_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgsaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ld_goals_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ld_saves": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ld_shots_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgsaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "md_goals_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "md_saves": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "md_shots_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgsaa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdsv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "player_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "rebound_attempts_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "rush_attempts_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "saves": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "shots_against": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "situation": {
+      "type": "text",
+      "nullable": false
+    },
+    "sv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "teams": {
+      "type": "text",
+      "nullable": false
+    },
+    "toi": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xg_against": {
+      "type": "double precision",
+      "nullable": true
+    }
+  },
+  "nst.skater_season_individual": {
+    "faceoffs_lost": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "faceoffs_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "faceoffs_won": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "first_assists": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "game_type": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "giveaways": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "goals": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gp": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hits": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hits_taken": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "icf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "iff": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ihdcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ipp": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "iscf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ixg": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "major": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "minor": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "misconduct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "penalties_drawn": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "pim": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "player_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "position": {
+      "type": "text",
+      "nullable": true
+    },
+    "rebounds_created": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "rush_attempts": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "second_assists": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "shots": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "shots_blocked": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "situation": {
+      "type": "text",
+      "nullable": false
+    },
+    "takeaways": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "teams": {
+      "type": "text",
+      "nullable": false
+    },
+    "toi": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "total_assists": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "total_penalties": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "total_points": {
+      "type": "double precision",
+      "nullable": true
+    }
+  },
+  "nst.skater_season_onice": {
+    "ca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "cf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "cf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "def_zone_faceoffs": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "def_zone_starts": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "fa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ff": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ff_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "game_type": {
+      "type": "smallint",
+      "nullable": false
+    },
+    "gf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "gp": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "hdgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "ldgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdcf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdcf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "mdgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "neu_zone_faceoffs": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "neu_zone_starts": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "off_zone_faceoff_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "off_zone_faceoffs": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "off_zone_start_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "off_zone_starts": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "on_ice_sh_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "on_ice_sv_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "on_the_fly_starts": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "pdo": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "player_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "player_name": {
+      "type": "text",
+      "nullable": false
+    },
+    "position": {
+      "type": "text",
+      "nullable": true
+    },
+    "sa": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sca": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "scf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "season_id": {
+      "type": "integer",
+      "nullable": false
+    },
+    "sf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "sf_pct": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "situation": {
+      "type": "text",
+      "nullable": false
+    },
+    "teams": {
+      "type": "text",
+      "nullable": false
+    },
+    "toi": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xga": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xgf": {
+      "type": "double precision",
+      "nullable": true
+    },
+    "xgf_pct": {
+      "type": "double precision",
+      "nullable": true
+    }
+  },
   "nst.team_season": {
     "ca": {
       "type": "double precision",

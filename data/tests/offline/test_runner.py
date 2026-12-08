@@ -2,11 +2,17 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from sqlalchemy import Connection, select, update
+from sqlalchemy import Connection, func, select, update
 
-from retropuck.acq.ledger import insert_items, nhl_game_item, nst_season_items
+from retropuck.acq.ledger import (
+    NST_PLAYER_DATASETS,
+    insert_items,
+    nhl_game_item,
+    nst_season_items,
+)
 from retropuck.acq.runner import NST_KEY_PENDING, HourlyWindow, backoff, run_cycle
 from retropuck.db import tables as t
+from retropuck.fixtures import NST_FIXTURE_DIR
 from retropuck.sources.nst.client import NstClient
 from tests.offline.test_importer import GAME, FixtureServer, client_for
 from tests.offline.test_nst_importer import HTML, KEY, seed_teams
@@ -191,3 +197,42 @@ def test_hot_nst_item_refetches(db_conn: Connection) -> None:
     db_conn.execute(update(t.work_item).values(status="missing", priority=0))
     run_cycle(db_conn, nhl, nst, now=NOW, nhl_window=window(), nst_key=KEY, commit=False)
     assert server.calls == 2
+
+
+class PlayerServer:
+    """Serves the 2023-24 playerteams fixture that matches the stdoi param."""
+
+    def __init__(self) -> None:
+        self.paths: list[str] = []
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        self.paths.append(req.url.path)
+        label = {"std": "std_skaters", "oi": "oi_skaters", "g": "goalies"}[req.url.params["stdoi"]]
+        body = (NST_FIXTURE_DIR / f"playerteams_20232024_5v5_{label}.html").read_text()
+        return httpx.Response(200, text=body, headers={"content-type": "text/html"})
+
+
+def test_player_datasets_load_skater_and_goalie_tables(db_conn: Connection) -> None:
+    items = [
+        i
+        for i in nst_season_items(20232024)
+        if i.dataset in NST_PLAYER_DATASETS and i.key == "20232024|2|5v5"
+    ]
+    insert_items(db_conn, items)
+    server = PlayerServer()
+    res = run_cycle(
+        db_conn,
+        client_for(db_conn, FixtureServer()),
+        nst_client(db_conn, server),
+        now=NOW,
+        nhl_window=window(),
+        nst_key=KEY,
+        commit=False,
+    )
+    assert (res.done, res.failed) == (3, 0)
+    assert server.paths == ["/playerteams.php"] * 3
+    counts = [
+        db_conn.execute(select(func.count()).select_from(tbl)).scalar_one()
+        for tbl in (t.nst_skater_individual, t.nst_skater_onice, t.nst_goalie_season)
+    ]
+    assert counts == [924, 924, 98]

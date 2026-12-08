@@ -6,12 +6,22 @@ from sqlalchemy import Connection
 from retropuck.mappers.nst import check_columns
 from retropuck.settings import nst_api_key
 from retropuck.sources.nst.client import NstClient
-from retropuck.sources.nst.columns import TEAM_TABLE_COLUMNS
+from retropuck.sources.nst.columns import (
+    GOALIE_COLUMNS,
+    SKATER_OI_COLUMNS,
+    SKATER_STD_COLUMNS,
+    TEAM_TABLE_COLUMNS,
+)
 from retropuck.sources.nst.endpoints import NST_ENDPOINTS
 from retropuck.sources.nst.parse import parse_table
 
-# (endpoint name, table id, expected columns). Uses a sample URL so it works with a pending key.
-CHECKS = [("teamtable_20122013_5v4", "teams", TEAM_TABLE_COLUMNS)]
+# (endpoint name, table id, expected columns). One page per table the importers read.
+CHECKS = [
+    ("teamtable_20122013_5v4", "teams", TEAM_TABLE_COLUMNS),
+    ("playerteams_20232024_5v5_std_skaters", "indreg", SKATER_STD_COLUMNS),
+    ("playerteams_20232024_5v5_oi_skaters", "players", SKATER_OI_COLUMNS),
+    ("playerteams_20232024_5v5_goalies", "players", GOALIE_COLUMNS),
+]
 
 
 @pytest.mark.live

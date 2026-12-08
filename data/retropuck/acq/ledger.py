@@ -12,13 +12,22 @@ from sqlalchemy.dialects.postgresql import insert
 
 from retropuck.db import tables as t
 from retropuck.importers.nhl import FINAL_STATES, discover_season_games
-from retropuck.importers.nst import DEFAULT_SITUATIONS, FIRST_NST_SEASON
+from retropuck.importers.nst import DEFAULT_SITUATIONS, FIRST_NST_SEASON, PlayerKind
 from retropuck.sources.nhl.client import NhlClient
 from retropuck.sources.nhl.models.schedule import ScheduleGame, SeasonList
 from retropuck.sources.nst.client import REQUEST_COST
 
 NHL_GAME = "nhl.game"
 NST_TEAMTABLE = "nst.teamtable"
+NST_SKATERS_STD = "nst.skaters_std"
+NST_SKATERS_OI = "nst.skaters_oi"
+NST_GOALIES = "nst.goalies"
+NST_PLAYER_DATASETS: dict[str, PlayerKind] = {
+    NST_SKATERS_STD: "skater_std",
+    NST_SKATERS_OI: "skater_oi",
+    NST_GOALIES: "goalie",
+}
+NST_DATASETS = (NST_TEAMTABLE, *NST_PLAYER_DATASETS)
 NHL_GAME_COST = 3  # boxscore, play-by-play, shift charts
 NST_PAGE_COST = REQUEST_COST
 GAME_TYPES = (2, 3)
@@ -77,18 +86,19 @@ def parse_nst_key(key: str) -> tuple[int, int, str]:
 
 
 def nst_season_items(season_id: int) -> list[WorkItem]:
-    """NST team tables per game type and situation. NST starts in 2007-08."""
+    """NST team, skater and goalie tables per game type and situation. NST starts in 2007-08."""
     available = season_id >= FIRST_NST_SEASON
     return [
         WorkItem(
             "nst",
-            NST_TEAMTABLE,
+            dataset,
             season_id,
             nst_key(season_id, gt, sit),
             NST_PAGE_COST,
             status="missing" if available else "unavailable",
             note=None if available else "NST data starts in 2007-08",
         )
+        for dataset in NST_DATASETS
         for gt in GAME_TYPES
         for sit in DEFAULT_SITUATIONS
     ]

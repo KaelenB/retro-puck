@@ -59,6 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
     nst_backfill.add_argument("--to", dest="last", type=int, required=True)
     for p in (nst_season, nst_backfill):
         p.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
+        p.add_argument("--teams-only", action="store_true", help="skip skater and goalie tables")
         p.add_argument("--situations", nargs="+", default=list(DEFAULT_SITUATIONS))
     ledger = top.add_parser("ledger", help="acquisition ledger").add_subparsers(
         dest="what", required=True
@@ -82,10 +83,13 @@ def build_parser() -> argparse.ArgumentParser:
 def _print_nst(res: NstSeasonResult) -> None:
     print(
         f"nst {res.season_id} type={res.game_type}: {res.pages} pages, {res.rows} rows, "
-        f"{len(res.unmatched_teams)} unmatched teams, {len(res.failures)} failed"
+        f"{len(res.unmatched_teams)} unmatched teams, "
+        f"{len(res.unmatched_players)} players without an id, {len(res.failures)} failed"
     )
     for name in sorted(res.unmatched_teams):
         print(f"  unmatched team: {name}", file=sys.stderr)
+    for name in sorted(res.unmatched_players):
+        print(f"  player without NHL id link: {name}", file=sys.stderr)
     for label, err in res.failures.items():
         print(f"  {label}: {err}", file=sys.stderr)
 
@@ -105,6 +109,7 @@ def run_nst(args: argparse.Namespace) -> int:
                     season_id,
                     game_type=3 if args.playoffs else 2,
                     situations=args.situations,
+                    players=not args.teams_only,
                     commit_each=True,
                     progress=lambda msg: print(msg, file=sys.stderr),
                 )
