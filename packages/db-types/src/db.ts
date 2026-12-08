@@ -25,7 +25,80 @@ export type JsonPrimitive = boolean | number | string | null;
 
 export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
 
+export type Numeric = ColumnType<string, number | string, number | string>;
+
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export interface AcqCoverage {
+  dataset: string | null;
+  done: number | null;
+  expected: number | null;
+  failed: number | null;
+  missing: number | null;
+  pct: Numeric | null;
+  season_id: number | null;
+  source: string | null;
+  unavailable: number | null;
+}
+
+export interface AcqWorkItem {
+  /**
+   * Failed fetch attempts so far.
+   */
+  attempts: Generated<number>;
+  /**
+   * Estimated cost: NST tokens for nst, NHL API calls for nhl.
+   */
+  cost: number;
+  /**
+   * Unit type, e.g. nhl.game, nst.teamtable.
+   */
+  dataset: string;
+  /**
+   * How it was filled: api or file.
+   */
+  fulfilled_by: string | null;
+  /**
+   * Surrogate key.
+   */
+  id: Generated<Int8>;
+  /**
+   * Unit key within the dataset, e.g. a game id.
+   */
+  key: string;
+  /**
+   * Last error, with any API key redacted.
+   */
+  last_error: string | null;
+  /**
+   * Earliest time to retry after a failure (backoff).
+   */
+  next_attempt_at: Timestamp | null;
+  /**
+   * Why unavailable, or runner notes such as a pending NST key.
+   */
+  note: string | null;
+  /**
+   * 0 is hot (recent data); higher numbers are backfill.
+   */
+  priority: Generated<number>;
+  /**
+   * Season the unit belongs to.
+   */
+  season_id: number;
+  /**
+   * Data source: nhl or nst.
+   */
+  source: string;
+  /**
+   * missing, done, failed or unavailable.
+   */
+  status: Generated<string>;
+  /**
+   * Last status change (UTC).
+   */
+  updated_at: Generated<Timestamp>;
+}
 
 export interface CoverageSeasonCoverage {
   /**
@@ -750,6 +823,37 @@ export interface RawNhlPayload {
   url: string;
 }
 
+export interface RawNstFile {
+  /**
+   * File contents (decoded text).
+   */
+  body: string;
+  /**
+   * File name as ingested.
+   */
+  filename: string;
+  /**
+   * Surrogate key.
+   */
+  id: Generated<Int8>;
+  /**
+   * When the file was ingested (UTC).
+   */
+  ingested_at: Generated<Timestamp>;
+  /**
+   * Detected NST table kind, e.g. teamtable.
+   */
+  kind: string;
+  /**
+   * Season, game type and situation given at ingest (never guessed).
+   */
+  params: Json;
+  /**
+   * SHA-256 of the file bytes.
+   */
+  sha256: string;
+}
+
 export interface RawNstPayload {
   /**
    * Response body as received (decoded text).
@@ -843,6 +947,8 @@ export interface XrefTeamAliasUnmatched {
 }
 
 export interface DB {
+  "acq.coverage": AcqCoverage;
+  "acq.work_item": AcqWorkItem;
   "coverage.season_coverage": CoverageSeasonCoverage;
   "nhl.franchise": NhlFranchise;
   "nhl.game": NhlGame;
@@ -856,6 +962,7 @@ export interface DB {
   "nhl.team_season": NhlTeamSeason;
   "nst.team_season": NstTeamSeason;
   "raw.nhl_payload": RawNhlPayload;
+  "raw.nst_file": RawNstFile;
   "raw.nst_payload": RawNstPayload;
   "xref.player_alias": XrefPlayerAlias;
   "xref.team_alias": XrefTeamAlias;

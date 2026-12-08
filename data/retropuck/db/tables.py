@@ -5,10 +5,12 @@ from sqlalchemy import (
     CHAR,
     BigInteger,
     Boolean,
+    CheckConstraint,
     Column,
     Date,
     Float,
     ForeignKey,
+    Index,
     Integer,
     MetaData,
     SmallInteger,
@@ -16,6 +18,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
+from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
 
 from retropuck.sources.nst.columns import TEAM_STAT_COLUMNS, describe
@@ -67,6 +70,31 @@ nst_payload = Table(
     comment=(
         "Every Natural Stat Trick data API response, stored before parsing. Never holds the key."
     ),
+)
+
+nst_file = Table(
+    "nst_file",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True, comment="Surrogate key."),
+    Column("sha256", CHAR(64), nullable=False, unique=True, comment="SHA-256 of the file bytes."),
+    Column("filename", Text, nullable=False, comment="File name as ingested."),
+    Column("kind", Text, nullable=False, comment="Detected NST table kind, e.g. teamtable."),
+    Column(
+        "params",
+        JSONB,
+        nullable=False,
+        comment="Season, game type and situation given at ingest (never guessed).",
+    ),
+    Column("body", Text, nullable=False, comment="File contents (decoded text)."),
+    Column(
+        "ingested_at",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        server_default=sql_text("now()"),
+        comment="When the file was ingested (UTC).",
+    ),
+    schema="raw",
+    comment="NST CSV exports ingested from files, stored before parsing. Re-ingest is a no-op.",
 )
 
 # --- nhl -------------------------------------------------------------------------------------
@@ -419,4 +447,68 @@ season_coverage = Table(
     Column("note", Text, comment="Why unavailable or partial."),
     schema="coverage",
     comment="Which features have data in which seasons; the app hides unavailable ones.",
+)
+
+# --- acq -------------------------------------------------------------------------------------
+
+WORK_STATUSES = ("missing", "done", "failed", "unavailable")
+
+work_item = Table(
+    "work_item",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True, comment="Surrogate key."),
+    Column("source", Text, nullable=False, comment="Data source: nhl or nst."),
+    Column("dataset", Text, nullable=False, comment="Unit type, e.g. nhl.game, nst.teamtable."),
+    Column("season_id", Integer, nullable=False, comment="Season the unit belongs to."),
+    Column("key", Text, nullable=False, comment="Unit key within the dataset, e.g. a game id."),
+    Column(
+        "priority",
+        SmallInteger,
+        nullable=False,
+        server_default=sql_text("10"),
+        comment="0 is hot (recent data); higher numbers are backfill.",
+    ),
+    Column(
+        "status",
+        Text,
+        nullable=False,
+        server_default=sql_text("'missing'"),
+        comment="missing, done, failed or unavailable.",
+    ),
+    Column(
+        "cost",
+        Integer,
+        nullable=False,
+        comment="Estimated cost: NST tokens for nst, NHL API calls for nhl.",
+    ),
+    Column(
+        "attempts",
+        Integer,
+        nullable=False,
+        server_default=sql_text("0"),
+        comment="Failed fetch attempts so far.",
+    ),
+    Column(
+        "next_attempt_at",
+        TIMESTAMP(timezone=True),
+        comment="Earliest time to retry after a failure (backoff).",
+    ),
+    Column("last_error", Text, comment="Last error, with any API key redacted."),
+    Column("fulfilled_by", Text, comment="How it was filled: api or file."),
+    Column("note", Text, comment="Why unavailable, or runner notes such as a pending NST key."),
+    Column(
+        "updated_at",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        server_default=sql_text("now()"),
+        comment="Last status change (UTC).",
+    ),
+    UniqueConstraint("source", "dataset", "key", name="uq_work_item_source_dataset_key"),
+    CheckConstraint(
+        "status IN ('missing', 'done', 'failed', 'unavailable')", name="ck_work_item_status"
+    ),
+    CheckConstraint("fulfilled_by IN ('api', 'file')", name="ck_work_item_fulfilled_by"),
+    Index("ix_work_item_queue", "status", "priority", sql_text("season_id DESC")),
+    schema="acq",
+    comment="Acquisition ledger: one row per expected unit of source data and its status.",
 )

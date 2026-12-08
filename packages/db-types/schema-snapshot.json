@@ -709,6 +709,36 @@
       "nullable": false
     }
   },
+  "raw.nst_file": {
+    "body": {
+      "type": "text",
+      "nullable": false
+    },
+    "filename": {
+      "type": "text",
+      "nullable": false
+    },
+    "id": {
+      "type": "bigint",
+      "nullable": false
+    },
+    "ingested_at": {
+      "type": "timestamp with time zone",
+      "nullable": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false
+    },
+    "params": {
+      "type": "jsonb",
+      "nullable": false
+    },
+    "sha256": {
+      "type": "character(64)",
+      "nullable": false
+    }
+  },
   "raw.nst_payload": {
     "body": {
       "type": "text",
