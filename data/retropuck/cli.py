@@ -16,6 +16,7 @@ from pathlib import Path
 
 from sqlalchemy import create_engine
 
+from retropuck.acq.hot import HotRefresher
 from retropuck.acq.ledger import season_list, sync_ledger
 from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
 from retropuck.importers.nhl import import_game, import_season
@@ -116,7 +117,16 @@ def run_acquire(args: argparse.Namespace) -> int:
     with engine.connect() as conn:
         nhl = NhlClient(conn)
         nst = NstClient(conn, key=key) if key else None
+        hot = HotRefresher()
         while True:
+            try:
+                touched = hot.maybe_refresh(conn, nhl, now=datetime.now(UTC))
+                conn.commit()
+                if touched is not None:
+                    print(f"hot refresh: {touched} ledger rows prioritised", file=sys.stderr)
+            except Exception as exc:  # the backfill keeps going if the daily schedule fails
+                conn.rollback()
+                print(f"hot refresh failed: {redact(str(exc), key)}", file=sys.stderr)
             res = run_cycle(conn, nhl, nst, now=datetime.now(UTC), nhl_window=window, nst_key=key)
             print(
                 f"cycle: {res.planned} planned, {res.done} done, {res.retrying} retrying, "

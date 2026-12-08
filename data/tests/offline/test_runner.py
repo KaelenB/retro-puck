@@ -180,3 +180,14 @@ def test_nhl_hourly_cap(db_conn: Connection) -> None:
 
 def test_backoff_schedule() -> None:
     assert [backoff(n) for n in (1, 2, 3, 4)] == [timedelta(minutes=m) for m in (5, 15, 45, 135)]
+
+
+def test_hot_nst_item_refetches(db_conn: Connection) -> None:
+    seed(db_conn, game=False)
+    server = NstServer()
+    nst = nst_client(db_conn, server)
+    nhl = client_for(db_conn, FixtureServer())
+    run_cycle(db_conn, nhl, nst, now=NOW, nhl_window=window(), nst_key=KEY, commit=False)
+    db_conn.execute(update(t.work_item).values(status="missing", priority=0))
+    run_cycle(db_conn, nhl, nst, now=NOW, nhl_window=window(), nst_key=KEY, commit=False)
+    assert server.calls == 2

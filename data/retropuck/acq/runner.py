@@ -9,7 +9,13 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Connection, select, update
 
-from retropuck.acq.ledger import NHL_GAME, NST_TEAMTABLE, WorkItem, parse_nst_key
+from retropuck.acq.ledger import (
+    HOT_PRIORITY,
+    NHL_GAME,
+    NST_TEAMTABLE,
+    WorkItem,
+    parse_nst_key,
+)
 from retropuck.acq.planner import plan_cycle
 from retropuck.db import tables as t
 from retropuck.importers.nhl import import_game
@@ -94,7 +100,10 @@ def _execute(conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | 
         if nst is None:
             raise NstAuthError("NST_API_KEY is not set")
         season_id, game_type, situation = parse_nst_key(item.key)
-        import_nst_page(conn, nst, season_id, game_type, situation)
+        # Hot NST rows are current-season tables that change daily: always refetch them.
+        import_nst_page(
+            conn, nst, season_id, game_type, situation, refetch=item.priority == HOT_PRIORITY
+        )
     else:
         raise ValueError(f"unknown dataset {item.dataset}")
 
