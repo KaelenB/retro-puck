@@ -261,22 +261,22 @@
       "shots": 350
     },
     "regularSeason": {
-      "assists": 860,
+      "assists": 862,
       "avgToi": "21:56",
-      "faceoffWinningPctg": 0.4794,
+      "faceoffWinningPctg": 0.47950000000000004,
       "gameWinningGoals": 77,
-      "gamesPlayed": 825,
+      "gamesPlayed": 826,
       "goals": 427,
       "otGoals": 17,
       "pim": 344,
-      "plusMinus": 216,
-      "points": 1287,
+      "plusMinus": 218,
+      "points": 1289,
       "powerPlayGoals": 102,
       "powerPlayPoints": 445,
-      "shootingPctg": 0.1527,
+      "shootingPctg": 0.1525,
       "shorthandedGoals": 11,
       "shorthandedPoints": 21,
-      "shots": 2796
+      "shots": 2800
     }
   },
   "currentTeamAbbrev": "EDM",
@@ -464,6 +464,16 @@
     },
     {
       "firstName": {
+        "default": "Viljami"
+      },
+      "lastName": {
+        "default": "Marjala"
+      },
+      "playerId": 8482759,
+      "playerSlug": "viljami-marjala-8482759"
+    },
+    {
+      "firstName": {
         "default": "Connor"
       },
       "lastName": {
@@ -537,16 +547,6 @@
     },
     {
       "firstName": {
-        "default": "Matt"
-      },
-      "lastName": {
-        "default": "Savoie"
-      },
-      "playerId": 8483512,
-      "playerSlug": "matt-savoie-8483512"
-    },
-    {
-      "firstName": {
         "default": "Ryan"
       },
       "lastName": {
@@ -576,36 +576,36 @@
   "featuredStats": {
     "regularSeason": {
       "career": {
-        "assists": 860,
+        "assists": 862,
         "gameWinningGoals": 77,
-        "gamesPlayed": 825,
+        "gamesPlayed": 826,
         "goals": 427,
         "otGoals": 17,
         "pim": 344,
-        "plusMinus": 216,
-        "points": 1287,
+        "plusMinus": 218,
+        "points": 1289,
         "powerPlayGoals": 102,
         "powerPlayPoints": 445,
-        "shootingPctg": 0.1527,
+        "shootingPctg": 0.1525,
         "shorthandedGoals": 11,
         "shorthandedPoints": 21,
-        "shots": 2796
+        "shots": 2800
       },
       "subSeason": {
-        "assists": 49,
+        "assists": 51,
         "gameWinningGoals": 1,
-        "gamesPlayed": 31,
+        "gamesPlayed": 32,
         "goals": 18,
         "otGoals": 0,
         "pim": 14,
-        "plusMinus": 30,
-        "points": 67,
+        "plusMinus": 32,
+        "points": 69,
         "powerPlayGoals": 2,
         "powerPlayPoints": 27,
-        "shootingPctg": 0.216867,
+        "shootingPctg": 0.206897,
         "shorthandedGoals": 2,
         "shorthandedPoints": 2,
-        "shots": 83
+        "shots": 87
       }
     },
     "season": 20262027
@@ -625,6 +625,24 @@
   "inTop100AllTime": 0,
   "isActive": true,
   "last5Games": [
+    {
+      "assists": 2,
+      "gameDate": "2026-12-06",
+      "gameId": 2026020479,
+      "gameTypeId": 2,
+      "goals": 0,
+      "homeRoadFlag": "R",
+      "opponentAbbrev": "CHI",
+      "pim": 0,
+      "plusMinus": 2,
+      "points": 2,
+      "powerPlayGoals": 0,
+      "shifts": 26,
+      "shorthandedGoals": 0,
+      "shots": 4,
+      "teamAbbrev": "EDM",
+      "toi": "23:37"
+    },
     {
       "assists": 2,
       "gameDate": "2026-12-03",
@@ -696,24 +714,6 @@
       "shots": 2,
       "teamAbbrev": "EDM",
       "toi": "24:18"
-    },
-    {
-      "assists": 0,
-      "gameDate": "2026-11-24",
-      "gameId": 2026020385,
-      "gameTypeId": 2,
-      "goals": 1,
-      "homeRoadFlag": "H",
-      "opponentAbbrev": "VGK",
-      "pim": 0,
-      "plusMinus": -1,
-      "points": 1,
-      "powerPlayGoals": 0,
-      "shifts": 27,
-      "shorthandedGoals": 0,
-      "shots": 4,
-      "teamAbbrev": "EDM",
-      "toi": "23:14"
     }
   ],
   "lastName": {
@@ -1710,26 +1710,26 @@
       }
     },
     {
-      "assists": 49,
+      "assists": 51,
       "avgToi": "23:50",
-      "faceoffWinningPctg": 0.484568,
+      "faceoffWinningPctg": 0.487952,
       "gameTypeId": 2,
       "gameWinningGoals": 1,
-      "gamesPlayed": 31,
+      "gamesPlayed": 32,
       "goals": 18,
       "leagueAbbrev": "NHL",
       "otGoals": 0,
       "pim": 14,
-      "plusMinus": 30,
-      "points": 67,
+      "plusMinus": 32,
+      "points": 69,
       "powerPlayGoals": 2,
       "powerPlayPoints": 27,
       "season": 20262027,
       "sequence": 1,
-      "shootingPctg": 0.216867,
+      "shootingPctg": 0.206897,
       "shorthandedGoals": 2,
       "shorthandedPoints": 2,
-      "shots": 83,
+      "shots": 87,
       "teamCommonName": {
         "default": "Oilers"
       },
