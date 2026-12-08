@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pydantic import Field
+from pydantic import Field, RootModel
 
 from retropuck.sources.nhl.models.base import (
     GameOutcome,
@@ -64,3 +64,34 @@ class ClubSchedule(NhlModel):
     club_timezone: str
     club_utc_offset: str = Field(alias="clubUTCOffset")
     games: list[ScheduleGame]
+
+
+class DayScheduleGame(ScheduleGame):
+    """A game in the league-wide daily schedule; the date lives on the enclosing day."""
+
+    game_date: date | None = None  # pyright: ignore[reportIncompatibleVariableOverride]
+
+
+class GameDay(NhlModel):
+    date: date
+    day_abbrev: str
+    number_of_games: int
+    date_promo: list[JsonObject] = Field(default_factory=list[JsonObject])
+    games: list[DayScheduleGame]
+
+
+class DaySchedule(NhlModel):
+    """schedule/{date}: the week of league games starting on that date."""
+
+    next_start_date: date | None = None
+    previous_start_date: date | None = None
+    game_week: list[GameDay]
+    number_of_games: int | None = None
+    pre_season_start_date: date | None = None
+    regular_season_start_date: date | None = None
+    regular_season_end_date: date | None = None
+    playoff_end_date: date | None = None
+
+
+class SeasonList(RootModel[list[int]]):
+    """season: every NHL season id, oldest first."""

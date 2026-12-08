@@ -14,7 +14,7 @@ from retropuck.db import tables as t
 from retropuck.importers.nhl import FINAL_STATES, discover_season_games
 from retropuck.importers.nst import DEFAULT_SITUATIONS, FIRST_NST_SEASON
 from retropuck.sources.nhl.client import NhlClient
-from retropuck.sources.nhl.models.schedule import ScheduleGame
+from retropuck.sources.nhl.models.schedule import ScheduleGame, SeasonList
 from retropuck.sources.nst.client import REQUEST_COST
 
 NHL_GAME = "nhl.game"
@@ -125,10 +125,7 @@ def mark_loaded_games_done(conn: Connection) -> int:
 
 
 def season_list(client: NhlClient) -> list[int]:
-    body = client.get("season_list", "season").body
-    if not isinstance(body, list):
-        raise TypeError("season list response is not a list")
-    return sorted(int(s) for s in body)  # pyright: ignore[reportUnknownArgumentType, reportUnknownVariableType]
+    return sorted(SeasonList.model_validate(client.get("season_list", "season").body).root)
 
 
 def sync_ledger(conn: Connection, client: NhlClient, seasons: Sequence[int] | None) -> SyncResult:
