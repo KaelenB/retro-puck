@@ -1,6 +1,8 @@
 """SQLAlchemy Core table definitions. Alembic migrations are the source of truth for DDL;
 these objects mirror them for queries and loads, and must be kept in sync."""
 
+from typing import Any
+
 from sqlalchemy import (
     CHAR,
     BigInteger,
@@ -21,7 +23,14 @@ from sqlalchemy import (
 from sqlalchemy import text as sql_text
 from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
 
-from retropuck.sources.nst.columns import TEAM_STAT_COLUMNS, describe
+from retropuck.sources.nst.columns import (
+    GOALIE_STAT_COLUMNS,
+    SKATER_OI_STAT_COLUMNS,
+    SKATER_STD_STAT_COLUMNS,
+    TEAM_STAT_COLUMNS,
+    describe,
+    describe_player,
+)
 
 metadata = MetaData()
 
@@ -427,6 +436,62 @@ nst_team_season = Table(
     *[Column(c, Float, comment=describe(c)) for c in TEAM_STAT_COLUMNS],
     schema="nst",
     comment="NST team season totals (counts, score=all, both venues) per situation.",
+)
+
+
+def _nst_player_keys(*, position: bool) -> list[Column[Any]]:
+    cols: list[Column[Any]] = [
+        Column("season_id", Integer, primary_key=True, autoincrement=False, comment="Season."),
+        Column(
+            "game_type", SmallInteger, primary_key=True, comment="2 regular season, 3 playoffs."
+        ),
+        Column("situation", Text, primary_key=True, comment="NST sit, e.g. 5v5, all, pp, 5v4."),
+        Column(
+            "player_id",
+            Integer,
+            primary_key=True,
+            autoincrement=False,
+            index=True,
+            comment="NHL player id, from NST's playerid link. No FK: may precede the NHL import.",
+        ),
+        Column("player_name", Text, nullable=False, comment="Player name as NST shows it."),
+        Column(
+            "teams",
+            Text,
+            nullable=False,
+            comment="NST team code(s); traded players list every team, e.g. 'CHI, EDM'.",
+        ),
+    ]
+    if position:
+        cols.append(Column("position", Text, comment="Position(s) as NST shows them, e.g. C, D."))
+    return cols
+
+
+nst_skater_individual = Table(
+    "skater_season_individual",
+    metadata,
+    *_nst_player_keys(position=True),
+    *[Column(c, Float, comment=describe_player(c)) for c in SKATER_STD_STAT_COLUMNS],
+    schema="nst",
+    comment="NST skater individual season totals per situation; traded players get one row.",
+)
+
+nst_skater_onice = Table(
+    "skater_season_onice",
+    metadata,
+    *_nst_player_keys(position=True),
+    *[Column(c, Float, comment=describe_player(c, on_ice=True)) for c in SKATER_OI_STAT_COLUMNS],
+    schema="nst",
+    comment="NST skater on-ice season totals per situation; traded players get one row.",
+)
+
+nst_goalie_season = Table(
+    "goalie_season",
+    metadata,
+    *_nst_player_keys(position=False),
+    *[Column(c, Float, comment=describe_player(c)) for c in GOALIE_STAT_COLUMNS],
+    schema="nst",
+    comment="NST goalie season totals (counts) per situation. Traded goalies: one row.",
 )
 
 # --- coverage --------------------------------------------------------------------------------

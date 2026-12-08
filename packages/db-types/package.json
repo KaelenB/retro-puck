@@ -41,6 +41,6 @@
     "prettier": "^3.10.2"
   },
   "retropuck": {
-    "alembicRevision": "0004"
+    "alembicRevision": "0005"
   }
 }
