@@ -3,7 +3,14 @@ from typing import Any
 import httpx
 from sqlalchemy import Connection, select, text, update
 
-from retropuck.acq.ledger import NHL_GAME, NST_TEAMTABLE, nst_season_items, sync_ledger
+from retropuck.acq.ledger import (
+    NHL_GAME,
+    NST_DATASETS,
+    NST_GOALIES,
+    NST_TEAMTABLE,
+    nst_season_items,
+    sync_ledger,
+)
 from retropuck.db import tables as t
 from retropuck.importers.nhl import import_game
 from tests.offline.test_importer import GAME, FixtureServer, client_for
@@ -34,9 +41,11 @@ def test_nst_items_before_2007_unavailable() -> None:
 
 def test_nst_items_count_and_cost() -> None:
     items = nst_season_items(20242025)
-    assert len(items) == 14
+    assert len(items) == 56  # 4 tables x 2 game types x 7 situations
     assert {i.status for i in items} == {"missing"} and {i.cost for i in items} == {10}
-    assert "20242025|2|5v5" in {i.key for i in items}
+    assert {i.dataset for i in items} == set(NST_DATASETS)
+    goalies = {i.key for i in items if i.dataset == NST_GOALIES}
+    assert "20242025|2|5v5" in goalies and len(goalies) == 14
 
 
 def test_sync_adds_final_games_only(db_conn: Connection) -> None:
@@ -45,7 +54,8 @@ def test_sync_adds_final_games_only(db_conn: Connection) -> None:
     assert [g.key for g in games] == [str(GAME)]  # the postponed game is not expected yet
     assert games[0].cost == 3 and games[0].status == "missing"
     assert len(_items(db_conn, NST_TEAMTABLE)) == 14
-    assert res.inserted == 15
+    assert len(_items(db_conn, NST_GOALIES)) == 14
+    assert res.inserted == 57
 
 
 def test_sync_is_idempotent_and_keeps_status(db_conn: Connection) -> None:

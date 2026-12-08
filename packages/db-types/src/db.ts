@@ -489,6 +489,543 @@ export interface NhlTeamSeason {
   team_id: number;
 }
 
+export interface NstGoalieSeason {
+  /**
+   * Average goal distance against, in feet.
+   */
+  avg_goal_distance: number | null;
+  /**
+   * Average shot distance against, in feet.
+   */
+  avg_shot_distance: number | null;
+  /**
+   * Goals-against average.
+   */
+  gaa: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number;
+  /**
+   * Goals against.
+   */
+  goals_against: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * Goals saved above average.
+   */
+  gsaa: number | null;
+  /**
+   * High-danger goals against.
+   */
+  hd_goals_against: number | null;
+  /**
+   * High-danger saves.
+   */
+  hd_saves: number | null;
+  /**
+   * High-danger shots against.
+   */
+  hd_shots_against: number | null;
+  /**
+   * High-danger goals-against average.
+   */
+  hdgaa: number | null;
+  /**
+   * High-danger goals saved above average.
+   */
+  hdgsaa: number | null;
+  /**
+   * Save percentage against high-danger chances.
+   */
+  hdsv_pct: number | null;
+  /**
+   * Low-danger goals against.
+   */
+  ld_goals_against: number | null;
+  /**
+   * Low-danger saves.
+   */
+  ld_saves: number | null;
+  /**
+   * Low-danger shots against.
+   */
+  ld_shots_against: number | null;
+  /**
+   * Low-danger goals-against average.
+   */
+  ldgaa: number | null;
+  /**
+   * Low-danger goals saved above average.
+   */
+  ldgsaa: number | null;
+  /**
+   * Save percentage against low-danger chances.
+   */
+  ldsv_pct: number | null;
+  /**
+   * Medium-danger goals against.
+   */
+  md_goals_against: number | null;
+  /**
+   * Medium-danger saves.
+   */
+  md_saves: number | null;
+  /**
+   * Medium-danger shots against.
+   */
+  md_shots_against: number | null;
+  /**
+   * Medium-danger goals-against average.
+   */
+  mdgaa: number | null;
+  /**
+   * Medium-danger goals saved above average.
+   */
+  mdgsaa: number | null;
+  /**
+   * Save percentage against medium-danger chances.
+   */
+  mdsv_pct: number | null;
+  /**
+   * NHL player id, from NST's playerid link. No FK: may precede the NHL import.
+   */
+  player_id: number;
+  /**
+   * Player name as NST shows it.
+   */
+  player_name: string;
+  /**
+   * Rebound attempts against.
+   */
+  rebound_attempts_against: number | null;
+  /**
+   * Rush attempts against.
+   */
+  rush_attempts_against: number | null;
+  /**
+   * Saves.
+   */
+  saves: number | null;
+  /**
+   * Season.
+   */
+  season_id: number;
+  /**
+   * Shots against.
+   */
+  shots_against: number | null;
+  /**
+   * NST sit, e.g. 5v5, all, pp, 5v4.
+   */
+  situation: string;
+  /**
+   * Save percentage.
+   */
+  sv_pct: number | null;
+  /**
+   * NST team code(s); traded players list every team, e.g. 'CHI, EDM'.
+   */
+  teams: string;
+  /**
+   * Time on ice in minutes.
+   */
+  toi: number | null;
+  /**
+   * Expected goals against.
+   */
+  xg_against: number | null;
+}
+
+export interface NstSkaterSeasonIndividual {
+  /**
+   * Faceoffs lost.
+   */
+  faceoffs_lost: number | null;
+  /**
+   * Faceoff win percentage.
+   */
+  faceoffs_pct: number | null;
+  /**
+   * Faceoffs won.
+   */
+  faceoffs_won: number | null;
+  /**
+   * Primary assists.
+   */
+  first_assists: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number;
+  /**
+   * Giveaways.
+   */
+  giveaways: number | null;
+  /**
+   * Goals.
+   */
+  goals: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * Hits.
+   */
+  hits: number | null;
+  /**
+   * Hits taken.
+   */
+  hits_taken: number | null;
+  /**
+   * Individual shot attempts.
+   */
+  icf: number | null;
+  /**
+   * Individual unblocked shot attempts.
+   */
+  iff: number | null;
+  /**
+   * Individual high-danger chances.
+   */
+  ihdcf: number | null;
+  /**
+   * Individual points percentage: share of on-ice goals with a point.
+   */
+  ipp: number | null;
+  /**
+   * Individual scoring chances.
+   */
+  iscf: number | null;
+  /**
+   * Individual expected goals.
+   */
+  ixg: number | null;
+  /**
+   * Major penalties.
+   */
+  major: number | null;
+  /**
+   * Minor penalties.
+   */
+  minor: number | null;
+  /**
+   * Misconduct penalties.
+   */
+  misconduct: number | null;
+  /**
+   * Penalties drawn.
+   */
+  penalties_drawn: number | null;
+  /**
+   * Penalty minutes.
+   */
+  pim: number | null;
+  /**
+   * NHL player id, from NST's playerid link. No FK: may precede the NHL import.
+   */
+  player_id: number;
+  /**
+   * Player name as NST shows it.
+   */
+  player_name: string;
+  /**
+   * Position(s) as NST shows them, e.g. C, D.
+   */
+  position: string | null;
+  /**
+   * Rebounds created.
+   */
+  rebounds_created: number | null;
+  /**
+   * Rush shot attempts.
+   */
+  rush_attempts: number | null;
+  /**
+   * Season.
+   */
+  season_id: number;
+  /**
+   * Secondary assists.
+   */
+  second_assists: number | null;
+  /**
+   * Shooting percentage.
+   */
+  sh_pct: number | null;
+  /**
+   * Shots on goal.
+   */
+  shots: number | null;
+  /**
+   * Shots blocked.
+   */
+  shots_blocked: number | null;
+  /**
+   * NST sit, e.g. 5v5, all, pp, 5v4.
+   */
+  situation: string;
+  /**
+   * Takeaways.
+   */
+  takeaways: number | null;
+  /**
+   * NST team code(s); traded players list every team, e.g. 'CHI, EDM'.
+   */
+  teams: string;
+  /**
+   * Time on ice in minutes.
+   */
+  toi: number | null;
+  /**
+   * Assists.
+   */
+  total_assists: number | null;
+  /**
+   * Penalties taken.
+   */
+  total_penalties: number | null;
+  /**
+   * Points.
+   */
+  total_points: number | null;
+}
+
+export interface NstSkaterSeasonOnice {
+  /**
+   * On ice: shot attempts (Corsi) against.
+   */
+  ca: number | null;
+  /**
+   * On ice: shot attempts (Corsi) for.
+   */
+  cf: number | null;
+  /**
+   * On ice: shot attempts (Corsi) for share, percent.
+   */
+  cf_pct: number | null;
+  /**
+   * On-ice defensive-zone faceoffs.
+   */
+  def_zone_faceoffs: number | null;
+  /**
+   * Shifts started in the defensive zone.
+   */
+  def_zone_starts: number | null;
+  /**
+   * On ice: unblocked shot attempts (Fenwick) against.
+   */
+  fa: number | null;
+  /**
+   * On ice: unblocked shot attempts (Fenwick) for.
+   */
+  ff: number | null;
+  /**
+   * On ice: unblocked shot attempts (Fenwick) for share, percent.
+   */
+  ff_pct: number | null;
+  /**
+   * On ice: goals against.
+   */
+  ga: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number;
+  /**
+   * On ice: goals for.
+   */
+  gf: number | null;
+  /**
+   * On ice: goals for share, percent.
+   */
+  gf_pct: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * On ice: high-danger chances against.
+   */
+  hdca: number | null;
+  /**
+   * On ice: high-danger chances for.
+   */
+  hdcf: number | null;
+  /**
+   * On ice: high-danger chances for share, percent.
+   */
+  hdcf_pct: number | null;
+  /**
+   * On ice: high-danger goals against.
+   */
+  hdga: number | null;
+  /**
+   * On ice: high-danger goals for.
+   */
+  hdgf: number | null;
+  /**
+   * On ice: high-danger goals for share, percent.
+   */
+  hdgf_pct: number | null;
+  /**
+   * On ice: low-danger chances against.
+   */
+  ldca: number | null;
+  /**
+   * On ice: low-danger chances for.
+   */
+  ldcf: number | null;
+  /**
+   * On ice: low-danger chances for share, percent.
+   */
+  ldcf_pct: number | null;
+  /**
+   * On ice: low-danger goals against.
+   */
+  ldga: number | null;
+  /**
+   * On ice: low-danger goals for.
+   */
+  ldgf: number | null;
+  /**
+   * On ice: low-danger goals for share, percent.
+   */
+  ldgf_pct: number | null;
+  /**
+   * On ice: medium-danger chances against.
+   */
+  mdca: number | null;
+  /**
+   * On ice: medium-danger chances for.
+   */
+  mdcf: number | null;
+  /**
+   * On ice: medium-danger chances for share, percent.
+   */
+  mdcf_pct: number | null;
+  /**
+   * On ice: medium-danger goals against.
+   */
+  mdga: number | null;
+  /**
+   * On ice: medium-danger goals for.
+   */
+  mdgf: number | null;
+  /**
+   * On ice: medium-danger goals for share, percent.
+   */
+  mdgf_pct: number | null;
+  /**
+   * On-ice neutral-zone faceoffs.
+   */
+  neu_zone_faceoffs: number | null;
+  /**
+   * Shifts started in the neutral zone.
+   */
+  neu_zone_starts: number | null;
+  /**
+   * Offensive-zone faceoff percentage.
+   */
+  off_zone_faceoff_pct: number | null;
+  /**
+   * On-ice offensive-zone faceoffs.
+   */
+  off_zone_faceoffs: number | null;
+  /**
+   * Offensive-zone start percentage.
+   */
+  off_zone_start_pct: number | null;
+  /**
+   * Shifts started in the offensive zone.
+   */
+  off_zone_starts: number | null;
+  /**
+   * On-ice shooting percentage.
+   */
+  on_ice_sh_pct: number | null;
+  /**
+   * On-ice save percentage.
+   */
+  on_ice_sv_pct: number | null;
+  /**
+   * Shifts started on the fly.
+   */
+  on_the_fly_starts: number | null;
+  /**
+   * PDO: shooting percentage plus save percentage (1.000 = average).
+   */
+  pdo: number | null;
+  /**
+   * NHL player id, from NST's playerid link. No FK: may precede the NHL import.
+   */
+  player_id: number;
+  /**
+   * Player name as NST shows it.
+   */
+  player_name: string;
+  /**
+   * Position(s) as NST shows them, e.g. C, D.
+   */
+  position: string | null;
+  /**
+   * On ice: shots on goal against.
+   */
+  sa: number | null;
+  /**
+   * On ice: scoring chances against.
+   */
+  sca: number | null;
+  /**
+   * On ice: scoring chances for.
+   */
+  scf: number | null;
+  /**
+   * On ice: scoring chances for share, percent.
+   */
+  scf_pct: number | null;
+  /**
+   * Season.
+   */
+  season_id: number;
+  /**
+   * On ice: shots on goal for.
+   */
+  sf: number | null;
+  /**
+   * On ice: shots on goal for share, percent.
+   */
+  sf_pct: number | null;
+  /**
+   * NST sit, e.g. 5v5, all, pp, 5v4.
+   */
+  situation: string;
+  /**
+   * NST team code(s); traded players list every team, e.g. 'CHI, EDM'.
+   */
+  teams: string;
+  /**
+   * Time on ice in minutes.
+   */
+  toi: number | null;
+  /**
+   * On ice: expected goals against.
+   */
+  xga: number | null;
+  /**
+   * On ice: expected goals for.
+   */
+  xgf: number | null;
+  /**
+   * On ice: expected goals for share, percent.
+   */
+  xgf_pct: number | null;
+}
+
 export interface NstTeamSeason {
   /**
    * Shot attempts (Corsi) against.
@@ -960,6 +1497,9 @@ export interface DB {
   "nhl.skater_game_stats": NhlSkaterGameStats;
   "nhl.team": NhlTeam;
   "nhl.team_season": NhlTeamSeason;
+  "nst.goalie_season": NstGoalieSeason;
+  "nst.skater_season_individual": NstSkaterSeasonIndividual;
+  "nst.skater_season_onice": NstSkaterSeasonOnice;
   "nst.team_season": NstTeamSeason;
   "raw.nhl_payload": RawNhlPayload;
   "raw.nst_file": RawNstFile;

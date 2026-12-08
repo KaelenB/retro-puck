@@ -70,6 +70,6 @@ def test_estimate_eta() -> None:
 
 
 def test_eta_reads_missing_costs(db_conn: Connection) -> None:
-    insert_items(db_conn, nst_season_items(20242025))  # 14 pages, 140 tokens
+    insert_items(db_conn, nst_season_items(20242025))  # 56 pages, 560 tokens
     insert_items(db_conn, [nhl_game_item(20242025, 1)])  # 3 calls
-    assert eta(db_conn, nhl_hourly_cap=600) == timedelta(minutes=140 / 150 * 5)
+    assert eta(db_conn, nhl_hourly_cap=600) == timedelta(minutes=560 / 150 * 5)
