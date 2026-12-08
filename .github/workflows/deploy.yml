@@ -66,6 +66,7 @@ jobs:
       - name: Write /opt/retro-puck/.env from secrets
         env:
           NST_API_KEY: ${{ secrets.NST_API_KEY }}
+          WEB_PORT: ${{ vars.WEB_PORT || '8095' }}
         run: deploy/write-env.sh
       - name: Pull images
         run: $COMPOSE --profile migrate pull
@@ -76,7 +77,7 @@ jobs:
       - name: Smoke test
         run: |
           port=$(grep -E '^WEB_PORT=' /opt/retro-puck/.env | cut -d= -f2)
-          curl -fsS "http://localhost:${port:-8080}/api/health"
+          curl -fsS "http://localhost:${port:-8095}/api/health"
       - name: Prune old images
         if: always()
         run: docker image prune -f --filter "until=168h"
