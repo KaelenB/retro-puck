@@ -31,16 +31,14 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
    sudo ./svc.sh start
    ```
 
-4. Create the config folder and secrets file:
+4. Create the config folder and give it to the runner:
 
    ```bash
    sudo mkdir -p /opt/retro-puck/backups
-   sudo cp deploy/.env.example /opt/retro-puck/.env   # from a checkout, or paste it
    sudo chown -R ghrunner:ghrunner /opt/retro-puck
-   sudo chmod 600 /opt/retro-puck/.env
    ```
 
-   Edit `/opt/retro-puck/.env`: set `POSTGRES_PASSWORD` (for example `openssl rand -hex 24`) and `NST_API_KEY`. Never commit this file.
+   Each deploy runs `deploy/write-env.sh`, which keeps `/opt/retro-puck/.env` (mode 600) in step. The first deploy creates the file with a generated `POSTGRES_PASSWORD` and `WEB_PORT=8080`. Every deploy sets `NST_API_KEY` from the repo's `NST_API_KEY` Actions secret, so rotating the key means updating the secret and re-running the deploy. You can still edit the file by hand, for example to change `WEB_PORT`. Never commit this file.
 
 5. Run the first deploy: GitHub, **Actions > deploy > Run workflow** on `master`.
 6. Build the ledger once (this walks every season's schedule, about two hours at the NHL rate limit):
@@ -59,7 +57,7 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
 
 - The runner only serves this private repo. Workflows that use it (`deploy`, `backup`) run only from `master` pushes, a schedule or a manual dispatch, never from pull requests.
 - The `deploy` job uses the `production` environment. You can add a required reviewer or a branch rule to it in **Settings > Environments**.
-- Secrets live only in `/opt/retro-puck/.env` (mode 600). Images contain no secrets.
+- On the OptiPlex, secrets live only in `/opt/retro-puck/.env` (mode 600), written by the deploy from Actions secrets without echoing them. Images contain no secrets.
 - Nothing is exposed beyond `WEB_PORT`. Postgres and the API are on the Compose network only. Public access (for example a Cloudflare Tunnel) is a later decision.
 
 ## Everyday commands

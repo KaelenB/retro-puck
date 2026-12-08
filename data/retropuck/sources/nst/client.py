@@ -24,6 +24,7 @@ from retropuck.db.tables import nst_payload
 
 BASE_URL = "https://data.naturalstattrick.com"
 USER_AGENT = "retro-puck/0.1 (personal project)"
+KEY_HEADER = "nst-key"
 REQUEST_COST = 10
 STANDARD_MAX = 1800
 STANDARD_REFILL = 150
@@ -123,7 +124,9 @@ class NstClient:
         self._buckets = buckets or TokenBuckets(clock=clock, sleep=sleep)
         self._http = httpx.Client(
             transport=transport,
-            headers={"User-Agent": USER_AGENT},
+            # NST accepts the key as a key= param or an nst-key header. The header keeps it
+            # out of URLs, so it can't leak through request URLs in errors or proxy logs.
+            headers={"User-Agent": USER_AGENT, KEY_HEADER: key},
             timeout=60.0,
             follow_redirects=True,
         )
@@ -168,7 +171,7 @@ class NstClient:
         for attempt in range(MAX_RETRIES + 1):
             self._buckets.take()
             try:
-                response = self._http.get(url, params={**params, "key": self._key})
+                response = self._http.get(url, params=params)
             except httpx.HTTPError as exc:
                 raise NstError(redact(f"{type(exc).__name__}: {exc}", self._key)) from None
             if response.status_code in (401, 403):

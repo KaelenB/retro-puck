@@ -63,6 +63,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Write /opt/retro-puck/.env from secrets
+        env:
+          NST_API_KEY: ${{ secrets.NST_API_KEY }}
+        run: deploy/write-env.sh
       - name: Pull images
         run: $COMPOSE --profile migrate pull
       - name: Migrate (stops the deploy if it fails)
