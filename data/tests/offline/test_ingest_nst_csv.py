@@ -7,7 +7,7 @@ from sqlalchemy import Connection, select, text
 from retropuck.acq.ledger import NST_TEAMTABLE, insert_items, nst_season_items
 from retropuck.db import tables as t
 from retropuck.fixtures import FIXTURE_DIR
-from retropuck.ingest.nst_csv import csv_to_table, detect_kind, ingest_file
+from retropuck.ingest.nst_csv import IngestResult, csv_to_table, detect_kind, ingest_file
 
 SAMPLE = FIXTURE_DIR.parent / "nst_csv" / "teamtable_20232024_5v5_sample.csv"
 
@@ -33,7 +33,7 @@ def seed(conn: Connection, *, season_teams: int | None = None) -> None:
         )
 
 
-def ingest(conn: Connection, path: Path = SAMPLE, season: int = 20232024) -> object:
+def ingest(conn: Connection, path: Path = SAMPLE, season: int = 20232024) -> IngestResult:
     return ingest_file(conn, path, season_id=season, game_type=2, situation="5v5")
 
 

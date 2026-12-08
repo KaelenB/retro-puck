@@ -20,7 +20,6 @@ from sqlalchemy import create_engine
 from retropuck.acq.hot import HotRefresher
 from retropuck.acq.ledger import season_list, sync_ledger
 from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
-from retropuck.ingest.nst_csv import csv_files, ingest_file
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
     DEFAULT_SITUATIONS,
@@ -29,6 +28,7 @@ from retropuck.importers.nst import (
     import_nst_season,
     season_range,
 )
+from retropuck.ingest.nst_csv import csv_files, ingest_file
 from retropuck.schemas import export_schemas
 from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient
