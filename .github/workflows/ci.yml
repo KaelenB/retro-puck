@@ -163,3 +163,23 @@ jobs:
           fi
       - run: npm run build -w packages/db-types
       - run: npm test -w packages/db-types
+
+  images:
+    # Builds the deploy images without pushing, so Dockerfile breakage shows up on the PR.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        image: [data, api, web]
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: deploy/${{ matrix.image }}.Dockerfile
+          push: false
+          cache-from: type=gha,scope=${{ matrix.image }}

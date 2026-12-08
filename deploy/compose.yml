@@ -1,0 +1,63 @@
+# Production stack on the OptiPlex. Secrets come from /opt/retro-puck/.env (see .env.example).
+# The deploy workflow runs: pull, then `run --rm migrate`, then `up -d`.
+name: retro-puck
+
+x-database-url: &database-url postgresql+psycopg://retropuck:${POSTGRES_PASSWORD:?set in .env}@db:5432/retropuck
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: retropuck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: retropuck
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retropuck"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: ghcr.io/kaelenb/retro-puck-data:${IMAGE_TAG:-latest}
+    entrypoint: ["alembic", "upgrade", "head"]
+    command: []
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["migrate"]
+
+  acquire:
+    image: ghcr.io/kaelenb/retro-puck-data:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    command: ["acquire"]
+    environment:
+      DATABASE_URL: *database-url
+      NST_API_KEY: ${NST_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ghcr.io/kaelenb/retro-puck-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://retropuck:${POSTGRES_PASSWORD:?set in .env}@db:5432/retropuck
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: ghcr.io/kaelenb/retro-puck-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
