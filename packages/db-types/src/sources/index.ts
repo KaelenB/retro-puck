@@ -4,6 +4,8 @@ export type * as pbp from "./pbp.js";
 export type * as playerLanding from "./player_landing.js";
 export type * as roster from "./roster.js";
 export type * as schedule from "./schedule.js";
+export type * as scheduleDate from "./schedule_date.js";
+export type * as seasonList from "./season_list.js";
 export type * as shifts from "./shifts.js";
 export type * as standings from "./standings.js";
 export type * as teamSummary from "./team_summary.js";

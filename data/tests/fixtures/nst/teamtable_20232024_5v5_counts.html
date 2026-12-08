@@ -1,0 +1,596 @@
+<head>
+<link rel="stylesheet" href="sortable-main/sortable.css" />
+<script type="text/javascript" charset="utf8" src="sortable-main/sortable.min.js"></script>
+<script type="text/javascript" charset="utf8" src="search.js"></script>
+<script type="text/javascript" charset="utf8" src="copy.js"></script>
+ <link rel="stylesheet" href="style.css?20221027"> 
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-8142307985704945">
+<meta charset="UTF-8">
+<style>input.filtertg ~div.filter { display:none; }
+input.filtertg:checked ~div.filter { display: block; } 
+input.filtertg:checked + #filterlb:after { content:"More Filters [-]"; } 
+input.filtertg + #filterlb:after { content:"More Filters [+]"; } 
+input.filtertg { display: none; }
+input.coaches { display: none; }
+input.coaches:checked ~span>label.button[for=coaches] { color: #6E0000; border-color: #6E0000;}tr:nth-child(even) {
+
+    background: #FFFFFF;
+
+}
+tbody>tr:nth-child(odd) {
+
+    background: #F9F9F9;
+
+}
+tr {
+
+    border: 0px;
+
+    border-bottom: 1px solid lightgray;
+
+}
+tbody>tr:hover {
+
+    background-color: #D4B3B3;
+
+}thead>tr {
+
+    border-bottom: 1px solid black;
+
+	position: sticky;
+
+	top: 0;
+	background: white;
+	z-index: 2;
+}
+input.colfiltertg ~div.colfilter { display:none; }
+
+input.colfiltertg:checked ~div.colfilter { display: block; } 
+
+input.colfiltertg { display: none; }
+div.colfilter {
+	float: left;
+	//line-height: 1.3em;
+}
+label.button {
+	display: flex;
+	margin-bottom: 5px;
+	margin-right: 5px;
+	//line-height: 1.3em;
+}
+input.wl { display: none; }
+
+input.wl:checked ~div>div>span>label.button[for=wl] { color: #6E0000; border-color: #6E0000;}
+
+input.wl ~div>table>colgroup>col.wl { visibility:collapse;}
+
+input.wl:checked ~div>table>colgroup>col.wl { visibility:visible;}
+input.cf { display: none; }
+
+input.cf:checked ~div>div>span>label.button[for=cf] { color: #6E0000; border-color: #6E0000;}
+
+input.cf ~div>table>colgroup>col.cf { visibility:collapse;}
+
+input.cf:checked ~div>table>colgroup>col.cf { visibility:visible;}
+input.ff { display: none; }
+
+input.ff:checked ~div>div>span>label.button[for=ff] { color: #6E0000; border-color: #6E0000;}
+
+input.ff ~div>table>colgroup>col.ff { visibility:collapse;}
+
+input.ff:checked ~div>table>colgroup>col.ff { visibility:visible;}
+input.sf { display: none; }
+
+input.sf:checked ~div>div>span>label.button[for=sf] { color: #6E0000; border-color: #6E0000;}
+
+input.sf ~div>table>colgroup>col.sf { visibility:collapse;}
+
+input.sf:checked ~div>table>colgroup>col.sf { visibility:visible;}
+input.gf { display: none; }
+
+input.gf:checked ~div>div>span>label.button[for=gf] { color: #6E0000; border-color: #6E0000;}
+
+input.gf ~div>table>colgroup>col.gf { visibility:collapse;}
+
+input.gf:checked ~div>table>colgroup>col.gf { visibility:visible;}
+input.xgf { display: none; }
+
+input.xgf:checked ~div>div>span>label.button[for=xgf] { color: #6E0000; border-color: #6E0000;}
+
+input.xgf ~div>table>colgroup>col.xgf { visibility:collapse;}
+
+input.xgf:checked ~div>table>colgroup>col.xgf { visibility:visible;}
+input.sc { display: none; }
+
+input.sc:checked ~div>div>span>label.button[for=sc] { color: #6E0000; border-color: #6E0000;}
+
+input.sc ~div>table>colgroup>col.sc { visibility:collapse;}
+
+input.sc:checked ~div>table>colgroup>col.sc { visibility:visible;}
+input.scs { display: none; }
+
+input.scs:checked ~div>div>span>label.button[for=scs] { color: #6E0000; border-color: #6E0000;}
+
+input.scs ~div>table>colgroup>col.scs { visibility:collapse;}
+
+input.scs:checked ~div>table>colgroup>col.scs { visibility:visible;}
+input.scsc { display: none; }
+
+input.scsc:checked ~div>div>span>label.button[for=scsc] { color: #6E0000; border-color: #6E0000;}
+
+input.scsc ~div>table>colgroup>col.scsc { visibility:collapse;}
+
+input.scsc:checked ~div>table>colgroup>col.scsc { visibility:visible;}
+input.hd { display: none; }
+
+input.hd:checked ~div>div>span>label.button[for=hd] { color: #6E0000; border-color: #6E0000;}
+
+input.hd ~div>table>colgroup>col.hd { visibility:collapse;}
+
+input.hd:checked ~div>table>colgroup>col.hd { visibility:visible;}
+input.hds { display: none; }
+
+input.hds:checked ~div>div>span>label.button[for=hds] { color: #6E0000; border-color: #6E0000;}
+
+input.hds ~div>table>colgroup>col.hds { visibility:collapse;}
+
+input.hds:checked ~div>table>colgroup>col.hds { visibility:visible;}
+input.hdsc { display: none; }
+
+input.hdsc:checked ~div>div>span>label.button[for=hdsc] { color: #6E0000; border-color: #6E0000;}
+
+input.hdsc ~div>table>colgroup>col.hdsc { visibility:collapse;}
+
+input.hdsc:checked ~div>table>colgroup>col.hdsc { visibility:visible;}
+input.md { display: none; }
+
+input.md:checked ~div>div>span>label.button[for=md] { color: #6E0000; border-color: #6E0000;}
+
+input.md ~div>table>colgroup>col.md { visibility:collapse;}
+
+input.md:checked ~div>table>colgroup>col.md { visibility:visible;}
+input.mds { display: none; }
+
+input.mds:checked ~div>div>span>label.button[for=mds] { color: #6E0000; border-color: #6E0000;}
+
+input.mds ~div>table>colgroup>col.mds { visibility:collapse;}
+
+input.mds:checked ~div>table>colgroup>col.mds { visibility:visible;}
+input.mdsc { display: none; }
+
+input.mdsc:checked ~div>div>span>label.button[for=mdsc] { color: #6E0000; border-color: #6E0000;}
+
+input.mdsc ~div>table>colgroup>col.mdsc { visibility:collapse;}
+
+input.mdsc:checked ~div>table>colgroup>col.mdsc { visibility:visible;}
+input.ld { display: none; }
+
+input.ld:checked ~div>div>span>label.button[for=ld] { color: #6E0000; border-color: #6E0000;}
+
+input.ld ~div>table>colgroup>col.ld { visibility:collapse;}
+
+input.ld:checked ~div>table>colgroup>col.ld { visibility:visible;}
+input.lds { display: none; }
+
+input.lds:checked ~div>div>span>label.button[for=lds] { color: #6E0000; border-color: #6E0000;}
+
+input.lds ~div>table>colgroup>col.lds { visibility:collapse;}
+
+input.lds:checked ~div>table>colgroup>col.lds { visibility:visible;}
+input.ldsc { display: none; }
+
+input.ldsc:checked ~div>div>span>label.button[for=ldsc] { color: #6E0000; border-color: #6E0000;}
+
+input.ldsc ~div>table>colgroup>col.ldsc { visibility:collapse;}
+
+input.ldsc:checked ~div>table>colgroup>col.ldsc { visibility:visible;}
+input.pdo { display: none; }
+
+input.pdo:checked ~div>div>span>label.button[for=pdo] { color: #6E0000; border-color: #6E0000;}
+
+input.pdo ~div>table>colgroup>col.pdo { visibility:collapse;}
+
+input.pdo:checked ~div>table>colgroup>col.pdo { visibility:visible;}
+</style>
+<title>Team Season Totals - Natural Stat Trick</title></head>
+<div style="position:relative; min-height:100%"><script>
+$(window).scroll(function(e){ 
+$el = $('.headertxtsticky'); 
+if ($(this).scrollTop() > 92 && $el.css('display') != 'block'){ 
+  $('.headertxtsticky').css({'display': 'block'}); 
+}
+if ($(this).scrollTop() < 92 && $el.css('display') == 'block')
+{
+  $('.headertxtsticky').css({'display': 'none'}); 
+} 
+});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-55321726-1', 'auto');
+ga('require', 'displayfeatures');
+ga('send', 'pageview');
+</script>
+<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+<div class="headertxtsticky" id=headertxtsticky>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none">Natural Stat Trick</a>
+</div>
+<div class=headertxt id=headertxt>
+<a class=main href="http://www.naturalstattrick.com/" style="text-decoration:none;"><img src="/images/newlogo.png"></a>
+ <div style="float:right; display: inline-table; min-height: 40px; text-align: right; padding: 5px; font-size: 0.5em;"><a class=menu href="/login.php">Login</a><br>
+</div>
+<div class=menubox><ul class=menu><li class=menu><a href="#" class=menu>Games</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="games.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="games.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="games.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="games.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="games.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="games.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="games.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="games.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="games.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="games.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="games.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="games.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="games.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="games.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="games.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="games.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="games.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="games.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="games.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="games.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="games.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="games.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="games.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="games.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="games.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="games.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="games.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="games.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="games.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="games.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="games.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="games.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+<li><a href="games.php" class=menu>All&nbsp;Teams</a></li></ul></li>
+<li class=menu><a href="#" class=menu>Players</a><ul class=menu><li><a href="playerteams.php?stdoi=oi" class=menu>On-Ice</a></li><li><a href="playerteams.php?stdoi=std" class=menu>Individual</a></li><li><a href="playerteams.php?stdoi=g" class=menu>Goalies</a></li><li><a href="playerteams.php?stdoi=bio" class=menu>Bios</a></li><li><a href="pairings.php" class=menu>Defensive&nbsp;Pairs</a></li><li><a href="playercompare.php" class=menu>Compare</a></li><li><a href="playerlist.php" class=menu>Player&nbsp;Index</a></li><li><a href="linestats.php" class=menu>Line&nbsp;Tool</a></li><li><a href="shiftperformance.php" class=menu>Shift&nbsp;Performance</a></li></ul></li><li class=menu><a href="#" class=menu>Teams</a><ul class=menu><li><a href="#" class=menu>Team&nbsp;Reports</a><ul class=menu><li><a href="#" class=menu>East </a><ul class=menu><li><a href="teamreport.php?team=BOS" class=menu>Boston&nbsp;Bruins</a></li><li><a href="teamreport.php?team=BUF" class=menu>Buffalo&nbsp;Sabres</a></li><li><a href="teamreport.php?team=CAR" class=menu>Carolina&nbsp;Hurricanes</a></li><li><a href="teamreport.php?team=CBJ" class=menu>Columbus&nbsp;Blue&nbsp;Jackets</a></li><li><a href="teamreport.php?team=DET" class=menu>Detroit&nbsp;Red&nbsp;Wings</a></li><li><a href="teamreport.php?team=FLA" class=menu>Florida&nbsp;Panthers</a></li><li><a href="teamreport.php?team=MTL" class=menu>Montreal&nbsp;Canadiens</a></li><li><a href="teamreport.php?team=N.J" class=menu>New&nbsp;Jersey&nbsp;Devils</a></li><li><a href="teamreport.php?team=NYI" class=menu>New&nbsp;York&nbsp;Islanders</a></li><li><a href="teamreport.php?team=NYR" class=menu>New&nbsp;York&nbsp;Rangers</a></li><li><a href="teamreport.php?team=OTT" class=menu>Ottawa&nbsp;Senators</a></li><li><a href="teamreport.php?team=PHI" class=menu>Philadelphia&nbsp;Flyers</a></li><li><a href="teamreport.php?team=PIT" class=menu>Pittsburgh&nbsp;Penguins</a></li><li><a href="teamreport.php?team=T.B" class=menu>Tampa&nbsp;Bay&nbsp;Lightning</a></li><li><a href="teamreport.php?team=TOR" class=menu>Toronto&nbsp;Maple&nbsp;Leafs</a></li><li><a href="teamreport.php?team=WSH" class=menu>Washington&nbsp;Capitals</a></li></ul></li>
+<li><a href="#" class=menu>West</a><ul class=menu style="top: -100%"><li><a href="teamreport.php?team=ANA" class=menu>Anaheim&nbsp;Ducks</a></li><li><a href="teamreport.php?team=CGY" class=menu>Calgary&nbsp;Flames</a></li><li><a href="teamreport.php?team=CHI" class=menu>Chicago&nbsp;Blackhawks</a></li><li><a href="teamreport.php?team=COL" class=menu>Colorado&nbsp;Avalanche</a></li><li><a href="teamreport.php?team=DAL" class=menu>Dallas&nbsp;Stars</a></li><li><a href="teamreport.php?team=EDM" class=menu>Edmonton&nbsp;Oilers</a></li><li><a href="teamreport.php?team=L.A" class=menu>Los&nbsp;Angeles&nbsp;Kings</a></li><li><a href="teamreport.php?team=MIN" class=menu>Minnesota&nbsp;Wild</a></li><li><a href="teamreport.php?team=NSH" class=menu>Nashville&nbsp;Predators</a></li><li><a href="teamreport.php?team=S.J" class=menu>San&nbsp;Jose&nbsp;Sharks</a></li><li><a href="teamreport.php?team=SEA" class=menu>Seattle&nbsp;Kraken</a></li><li><a href="teamreport.php?team=STL" class=menu>St&nbsp;Louis&nbsp;Blues</a></li><li><a href="teamreport.php?team=UTA" class=menu>Utah&nbsp;Mammoth</a></li><li><a href="teamreport.php?team=VAN" class=menu>Vancouver&nbsp;Canucks</a></li><li><a href="teamreport.php?team=VGK" class=menu>Vegas&nbsp;Golden&nbsp;Knights</a></li><li><a href="teamreport.php?team=WPG" class=menu>Winnipeg&nbsp;Jets</a></li></ul></li>
+</ul></li>
+<li><a href="teamtable.php" class=menu>Season&nbsp;Stats</a></li><li><a href="standings.php" class=menu>Standings</a></li></ul></li><li class=menu><a href="#" class=menu>Tools</a><ul class=menu><li>Available&nbsp;to&nbsp;Early<br>Access&nbsp;Subcribers:<br><font size=-2 color=#585858><i>&nbsp;&nbsp;&nbsp;Rolling&nbsp;Average&nbsp;Charts</i></font></li></ul></li><li class=menu><a href="#" class=menu>Trivia</a><ul class=menu><li><a href="teamstreaks.php" class=menu>Team&nbsp;Streaks</a></li><li><a href="altstandings.php" class=menu>Alternate&nbsp;Standings</a></li><li><a href="playernumbers.php" class=menu>Player&nbsp;Numbers</a></li></ul></li></ul>
+</div>
+</div>
+<div style="margin:5px; padding:5px; min-height:25px;"></div>
+<div style="width: 100%; overflow: auto;">
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- Header Responsive -->
+ <center>
+<ins class="adsbygoogle"
+     style="display:block;min-width:400px;max-width:970px;width:100%;height:90px"
+     data-ad-client="ca-pub-8142307985704945"
+     data-ad-slot="8680455719"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+ </center>
+</div>
+<div style="padding-bottom:50px;"><div style="align: center"><div class="content nh"><div style="display: inline-flex; margin-bottom: 5px; ">
+<form>
+<div style='display: inline-block;'>
+<div>
+From <select id='fromseason' name='fromseason' onchange="UpdateThruSeason()"><option value='20072008'>2007-2008</option><option value='20082009'>2008-2009</option><option value='20092010'>2009-2010</option><option value='20102011'>2010-2011</option><option value='20112012'>2011-2012</option><option value='20122013'>2013</option><option value='20132014'>2013-2014</option><option value='20142015'>2014-2015</option><option value='20152016'>2015-2016</option><option value='20162017'>2016-2017</option><option value='20172018'>2017-2018</option><option value='20182019'>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024' selected>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+Thru <select id='thruseason' name='thruseason'><option value='20072008' disabled>2007-2008</option><option value='20082009' disabled>2008-2009</option><option value='20092010' disabled>2009-2010</option><option value='20102011' disabled>2010-2011</option><option value='20112012' disabled>2011-2012</option><option value='20122013' disabled>2013</option><option value='20132014' disabled>2013-2014</option><option value='20142015' disabled>2014-2015</option><option value='20152016' disabled>2015-2016</option><option value='20162017' disabled>2016-2017</option><option value='20172018' disabled>2017-2018</option><option value='20182019' disabled>2018-2019</option><option value='20192020'>2019-2020</option><option value='20202021'>2020-2021</option><option value='20212022'>2021-2022</option><option value='20222023'>2022-2023</option><option value='20232024' selected>2023-2024</option><option value='20242025'>2024-2025</option><option value='20252026'>2025-2026</option><option value='20262027'>2026-2027</option></select>
+<script>
+function UpdateThruSeason() {
+			var fromseas = document.getElementById('fromseason');
+			var thruseas = document.getElementById('thruseason');
+			var fromindex = fromseas.selectedIndex;
+			var thruindex = thruseas.selectedIndex;
+			
+			if (thruindex < fromindex) {
+				thruindex = fromindex;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			} else if (thruindex - fromindex > 2) {
+				thruindex = fromindex + 2;
+				document.getElementById('thruseason').selectedIndex = thruindex;
+			}
+			
+			for (i = 0; i < document.getElementById('thruseason').options.length; i++) { 
+				if (i < fromindex) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else if (i > fromindex + 2) {
+					document.getElementById('thruseason').options[i].disabled = 'disabled';
+				} else {
+					document.getElementById('thruseason').options[i].disabled = '';
+				}
+			}
+		}
+</script>
+<select name='stype'><option value='1'>Pre-Season</option><option value='2' selected>Regular Season</option><option value='3'>Playoffs</option></select>
+<select name='sit'><option value='all'>All Strengths</option><option value='ev'>Even Strength</option><option value='5v5' selected>5v5</option><option value='sva'>5v5 Score & Venue Adjusted</option><option value='pp'>Power Play</option><option value='5v4'>5 on 4 PP</option><option value='pk'>Penalty Kill</option><option value='4v5'>4 on 5 PK</option><option value='3v3'>3 on 3</option><option value='enf'>With Empty Net</option><option value='ena'>Against Empty Net</option></select>
+<select name='score'><option value='all' selected>All Scores</option><option value='tied'>Tied</option><option value='u'>Leading</option><option value='d'>Trailing</option><option value='w1'>Within 1</option><option value='u1'>Up 1</option><option value='d1'>Down 1</option></select>
+<select name='rate'>
+<option value='n' selected>Counts</option>
+<option value='y'>Rates</option>
+</select>
+</div>
+<div><input type=checkbox class=filtertg id=filtertg> <label for=filtertg id=filterlb></label>
+<div class=filter> VS <select name='team'>
+
+ <option value='all' selected>All Teams</option>
+<option value='ANA'>Anaheim Ducks</option>
+<option value='ARI'>Arizona Coyotes</option>
+<option value='BOS'>Boston Bruins</option>
+<option value='BUF'>Buffalo Sabres</option>
+<option value='CAR'>Carolina Hurricanes</option>
+<option value='CBJ'>Columbus Blue Jackets</option>
+<option value='CGY'>Calgary Flames</option>
+<option value='CHI'>Chicago Blackhawks</option>
+<option value='COL'>Colorado Avalanche</option>
+<option value='DAL'>Dallas Stars</option>
+<option value='DET'>Detroit Red Wings</option>
+<option value='EDM'>Edmonton Oilers</option>
+<option value='FLA'>Florida Panthers</option>
+<option value='L.A'>Los Angeles Kings</option>
+<option value='MIN'>Minnesota Wild</option>
+<option value='MTL'>Montreal Canadiens</option>
+<option value='N.J'>New Jersey Devils</option>
+<option value='NSH'>Nashville Predators</option>
+<option value='NYI'>New York Islanders</option>
+<option value='NYR'>New York Rangers</option>
+<option value='OTT'>Ottawa Senators</option>
+<option value='PHI'>Philadelphia Flyers</option>
+<option value='PIT'>Pittsburgh Penguins</option>
+<option value='S.J'>San Jose Sharks</option>
+<option value='SEA'>Seattle Kraken</option>
+<option value='STL'>St Louis Blues</option>
+<option value='T.B'>Tampa Bay Lightning</option>
+<option value='TOR'>Toronto Maple Leafs</option>
+<option value='VAN'>Vancouver Canucks</option>
+<option value='VGK'>Vegas Golden Knights</option>
+<option value='WPG'>Winnipeg Jets</option>
+<option value='WSH'>Washington Capitals</option>
+</select>
+<select name='loc'>
+<option value='B' selected>Home & Away</option>
+<option value='H'>Home</option>
+<option value='A'>Away</option>
+</select>
+<select name='gpf'>
+<option value='410' selected>Full Season</option>
+<option value='10'>Last 10 Games</option>
+<option value='25'>Last 25 Games</option>
+<option value='c'>Custom</option>
+</select>
+<div class=tgpdate>From <input class=tgpdate type="date" name="fd" value="" size="10">
+ Through <input class=tgpdate type="date" name="td" value="" size="10"></div>
+<input type="checkbox" class="coaches button" name="coaches" id="coaches" value="y"><span class=buttonspan><label class=button for=coaches>Show Coaches</label>
+</span></div>
+</div>
+</div>
+<input style="vertical-align: top;" type="submit" value="Submit"></form></div><br>
+<input type="checkbox" class="wl button" name="wl" id="wl" value="y" checked>
+<input type="checkbox" class="cf button" name="cf" id="cf" value="y" checked>
+<input type="checkbox" class="ff button" name="ff" id="ff" value="y" checked>
+<input type="checkbox" class="sf button" name="sf" id="sf" value="y" checked>
+<input type="checkbox" class="gf button" name="gf" id="gf" value="y" checked>
+<input type="checkbox" class="xgf button" name="xgf" id="xgf" value="y" checked>
+<input type="checkbox" class="sc button" name="sc" id="sc" value="y" checked>
+<input type="checkbox" class="scs button" name="scs" id="scs" value="y">
+<input type="checkbox" class="scsc button" name="scsc" id="scsc" value="y">
+<input type="checkbox" class="hd button" name="hd" id="hd" value="y" checked>
+<input type="checkbox" class="hds button" name="hds" id="hds" value="y">
+<input type="checkbox" class="hdsc button" name="hdsc" id="hdsc" value="y" checked>
+<input type="checkbox" class="md button" name="md" id="md" value="y">
+<input type="checkbox" class="mds button" name="mds" id="mds" value="y">
+<input type="checkbox" class="mdsc button" name="mdsc" id="mdsc" value="y">
+<input type="checkbox" class="ld button" name="ld" id="ld" value="y">
+<input type="checkbox" class="lds button" name="lds" id="lds" value="y">
+<input type="checkbox" class="ldsc button" name="ldsc" id="ldsc" value="y">
+<input type="checkbox" class="pdo button" name="pdo" id="pdo" value="y" checked>
+<label for="colfiltertg" id="colfilterlb"><img src="images/108px-Hamburger_icon.svg.png" style="height: 1em; position: relative; top: 2px;">Show/Hide Columns</label>
+<div><input type="checkbox" class="colfiltertg" id="colfiltertg">
+<div class=colfilter><span class="\buttonspan"><label class="button" for="wl">Win/Loss Record</label>
+</span>
+<span class="\buttonspan"><label class="button" for="cf">Corsi</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ff">Fenwick</label>
+</span>
+<span class="\buttonspan"><label class="button" for="sf">Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="gf">Goals</label>
+</span>
+<span class="\buttonspan"><label class="button" for="xgf">Expected Goals</label>
+</span>
+<span class="\buttonspan"><label class="button" for="sc">Scoring Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="scs">Scoring Chance Shots</label>
+</span>
+<span class="\buttonspan"><label class="button" for="scsc">Scoring Chance Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hd">High Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hds">High Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="hdsc">High Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="md">Medium Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="mds">Medium Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="mdsc">Medium Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ld">Low Danger Chances</label>
+</span>
+<span class="\buttonspan"><label class="button" for="lds">Low Danger Shots on Net</label>
+</span>
+<span class="\buttonspan"><label class="button" for="ldsc">Low Danger Scoring</label>
+</span>
+<span class="\buttonspan"><label class="button" for="pdo">PDO</label>
+</span>
+</div>
+</div>
+<div style="max-height:85%; overflow:scroll">
+<table id=teams class="display sortable">
+<colgroup><col class=rank>
+<col span=2>
+<col class=time>
+<col class=wl span=6>
+<col class=cf span=3>
+<col class=ff span=3>
+<col class=sf span=3>
+<col class=gf span=3>
+<col class=xgf span=3>
+<col class=sc span=3>
+<col class=scs span=3>
+<col class=scsc span=5>
+<col class=hd span=3>
+<col class=hds span=3>
+<col class=hdsc span=5>
+<col class=md span=3>
+<col class=mds span=3>
+<col class=mdsc span=5>
+<col class=ld span=3>
+<col class=lds span=3>
+<col class=ldsc span=5>
+<col class=pdo span=3>
+</colgroup><thead>
+<tr>
+<th class=rank></th>
+<th style="position:sticky; left:0; background:inherit;" class=lh>Team</th>
+<th>GP</th>
+<th class='time'>TOI</th>
+<th class='wl'>W</th>
+<th class='wl'>L</th>
+<th class='wl'>OTL</th>
+<th class='wl'>ROW</th>
+<th class='wl'>Points</th>
+<th class='wl'>Point %</th>
+<th class=cf>CF</th>
+<th class=cf>CA</th><th class=cf>CF%</th>
+<th class=ff>FF</th>
+<th class=ff>FA</th><th class=ff>FF%</th>
+<th class=sf>SF</th>
+<th class=sf>SA</th><th class=sf>SF%</th>
+<th class=gf>GF</th>
+<th class=gf>GA</th><th class=gf>GF%</th>
+<th class=xgf>xGF</th>
+<th class=xgf>xGA</th><th class=xgf>xGF%</th>
+<th class=sc>SCF</th>
+<th class=sc>SCA</th><th class=sc>SCF%</th>
+<th class=scs>SCSF</th>
+<th class=scs>SCSA</th><th class=scs>SCSF%</th>
+<th class=scsc>SCGF</th>
+<th class=scsc>SCGA</th><th class=scsc>SCGF%</th>
+<th class='scsc'>SCSH%</th>
+<th class='scsc'>SCSV%</th>
+<th class=hd>HDCF</th>
+<th class=hd>HDCA</th><th class=hd>HDCF%</th>
+<th class=hds>HDSF</th>
+<th class=hds>HDSA</th><th class=hds>HDSF%</th>
+<th class=hdsc>HDGF</th>
+<th class=hdsc>HDGA</th><th class=hdsc>HDGF%</th>
+<th class='hdsc'>HDSH%</th>
+<th class='hdsc'>HDSV%</th>
+<th class=md>MDCF</th>
+<th class=md>MDCA</th><th class=md>MDCF%</th>
+<th class=mds>MDSF</th>
+<th class=mds>MDSA</th><th class=mds>MDSF%</th>
+<th class=mdsc>MDGF</th>
+<th class=mdsc>MDGA</th><th class=mdsc>MDGF%</th>
+<th class='mdsc'>MDSH%</th>
+<th class='mdsc'>MDSV%</th>
+<th class=ld>LDCF</th>
+<th class=ld>LDCA</th><th class=ld>LDCF%</th>
+<th class=lds>LDSF</th>
+<th class=lds>LDSA</th><th class=lds>LDSF%</th>
+<th class=ldsc>LDGF</th>
+<th class=ldsc>LDGA</th><th class=ldsc>LDGF%</th>
+<th class='ldsc'>LDSH%</th>
+<th class='ldsc'>LDSV%</th>
+<th class=pdo>SH%</th>
+<th class=pdo>SV%</th><th class=pdo>PDO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Nashville Predators</td>
+<td>82</td><td data-sort="3910.05">3910:03</td><td>47</td><td>30</td><td>5</td><td>44</td><td>99</td><td>0.604</td><td>4057</td><td>3825</td><td>51.47</td><td>2931</td><td>2724</td><td>51.83</td><td>2034</td><td>1954</td><td>51.00</td><td>168</td><td>153</td><td>52.34</td><td>184.98</td><td>163.19</td><td>53.13</td><td>1923</td><td>1762</td><td>52.18</td><td>1058</td><td>950</td><td>52.69</td><td>144</td><td>125</td><td>53.53</td><td>13.61</td><td>86.84</td><td>799</td><td>679</td><td>54.06</td><td>538</td><td>455</td><td>54.18</td><td>97</td><td>76</td><td>56.07</td><td>18.03</td><td>83.30</td><td>1124</td><td>1083</td><td>50.93</td><td>520</td><td>495</td><td>51.23</td><td>47</td><td>49</td><td>48.96</td><td>9.04</td><td>90.10</td><td>2366</td><td>2247</td><td>51.29</td><td>882</td><td>895</td><td>49.63</td><td>23</td><td>27</td><td>46.00</td><td>2.61</td><td>96.98</td><td>8.26</td><td>92.17</td><td>1.004</td><tr>
+<td>2</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Tampa Bay Lightning</td>
+<td>82</td><td data-sort="3970.2167">3970:13</td><td>45</td><td>29</td><td>8</td><td>42</td><td>98</td><td>0.598</td><td>3855</td><td>3775</td><td>50.52</td><td>2680</td><td>2656</td><td>50.22</td><td>1813</td><td>1894</td><td>48.91</td><td>171</td><td>190</td><td>47.37</td><td>160.52</td><td>167</td><td>49.01</td><td>1815</td><td>1732</td><td>51.17</td><td>938</td><td>960</td><td>49.42</td><td>146</td><td>157</td><td>48.18</td><td>15.57</td><td>83.65</td><td>724</td><td>696</td><td>50.99</td><td>472</td><td>480</td><td>49.58</td><td>94</td><td>92</td><td>50.54</td><td>19.92</td><td>80.83</td><td>1091</td><td>1036</td><td>51.29</td><td>466</td><td>480</td><td>49.26</td><td>52</td><td>65</td><td>44.44</td><td>11.16</td><td>86.46</td><td>2188</td><td>2159</td><td>50.33</td><td>796</td><td>834</td><td>48.83</td><td>25</td><td>32</td><td>43.86</td><td>3.14</td><td>96.16</td><td>9.43</td><td>89.97</td><td>0.994</td><tr>
+<td>3</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Chicago Blackhawks</td>
+<td>82</td><td data-sort="4001.5167">4001:31</td><td>23</td><td>53</td><td>6</td><td>22</td><td>52</td><td>0.317</td><td>3386</td><td>4360</td><td>43.71</td><td>2392</td><td>3130</td><td>43.32</td><td>1690</td><td>2188</td><td>43.58</td><td>118</td><td>202</td><td>36.88</td><td>140.91</td><td>191.91</td><td>42.34</td><td>1514</td><td>2120</td><td>41.66</td><td>850</td><td>1144</td><td>42.63</td><td>103</td><td>160</td><td>39.16</td><td>12.12</td><td>86.01</td><td>588</td><td>889</td><td>39.81</td><td>398</td><td>573</td><td>40.99</td><td>68</td><td>108</td><td>38.64</td><td>17.09</td><td>81.15</td><td>926</td><td>1231</td><td>42.93</td><td>452</td><td>571</td><td>44.18</td><td>35</td><td>52</td><td>40.23</td><td>7.74</td><td>90.89</td><td>1992</td><td>2491</td><td>44.43</td><td>760</td><td>952</td><td>44.39</td><td>15</td><td>42</td><td>26.32</td><td>1.97</td><td>95.59</td><td>6.98</td><td>90.77</td><td>0.978</td><tr>
+<td>4</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Pittsburgh Penguins</td>
+<td>82</td><td data-sort="3947.0667">3947:04</td><td>38</td><td>32</td><td>12</td><td>36</td><td>88</td><td>0.537</td><td>4198</td><td>3992</td><td>51.26</td><td>3004</td><td>2919</td><td>50.72</td><td>2093</td><td>1959</td><td>51.65</td><td>179</td><td>172</td><td>51.00</td><td>186.42</td><td>176.95</td><td>51.30</td><td>1961</td><td>1858</td><td>51.35</td><td>1056</td><td>1001</td><td>51.34</td><td>135</td><td>142</td><td>48.74</td><td>12.78</td><td>85.81</td><td>824</td><td>745</td><td>52.52</td><td>552</td><td>492</td><td>52.87</td><td>85</td><td>105</td><td>44.74</td><td>15.40</td><td>78.66</td><td>1137</td><td>1113</td><td>50.53</td><td>504</td><td>509</td><td>49.75</td><td>50</td><td>37</td><td>57.47</td><td>9.92</td><td>92.73</td><td>2429</td><td>2319</td><td>51.16</td><td>924</td><td>868</td><td>51.56</td><td>44</td><td>29</td><td>60.27</td><td>4.76</td><td>96.66</td><td>8.55</td><td>91.22</td><td>0.998</td><tr>
+<td>5</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Seattle Kraken</td>
+<td>82</td><td data-sort="4014.2667">4014:16</td><td>34</td><td>35</td><td>13</td><td>31</td><td>81</td><td>0.494</td><td>4037</td><td>3829</td><td>51.32</td><td>2766</td><td>2796</td><td>49.73</td><td>1875</td><td>1886</td><td>49.85</td><td>144</td><td>146</td><td>49.66</td><td>162.74</td><td>159.14</td><td>50.56</td><td>1836</td><td>1686</td><td>52.13</td><td>916</td><td>870</td><td>51.29</td><td>114</td><td>124</td><td>47.90</td><td>12.45</td><td>85.75</td><td>695</td><td>672</td><td>50.84</td><td>428</td><td>404</td><td>51.44</td><td>73</td><td>79</td><td>48.03</td><td>17.06</td><td>80.45</td><td>1141</td><td>1014</td><td>52.95</td><td>488</td><td>466</td><td>51.15</td><td>41</td><td>45</td><td>47.67</td><td>8.40</td><td>90.34</td><td>2371</td><td>2391</td><td>49.79</td><td>863</td><td>913</td><td>48.59</td><td>30</td><td>22</td><td>57.69</td><td>3.48</td><td>97.59</td><td>7.68</td><td>92.26</td><td>0.999</td><tr>
+<td>6</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Vegas Golden Knights</td>
+<td>82</td><td data-sort="4015.3833">4015:23</td><td>45</td><td>29</td><td>8</td><td>41</td><td>98</td><td>0.598</td><td>3984</td><td>4223</td><td>48.54</td><td>2812</td><td>2870</td><td>49.49</td><td>2006</td><td>1961</td><td>50.57</td><td>176</td><td>163</td><td>51.92</td><td>172.58</td><td>165.7</td><td>51.02</td><td>1873</td><td>1866</td><td>50.09</td><td>1036</td><td>932</td><td>52.64</td><td>160</td><td>130</td><td>55.17</td><td>15.44</td><td>86.05</td><td>730</td><td>716</td><td>50.48</td><td>503</td><td>441</td><td>53.28</td><td>92</td><td>76</td><td>54.76</td><td>18.29</td><td>82.77</td><td>1143</td><td>1150</td><td>49.85</td><td>533</td><td>491</td><td>52.05</td><td>68</td><td>54</td><td>55.74</td><td>12.76</td><td>89.00</td><td>2330</td><td>2456</td><td>48.68</td><td>857</td><td>932</td><td>47.90</td><td>16</td><td>33</td><td>32.65</td><td>1.87</td><td>96.46</td><td>8.77</td><td>91.69</td><td>1.005</td><tr>
+<td>7</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Ottawa Senators</td>
+<td>82</td><td data-sort="3914.4333">3914:26</td><td>37</td><td>41</td><td>4</td><td>32</td><td>78</td><td>0.476</td><td>3982</td><td>3911</td><td>50.45</td><td>2839</td><td>2711</td><td>51.15</td><td>1950</td><td>1911</td><td>50.51</td><td>163</td><td>192</td><td>45.92</td><td>166.47</td><td>172.25</td><td>49.15</td><td>1753</td><td>1848</td><td>48.68</td><td>973</td><td>965</td><td>50.21</td><td>141</td><td>161</td><td>46.69</td><td>14.49</td><td>83.32</td><td>709</td><td>740</td><td>48.93</td><td>483</td><td>495</td><td>49.39</td><td>91</td><td>99</td><td>47.89</td><td>18.84</td><td>80.00</td><td>1044</td><td>1108</td><td>48.51</td><td>490</td><td>470</td><td>51.04</td><td>50</td><td>62</td><td>44.64</td><td>10.20</td><td>86.81</td><td>2348</td><td>2217</td><td>51.43</td><td>859</td><td>844</td><td>50.44</td><td>22</td><td>31</td><td>41.51</td><td>2.56</td><td>96.33</td><td>8.36</td><td>89.95</td><td>0.983</td><tr>
+<td>8</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Carolina Hurricanes</td>
+<td>82</td><td data-sort="3956.6">3956:36</td><td>52</td><td>23</td><td>7</td><td>50</td><td>111</td><td>0.677</td><td>4709</td><td>3197</td><td>59.56</td><td>3341</td><td>2368</td><td>58.52</td><td>2147</td><td>1667</td><td>56.29</td><td>169</td><td>146</td><td>53.65</td><td>191.95</td><td>144.67</td><td>57.02</td><td>2016</td><td>1459</td><td>58.01</td><td>987</td><td>852</td><td>53.67</td><td>143</td><td>131</td><td>52.19</td><td>14.49</td><td>84.62</td><td>801</td><td>626</td><td>56.13</td><td>491</td><td>438</td><td>52.85</td><td>96</td><td>72</td><td>57.14</td><td>19.55</td><td>83.56</td><td>1215</td><td>833</td><td>59.33</td><td>496</td><td>414</td><td>54.51</td><td>47</td><td>59</td><td>44.34</td><td>9.48</td><td>85.75</td><td>2911</td><td>1870</td><td>60.89</td><td>1084</td><td>704</td><td>60.63</td><td>26</td><td>15</td><td>63.41</td><td>2.40</td><td>97.87</td><td>7.87</td><td>91.24</td><td>0.991</td><tr>
+<td>9</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Montreal Canadiens</td>
+<td>82</td><td data-sort="3927.6">3927:36</td><td>30</td><td>36</td><td>16</td><td>26</td><td>76</td><td>0.463</td><td>3586</td><td>4273</td><td>45.63</td><td>2554</td><td>2977</td><td>46.18</td><td>1748</td><td>2034</td><td>46.22</td><td>160</td><td>164</td><td>49.38</td><td>163.69</td><td>189.05</td><td>46.41</td><td>1640</td><td>2026</td><td>44.74</td><td>880</td><td>1041</td><td>45.81</td><td>138</td><td>142</td><td>49.29</td><td>15.68</td><td>86.36</td><td>697</td><td>805</td><td>46.40</td><td>464</td><td>495</td><td>48.38</td><td>86</td><td>83</td><td>50.89</td><td>18.53</td><td>83.23</td><td>943</td><td>1221</td><td>43.58</td><td>416</td><td>546</td><td>43.24</td><td>52</td><td>59</td><td>46.85</td><td>12.50</td><td>89.19</td><td>2041</td><td>2359</td><td>46.39</td><td>781</td><td>899</td><td>46.49</td><td>20</td><td>22</td><td>47.62</td><td>2.56</td><td>97.55</td><td>9.15</td><td>91.94</td><td>1.011</td><tr>
+<td>10</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Toronto Maple Leafs</td>
+<td>82</td><td data-sort="4012.1167">4012:07</td><td>46</td><td>26</td><td>10</td><td>41</td><td>102</td><td>0.622</td><td>4102</td><td>3948</td><td>50.96</td><td>2943</td><td>2786</td><td>51.37</td><td>2055</td><td>1850</td><td>52.62</td><td>200</td><td>168</td><td>54.35</td><td>182.22</td><td>171.34</td><td>51.54</td><td>1951</td><td>1818</td><td>51.76</td><td>1073</td><td>960</td><td>52.78</td><td>173</td><td>135</td><td>56.17</td><td>16.12</td><td>85.94</td><td>843</td><td>753</td><td>52.82</td><td>559</td><td>499</td><td>52.84</td><td>111</td><td>89</td><td>55.50</td><td>19.86</td><td>82.16</td><td>1108</td><td>1065</td><td>50.99</td><td>514</td><td>461</td><td>52.72</td><td>62</td><td>46</td><td>57.41</td><td>12.06</td><td>90.02</td><td>2401</td><td>2214</td><td>52.03</td><td>873</td><td>808</td><td>51.93</td><td>27</td><td>33</td><td>45.00</td><td>3.09</td><td>95.92</td><td>9.73</td><td>90.92</td><td>1.007</td><tr>
+<td>11</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Boston Bruins</td>
+<td>82</td><td data-sort="3923.55">3923:33</td><td>47</td><td>20</td><td>15</td><td>43</td><td>109</td><td>0.665</td><td>3558</td><td>4008</td><td>47.03</td><td>2578</td><td>2850</td><td>47.49</td><td>1793</td><td>1920</td><td>48.29</td><td>174</td><td>135</td><td>56.31</td><td>166.7</td><td>166.59</td><td>50.02</td><td>1736</td><td>1811</td><td>48.94</td><td>961</td><td>937</td><td>50.63</td><td>149</td><td>114</td><td>56.65</td><td>15.50</td><td>87.83</td><td>757</td><td>746</td><td>50.37</td><td>527</td><td>483</td><td>52.18</td><td>103</td><td>75</td><td>57.87</td><td>19.54</td><td>84.47</td><td>979</td><td>1065</td><td>47.90</td><td>434</td><td>454</td><td>48.87</td><td>46</td><td>39</td><td>54.12</td><td>10.60</td><td>91.41</td><td>1942</td><td>2367</td><td>45.07</td><td>731</td><td>882</td><td>45.32</td><td>25</td><td>21</td><td>54.35</td><td>3.42</td><td>97.62</td><td>9.70</td><td>92.97</td><td>1.027</td><tr>
+<td>12</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Winnipeg Jets</td>
+<td>82</td><td data-sort="4006.1167">4006:07</td><td>52</td><td>24</td><td>6</td><td>52</td><td>110</td><td>0.671</td><td>4001</td><td>3830</td><td>51.09</td><td>2922</td><td>2765</td><td>51.38</td><td>2008</td><td>1913</td><td>51.21</td><td>178</td><td>121</td><td>59.53</td><td>174.09</td><td>165.28</td><td>51.30</td><td>1790</td><td>1715</td><td>51.07</td><td>962</td><td>925</td><td>50.98</td><td>154</td><td>107</td><td>59.00</td><td>16.01</td><td>88.43</td><td>758</td><td>744</td><td>50.47</td><td>519</td><td>486</td><td>51.64</td><td>98</td><td>73</td><td>57.31</td><td>18.88</td><td>84.98</td><td>1032</td><td>971</td><td>51.52</td><td>443</td><td>439</td><td>50.23</td><td>56</td><td>34</td><td>62.22</td><td>12.64</td><td>92.26</td><td>2391</td><td>2261</td><td>51.40</td><td>954</td><td>883</td><td>51.93</td><td>24</td><td>14</td><td>63.16</td><td>2.52</td><td>98.41</td><td>8.86</td><td>93.67</td><td>1.025</td><tr>
+<td>13</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Calgary Flames</td>
+<td>82</td><td data-sort="3951.95">3951:57</td><td>38</td><td>39</td><td>5</td><td>38</td><td>81</td><td>0.494</td><td>4126</td><td>3932</td><td>51.20</td><td>2919</td><td>2736</td><td>51.62</td><td>1995</td><td>1894</td><td>51.30</td><td>167</td><td>181</td><td>47.99</td><td>171.03</td><td>167.48</td><td>50.52</td><td>1826</td><td>1840</td><td>49.81</td><td>948</td><td>972</td><td>49.38</td><td>131</td><td>145</td><td>47.46</td><td>13.82</td><td>85.08</td><td>728</td><td>731</td><td>49.90</td><td>475</td><td>495</td><td>48.97</td><td>86</td><td>79</td><td>52.12</td><td>18.11</td><td>84.04</td><td>1098</td><td>1109</td><td>49.75</td><td>473</td><td>477</td><td>49.79</td><td>45</td><td>66</td><td>40.54</td><td>9.51</td><td>86.16</td><td>2501</td><td>2278</td><td>52.33</td><td>939</td><td>827</td><td>53.17</td><td>36</td><td>35</td><td>50.70</td><td>3.83</td><td>95.77</td><td>8.37</td><td>90.44</td><td>0.988</td><tr>
+<td>14</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Colorado Avalanche</td>
+<td>82</td><td data-sort="3904.3333">3904:20</td><td>50</td><td>25</td><td>7</td><td>48</td><td>107</td><td>0.652</td><td>4200</td><td>3772</td><td>52.68</td><td>2944</td><td>2704</td><td>52.12</td><td>2072</td><td>1866</td><td>52.62</td><td>196</td><td>167</td><td>53.99</td><td>174.29</td><td>162.82</td><td>51.70</td><td>1980</td><td>1663</td><td>54.35</td><td>1065</td><td>911</td><td>53.90</td><td>166</td><td>137</td><td>54.79</td><td>15.59</td><td>84.96</td><td>823</td><td>708</td><td>53.76</td><td>535</td><td>490</td><td>52.20</td><td>97</td><td>96</td><td>50.26</td><td>18.13</td><td>80.41</td><td>1157</td><td>955</td><td>54.78</td><td>530</td><td>421</td><td>55.73</td><td>69</td><td>41</td><td>62.73</td><td>13.02</td><td>90.26</td><td>2452</td><td>2276</td><td>51.86</td><td>918</td><td>858</td><td>51.69</td><td>30</td><td>30</td><td>50.00</td><td>3.27</td><td>96.50</td><td>9.46</td><td>91.05</td><td>1.005</td><tr>
+<td>15</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Los Angeles Kings</td>
+<td>82</td><td data-sort="3942.15">3942:09</td><td>44</td><td>27</td><td>11</td><td>42</td><td>99</td><td>0.604</td><td>4171</td><td>3564</td><td>53.92</td><td>3042</td><td>2501</td><td>54.88</td><td>2099</td><td>1724</td><td>54.90</td><td>165</td><td>143</td><td>53.57</td><td>180.83</td><td>150.71</td><td>54.54</td><td>1860</td><td>1621</td><td>53.43</td><td>966</td><td>846</td><td>53.31</td><td>135</td><td>118</td><td>53.36</td><td>13.98</td><td>86.05</td><td>731</td><td>644</td><td>53.16</td><td>471</td><td>417</td><td>53.04</td><td>89</td><td>76</td><td>53.94</td><td>18.90</td><td>81.77</td><td>1129</td><td>977</td><td>53.61</td><td>495</td><td>429</td><td>53.57</td><td>46</td><td>42</td><td>52.27</td><td>9.29</td><td>90.21</td><td>2489</td><td>2102</td><td>54.21</td><td>1023</td><td>788</td><td>56.49</td><td>30</td><td>25</td><td>54.55</td><td>2.93</td><td>96.83</td><td>7.86</td><td>91.71</td><td>0.996</td><tr>
+<td>16</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Edmonton Oilers</td>
+<td>82</td><td data-sort="3997.4667">3997:28</td><td>49</td><td>27</td><td>6</td><td>47</td><td>104</td><td>0.634</td><td>4316</td><td>3507</td><td>55.17</td><td>3108</td><td>2557</td><td>54.86</td><td>2190</td><td>1784</td><td>55.11</td><td>193</td><td>153</td><td>55.78</td><td>213.02</td><td>160.18</td><td>57.08</td><td>2156</td><td>1692</td><td>56.03</td><td>1151</td><td>931</td><td>55.28</td><td>164</td><td>138</td><td>54.30</td><td>14.25</td><td>85.18</td><td>973</td><td>671</td><td>59.18</td><td>641</td><td>449</td><td>58.81</td><td>119</td><td>88</td><td>57.49</td><td>18.56</td><td>80.40</td><td>1183</td><td>1021</td><td>53.68</td><td>510</td><td>482</td><td>51.41</td><td>45</td><td>50</td><td>47.37</td><td>8.82</td><td>89.63</td><td>2464</td><td>1978</td><td>55.47</td><td>936</td><td>771</td><td>54.83</td><td>29</td><td>15</td><td>65.91</td><td>3.10</td><td>98.05</td><td>8.81</td><td>91.42</td><td>1.002</td><tr>
+<td>17</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Vancouver Canucks</td>
+<td>82</td><td data-sort="3921.25">3921:15</td><td>50</td><td>23</td><td>9</td><td>50</td><td>109</td><td>0.665</td><td>3752</td><td>3541</td><td>51.45</td><td>2667</td><td>2543</td><td>51.19</td><td>1764</td><td>1748</td><td>50.23</td><td>187</td><td>136</td><td>57.89</td><td>169.61</td><td>154.85</td><td>52.28</td><td>1796</td><td>1576</td><td>53.26</td><td>919</td><td>842</td><td>52.19</td><td>161</td><td>114</td><td>58.55</td><td>17.52</td><td>86.46</td><td>795</td><td>675</td><td>54.08</td><td>491</td><td>452</td><td>52.07</td><td>111</td><td>73</td><td>60.33</td><td>22.61</td><td>83.85</td><td>1001</td><td>901</td><td>52.63</td><td>428</td><td>390</td><td>52.32</td><td>50</td><td>41</td><td>54.95</td><td>11.68</td><td>89.49</td><td>2193</td><td>2138</td><td>50.63</td><td>765</td><td>829</td><td>47.99</td><td>26</td><td>22</td><td>54.17</td><td>3.40</td><td>97.35</td><td>10.60</td><td>92.22</td><td>1.028</td><tr>
+<td>18</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>New York Rangers</td>
+<td>82</td><td data-sort="3978.0167">3978:01</td><td>55</td><td>23</td><td>4</td><td>51</td><td>114</td><td>0.695</td><td>3964</td><td>3949</td><td>50.09</td><td>2863</td><td>2817</td><td>50.40</td><td>1973</td><td>1929</td><td>50.56</td><td>166</td><td>165</td><td>50.15</td><td>167.1</td><td>173.93</td><td>49.00</td><td>1832</td><td>1809</td><td>50.32</td><td>964</td><td>991</td><td>49.31</td><td>129</td><td>145</td><td>47.08</td><td>13.38</td><td>85.37</td><td>730</td><td>744</td><td>49.53</td><td>463</td><td>499</td><td>48.13</td><td>73</td><td>93</td><td>43.98</td><td>15.77</td><td>81.36</td><td>1102</td><td>1065</td><td>50.85</td><td>501</td><td>492</td><td>50.45</td><td>56</td><td>52</td><td>51.85</td><td>11.18</td><td>89.43</td><td>2340</td><td>2246</td><td>51.02</td><td>926</td><td>847</td><td>52.23</td><td>37</td><td>20</td><td>64.91</td><td>4.00</td><td>97.64</td><td>8.41</td><td>91.45</td><td>0.999</td><tr>
+<td>19</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Buffalo Sabres</td>
+<td>82</td><td data-sort="3994.8">3994:48</td><td>39</td><td>37</td><td>6</td><td>37</td><td>84</td><td>0.512</td><td>3923</td><td>3821</td><td>50.66</td><td>2827</td><td>2762</td><td>50.58</td><td>1976</td><td>1844</td><td>51.73</td><td>174</td><td>159</td><td>52.25</td><td>165.64</td><td>176.11</td><td>48.47</td><td>1785</td><td>1827</td><td>49.42</td><td>989</td><td>967</td><td>50.56</td><td>142</td><td>130</td><td>52.21</td><td>14.36</td><td>86.56</td><td>687</td><td>793</td><td>46.42</td><td>444</td><td>506</td><td>46.74</td><td>68</td><td>85</td><td>44.44</td><td>15.32</td><td>83.20</td><td>1098</td><td>1034</td><td>51.50</td><td>545</td><td>461</td><td>54.17</td><td>74</td><td>45</td><td>62.18</td><td>13.58</td><td>90.24</td><td>2322</td><td>2212</td><td>51.21</td><td>903</td><td>795</td><td>53.18</td><td>31</td><td>29</td><td>51.67</td><td>3.43</td><td>96.35</td><td>8.81</td><td>91.38</td><td>1.002</td><tr>
+<td>20</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Philadelphia Flyers</td>
+<td>82</td><td data-sort="3916.45">3916:27</td><td>38</td><td>33</td><td>11</td><td>34</td><td>87</td><td>0.530</td><td>4104</td><td>3853</td><td>51.58</td><td>2975</td><td>2530</td><td>54.04</td><td>2078</td><td>1708</td><td>54.89</td><td>159</td><td>180</td><td>46.90</td><td>171.19</td><td>154.94</td><td>52.49</td><td>1805</td><td>1707</td><td>51.40</td><td>994</td><td>828</td><td>54.56</td><td>133</td><td>152</td><td>46.67</td><td>13.38</td><td>81.64</td><td>775</td><td>678</td><td>53.34</td><td>512</td><td>425</td><td>54.64</td><td>81</td><td>94</td><td>46.29</td><td>15.82</td><td>77.88</td><td>1030</td><td>1029</td><td>50.02</td><td>482</td><td>403</td><td>54.46</td><td>52</td><td>58</td><td>47.27</td><td>10.79</td><td>85.61</td><td>2462</td><td>2255</td><td>52.19</td><td>975</td><td>776</td><td>55.68</td><td>26</td><td>28</td><td>48.15</td><td>2.67</td><td>96.39</td><td>7.65</td><td>89.46</td><td>0.971</td><tr>
+<td>21</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Columbus Blue Jackets</td>
+<td>82</td><td data-sort="4017.6">4017:36</td><td>27</td><td>43</td><td>12</td><td>24</td><td>66</td><td>0.402</td><td>4009</td><td>4385</td><td>47.76</td><td>2826</td><td>3131</td><td>47.44</td><td>1938</td><td>2219</td><td>46.62</td><td>175</td><td>196</td><td>47.17</td><td>169.43</td><td>197.86</td><td>46.13</td><td>1793</td><td>2055</td><td>46.60</td><td>931</td><td>1075</td><td>46.41</td><td>146</td><td>164</td><td>47.10</td><td>15.68</td><td>84.74</td><td>666</td><td>847</td><td>44.02</td><td>438</td><td>548</td><td>44.42</td><td>88</td><td>98</td><td>47.31</td><td>20.09</td><td>82.12</td><td>1127</td><td>1208</td><td>48.27</td><td>493</td><td>527</td><td>48.33</td><td>58</td><td>66</td><td>46.77</td><td>11.76</td><td>87.48</td><td>2317</td><td>2547</td><td>47.64</td><td>896</td><td>1050</td><td>46.04</td><td>29</td><td>32</td><td>47.54</td><td>3.24</td><td>96.95</td><td>9.03</td><td>91.17</td><td>1.002</td><tr>
+<td>22</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Detroit Red Wings</td>
+<td>82</td><td data-sort="3936.6333">3936:38</td><td>41</td><td>32</td><td>9</td><td>38</td><td>91</td><td>0.555</td><td>3552</td><td>4175</td><td>45.97</td><td>2535</td><td>2988</td><td>45.90</td><td>1757</td><td>2040</td><td>46.27</td><td>177</td><td>189</td><td>48.36</td><td>147.74</td><td>175.22</td><td>45.75</td><td>1569</td><td>1927</td><td>44.88</td><td>830</td><td>1007</td><td>45.18</td><td>140</td><td>165</td><td>45.90</td><td>16.87</td><td>83.61</td><td>587</td><td>729</td><td>44.60</td><td>402</td><td>466</td><td>46.31</td><td>83</td><td>103</td><td>44.62</td><td>20.65</td><td>77.90</td><td>982</td><td>1198</td><td>45.05</td><td>428</td><td>541</td><td>44.17</td><td>57</td><td>62</td><td>47.90</td><td>13.32</td><td>88.54</td><td>2136</td><td>2503</td><td>46.04</td><td>819</td><td>946</td><td>46.40</td><td>37</td><td>24</td><td>60.66</td><td>4.52</td><td>97.46</td><td>10.07</td><td>90.74</td><td>1.008</td><tr>
+<td>23</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>New Jersey Devils</td>
+<td>82</td><td data-sort="3950.2333">3950:14</td><td>38</td><td>39</td><td>5</td><td>38</td><td>81</td><td>0.494</td><td>4036</td><td>3738</td><td>51.92</td><td>2842</td><td>2755</td><td>50.78</td><td>1954</td><td>1924</td><td>50.39</td><td>177</td><td>185</td><td>48.90</td><td>184.53</td><td>172.88</td><td>51.63</td><td>1838</td><td>1729</td><td>51.53</td><td>962</td><td>964</td><td>49.95</td><td>153</td><td>159</td><td>49.04</td><td>15.90</td><td>83.51</td><td>756</td><td>735</td><td>50.70</td><td>496</td><td>510</td><td>49.30</td><td>101</td><td>102</td><td>49.75</td><td>20.36</td><td>80.00</td><td>1082</td><td>994</td><td>52.12</td><td>466</td><td>454</td><td>50.65</td><td>52</td><td>57</td><td>47.71</td><td>11.16</td><td>87.44</td><td>2413</td><td>2119</td><td>53.24</td><td>912</td><td>850</td><td>51.76</td><td>24</td><td>26</td><td>48.00</td><td>2.63</td><td>96.94</td><td>9.06</td><td>90.38</td><td>0.994</td><tr>
+<td>24</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>St Louis Blues</td>
+<td>82</td><td data-sort="3981.8833">3981:53</td><td>43</td><td>33</td><td>6</td><td>38</td><td>92</td><td>0.561</td><td>3474</td><td>4199</td><td>45.28</td><td>2553</td><td>3058</td><td>45.50</td><td>1809</td><td>2122</td><td>46.02</td><td>151</td><td>167</td><td>47.48</td><td>150.23</td><td>190.79</td><td>44.05</td><td>1612</td><td>1960</td><td>45.13</td><td>900</td><td>1039</td><td>46.42</td><td>130</td><td>139</td><td>48.33</td><td>14.44</td><td>86.62</td><td>640</td><td>851</td><td>42.92</td><td>439</td><td>549</td><td>44.43</td><td>74</td><td>90</td><td>45.12</td><td>16.86</td><td>83.61</td><td>972</td><td>1109</td><td>46.71</td><td>461</td><td>490</td><td>48.48</td><td>56</td><td>49</td><td>53.33</td><td>12.15</td><td>90.00</td><td>2043</td><td>2506</td><td>44.91</td><td>817</td><td>991</td><td>45.19</td><td>21</td><td>27</td><td>43.75</td><td>2.57</td><td>97.28</td><td>8.35</td><td>92.13</td><td>1.005</td><tr>
+<td>25</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Dallas Stars</td>
+<td>82</td><td data-sort="4011.2333">4011:14</td><td>52</td><td>21</td><td>9</td><td>48</td><td>113</td><td>0.689</td><td>4262</td><td>3757</td><td>53.15</td><td>3024</td><td>2672</td><td>53.09</td><td>2045</td><td>1812</td><td>53.02</td><td>192</td><td>160</td><td>54.55</td><td>183.9</td><td>150.65</td><td>54.97</td><td>2006</td><td>1632</td><td>55.14</td><td>1058</td><td>871</td><td>54.85</td><td>167</td><td>139</td><td>54.58</td><td>15.78</td><td>84.04</td><td>789</td><td>637</td><td>55.33</td><td>501</td><td>429</td><td>53.87</td><td>96</td><td>90</td><td>51.61</td><td>19.16</td><td>79.02</td><td>1217</td><td>995</td><td>55.02</td><td>557</td><td>442</td><td>55.76</td><td>71</td><td>49</td><td>59.17</td><td>12.75</td><td>88.91</td><td>2529</td><td>2306</td><td>52.31</td><td>898</td><td>853</td><td>51.28</td><td>25</td><td>21</td><td>54.35</td><td>2.78</td><td>97.54</td><td>9.39</td><td>91.17</td><td>1.006</td><tr>
+<td>26</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Florida Panthers</td>
+<td>82</td><td data-sort="3793.8833">3793:53</td><td>52</td><td>24</td><td>6</td><td>49</td><td>110</td><td>0.671</td><td>4217</td><td>3354</td><td>55.70</td><td>2898</td><td>2493</td><td>53.76</td><td>2022</td><td>1700</td><td>54.33</td><td>155</td><td>119</td><td>56.57</td><td>175.03</td><td>147.87</td><td>54.20</td><td>1840</td><td>1486</td><td>55.32</td><td>943</td><td>846</td><td>52.71</td><td>122</td><td>104</td><td>53.98</td><td>12.94</td><td>87.71</td><td>753</td><td>648</td><td>53.75</td><td>482</td><td>455</td><td>51.44</td><td>72</td><td>70</td><td>50.70</td><td>14.94</td><td>84.62</td><td>1087</td><td>838</td><td>56.47</td><td>461</td><td>391</td><td>54.11</td><td>50</td><td>34</td><td>59.52</td><td>10.85</td><td>91.30</td><td>2558</td><td>1975</td><td>56.43</td><td>984</td><td>749</td><td>56.78</td><td>32</td><td>15</td><td>68.09</td><td>3.25</td><td>98.00</td><td>7.67</td><td>93.00</td><td>1.007</td><tr>
+<td>27</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Minnesota Wild</td>
+<td>82</td><td data-sort="3890">3890:00</td><td>39</td><td>33</td><td>10</td><td>36</td><td>88</td><td>0.537</td><td>3713</td><td>3766</td><td>49.65</td><td>2629</td><td>2642</td><td>49.88</td><td>1788</td><td>1818</td><td>49.58</td><td>159</td><td>163</td><td>49.38</td><td>149.41</td><td>143.54</td><td>51.00</td><td>1664</td><td>1632</td><td>50.49</td><td>860</td><td>840</td><td>50.59</td><td>136</td><td>126</td><td>51.91</td><td>15.81</td><td>85.00</td><td>657</td><td>622</td><td>51.37</td><td>441</td><td>394</td><td>52.81</td><td>84</td><td>74</td><td>53.16</td><td>19.05</td><td>81.22</td><td>1007</td><td>1010</td><td>49.93</td><td>419</td><td>446</td><td>48.44</td><td>52</td><td>52</td><td>50.00</td><td>12.41</td><td>88.34</td><td>2172</td><td>2371</td><td>47.81</td><td>838</td><td>896</td><td>48.33</td><td>23</td><td>37</td><td>38.33</td><td>2.74</td><td>95.87</td><td>8.89</td><td>91.03</td><td>0.999</td><tr>
+<td>28</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>San Jose Sharks</td>
+<td>82</td><td data-sort="4024.2667">4024:16</td><td>19</td><td>54</td><td>9</td><td>18</td><td>47</td><td>0.287</td><td>3575</td><td>4583</td><td>43.82</td><td>2499</td><td>3270</td><td>43.32</td><td>1686</td><td>2247</td><td>42.87</td><td>119</td><td>226</td><td>34.49</td><td>148.33</td><td>206.31</td><td>41.83</td><td>1576</td><td>2236</td><td>41.34</td><td>809</td><td>1185</td><td>40.57</td><td>99</td><td>186</td><td>34.74</td><td>12.24</td><td>84.30</td><td>634</td><td>901</td><td>41.30</td><td>401</td><td>584</td><td>40.71</td><td>57</td><td>114</td><td>33.33</td><td>14.21</td><td>80.48</td><td>942</td><td>1335</td><td>41.37</td><td>408</td><td>601</td><td>40.44</td><td>42</td><td>72</td><td>36.84</td><td>10.29</td><td>88.02</td><td>2163</td><td>2681</td><td>44.65</td><td>792</td><td>974</td><td>44.85</td><td>20</td><td>40</td><td>33.33</td><td>2.53</td><td>95.89</td><td>7.06</td><td>89.94</td><td>0.970</td><tr>
+<td>29</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Arizona Coyotes</td>
+<td>82</td><td data-sort="3941.1333">3941:08</td><td>36</td><td>41</td><td>5</td><td>34</td><td>77</td><td>0.470</td><td>3722</td><td>3947</td><td>48.53</td><td>2648</td><td>2880</td><td>47.90</td><td>1771</td><td>1967</td><td>47.38</td><td>171</td><td>171</td><td>50.00</td><td>164.44</td><td>174.4</td><td>48.53</td><td>1790</td><td>1853</td><td>49.14</td><td>920</td><td>989</td><td>48.19</td><td>140</td><td>144</td><td>49.30</td><td>15.22</td><td>85.44</td><td>716</td><td>756</td><td>48.64</td><td>459</td><td>488</td><td>48.47</td><td>87</td><td>81</td><td>51.79</td><td>18.95</td><td>83.40</td><td>1074</td><td>1097</td><td>49.47</td><td>461</td><td>501</td><td>47.92</td><td>53</td><td>63</td><td>45.69</td><td>11.50</td><td>87.43</td><td>2087</td><td>2373</td><td>46.79</td><td>775</td><td>876</td><td>46.94</td><td>31</td><td>27</td><td>53.45</td><td>4.00</td><td>96.92</td><td>9.66</td><td>91.31</td><td>1.010</td><tr>
+<td>30</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Washington Capitals</td>
+<td>82</td><td data-sort="4042.2">4042:12</td><td>40</td><td>31</td><td>11</td><td>36</td><td>91</td><td>0.555</td><td>3644</td><td>4166</td><td>46.66</td><td>2521</td><td>2923</td><td>46.31</td><td>1686</td><td>1960</td><td>46.24</td><td>143</td><td>175</td><td>44.97</td><td>160.49</td><td>178.16</td><td>47.39</td><td>1725</td><td>1841</td><td>48.37</td><td>854</td><td>963</td><td>47.00</td><td>120</td><td>147</td><td>44.94</td><td>14.05</td><td>84.74</td><td>714</td><td>763</td><td>48.34</td><td>437</td><td>501</td><td>46.59</td><td>85</td><td>102</td><td>45.45</td><td>19.45</td><td>79.64</td><td>1011</td><td>1078</td><td>48.40</td><td>417</td><td>462</td><td>47.44</td><td>35</td><td>45</td><td>43.75</td><td>8.39</td><td>90.26</td><td>2010</td><td>2480</td><td>44.77</td><td>756</td><td>897</td><td>45.74</td><td>23</td><td>28</td><td>45.10</td><td>3.04</td><td>96.88</td><td>8.48</td><td>91.07</td><td>0.996</td><tr>
+<td>31</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>New York Islanders</td>
+<td>82</td><td data-sort="4064.3167">4064:19</td><td>39</td><td>27</td><td>16</td><td>38</td><td>94</td><td>0.573</td><td>3914</td><td>4429</td><td>46.91</td><td>2848</td><td>3049</td><td>48.30</td><td>1983</td><td>2102</td><td>48.54</td><td>166</td><td>158</td><td>51.23</td><td>175.88</td><td>178.8</td><td>49.59</td><td>1819</td><td>1984</td><td>47.83</td><td>994</td><td>996</td><td>49.95</td><td>137</td><td>128</td><td>51.70</td><td>13.78</td><td>87.15</td><td>780</td><td>762</td><td>50.58</td><td>546</td><td>500</td><td>52.20</td><td>84</td><td>74</td><td>53.16</td><td>15.38</td><td>85.20</td><td>1039</td><td>1222</td><td>45.95</td><td>448</td><td>496</td><td>47.46</td><td>53</td><td>54</td><td>49.53</td><td>11.83</td><td>89.11</td><td>2290</td><td>2596</td><td>46.87</td><td>887</td><td>1005</td><td>46.88</td><td>29</td><td>30</td><td>49.15</td><td>3.27</td><td>97.01</td><td>8.37</td><td>92.48</td><td>1.009</td><tr>
+<td>32</td>
+<td style="position:sticky; left:0; z-index: 1; background:inherit;" class=lh>Anaheim Ducks</td>
+<td>82</td><td data-sort="3822.6833">3822:41</td><td>27</td><td>50</td><td>5</td><td>26</td><td>59</td><td>0.360</td><td>3344</td><td>3864</td><td>46.39</td><td>2423</td><td>2790</td><td>46.48</td><td>1667</td><td>1920</td><td>46.47</td><td>127</td><td>174</td><td>42.19</td><td>142.87</td><td>167.67</td><td>46.01</td><td>1473</td><td>1782</td><td>45.25</td><td>803</td><td>950</td><td>45.81</td><td>109</td><td>152</td><td>41.76</td><td>13.57</td><td>84.00</td><td>616</td><td>769</td><td>44.48</td><td>405</td><td>515</td><td>44.02</td><td>73</td><td>93</td><td>43.98</td><td>18.02</td><td>81.94</td><td>857</td><td>1013</td><td>45.83</td><td>398</td><td>435</td><td>47.78</td><td>36</td><td>59</td><td>37.89</td><td>9.05</td><td>86.44</td><td>1980</td><td>2338</td><td>45.85</td><td>751</td><td>882</td><td>45.99</td><td>18</td><td>22</td><td>45.00</td><td>2.40</td><td>97.51</td><td>7.62</td><td>90.94</td><td>0.986</td></tbody>
+</table>
+</div>
+<input style="margin-right: 5px" type="button" value="Copy (Visible)" onclick="copyTable('teams','1','copy')"><input style="margin-right: 5px" type="button" value="CSV (Visible)" onclick="copyTable('teams','1','csv')"><input style="margin-right: 5px" type="button" value="Copy (All)" onclick="copyTable('teams','0','copy')"><input style="margin-right: 5px" type="button" value="CSV (All)" onclick="copyTable('teams','0','csv')"></div>
+</div>
+</div>
+<div class=footer id=footer>
+<div style="float:right; padding: 0.4em;"><a class=menu href="/glossary.php" style="vertical-align:middle;">Glossary</a> <a class=menu href="/contact.php" style="vertical-align:middle;">Contact</a> <a class=menu href="/privacy.php" style="vertical-align:middle;">Privacy</a> <a class=menu href="/scraping.php" style="vertical-align:middle;">Scraping</a> <a href="https://www.patreon.com/NaturalStatTrick"><img src="/images/become_a_patron_button.png" style="vertical-align:middle;"></a>
+<a href="https://bsky.app/profile/naturalstattrick.com"><img src="/images/bsky_social.png" style="vertical-align:middle;"></a>
+</div>
+</div>
+</div></body><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a668e858b96fad18',t:'MTc5NjcwMjg5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a668e858b96fad18',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>

@@ -1,0 +1,4542 @@
+{
+  "gameWeek": [
+    {
+      "date": "2024-10-08",
+      "datePromo": [],
+      "dayAbbrev": "TUE",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "STL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blues"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_dark.svg",
+            "id": 19,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_light.svg",
+            "placeName": {
+              "default": "St. Louis"
+            },
+            "placeNameWithPreposition": {
+              "default": "St. Louis",
+              "fr": "de St. Louis"
+            },
+            "score": 3
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/stl-vs-sea/2024/10/08/2024020003",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "SEA",
+            "commonName": {
+              "default": "Kraken"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+            "homeSplitSquad": false,
+            "id": 55,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+            "placeName": {
+              "default": "Seattle"
+            },
+            "placeNameWithPreposition": {
+              "default": "Seattle",
+              "fr": "de Seattle"
+            },
+            "score": 2
+          },
+          "id": 2024020003,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-08T20:30:00Z",
+          "threeMinRecap": "/video/recap-blues-at-kraken-10-8-24-6363006619112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 309,
+              "market": "N",
+              "network": "ESPN",
+              "sequenceNumber": 10
+            },
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "CA",
+              "id": 283,
+              "market": "N",
+              "network": "SN360",
+              "sequenceNumber": 114
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Climate Pledge Arena"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Kyrou"
+            },
+            "playerId": 8479385
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Binnington"
+            },
+            "playerId": 8476412
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "BOS",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Bruins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+            "id": 6,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+            "placeName": {
+              "default": "Boston"
+            },
+            "placeNameWithPreposition": {
+              "default": "Boston",
+              "fr": "de Boston"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/bos-vs-fla/2024/10/08/2024020004",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "FLA",
+            "commonName": {
+              "default": "Panthers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+            "homeSplitSquad": false,
+            "id": 13,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+            "placeName": {
+              "default": "Florida",
+              "fr": "Floride"
+            },
+            "placeNameWithPreposition": {
+              "default": "Florida",
+              "fr": "de la Floride"
+            },
+            "score": 6
+          },
+          "id": 2024020004,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-08T23:00:00Z",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 309,
+              "market": "N",
+              "network": "ESPN",
+              "sequenceNumber": 10
+            },
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 107
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Amerant Bank Arena"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Gadjovich"
+            },
+            "playerId": 8479981
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "cs": "Bobrovskij",
+              "default": "Bobrovsky",
+              "fi": "Bobrovski",
+              "sk": "Bobrovskij"
+            },
+            "playerId": 8475683
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CHI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blackhawks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+            "id": 16,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+            "placeName": {
+              "default": "Chicago"
+            },
+            "placeNameWithPreposition": {
+              "default": "Chicago",
+              "fr": "de Chicago"
+            },
+            "score": 2
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/chi-vs-uta/2024/10/08/2024020005",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "UTA",
+            "commonName": {
+              "default": "Utah Hockey Club",
+              "fr": "Club de hockey de l'Utah"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_dark.svg",
+            "homeSplitSquad": false,
+            "id": 59,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_light.svg",
+            "placeName": {
+              "default": "Utah"
+            },
+            "placeNameWithPreposition": {
+              "default": "Utah",
+              "fr": "de l'Utah"
+            },
+            "score": 5
+          },
+          "id": 2024020005,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-09T02:00:00Z",
+          "threeMinRecap": "/video/recap-blackhawks-at-utah-hockey-club-10-8-24-6363015232112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 309,
+              "market": "N",
+              "network": "ESPN",
+              "sequenceNumber": 10
+            },
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 107
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Delta Center"
+          },
+          "venueTimezone": "America/Denver",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "B."
+            },
+            "lastName": {
+              "default": "Hayton"
+            },
+            "playerId": 8480849
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Ingram"
+            },
+            "playerId": 8478971
+          }
+        }
+      ],
+      "numberOfGames": 3
+    },
+    {
+      "date": "2024-10-09",
+      "datePromo": [],
+      "dayAbbrev": "WED",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "TOR",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Maple Leafs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+            "id": 10,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+            "placeName": {
+              "default": "Toronto"
+            },
+            "placeNameWithPreposition": {
+              "default": "Toronto",
+              "fr": "de Toronto"
+            },
+            "score": 0
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/tor-vs-mtl/2024/10/09/2024020006",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "MTL",
+            "commonName": {
+              "default": "Canadiens"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 8,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+            "placeName": {
+              "default": "Montréal"
+            },
+            "placeNameWithPreposition": {
+              "default": "Montréal",
+              "fr": "de Montréal"
+            },
+            "score": 1
+          },
+          "id": 2024020006,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-09T23:00:00Z",
+          "threeMinRecap": "/video/recap-leafs-at-canadiens-10-9-24-6363056762112",
+          "threeMinRecapFr": "/fr/video/recap-leafs-at-canadiens-10-9-24-6363054535112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 107
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Centre Bell"
+          },
+          "venueTimezone": "America/Montreal",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Caufield"
+            },
+            "playerId": 8481540
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Montembeault"
+            },
+            "playerId": 8478470
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "NYR",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Rangers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+            "id": 3,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/nyr-vs-pit/2024/10/09/2024020007",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "PIT",
+            "commonName": {
+              "default": "Penguins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+            "homeSplitSquad": false,
+            "id": 5,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+            "placeName": {
+              "default": "Pittsburgh"
+            },
+            "placeNameWithPreposition": {
+              "default": "Pittsburgh",
+              "fr": "de Pittsburgh"
+            },
+            "score": 0
+          },
+          "id": 2024020007,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-09T23:30:00Z",
+          "threeMinRecap": "/video/recap-rangers-at-penguins-10-9-24-6363054936112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 385,
+              "market": "N",
+              "network": "TNT",
+              "sequenceNumber": 11
+            },
+            {
+              "countryCode": "US",
+              "id": 519,
+              "market": "N",
+              "network": "MAX",
+              "sequenceNumber": 18
+            }
+          ],
+          "venue": {
+            "default": "PPG Paints Arena"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Carrick"
+            },
+            "playerId": 8475842
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "I."
+            },
+            "lastName": {
+              "cs": "Šesťorkin",
+              "default": "Shesterkin",
+              "fi": "Shestjorkin",
+              "sk": "Šesťorkin"
+            },
+            "playerId": 8478048
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "WPG",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Jets"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+            "id": 52,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+            "placeName": {
+              "default": "Winnipeg"
+            },
+            "placeNameWithPreposition": {
+              "default": "Winnipeg",
+              "fr": "de Winnipeg"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/wpg-vs-edm/2024/10/09/2024020008",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "EDM",
+            "commonName": {
+              "default": "Oilers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+            "homeSplitSquad": false,
+            "id": 22,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+            "placeName": {
+              "default": "Edmonton"
+            },
+            "placeNameWithPreposition": {
+              "default": "Edmonton",
+              "fr": "d'Edmonton"
+            },
+            "score": 0
+          },
+          "id": 2024020008,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T02:00:00Z",
+          "threeMinRecap": "/video/recap-jets-at-oilers-10-9-24-6363060453112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 21
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Rogers Place"
+          },
+          "venueTimezone": "America/Edmonton",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Lowry"
+            },
+            "playerId": 8476392
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Hellebuyck"
+            },
+            "playerId": 8476945
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CGY",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Flames"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+            "id": 20,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+            "placeName": {
+              "default": "Calgary"
+            },
+            "placeNameWithPreposition": {
+              "default": "Calgary",
+              "fr": "de Calgary"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/cgy-vs-van/2024/10/09/2024020009",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "VAN",
+            "commonName": {
+              "default": "Canucks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+            "homeSplitSquad": false,
+            "id": 23,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+            "placeName": {
+              "default": "Vancouver"
+            },
+            "placeNameWithPreposition": {
+              "default": "Vancouver",
+              "fr": "de Vancouver"
+            },
+            "score": 5
+          },
+          "id": 2024020009,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T02:00:00Z",
+          "threeMinRecap": "/video/recap-flames-at-canucks-10-9-24-6363061265112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 290,
+              "market": "N",
+              "network": "SNP",
+              "sequenceNumber": 33
+            },
+            {
+              "countryCode": "CA",
+              "id": 284,
+              "market": "N",
+              "network": "SN1",
+              "sequenceNumber": 113
+            }
+          ],
+          "venue": {
+            "default": "Rogers Arena"
+          },
+          "venueTimezone": "America/Vancouver",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Zary"
+            },
+            "playerId": 8482074
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "cs": "Vladař",
+              "default": "Vladar",
+              "sk": "Vladař"
+            },
+            "playerId": 8478435
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "COL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Avalanche"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+            "id": 21,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+            "placeName": {
+              "default": "Colorado"
+            },
+            "placeNameWithPreposition": {
+              "default": "Colorado",
+              "fr": "du Colorado"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/col-vs-vgk/2024/10/09/2024020010",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "VGK",
+            "commonName": {
+              "default": "Golden Knights"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+            "homeSplitSquad": false,
+            "id": 54,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+            "placeName": {
+              "default": "Vegas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Vegas",
+              "fr": "de Vegas"
+            },
+            "score": 8
+          },
+          "id": 2024020010,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T02:00:00Z",
+          "threeMinRecap": "/video/recap-avalanche-at-golden-knights-10-9-24-6363060949112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 385,
+              "market": "N",
+              "network": "TNT",
+              "sequenceNumber": 11
+            },
+            {
+              "countryCode": "US",
+              "id": 519,
+              "market": "N",
+              "network": "MAX",
+              "sequenceNumber": 18
+            }
+          ],
+          "venue": {
+            "default": "T-Mobile Arena"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "V."
+            },
+            "lastName": {
+              "default": "Olofsson"
+            },
+            "playerId": 8478109
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Hill"
+            },
+            "playerId": 8478499
+          }
+        }
+      ],
+      "numberOfGames": 5
+    },
+    {
+      "date": "2024-10-10",
+      "datePromo": [
+        {
+          "country": "CA",
+          "default": {
+            "darkLogoUrl": "https://assets.nhle.com/logos/broadcast/548-dark.svg",
+            "lightLogoUrl": "https://assets.nhle.com/logos/broadcast/548-light.svg",
+            "logoText": "Prime",
+            "secondaryText": "Watch on",
+            "text": "NHL Coast to Coast, Thursdays @ 7PM ET",
+            "url": ""
+          }
+        }
+      ],
+      "dayAbbrev": "THU",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "MTL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Canadiens"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+            "id": 8,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+            "placeName": {
+              "default": "Montréal"
+            },
+            "placeNameWithPreposition": {
+              "default": "Montréal",
+              "fr": "de Montréal"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/mtl-vs-bos/2024/10/10/2024020011",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "BOS",
+            "commonName": {
+              "default": "Bruins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+            "homeSplitSquad": false,
+            "id": 6,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+            "placeName": {
+              "default": "Boston"
+            },
+            "placeNameWithPreposition": {
+              "default": "Boston",
+              "fr": "de Boston"
+            },
+            "score": 6
+          },
+          "id": 2024020011,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T23:00:00Z",
+          "threeMinRecap": "/video/mtl-at-bos-recap-6363102252112",
+          "threeMinRecapFr": "/fr/video/mtl-vs-bos-10-october-2024-resume-6363102732112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 131,
+              "market": "A",
+              "network": "TSN2",
+              "sequenceNumber": 112
+            },
+            {
+              "countryCode": "CA",
+              "id": 33,
+              "market": "A",
+              "network": "RDS",
+              "sequenceNumber": 145
+            },
+            {
+              "countryCode": "US",
+              "id": 31,
+              "market": "H",
+              "network": "NESN",
+              "sequenceNumber": 418
+            }
+          ],
+          "venue": {
+            "default": "TD Garden"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Koepke"
+            },
+            "playerId": 8481043
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Swayman"
+            },
+            "playerId": 8480280
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "LAK",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Kings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+            "id": 26,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+            "placeName": {
+              "default": "Los Angeles"
+            },
+            "placeNameWithPreposition": {
+              "default": "Los Angeles",
+              "fr": "de Los Angeles"
+            },
+            "score": 3
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/lak-vs-buf/2024/10/10/2024020012",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "BUF",
+            "commonName": {
+              "default": "Sabres"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+            "homeSplitSquad": false,
+            "id": 7,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+            "placeName": {
+              "default": "Buffalo"
+            },
+            "placeNameWithPreposition": {
+              "default": "Buffalo",
+              "fr": "de Buffalo"
+            },
+            "score": 1
+          },
+          "id": 2024020012,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T23:00:00Z",
+          "threeMinRecap": "/video/lak-at-buf-recap-6363101970112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 355,
+              "market": "A",
+              "network": "BSW",
+              "sequenceNumber": 401
+            },
+            {
+              "countryCode": "US",
+              "id": 28,
+              "market": "H",
+              "network": "MSG-B",
+              "sequenceNumber": 405
+            }
+          ],
+          "venue": {
+            "default": "KeyBank Center"
+          },
+          "venueTimezone": "America/New_York",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Kopitar"
+            },
+            "playerId": 8471685
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Kuemper"
+            },
+            "playerId": 8475311
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "FLA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Panthers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+            "id": 13,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+            "placeName": {
+              "default": "Florida",
+              "fr": "Floride"
+            },
+            "placeNameWithPreposition": {
+              "default": "Florida",
+              "fr": "de la Floride"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/fla-vs-ott/2024/10/10/2024020013",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "OTT",
+            "commonName": {
+              "default": "Senators",
+              "fr": "Sénateurs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+            "homeSplitSquad": false,
+            "id": 9,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+            "placeName": {
+              "default": "Ottawa"
+            },
+            "placeNameWithPreposition": {
+              "default": "Ottawa",
+              "fr": "d'Ottawa"
+            },
+            "score": 3
+          },
+          "id": 2024020013,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T23:00:00Z",
+          "threeMinRecap": "/video/fla-at-ott-recap-6363102435112",
+          "threeMinRecapFr": "/fr/video/fla-vs-ott-10-october-2024-resume-6363101576112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 294,
+              "market": "H",
+              "network": "TSN5",
+              "sequenceNumber": 135
+            },
+            {
+              "countryCode": "CA",
+              "id": 230,
+              "market": "H",
+              "network": "RDS2",
+              "sequenceNumber": 146
+            },
+            {
+              "countryCode": "US",
+              "id": 521,
+              "market": "A",
+              "network": "SCRIPPS",
+              "sequenceNumber": 657
+            }
+          ],
+          "venue": {
+            "default": "Canadian Tire Centre",
+            "fr": "Centre Canadian Tire"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Pinto"
+            },
+            "playerId": 8481596
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "L."
+            },
+            "lastName": {
+              "default": "Ullmark"
+            },
+            "playerId": 8476999
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "TOR",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Maple Leafs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+            "id": 10,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+            "placeName": {
+              "default": "Toronto"
+            },
+            "placeNameWithPreposition": {
+              "default": "Toronto",
+              "fr": "de Toronto"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/tor-vs-njd/2024/10/10/2024020015",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NJD",
+            "commonName": {
+              "default": "Devils"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+            "homeSplitSquad": false,
+            "id": 1,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+            "placeName": {
+              "default": "New Jersey"
+            },
+            "placeNameWithPreposition": {
+              "default": "New Jersey",
+              "fr": "du New Jersey"
+            },
+            "score": 2
+          },
+          "id": 2024020015,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T23:00:00Z",
+          "threeMinRecap": "/video/tor-at-njd-recap-6363100488112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 293,
+              "market": "A",
+              "network": "TSN4",
+              "sequenceNumber": 137
+            },
+            {
+              "countryCode": "US",
+              "id": 27,
+              "market": "H",
+              "network": "MSG",
+              "sequenceNumber": 430
+            }
+          ],
+          "venue": {
+            "default": "Prudential Center"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Lorentz"
+            },
+            "playerId": 8478904
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Hildeby"
+            },
+            "playerId": 8483710
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "UTA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Utah Hockey Club",
+              "fr": "Club de hockey de l'Utah"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_dark.svg",
+            "id": 59,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_light.svg",
+            "placeName": {
+              "default": "Utah"
+            },
+            "placeNameWithPreposition": {
+              "default": "Utah",
+              "fr": "de l'Utah"
+            },
+            "score": 5
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/uta-vs-nyi/2024/10/10/2024020016",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NYI",
+            "commonName": {
+              "default": "Islanders"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+            "homeSplitSquad": false,
+            "id": 2,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 4
+          },
+          "id": 2024020016,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-10T23:30:00Z",
+          "threeMinRecap": "/video/uta-at-nyi-recap-6363102404112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 558,
+              "market": "A",
+              "network": "Utah16",
+              "sequenceNumber": 394
+            },
+            {
+              "countryCode": "US",
+              "id": 409,
+              "market": "H",
+              "network": "MSGSN",
+              "sequenceNumber": 424
+            }
+          ],
+          "venue": {
+            "default": "UBS Arena"
+          },
+          "venueTimezone": "America/New_York",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Guenther"
+            },
+            "playerId": 8482699
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Ingram"
+            },
+            "playerId": 8478971
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "PIT",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Penguins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+            "id": 5,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+            "placeName": {
+              "default": "Pittsburgh"
+            },
+            "placeNameWithPreposition": {
+              "default": "Pittsburgh",
+              "fr": "de Pittsburgh"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/pit-vs-det/2024/10/10/2024020014",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "DET",
+            "commonName": {
+              "default": "Red Wings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+            "homeSplitSquad": false,
+            "id": 17,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+            "placeName": {
+              "default": "Detroit"
+            },
+            "placeNameWithPreposition": {
+              "default": "Detroit",
+              "fr": "de Detroit"
+            },
+            "score": 3
+          },
+          "id": 2024020014,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-11T00:00:00Z",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 283,
+              "market": "N",
+              "network": "SN360",
+              "sequenceNumber": 114
+            },
+            {
+              "countryCode": "US",
+              "id": 351,
+              "market": "H",
+              "network": "BSDET",
+              "sequenceNumber": 396
+            },
+            {
+              "countryCode": "US",
+              "id": 528,
+              "market": "A",
+              "network": "SN-PIT",
+              "sequenceNumber": 397
+            }
+          ],
+          "venue": {
+            "default": "Little Caesars Arena"
+          },
+          "venueTimezone": "America/Detroit",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Pettersson"
+            },
+            "playerId": 8477969
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Blomqvist"
+            },
+            "playerId": 8482446
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "DAL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Stars"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+            "id": 25,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+            "placeName": {
+              "default": "Dallas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Dallas",
+              "fr": "de Dallas"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/dal-vs-nsh/2024/10/10/2024020017",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NSH",
+            "commonName": {
+              "default": "Predators"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+            "homeSplitSquad": false,
+            "id": 18,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+            "placeName": {
+              "default": "Nashville"
+            },
+            "placeNameWithPreposition": {
+              "default": "Nashville",
+              "fr": "de Nashville"
+            },
+            "score": 3
+          },
+          "id": 2024020017,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-11T00:00:00Z",
+          "threeMinRecap": "/video/dal-at-nsh-recap-6363103867112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "US",
+              "id": 391,
+              "market": "N",
+              "network": "HULU",
+              "sequenceNumber": 17
+            }
+          ],
+          "venue": {
+            "default": "Bridgestone Arena"
+          },
+          "venueTimezone": "US/Central",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Marchment"
+            },
+            "playerId": 8478975
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Oettinger"
+            },
+            "playerId": 8479979
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CBJ",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blue Jackets"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+            "id": 29,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+            "placeName": {
+              "default": "Columbus"
+            },
+            "placeNameWithPreposition": {
+              "default": "Columbus",
+              "fr": "de Columbus"
+            },
+            "score": 2
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/cbj-vs-min/2024/10/10/2024020018",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "MIN",
+            "commonName": {
+              "default": "Wild"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+            "homeSplitSquad": false,
+            "id": 30,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+            "placeName": {
+              "default": "Minnesota"
+            },
+            "placeNameWithPreposition": {
+              "default": "Minnesota",
+              "fr": "du Minnesota"
+            },
+            "score": 3
+          },
+          "id": 2024020018,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-11T00:00:00Z",
+          "threeMinRecap": "/video/cbj-at-min-recap-6363103957112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 396,
+              "market": "H",
+              "network": "BSWIX",
+              "sequenceNumber": 400
+            },
+            {
+              "countryCode": "US",
+              "id": 347,
+              "market": "A",
+              "network": "BSOH",
+              "sequenceNumber": 413
+            },
+            {
+              "countryCode": "US",
+              "id": 361,
+              "market": "H",
+              "network": "BSN",
+              "sequenceNumber": 417
+            }
+          ],
+          "venue": {
+            "default": "Xcel Energy Center"
+          },
+          "venueTimezone": "US/Central",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Zuccarello"
+            },
+            "playerId": 8475692
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "F."
+            },
+            "lastName": {
+              "default": "Gustavsson"
+            },
+            "playerId": 8479406
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "STL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blues"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_dark.svg",
+            "id": 19,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_light.svg",
+            "placeName": {
+              "default": "St. Louis"
+            },
+            "placeNameWithPreposition": {
+              "default": "St. Louis",
+              "fr": "de St. Louis"
+            },
+            "score": 5
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/stl-vs-sjs/2024/10/10/2024020019",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "SJS",
+            "commonName": {
+              "default": "Sharks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+            "homeSplitSquad": false,
+            "id": 28,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+            "placeName": {
+              "default": "San Jose"
+            },
+            "placeNameWithPreposition": {
+              "default": "San Jose",
+              "fr": "de San Jose"
+            },
+            "score": 4
+          },
+          "id": 2024020019,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-11T02:30:00Z",
+          "threeMinRecap": "/video/stl-at-sjs-recap-6363109282112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "US",
+              "id": 391,
+              "market": "N",
+              "network": "HULU",
+              "sequenceNumber": 17
+            },
+            {
+              "countryCode": "CA",
+              "id": 283,
+              "market": "N",
+              "network": "SN360",
+              "sequenceNumber": 114
+            }
+          ],
+          "venue": {
+            "default": "SAP Center at San Jose",
+            "es": "SAP Center en San Jose",
+            "fr": "SAP Center de San Jose"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "B."
+            },
+            "lastName": {
+              "default": "Schenn"
+            },
+            "playerId": 8475170
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Hofer"
+            },
+            "playerId": 8480981
+          }
+        }
+      ],
+      "numberOfGames": 9
+    },
+    {
+      "date": "2024-10-11",
+      "datePromo": [],
+      "dayAbbrev": "FRI",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "TBL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Lightning"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+            "id": 14,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+            "placeName": {
+              "default": "Tampa Bay"
+            },
+            "placeNameWithPreposition": {
+              "default": "Tampa Bay",
+              "fr": "de Tampa Bay"
+            },
+            "score": 4
+          },
+          "condensedGame": "/video/tbl-at-car-condensed-game-6363154065112",
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/tbl-vs-car/2024/10/11/2024020020",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "CAR",
+            "commonName": {
+              "default": "Hurricanes"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+            "homeSplitSquad": false,
+            "id": 12,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+            "placeName": {
+              "default": "Carolina",
+              "fr": "Caroline"
+            },
+            "placeNameWithPreposition": {
+              "default": "Carolina",
+              "fr": "de la Caroline"
+            },
+            "score": 1
+          },
+          "id": 2024020020,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-11T23:00:00Z",
+          "threeMinRecap": "/video/tbl-at-car-recap-6363154748112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 329,
+              "market": "N",
+              "network": "ESPN+",
+              "sequenceNumber": 16
+            },
+            {
+              "countryCode": "US",
+              "id": 391,
+              "market": "N",
+              "network": "HULU",
+              "sequenceNumber": 17
+            },
+            {
+              "countryCode": "CA",
+              "id": 290,
+              "market": "N",
+              "network": "SNP",
+              "sequenceNumber": 33
+            }
+          ],
+          "venue": {
+            "default": "Lenovo Center"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "N."
+            },
+            "lastName": {
+              "cs": "Kučerov",
+              "default": "Kucherov",
+              "fi": "Kutsherov",
+              "sk": "Kučerov"
+            },
+            "playerId": 8476453
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "cs": "Vasilevskij",
+              "default": "Vasilevskiy",
+              "fi": "Vasilevski",
+              "sk": "Vasilevskij"
+            },
+            "playerId": 8476883
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CHI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blackhawks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+            "id": 16,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+            "placeName": {
+              "default": "Chicago"
+            },
+            "placeNameWithPreposition": {
+              "default": "Chicago",
+              "fr": "de Chicago"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/chi-vs-wpg/2024/10/11/2024020021",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "WPG",
+            "commonName": {
+              "default": "Jets"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+            "homeSplitSquad": false,
+            "id": 52,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+            "placeName": {
+              "default": "Winnipeg"
+            },
+            "placeNameWithPreposition": {
+              "default": "Winnipeg",
+              "fr": "de Winnipeg"
+            },
+            "score": 2
+          },
+          "id": 2024020021,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T00:00:00Z",
+          "threeMinRecap": "/video/chi-at-wpg-recap-6363155399112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 292,
+              "market": "H",
+              "network": "TSN3",
+              "sequenceNumber": 134
+            },
+            {
+              "countryCode": "US",
+              "id": 551,
+              "market": "A",
+              "network": "CHSN",
+              "sequenceNumber": 267
+            }
+          ],
+          "venue": {
+            "default": "Canada Life Centre"
+          },
+          "venueTimezone": "America/Winnipeg",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Scheifele"
+            },
+            "playerId": 8476460
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Hellebuyck"
+            },
+            "playerId": 8476945
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "PHI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Flyers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+            "id": 4,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+            "placeName": {
+              "default": "Philadelphia",
+              "fr": "Philadelphie"
+            },
+            "placeNameWithPreposition": {
+              "default": "Philadelphia",
+              "fr": "de Philadelphie"
+            },
+            "score": 3
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/phi-vs-van/2024/10/11/2024020022",
+          "gameOutcome": {
+            "lastPeriodType": "SO"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "VAN",
+            "commonName": {
+              "default": "Canucks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+            "homeSplitSquad": false,
+            "id": 23,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+            "placeName": {
+              "default": "Vancouver"
+            },
+            "placeNameWithPreposition": {
+              "default": "Vancouver",
+              "fr": "de Vancouver"
+            },
+            "score": 2
+          },
+          "id": 2024020022,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 5,
+            "periodType": "SO"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T02:00:00Z",
+          "threeMinRecap": "/video/phi-at-van-recap-6363163233112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 290,
+              "market": "H",
+              "network": "SNP",
+              "sequenceNumber": 33
+            },
+            {
+              "countryCode": "US",
+              "id": 322,
+              "market": "A",
+              "network": "NBCSP",
+              "sequenceNumber": 402
+            }
+          ],
+          "venue": {
+            "default": "Rogers Arena"
+          },
+          "venueTimezone": "America/Vancouver",
+          "venueUTCOffset": "-07:00",
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Ersson"
+            },
+            "playerId": 8481035
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "STL",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blues"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_dark.svg",
+            "id": 19,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/STL_20082009-20242025_light.svg",
+            "placeName": {
+              "default": "St. Louis"
+            },
+            "placeNameWithPreposition": {
+              "default": "St. Louis",
+              "fr": "de St. Louis"
+            },
+            "score": 3
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/stl-vs-vgk/2024/10/11/2024020023",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "VGK",
+            "commonName": {
+              "default": "Golden Knights"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+            "homeSplitSquad": false,
+            "id": 54,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+            "placeName": {
+              "default": "Vegas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Vegas",
+              "fr": "de Vegas"
+            },
+            "score": 4
+          },
+          "id": 2024020023,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T02:00:00Z",
+          "threeMinRecap": "/video/stl-at-vgk-recap-6363160421112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 283,
+              "market": "N",
+              "network": "SN360",
+              "sequenceNumber": 114
+            },
+            {
+              "countryCode": "US",
+              "id": 357,
+              "market": "A",
+              "network": "BSMW",
+              "sequenceNumber": 428
+            },
+            {
+              "countryCode": "US",
+              "id": 521,
+              "market": "H",
+              "network": "SCRIPPS",
+              "sequenceNumber": 657
+            }
+          ],
+          "venue": {
+            "default": "T-Mobile Arena"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "N."
+            },
+            "lastName": {
+              "default": "Roy"
+            },
+            "playerId": 8478462
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Hill"
+            },
+            "playerId": 8478499
+          }
+        }
+      ],
+      "numberOfGames": 4
+    },
+    {
+      "date": "2024-10-12",
+      "datePromo": [],
+      "dayAbbrev": "SAT",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "LAK",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Kings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+            "id": 26,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+            "placeName": {
+              "default": "Los Angeles"
+            },
+            "placeNameWithPreposition": {
+              "default": "Los Angeles",
+              "fr": "de Los Angeles"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/lak-vs-bos/2024/10/12/2024020024",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "BOS",
+            "commonName": {
+              "default": "Bruins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+            "homeSplitSquad": false,
+            "id": 6,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+            "placeName": {
+              "default": "Boston"
+            },
+            "placeNameWithPreposition": {
+              "default": "Boston",
+              "fr": "de Boston"
+            },
+            "score": 2
+          },
+          "id": 2024020024,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T17:00:00Z",
+          "threeMinRecap": "/video/lak-at-bos-recap-6363182327112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 284,
+              "market": "N",
+              "network": "SN1",
+              "sequenceNumber": 113
+            },
+            {
+              "countryCode": "US",
+              "id": 355,
+              "market": "A",
+              "network": "BSW",
+              "sequenceNumber": 401
+            },
+            {
+              "countryCode": "US",
+              "id": 31,
+              "market": "H",
+              "network": "NESN",
+              "sequenceNumber": 418
+            }
+          ],
+          "venue": {
+            "default": "TD Garden"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "cs": "Pastrňák",
+              "default": "Pastrnak",
+              "sk": "Pastrňák"
+            },
+            "playerId": 8477956
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Swayman"
+            },
+            "playerId": 8480280
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "FLA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Panthers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+            "id": 13,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+            "placeName": {
+              "default": "Florida",
+              "fr": "Floride"
+            },
+            "placeNameWithPreposition": {
+              "default": "Florida",
+              "fr": "de la Floride"
+            },
+            "score": 2
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/fla-vs-buf/2024/10/12/2024020025",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "BUF",
+            "commonName": {
+              "default": "Sabres"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+            "homeSplitSquad": false,
+            "id": 7,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+            "placeName": {
+              "default": "Buffalo"
+            },
+            "placeNameWithPreposition": {
+              "default": "Buffalo",
+              "fr": "de Buffalo"
+            },
+            "score": 5
+          },
+          "id": 2024020025,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 28,
+              "market": "H",
+              "network": "MSG-B",
+              "sequenceNumber": 405
+            },
+            {
+              "countryCode": "US",
+              "id": 521,
+              "market": "A",
+              "network": "SCRIPPS",
+              "sequenceNumber": 657
+            }
+          ],
+          "venue": {
+            "default": "KeyBank Center"
+          },
+          "venueTimezone": "America/New_York",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "H."
+            },
+            "lastName": {
+              "default": "Jokiharju"
+            },
+            "playerId": 8480035
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Levi"
+            },
+            "playerId": 8482221
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "PIT",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Penguins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+            "id": 5,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+            "placeName": {
+              "default": "Pittsburgh"
+            },
+            "placeNameWithPreposition": {
+              "default": "Pittsburgh",
+              "fr": "de Pittsburgh"
+            },
+            "score": 2
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/pit-vs-tor/2024/10/12/2024020026",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "TOR",
+            "commonName": {
+              "default": "Maple Leafs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+            "homeSplitSquad": false,
+            "id": 10,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+            "placeName": {
+              "default": "Toronto"
+            },
+            "placeNameWithPreposition": {
+              "default": "Toronto",
+              "fr": "de Toronto"
+            },
+            "score": 4
+          },
+          "id": 2024020026,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "threeMinRecap": "/video/pit-at-tor-recap-6363193112112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 21
+            },
+            {
+              "countryCode": "US",
+              "id": 324,
+              "market": "N",
+              "network": "NHLN",
+              "sequenceNumber": 35
+            },
+            {
+              "countryCode": "CA",
+              "id": 4,
+              "market": "N",
+              "network": "CBC",
+              "sequenceNumber": 101
+            },
+            {
+              "countryCode": "US",
+              "id": 528,
+              "market": "A",
+              "network": "SN-PIT",
+              "sequenceNumber": 397
+            }
+          ],
+          "venue": {
+            "default": "Scotiabank Arena"
+          },
+          "venueTimezone": "America/Toronto",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Marner"
+            },
+            "playerId": 8478483
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Stolarz"
+            },
+            "playerId": 8476932
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "OTT",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Senators",
+              "fr": "Sénateurs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+            "id": 9,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+            "placeName": {
+              "default": "Ottawa"
+            },
+            "placeNameWithPreposition": {
+              "default": "Ottawa",
+              "fr": "d'Ottawa"
+            },
+            "score": 1
+          },
+          "condensedGameFr": "/fr/video/match-condense-les-senateurs-d-ottawa-les-canadiens-de-montreal-12-10-2024-6363191671112",
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/ott-vs-mtl/2024/10/12/2024020027",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "MTL",
+            "commonName": {
+              "default": "Canadiens"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 8,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+            "placeName": {
+              "default": "Montréal"
+            },
+            "placeNameWithPreposition": {
+              "default": "Montréal",
+              "fr": "de Montréal"
+            },
+            "score": 4
+          },
+          "id": 2024020027,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "threeMinRecap": "/video/ott-at-mtl-recap-6363192720112",
+          "threeMinRecapFr": "/fr/video/ott-vs-mtl-12-october-2024-resume-6363191841112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 287,
+              "market": "N",
+              "network": "SNE",
+              "sequenceNumber": 30
+            },
+            {
+              "countryCode": "CA",
+              "id": 284,
+              "market": "N",
+              "network": "SN1",
+              "sequenceNumber": 113
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            },
+            {
+              "countryCode": "CA",
+              "id": 286,
+              "market": "N",
+              "network": "CITY",
+              "sequenceNumber": 137
+            }
+          ],
+          "venue": {
+            "default": "Centre Bell"
+          },
+          "venueTimezone": "America/Montreal",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Caufield"
+            },
+            "playerId": 8481540
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Montembeault"
+            },
+            "playerId": 8478470
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "NSH",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Predators"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+            "id": 18,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+            "placeName": {
+              "default": "Nashville"
+            },
+            "placeNameWithPreposition": {
+              "default": "Nashville",
+              "fr": "de Nashville"
+            },
+            "score": 0
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/nsh-vs-det/2024/10/12/2024020028",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "DET",
+            "commonName": {
+              "default": "Red Wings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+            "homeSplitSquad": false,
+            "id": 17,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+            "placeName": {
+              "default": "Detroit"
+            },
+            "placeNameWithPreposition": {
+              "default": "Detroit",
+              "fr": "de Detroit"
+            },
+            "score": 3
+          },
+          "id": 2024020028,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "threeMinRecap": "/video/nsh-at-det-recap-6363191669112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 351,
+              "market": "H",
+              "network": "BSDET",
+              "sequenceNumber": 396
+            },
+            {
+              "countryCode": "US",
+              "id": 375,
+              "market": "A",
+              "network": "BSSO",
+              "sequenceNumber": 412
+            }
+          ],
+          "venue": {
+            "default": "Little Caesars Arena"
+          },
+          "venueTimezone": "America/Detroit",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Compher"
+            },
+            "playerId": 8477456
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Talbot"
+            },
+            "playerId": 8475660
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "UTA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Utah Hockey Club",
+              "fr": "Club de hockey de l'Utah"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_dark.svg",
+            "id": 59,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_light.svg",
+            "placeName": {
+              "default": "Utah"
+            },
+            "placeNameWithPreposition": {
+              "default": "Utah",
+              "fr": "de l'Utah"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/uta-vs-nyr/2024/10/12/2024020030",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NYR",
+            "commonName": {
+              "default": "Rangers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+            "homeSplitSquad": false,
+            "id": 3,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 5
+          },
+          "id": 2024020030,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "threeMinRecap": "/video/uta-at-nyr-recap-6363193347112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 558,
+              "market": "A",
+              "network": "Utah16",
+              "sequenceNumber": 394
+            },
+            {
+              "countryCode": "US",
+              "id": 27,
+              "market": "H",
+              "network": "MSG",
+              "sequenceNumber": 430
+            }
+          ],
+          "venue": {
+            "default": "Madison Square Garden"
+          },
+          "venueTimezone": "America/New_York",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Keller"
+            },
+            "playerId": 8479343
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Ingram"
+            },
+            "playerId": 8478971
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "NJD",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Devils"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+            "id": 1,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+            "placeName": {
+              "default": "New Jersey"
+            },
+            "placeNameWithPreposition": {
+              "default": "New Jersey",
+              "fr": "du New Jersey"
+            },
+            "score": 5
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/njd-vs-wsh/2024/10/12/2024020031",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "WSH",
+            "commonName": {
+              "default": "Capitals"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_dark.svg",
+            "homeSplitSquad": false,
+            "id": 15,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+            "placeName": {
+              "default": "Washington"
+            },
+            "placeNameWithPreposition": {
+              "default": "Washington",
+              "fr": "de Washington"
+            },
+            "score": 3
+          },
+          "id": 2024020031,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-12T23:00:00Z",
+          "threeMinRecap": "/video/njd-at-wsh-recap-6363193322112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 517,
+              "market": "H",
+              "network": "MNMT",
+              "sequenceNumber": 409
+            },
+            {
+              "countryCode": "US",
+              "id": 409,
+              "market": "A",
+              "network": "MSGSN",
+              "sequenceNumber": 424
+            }
+          ],
+          "venue": {
+            "default": "Capital One Arena"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "P."
+            },
+            "lastName": {
+              "default": "Cotter"
+            },
+            "playerId": 8481032
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "cs": "Markström",
+              "default": "Markstrom",
+              "fi": "Markström",
+              "sk": "Markström",
+              "sv": "Markström"
+            },
+            "playerId": 8474593
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "NYI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Islanders"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+            "id": 2,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 0
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/nyi-vs-dal/2024/10/12/2024020032",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "DAL",
+            "commonName": {
+              "default": "Stars"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 25,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+            "placeName": {
+              "default": "Dallas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Dallas",
+              "fr": "de Dallas"
+            },
+            "score": 3
+          },
+          "id": 2024020032,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T00:00:00Z",
+          "threeMinRecap": "/video/nyi-at-dal-recap-6363193289112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 553,
+              "market": "H",
+              "network": "Victory+",
+              "sequenceNumber": 395
+            },
+            {
+              "countryCode": "US",
+              "id": 410,
+              "market": "A",
+              "network": "MSGSN2",
+              "sequenceNumber": 419
+            }
+          ],
+          "venue": {
+            "default": "American Airlines Center"
+          },
+          "venueTimezone": "US/Central",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "T."
+            },
+            "lastName": {
+              "default": "Seguin"
+            },
+            "playerId": 8475794
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Oettinger"
+            },
+            "playerId": 8479979
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "SEA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Kraken"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+            "id": 55,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+            "placeName": {
+              "default": "Seattle"
+            },
+            "placeNameWithPreposition": {
+              "default": "Seattle",
+              "fr": "de Seattle"
+            },
+            "score": 5
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/sea-vs-min/2024/10/12/2024020033",
+          "gameOutcome": {
+            "lastPeriodType": "SO"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "MIN",
+            "commonName": {
+              "default": "Wild"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+            "homeSplitSquad": false,
+            "id": 30,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+            "placeName": {
+              "default": "Minnesota"
+            },
+            "placeNameWithPreposition": {
+              "default": "Minnesota",
+              "fr": "du Minnesota"
+            },
+            "score": 4
+          },
+          "id": 2024020033,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 5,
+            "periodType": "SO"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T00:00:00Z",
+          "threeMinRecap": "/video/sea-at-min-recap-6363195046112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 554,
+              "market": "A",
+              "network": "KHN/Prime",
+              "sequenceNumber": 362
+            },
+            {
+              "countryCode": "US",
+              "id": 361,
+              "market": "H",
+              "network": "BSN",
+              "sequenceNumber": 417
+            },
+            {
+              "countryCode": "US",
+              "id": 363,
+              "market": "H",
+              "network": "BSWI",
+              "sequenceNumber": 425
+            },
+            {
+              "countryCode": "US",
+              "id": 388,
+              "market": "A",
+              "network": "KONG",
+              "sequenceNumber": 654
+            }
+          ],
+          "venue": {
+            "default": "Xcel Energy Center"
+          },
+          "venueTimezone": "US/Central",
+          "venueUTCOffset": "-05:00",
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Daccord"
+            },
+            "playerId": 8478916
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CBJ",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blue Jackets"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+            "id": 29,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+            "placeName": {
+              "default": "Columbus"
+            },
+            "placeNameWithPreposition": {
+              "default": "Columbus",
+              "fr": "de Columbus"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/cbj-vs-col/2024/10/12/2024020034",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "COL",
+            "commonName": {
+              "default": "Avalanche"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 21,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+            "placeName": {
+              "default": "Colorado"
+            },
+            "placeNameWithPreposition": {
+              "default": "Colorado",
+              "fr": "du Colorado"
+            },
+            "score": 4
+          },
+          "id": 2024020034,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T01:00:00Z",
+          "threeMinRecap": "/video/cbj-at-col-recap-6363195096112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 2,
+              "market": "H",
+              "network": "ALT",
+              "sequenceNumber": 398
+            },
+            {
+              "countryCode": "US",
+              "id": 347,
+              "market": "A",
+              "network": "BSOH",
+              "sequenceNumber": 413
+            }
+          ],
+          "venue": {
+            "default": "Ball Arena"
+          },
+          "venueTimezone": "America/Denver",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "Y."
+            },
+            "lastName": {
+              "cs": "Činachov",
+              "default": "Chinakhov",
+              "fi": "Tshinahov",
+              "sk": "Činachov"
+            },
+            "playerId": 8482475
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Tarasov"
+            },
+            "playerId": 8480193
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "PHI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Flyers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+            "id": 4,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+            "placeName": {
+              "default": "Philadelphia",
+              "fr": "Philadelphie"
+            },
+            "placeNameWithPreposition": {
+              "default": "Philadelphia",
+              "fr": "de Philadelphie"
+            },
+            "score": 3
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/phi-vs-cgy/2024/10/12/2024020035",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "CGY",
+            "commonName": {
+              "default": "Flames"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+            "homeSplitSquad": false,
+            "id": 20,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+            "placeName": {
+              "default": "Calgary"
+            },
+            "placeNameWithPreposition": {
+              "default": "Calgary",
+              "fr": "de Calgary"
+            },
+            "score": 6
+          },
+          "id": 2024020035,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T02:00:00Z",
+          "threeMinRecap": "/video/phi-at-cgy-recap-6363195925112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 408,
+              "market": "N",
+              "network": "SN360 (JIP)",
+              "sequenceNumber": 30
+            },
+            {
+              "countryCode": "CA",
+              "id": 289,
+              "market": "N",
+              "network": "SNW",
+              "sequenceNumber": 34
+            },
+            {
+              "countryCode": "CA",
+              "id": 284,
+              "market": "N",
+              "network": "SN1",
+              "sequenceNumber": 113
+            },
+            {
+              "countryCode": "CA",
+              "id": 286,
+              "market": "N",
+              "network": "CITY",
+              "sequenceNumber": 137
+            },
+            {
+              "countryCode": "US",
+              "id": 322,
+              "market": "A",
+              "network": "NBCSP",
+              "sequenceNumber": 402
+            }
+          ],
+          "venue": {
+            "default": "Scotiabank Saddledome"
+          },
+          "venueTimezone": "America/Edmonton",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Backlund"
+            },
+            "playerId": 8474150
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "default": "Wolf"
+            },
+            "playerId": 8481692
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CHI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Blackhawks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+            "id": 16,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+            "placeName": {
+              "default": "Chicago"
+            },
+            "placeNameWithPreposition": {
+              "default": "Chicago",
+              "fr": "de Chicago"
+            },
+            "score": 5
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/chi-vs-edm/2024/10/12/2024020036",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "EDM",
+            "commonName": {
+              "default": "Oilers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+            "homeSplitSquad": false,
+            "id": 22,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+            "placeName": {
+              "default": "Edmonton"
+            },
+            "placeNameWithPreposition": {
+              "default": "Edmonton",
+              "fr": "d'Edmonton"
+            },
+            "score": 2
+          },
+          "id": 2024020036,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T02:00:00Z",
+          "threeMinRecap": "/video/chi-at-edm-recap-6363197359112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 21
+            },
+            {
+              "countryCode": "CA",
+              "id": 4,
+              "market": "N",
+              "network": "CBC",
+              "sequenceNumber": 101
+            },
+            {
+              "countryCode": "US",
+              "id": 551,
+              "market": "A",
+              "network": "CHSN",
+              "sequenceNumber": 267
+            }
+          ],
+          "venue": {
+            "default": "Rogers Place"
+          },
+          "venueTimezone": "America/Edmonton",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Bedard"
+            },
+            "playerId": 8484144
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "P."
+            },
+            "lastName": {
+              "cs": "Mrázek",
+              "default": "Mrazek",
+              "sk": "Mrázek"
+            },
+            "playerId": 8475852
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "ANA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Ducks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+            "id": 24,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+            "placeName": {
+              "default": "Anaheim"
+            },
+            "placeNameWithPreposition": {
+              "default": "Anaheim",
+              "fr": "d'Anaheim"
+            },
+            "score": 2
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/ana-vs-sjs/2024/10/12/2024020037",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "SJS",
+            "commonName": {
+              "default": "Sharks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+            "homeSplitSquad": false,
+            "id": 28,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+            "placeName": {
+              "default": "San Jose"
+            },
+            "placeNameWithPreposition": {
+              "default": "San Jose",
+              "fr": "de San Jose"
+            },
+            "score": 0
+          },
+          "id": 2024020037,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T02:00:00Z",
+          "threeMinRecap": "/video/ana-at-sjs-recap-6363196783112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 553,
+              "market": "A",
+              "network": "Victory+",
+              "sequenceNumber": 395
+            },
+            {
+              "countryCode": "US",
+              "id": 314,
+              "market": "H",
+              "network": "NBCSCA",
+              "sequenceNumber": 406
+            },
+            {
+              "countryCode": "US",
+              "id": 219,
+              "market": "A",
+              "network": "KCOP-13",
+              "sequenceNumber": 656
+            }
+          ],
+          "venue": {
+            "default": "SAP Center at San Jose",
+            "es": "SAP Center en San Jose",
+            "fr": "SAP Center de San Jose"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "I."
+            },
+            "lastName": {
+              "default": "Lundeström"
+            },
+            "playerId": 8480806
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "L."
+            },
+            "lastName": {
+              "cs": "Dostál",
+              "default": "Dostal",
+              "sk": "Dostál"
+            },
+            "playerId": 8480843
+          }
+        }
+      ],
+      "numberOfGames": 13
+    },
+    {
+      "date": "2024-10-13",
+      "datePromo": [],
+      "dayAbbrev": "SUN",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "MIN",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Wild"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+            "id": 30,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+            "placeName": {
+              "default": "Minnesota"
+            },
+            "placeNameWithPreposition": {
+              "default": "Minnesota",
+              "fr": "du Minnesota"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/min-vs-wpg/2024/10/13/2024020038",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "WPG",
+            "commonName": {
+              "default": "Jets"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+            "homeSplitSquad": false,
+            "id": 52,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+            "placeName": {
+              "default": "Winnipeg"
+            },
+            "placeNameWithPreposition": {
+              "default": "Winnipeg",
+              "fr": "de Winnipeg"
+            },
+            "score": 2
+          },
+          "id": 2024020038,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-13T22:00:00Z",
+          "threeMinRecap": "/video/min-at-wpg-recap-6363221958112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 292,
+              "market": "H",
+              "network": "TSN3",
+              "sequenceNumber": 134
+            },
+            {
+              "countryCode": "US",
+              "id": 361,
+              "market": "A",
+              "network": "BSN",
+              "sequenceNumber": 417
+            },
+            {
+              "countryCode": "US",
+              "id": 363,
+              "market": "A",
+              "network": "BSWI",
+              "sequenceNumber": 425
+            }
+          ],
+          "venue": {
+            "default": "Canada Life Centre"
+          },
+          "venueTimezone": "America/Winnipeg",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "K."
+            },
+            "lastName": {
+              "default": "Connor"
+            },
+            "playerId": 8478398
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Hellebuyck"
+            },
+            "playerId": 8476945
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "SEA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Kraken"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+            "id": 55,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+            "placeName": {
+              "default": "Seattle"
+            },
+            "placeNameWithPreposition": {
+              "default": "Seattle",
+              "fr": "de Seattle"
+            },
+            "score": 0
+          },
+          "condensedGame": "/video/sea-at-dal-condensed-game-6363224258112",
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/sea-vs-dal/2024/10/13/2024020039",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "DAL",
+            "commonName": {
+              "default": "Stars"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 25,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+            "placeName": {
+              "default": "Dallas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Dallas",
+              "fr": "de Dallas"
+            },
+            "score": 2
+          },
+          "id": 2024020039,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T00:00:00Z",
+          "threeMinRecap": "/video/sea-at-dal-recap-6363224257112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 554,
+              "market": "A",
+              "network": "KHN/Prime",
+              "sequenceNumber": 362
+            },
+            {
+              "countryCode": "US",
+              "id": 553,
+              "market": "H",
+              "network": "Victory+",
+              "sequenceNumber": 395
+            },
+            {
+              "countryCode": "US",
+              "id": 388,
+              "market": "A",
+              "network": "KONG",
+              "sequenceNumber": 654
+            }
+          ],
+          "venue": {
+            "default": "American Airlines Center"
+          },
+          "venueTimezone": "US/Central",
+          "venueUTCOffset": "-05:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Steel"
+            },
+            "playerId": 8479351
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "DeSmith"
+            },
+            "playerId": 8479193
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "CGY",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Flames"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+            "id": 20,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+            "placeName": {
+              "default": "Calgary"
+            },
+            "placeNameWithPreposition": {
+              "default": "Calgary",
+              "fr": "de Calgary"
+            },
+            "score": 4
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/cgy-vs-edm/2024/10/13/2024020040",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "EDM",
+            "commonName": {
+              "default": "Oilers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+            "homeSplitSquad": false,
+            "id": 22,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+            "placeName": {
+              "default": "Edmonton"
+            },
+            "placeNameWithPreposition": {
+              "default": "Edmonton",
+              "fr": "d'Edmonton"
+            },
+            "score": 1
+          },
+          "id": 2024020040,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T00:00:00Z",
+          "threeMinRecap": "/video/cgy-at-edm-recap-6363223602112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 324,
+              "market": "N",
+              "network": "NHLN",
+              "sequenceNumber": 35
+            },
+            {
+              "countryCode": "CA",
+              "id": 282,
+              "market": "N",
+              "network": "SN",
+              "sequenceNumber": 107
+            },
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            }
+          ],
+          "venue": {
+            "default": "Rogers Place"
+          },
+          "venueTimezone": "America/Edmonton",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Mantha"
+            },
+            "playerId": 8477511
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "D."
+            },
+            "lastName": {
+              "cs": "Vladař",
+              "default": "Vladar",
+              "sk": "Vladař"
+            },
+            "playerId": 8478435
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "ANA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Ducks"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+            "id": 24,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+            "placeName": {
+              "default": "Anaheim"
+            },
+            "placeNameWithPreposition": {
+              "default": "Anaheim",
+              "fr": "d'Anaheim"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/ana-vs-vgk/2024/10/13/2024020041",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "VGK",
+            "commonName": {
+              "default": "Golden Knights"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+            "homeSplitSquad": false,
+            "id": 54,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+            "placeName": {
+              "default": "Vegas"
+            },
+            "placeNameWithPreposition": {
+              "default": "Vegas",
+              "fr": "de Vegas"
+            },
+            "score": 3
+          },
+          "id": 2024020041,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T02:00:00Z",
+          "threeMinRecap": "/video/ana-at-vgk-recap-6363227190112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 553,
+              "market": "A",
+              "network": "Victory+",
+              "sequenceNumber": 395
+            },
+            {
+              "countryCode": "US",
+              "id": 219,
+              "market": "A",
+              "network": "KCOP-13",
+              "sequenceNumber": 656
+            },
+            {
+              "countryCode": "US",
+              "id": 521,
+              "market": "H",
+              "network": "SCRIPPS",
+              "sequenceNumber": 657
+            }
+          ],
+          "venue": {
+            "default": "T-Mobile Arena"
+          },
+          "venueTimezone": "US/Pacific",
+          "venueUTCOffset": "-07:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "T."
+            },
+            "lastName": {
+              "default": "Hertl"
+            },
+            "playerId": 8476881
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "I."
+            },
+            "lastName": {
+              "default": "Samsonov"
+            },
+            "playerId": 8478492
+          }
+        }
+      ],
+      "numberOfGames": 4
+    },
+    {
+      "date": "2024-10-14",
+      "datePromo": [],
+      "dayAbbrev": "MON",
+      "games": [
+        {
+          "awayTeam": {
+            "abbrev": "FLA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Panthers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+            "id": 13,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+            "placeName": {
+              "default": "Florida",
+              "fr": "Floride"
+            },
+            "placeNameWithPreposition": {
+              "default": "Florida",
+              "fr": "de la Floride"
+            },
+            "score": 4
+          },
+          "condensedGameFr": "/fr/video/match-condense-les-panthers-de-la-floride-les-bruins-de-boston-14-10-2024-6363256801112",
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/fla-vs-bos/2024/10/14/2024020042",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "BOS",
+            "commonName": {
+              "default": "Bruins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+            "homeSplitSquad": false,
+            "id": 6,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+            "placeName": {
+              "default": "Boston"
+            },
+            "placeNameWithPreposition": {
+              "default": "Boston",
+              "fr": "de Boston"
+            },
+            "score": 3
+          },
+          "id": 2024020042,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T17:00:00Z",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            },
+            {
+              "countryCode": "US",
+              "id": 31,
+              "market": "H",
+              "network": "NESN",
+              "sequenceNumber": 418
+            },
+            {
+              "countryCode": "US",
+              "id": 521,
+              "market": "A",
+              "network": "SCRIPPS",
+              "sequenceNumber": 657
+            }
+          ],
+          "venue": {
+            "default": "TD Garden"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "A."
+            },
+            "lastName": {
+              "default": "Lundell"
+            },
+            "playerId": 8482113
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "cs": "Bobrovskij",
+              "default": "Bobrovsky",
+              "fi": "Bobrovski",
+              "sk": "Bobrovskij"
+            },
+            "playerId": 8475683
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "LAK",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Kings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+            "id": 26,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+            "placeName": {
+              "default": "Los Angeles"
+            },
+            "placeNameWithPreposition": {
+              "default": "Los Angeles",
+              "fr": "de Los Angeles"
+            },
+            "score": 7
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/lak-vs-ott/2024/10/14/2024020043",
+          "gameOutcome": {
+            "lastPeriodType": "OT"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "OTT",
+            "commonName": {
+              "default": "Senators",
+              "fr": "Sénateurs"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+            "homeSplitSquad": false,
+            "id": 9,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+            "placeName": {
+              "default": "Ottawa"
+            },
+            "placeNameWithPreposition": {
+              "default": "Ottawa",
+              "fr": "d'Ottawa"
+            },
+            "score": 8
+          },
+          "id": 2024020043,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 4,
+            "periodType": "OT"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T17:00:00Z",
+          "threeMinRecap": "/video/lak-at-ott-recap-6363257007112",
+          "threeMinRecapFr": "/fr/video/lak-vs-ott-14-october-2024-resume-6363256701112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 294,
+              "market": "H",
+              "network": "TSN5",
+              "sequenceNumber": 135
+            },
+            {
+              "countryCode": "CA",
+              "id": 230,
+              "market": "H",
+              "network": "RDS2",
+              "sequenceNumber": 146
+            },
+            {
+              "countryCode": "US",
+              "id": 355,
+              "market": "A",
+              "network": "BSW",
+              "sequenceNumber": 401
+            }
+          ],
+          "venue": {
+            "default": "Canadian Tire Centre",
+            "fr": "Centre Canadian Tire"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Norris"
+            },
+            "playerId": 8480064
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "M."
+            },
+            "lastName": {
+              "default": "Sogaard",
+              "fi": "Søgaard",
+              "sv": "Søgaard"
+            },
+            "playerId": 8481544
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "UTA",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Utah Hockey Club",
+              "fr": "Club de hockey de l'Utah"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_dark.svg",
+            "id": 59,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_20242025-20242025_light.svg",
+            "placeName": {
+              "default": "Utah"
+            },
+            "placeNameWithPreposition": {
+              "default": "Utah",
+              "fr": "de l'Utah"
+            },
+            "score": 0
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/uta-vs-njd/2024/10/14/2024020044",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NJD",
+            "commonName": {
+              "default": "Devils"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+            "homeSplitSquad": false,
+            "id": 1,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+            "placeName": {
+              "default": "New Jersey"
+            },
+            "placeNameWithPreposition": {
+              "default": "New Jersey",
+              "fr": "du New Jersey"
+            },
+            "score": 3
+          },
+          "id": 2024020044,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T17:00:00Z",
+          "threeMinRecap": "/video/uta-at-njd-recap-6363257268112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 558,
+              "market": "A",
+              "network": "Utah16",
+              "sequenceNumber": 394
+            },
+            {
+              "countryCode": "US",
+              "id": 409,
+              "market": "H",
+              "network": "MSGSN",
+              "sequenceNumber": 424
+            }
+          ],
+          "venue": {
+            "default": "Prudential Center"
+          },
+          "venueTimezone": "US/Eastern",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "S."
+            },
+            "lastName": {
+              "default": "Casey"
+            },
+            "playerId": 8483429
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "J."
+            },
+            "lastName": {
+              "default": "Allen"
+            },
+            "playerId": 8474596
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "DET",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Red Wings"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+            "id": 17,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+            "placeName": {
+              "default": "Detroit"
+            },
+            "placeNameWithPreposition": {
+              "default": "Detroit",
+              "fr": "de Detroit"
+            },
+            "score": 1
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/det-vs-nyr/2024/10/14/2024020045",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "NYR",
+            "commonName": {
+              "default": "Rangers"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+            "homeSplitSquad": false,
+            "id": 3,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 4
+          },
+          "id": 2024020045,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T23:00:00Z",
+          "threeMinRecap": "/video/det-at-nyr-recap-6363265886112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "US",
+              "id": 324,
+              "market": "N",
+              "network": "NHLN",
+              "sequenceNumber": 35
+            },
+            {
+              "countryCode": "US",
+              "id": 351,
+              "market": "A",
+              "network": "BSDET",
+              "sequenceNumber": 396
+            },
+            {
+              "countryCode": "US",
+              "id": 27,
+              "market": "H",
+              "network": "MSG",
+              "sequenceNumber": 430
+            }
+          ],
+          "venue": {
+            "default": "Madison Square Garden"
+          },
+          "venueTimezone": "America/New_York",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "C."
+            },
+            "lastName": {
+              "default": "Kreider"
+            },
+            "playerId": 8475184
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "I."
+            },
+            "lastName": {
+              "cs": "Šesťorkin",
+              "default": "Shesterkin",
+              "fi": "Shestjorkin",
+              "sk": "Šesťorkin"
+            },
+            "playerId": 8478048
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "PIT",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Penguins"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+            "id": 5,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+            "placeName": {
+              "default": "Pittsburgh"
+            },
+            "placeNameWithPreposition": {
+              "default": "Pittsburgh",
+              "fr": "de Pittsburgh"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/pit-vs-mtl/2024/10/14/2024020046",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "MTL",
+            "commonName": {
+              "default": "Canadiens"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 8,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+            "placeName": {
+              "default": "Montréal"
+            },
+            "placeNameWithPreposition": {
+              "default": "Montréal",
+              "fr": "de Montréal"
+            },
+            "score": 3
+          },
+          "id": 2024020046,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-14T23:30:00Z",
+          "threeMinRecap": "/video/pit-at-mtl-recap-6363266886112",
+          "threeMinRecapFr": "/fr/video/pit-vs-mtl-14-october-2024-resume-6363266594112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 548,
+              "market": "N",
+              "network": "Prime",
+              "sequenceNumber": 116
+            },
+            {
+              "countryCode": "CA",
+              "id": 33,
+              "market": "H",
+              "network": "RDS",
+              "sequenceNumber": 145
+            },
+            {
+              "countryCode": "US",
+              "id": 528,
+              "market": "A",
+              "network": "SN-PIT",
+              "sequenceNumber": 397
+            }
+          ],
+          "venue": {
+            "default": "Centre Bell"
+          },
+          "venueTimezone": "America/Montreal",
+          "venueUTCOffset": "-04:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "K."
+            },
+            "lastName": {
+              "default": "Hayes"
+            },
+            "playerId": 8475763
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "T."
+            },
+            "lastName": {
+              "default": "Jarry"
+            },
+            "playerId": 8477465
+          }
+        },
+        {
+          "awayTeam": {
+            "abbrev": "NYI",
+            "awaySplitSquad": false,
+            "commonName": {
+              "default": "Islanders"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+            "id": 2,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+            "placeName": {
+              "default": "New York"
+            },
+            "placeNameWithPreposition": {
+              "default": "New York",
+              "fr": "de New York"
+            },
+            "score": 6
+          },
+          "easternUTCOffset": "-04:00",
+          "gameCenterLink": "/gamecenter/nyi-vs-col/2024/10/14/2024020047",
+          "gameOutcome": {
+            "lastPeriodType": "REG"
+          },
+          "gameScheduleState": "OK",
+          "gameState": "OFF",
+          "gameType": 2,
+          "homeTeam": {
+            "abbrev": "COL",
+            "commonName": {
+              "default": "Avalanche"
+            },
+            "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+            "homeSplitSquad": false,
+            "id": 21,
+            "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+            "placeName": {
+              "default": "Colorado"
+            },
+            "placeNameWithPreposition": {
+              "default": "Colorado",
+              "fr": "du Colorado"
+            },
+            "score": 2
+          },
+          "id": 2024020047,
+          "neutralSite": false,
+          "periodDescriptor": {
+            "maxRegulationPeriods": 3,
+            "number": 3,
+            "periodType": "REG"
+          },
+          "season": 20242025,
+          "startTimeUTC": "2024-10-15T01:00:00Z",
+          "threeMinRecap": "/video/nyi-at-col-recap-6363269204112",
+          "tvBroadcasts": [
+            {
+              "countryCode": "CA",
+              "id": 281,
+              "market": "N",
+              "network": "TVAS",
+              "sequenceNumber": 120
+            },
+            {
+              "countryCode": "US",
+              "id": 2,
+              "market": "H",
+              "network": "ALT",
+              "sequenceNumber": 398
+            },
+            {
+              "countryCode": "US",
+              "id": 409,
+              "market": "A",
+              "network": "MSGSN",
+              "sequenceNumber": 424
+            }
+          ],
+          "venue": {
+            "default": "Ball Arena"
+          },
+          "venueTimezone": "America/Denver",
+          "venueUTCOffset": "-06:00",
+          "winningGoalScorer": {
+            "firstInitial": {
+              "default": "B."
+            },
+            "lastName": {
+              "default": "Nelson"
+            },
+            "playerId": 8475754
+          },
+          "winningGoalie": {
+            "firstInitial": {
+              "default": "I."
+            },
+            "lastName": {
+              "default": "Sorokin"
+            },
+            "playerId": 8478009
+          }
+        }
+      ],
+      "numberOfGames": 6
+    }
+  ],
+  "nextStartDate": "2024-10-15",
+  "numberOfGames": 44,
+  "playoffEndDate": "2025-06-17",
+  "preSeasonStartDate": "2024-09-21",
+  "previousStartDate": "2024-10-01",
+  "regularSeasonEndDate": "2025-04-17",
+  "regularSeasonStartDate": "2024-10-04"
+}
