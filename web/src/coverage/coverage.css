@@ -1,0 +1,72 @@
+.coverage {
+  max-width: 960px;
+}
+
+.coverage .banner {
+  background: #fff4d6;
+  border-left: 4px solid #c98a00;
+  padding: 0.5rem 0.75rem;
+}
+
+.coverage .totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.coverage .totals dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #555;
+}
+
+.coverage .totals dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage-grid {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage-grid th,
+.coverage-grid td {
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+}
+
+.coverage-grid tbody th {
+  text-align: left;
+  font-weight: normal;
+}
+
+.coverage-grid .cell {
+  border: 1px solid #fff;
+  min-width: 6rem;
+}
+
+.coverage-grid .b0 {
+  background: #f1eef6;
+}
+.coverage-grid .b1 {
+  background: #bdc9e1;
+}
+.coverage-grid .b2 {
+  background: #74a9cf;
+}
+.coverage-grid .b3 {
+  background: #2b8cbe;
+  color: #fff;
+}
+.coverage-grid .b4 {
+  background: #045a8d;
+  color: #fff;
+}
+.coverage-grid .na {
+  background: repeating-linear-gradient(45deg, #eee, #eee 4px, #f8f8f8 4px, #f8f8f8 8px);
+  color: #777;
+}

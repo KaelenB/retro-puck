@@ -20,5 +20,10 @@
   },
   "devDependencies": {
     "@types/pg": "^8.23.1"
+  },
+  "exports": {
+    "./coverage": {
+      "types": "./src/routes/coverage.ts"
+    }
   }
 }
