@@ -5,15 +5,19 @@ retropuck import nhl season <season_id> [--seed TOR] [--game-types 2 3]
 retropuck import nst season|backfill ...
 retropuck export-schemas <out_dir>
 retropuck ledger sync [--from S] [--to S]
+retropuck acquire [--once] [--nhl-hourly-cap N]
 """
 
 import argparse
 import sys
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sqlalchemy import create_engine
 
 from retropuck.acq.ledger import season_list, sync_ledger
+from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
     DEFAULT_SITUATIONS,
@@ -59,6 +63,9 @@ def build_parser() -> argparse.ArgumentParser:
     ledger_sync = ledger.add_parser("sync", help="add rows for every expected unit")
     ledger_sync.add_argument("--from", dest="first", type=int, help="first season, e.g. 19171918")
     ledger_sync.add_argument("--to", dest="last", type=int, help="last season, e.g. 20252026")
+    acquire = top.add_parser("acquire", help="run the budget-aware acquisition loop")
+    acquire.add_argument("--once", action="store_true", help="run a single cycle and exit")
+    acquire.add_argument("--nhl-hourly-cap", type=int, default=DEFAULT_NHL_HOURLY_CAP)
     export = top.add_parser("export-schemas", help="write JSON Schema for the TS types package")
     export.add_argument("out_dir", type=Path)
     return parser
@@ -102,6 +109,29 @@ def run_nst(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def run_acquire(args: argparse.Namespace) -> int:
+    engine = create_engine(database_url())
+    key = nst_api_key()
+    window = HourlyWindow(args.nhl_hourly_cap)
+    with engine.connect() as conn:
+        nhl = NhlClient(conn)
+        nst = NstClient(conn, key=key) if key else None
+        while True:
+            res = run_cycle(conn, nhl, nst, now=datetime.now(UTC), nhl_window=window, nst_key=key)
+            print(
+                f"cycle: {res.planned} planned, {res.done} done, {res.retrying} retrying, "
+                f"{res.failed} failed, {res.unavailable} unavailable"
+                + (", NST paused" if res.nst_on_hold else ""),
+                file=sys.stderr,
+            )
+            if args.once:
+                return 0
+            if nst is not None:
+                nst.buckets.wait_for_next_refill()
+            else:
+                time.sleep(300)
+
+
 def run_ledger(args: argparse.Namespace) -> int:
     engine = create_engine(database_url())
     with engine.connect() as conn:
@@ -124,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
         for path in export_schemas(args.out_dir):
             print(path)
         return 0
+    if args.command == "acquire":
+        return run_acquire(args)
     if args.command == "ledger":
         return run_ledger(args)
     if args.source == "nst":

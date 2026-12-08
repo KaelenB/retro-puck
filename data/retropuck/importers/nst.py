@@ -35,6 +35,35 @@ def teamtable_params(season_id: int, game_type: int, situation: str) -> dict[str
     }  # fmt: skip
 
 
+def import_nst_page(
+    conn: Connection,
+    client: NstClient,
+    season_id: int,
+    game_type: int,
+    situation: str,
+    *,
+    team_ids: dict[str, int] | None = None,
+    refetch: bool = False,
+) -> tuple[int, set[str]]:
+    """Import one teamtable page. Returns (rows upserted, unmatched team names).
+    Raises NstError (including NstAuthError) and NstParseError to the caller."""
+    ids = team_ids if team_ids is not None else team_ids_for(conn, "nst")
+    upsert(conn, t.season, [nhl_m.map_season_stub(season_id)], update=False)
+    payload = client.get_cached(
+        "teamtable", teamtable_params(season_id, game_type, situation), refetch=refetch
+    )
+    rows, unmatched = map_team_season(
+        parse_table(payload.body, "teams"),
+        season_id=season_id,
+        game_type=game_type,
+        situation=situation,
+        team_ids=ids,
+    )
+    count = upsert(conn, t.nst_team_season, rows)
+    record_unmatched(conn, "nst", unmatched, season_id)
+    return count, set(unmatched)
+
+
 @dataclass(slots=True)
 class NstSeasonResult:
     season_id: int
@@ -63,20 +92,12 @@ def import_nst_season(
         label = f"teamtable {season_id} type={game_type} sit={sit}"
         try:
             with conn.begin_nested():
-                payload = client.get_cached(
-                    "teamtable", teamtable_params(season_id, game_type, sit), refetch=refetch
+                rows, unmatched = import_nst_page(
+                    conn, client, season_id, game_type, sit, team_ids=team_ids, refetch=refetch
                 )
                 result.pages += 1
-                rows, unmatched = map_team_season(
-                    parse_table(payload.body, "teams"),
-                    season_id=season_id,
-                    game_type=game_type,
-                    situation=sit,
-                    team_ids=team_ids,
-                )
-                result.rows += upsert(conn, t.nst_team_season, rows)
+                result.rows += rows
                 result.unmatched_teams.update(unmatched)
-                record_unmatched(conn, "nst", unmatched, season_id)
         except (NstError, NstParseError) as exc:
             result.failures[label] = f"{type(exc).__name__}: {exc}"
         if commit_each:
