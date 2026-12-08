@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "web",
-    "packages/*"
+    "packages/*",
+    "api",
+    "web"
   ],
   "engines": {
     "node": ">=26"
@@ -15,7 +16,8 @@
     "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "postinstall": "npm run build -w packages/db-types"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
