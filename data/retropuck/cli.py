@@ -6,6 +6,7 @@ retropuck import nst season|backfill ...
 retropuck export-schemas <out_dir>
 retropuck ledger sync [--from S] [--to S]
 retropuck acquire [--once] [--nhl-hourly-cap N]
+retropuck ingest PATH... --season S --situation SIT [--playoffs]
 """
 
 import argparse
@@ -19,6 +20,7 @@ from sqlalchemy import create_engine
 from retropuck.acq.hot import HotRefresher
 from retropuck.acq.ledger import season_list, sync_ledger
 from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
+from retropuck.ingest.nst_csv import csv_files, ingest_file
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
     DEFAULT_SITUATIONS,
@@ -67,6 +69,11 @@ def build_parser() -> argparse.ArgumentParser:
     acquire = top.add_parser("acquire", help="run the budget-aware acquisition loop")
     acquire.add_argument("--once", action="store_true", help="run a single cycle and exit")
     acquire.add_argument("--nhl-hourly-cap", type=int, default=DEFAULT_NHL_HOURLY_CAP)
+    ingest = top.add_parser("ingest", help="load NST CSV exports from files or folders")
+    ingest.add_argument("paths", type=Path, nargs="+")
+    ingest.add_argument("--season", type=int, required=True, help="e.g. 20232024")
+    ingest.add_argument("--situation", required=True, help="NST sit, e.g. 5v5, all, pp")
+    ingest.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
     export = top.add_parser("export-schemas", help="write JSON Schema for the TS types package")
     export.add_argument("out_dir", type=Path)
     return parser
@@ -108,6 +115,25 @@ def run_nst(args: argparse.Namespace) -> int:
         print(redact(f"{type(exc).__name__}: {exc}", key), file=sys.stderr)
         return 1
     return 1 if failed else 0
+
+
+def run_ingest(args: argparse.Namespace) -> int:
+    engine = create_engine(database_url())
+    skipped = 0
+    with engine.connect() as conn:
+        for path in csv_files(args.paths):
+            res = ingest_file(
+                conn,
+                path,
+                season_id=args.season,
+                game_type=3 if args.playoffs else 2,
+                situation=args.situation,
+            )
+            conn.commit()
+            detail = f"{res.rows} rows" if res.status == "loaded" else res.reason
+            print(f"{res.status}: {path} ({detail})")
+            skipped += res.status == "skipped"
+    return 1 if skipped else 0
 
 
 def run_acquire(args: argparse.Namespace) -> int:
@@ -164,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
         for path in export_schemas(args.out_dir):
             print(path)
         return 0
+    if args.command == "ingest":
+        return run_ingest(args)
     if args.command == "acquire":
         return run_acquire(args)
     if args.command == "ledger":
