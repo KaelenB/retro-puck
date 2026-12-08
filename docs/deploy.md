@@ -4,13 +4,13 @@ Every push to `master` that passes CI builds three images (`retro-puck-data`, `r
 
 The stack (`deploy/compose.yml`):
 
-| Service   | What it does                                                         |
-| --------- | -------------------------------------------------------------------- |
-| `db`      | Postgres 18, data in the `retro-puck_pgdata` volume                  |
-| `migrate` | One-shot `alembic upgrade head`, run by the deploy before `up`       |
-| `acquire` | `retropuck acquire`: the budget-aware runner, restarts automatically |
-| `api`     | Hono API on port 8787 (internal only)                                |
-| `web`     | nginx serving the app on `WEB_PORT` (default 8080), proxying `/api`  |
+| Service   | What it does                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| `db`      | Postgres 18, data in the `retro-puck_pgdata` volume                                                |
+| `migrate` | One-shot `alembic upgrade head`, run by the deploy before `up`                                     |
+| `acquire` | `retropuck acquire`: the budget-aware runner, restarts automatically                               |
+| `api`     | Hono API on port 8787 (internal only)                                                              |
+| `web`     | nginx serving the app on `WEB_PORT` (default 8095; 8080 is taken on the OptiPlex), proxying `/api` |
 
 Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton time into `/opt/retro-puck/backups` and keeps 14 days.
 
@@ -38,7 +38,7 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
    sudo chown -R ghrunner:ghrunner /opt/retro-puck
    ```
 
-   Each deploy runs `deploy/write-env.sh`, which keeps `/opt/retro-puck/.env` (mode 600) in step. The first deploy creates the file with a generated `POSTGRES_PASSWORD` and `WEB_PORT=8080`. Every deploy sets `NST_API_KEY` from the repo's `NST_API_KEY` Actions secret, so rotating the key means updating the secret and re-running the deploy. You can still edit the file by hand, for example to change `WEB_PORT`. Never commit this file.
+   Each deploy runs `deploy/write-env.sh`, which keeps `/opt/retro-puck/.env` (mode 600) in step. The first deploy creates the file with a generated `POSTGRES_PASSWORD` and `WEB_PORT=8095`. Every deploy sets `NST_API_KEY` from the repo's `NST_API_KEY` Actions secret, so rotating the key means updating the secret and re-running the deploy. It also sets `WEB_PORT` from the `WEB_PORT` repo variable (default 8095), which the streamflix nginx route for `retro-puck.kaelenb.duckdns.org` proxies to. Never commit this file.
 
 5. Run the first deploy: GitHub, **Actions > deploy > Run workflow** on `master`.
 6. Build the ledger once (this walks every season's schedule, about two hours at the NHL rate limit):
@@ -51,7 +51,7 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
 
    After that, `acquire` keeps it current on its own (hot refresh adds new games as they go final).
 
-7. Open `http://<optiplex>:8080` to see the Coverage page.
+7. Open `https://retro-puck.kaelenb.duckdns.org` (or `http://<optiplex>:8095` on the LAN) to see the Coverage page.
 
 ## Hardening
 
