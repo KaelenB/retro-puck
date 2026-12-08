@@ -31,6 +31,8 @@ ENDPOINTS: list[Endpoint] = [
     Endpoint("standings_20250417", "web", "standings/2025-04-17"),
     Endpoint("player_landing_8478402", "web", "player/8478402/landing"),
     Endpoint("shifts_2024020001", "stats", "shiftcharts", {"cayenneExp": "gameId=2024020001"}),
+    Endpoint("season_list", "web", "season"),
+    Endpoint("schedule_date_20241008", "web", "schedule/2024-10-08"),
     Endpoint("team_summary_20242025", "stats", "team/summary", {"cayenneExp": "seasonId=20242025"}),
 ]
 
