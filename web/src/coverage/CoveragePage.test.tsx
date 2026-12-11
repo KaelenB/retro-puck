@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 import type { CoverageResponse } from "./api";
 import { formatEta } from "./api";
@@ -70,7 +70,8 @@ test("renders a cell per season and dataset", async () => {
   expect(await screen.findByText("2024-25")).toBeInTheDocument();
   expect(screen.getByText("2005-06")).toBeInTheDocument();
   expect(screen.getByText("50%")).toBeInTheDocument();
-  expect(screen.getAllByText("100%")).toHaveLength(2);
+  // Scoped to the grid: the NST budget slider also reads "100%" once the controls load.
+  expect(within(screen.getByRole("table")).getAllByText("100%")).toHaveLength(2);
   expect(screen.getByText("85.3%")).toBeInTheDocument();
 });
 
