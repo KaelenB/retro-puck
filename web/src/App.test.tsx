@@ -17,7 +17,9 @@ test("renders the app title", () => {
 });
 
 test("asks for the admin key before showing any data", async () => {
-  const fetchMock = vi.fn((_url: string, init?: RequestInit) => {
+  const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+    // Only the key check answers; the data requests after sign-in stay pending.
+    if (url !== "/api/auth") return new Promise<Response>(() => undefined);
     const ok = new Headers(init?.headers).get("Authorization") === "Bearer right";
     return Promise.resolve(new Response("{}", { status: ok ? 200 : 401 }));
   });
