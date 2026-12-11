@@ -49,6 +49,12 @@ const ICONS = {
   ),
   players: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9c.6-3.9 3.4-6 7-6s6.4 2.1 7 6" />,
   coverage: <path d="M4 20V10m5.3 10V4m5.4 16v-7M20 20V8M3 20h18" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1" />
+    </>
+  ),
   puck: (
     <>
       <ellipse cx="12" cy="9" rx="9" ry="4" />

@@ -4,7 +4,8 @@ import { href } from "../router";
 import { plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
-import { Panel, TableScroll, tone } from "../ui";
+import { TeamMark } from "../marks";
+import { Panel, TableScroll } from "../ui";
 
 const typeArg = (type: GameType) => ({ type: type === "playoffs" ? type : undefined });
 
@@ -20,9 +21,7 @@ export function TeamList() {
         <ul className="card-grid">
           {state.data.map((t) => (
             <li key={t.teamId} className="card">
-              <span className={`stamp ${tone(t.teamId)}`} aria-hidden="true">
-                {t.abbrev ?? t.name.slice(0, 3).toUpperCase()}
-              </span>
+              <TeamMark id={t.teamId} abbrev={t.abbrev} name={t.name} />
               <div className="card-body">
                 <a className="card-title" href={href(`teams/${String(t.teamId)}`)}>
                   {t.name}
@@ -50,7 +49,12 @@ export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
         <p className="crumbs">
           <a href={href("teams")}>Teams</a>
         </p>
-        <h2>{t?.name ?? "Team"}</h2>
+        <div className="title-row">
+          {t !== null && (
+            <TeamMark id={t.teamId} abbrev={t.seasons[0]?.abbrev ?? null} name={t.name} size="lg" />
+          )}
+          <h2>{t?.name ?? "Team"}</h2>
+        </div>
         <GameTypeToggle path={`teams/${teamId}`} type={type} />
       </header>
       <Status state={state} what="team" />
@@ -119,9 +123,14 @@ export function RosterPage({
           <a href={href(`teams/${teamId}`, typeArg(type))}>{r?.name ?? "Team"}</a>
           <a href={href(`seasons/${seasonId}`, typeArg(type))}>{r?.label ?? seasonId} season</a>
         </p>
-        <h2>
-          {r?.name ?? "Team"} {r?.label ?? ""}
-        </h2>
+        <div className="title-row">
+          {r !== null && (
+            <TeamMark id={r.teamId} abbrev={r.record?.abbrev ?? null} name={r.name} size="lg" />
+          )}
+          <h2>
+            {r?.name ?? "Team"} {r?.label ?? ""}
+          </h2>
+        </div>
         <GameTypeToggle path={`teams/${teamId}/${seasonId}`} type={type} />
       </header>
       <Status state={state} what="roster" />

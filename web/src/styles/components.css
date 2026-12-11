@@ -8,6 +8,13 @@
   gap: var(--rp-space-3);
 }
 
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-4);
+  min-width: 0;
+}
+
 .page-head h2 {
   font-size: var(--rp-text-3xl);
   overflow-wrap: anywhere;
@@ -549,6 +556,63 @@ input[type="range"] {
   }
 }
 
+/* Marks: team logo or player picture at three sizes; the retro fallback is the stamp. */
+
+.mark.sm {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.625rem;
+  border-width: 1.5px;
+  box-shadow: inset 0 0 0 2px var(--rp-paper-raised);
+}
+
+.mark.md {
+  width: 3rem;
+  height: 3rem;
+}
+
+.mark.lg {
+  width: clamp(4rem, 3rem + 4vw, 5.5rem);
+  height: clamp(4rem, 3rem + 4vw, 5.5rem);
+  font-size: var(--rp-text-xl);
+}
+
+.mark.logo,
+.mark.photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.mark.logo img,
+.mark.photo img {
+  width: 100%;
+  height: 100%;
+}
+
+.mark.logo img {
+  object-fit: contain;
+}
+
+.mark.photo {
+  border: var(--rp-border);
+  border-radius: 50%;
+  background: var(--rp-blue-pale);
+}
+
+.mark.photo img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+table.stats .with-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+  vertical-align: middle;
+}
+
 /* Player card front: monogram, name banner and bio facts. */
 
 .player-card {
@@ -579,6 +643,18 @@ input[type="range"] {
   font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   font-weight: 900;
   font-style: italic;
+}
+
+.monogram.has-photo {
+  overflow: visible;
+}
+
+.monogram.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: calc(var(--rp-radius-sm) - 2px);
 }
 
 .monogram .stamp {

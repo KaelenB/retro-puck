@@ -4,9 +4,21 @@ retro-puck looks like a stack of original hockey cards from the late 1970s and e
 cream card stock, heavy ink outlines, a two-ink print job (rink red and ice blue) with a gold
 highlight, condensed sporty headlines and typewriter-style numbers on the "card back" tables.
 
-It is an **original** look inspired by the era. It uses no league or team logos, marks, colours
-or photos, and copies no specific card set, video game or broadcast package. Team "stamps" use
-our own four tones, picked from the team id, never a team's real colours.
+It is an **original** look inspired by the era. By default it uses no league or team logos,
+marks, colours or photos, and copies no specific card set, video game or broadcast package. Team
+"stamps" use our own four tones, picked from the team id, never a team's real colours.
+
+## Image sources
+
+Settings has a three-way switch for team logos and player pictures, kept in the browser:
+
+- **Original** (default): stamps and monograms drawn by the app.
+- **NHL**: logos and headshots hotlinked from `assets.nhle.com` for private viewing. Nothing is
+  copied into the repo, the database or the asset store. A missing image falls back to Original.
+- **Custom**: images from our own asset store, pushed by a generator or uploaded in Settings
+  ([contract](custom-assets.md)). Subjects without one fall back to Original.
+
+`TeamMark` and `PlayerPhoto` (`web/src/marks.tsx`) pick the image; pages never build image URLs.
 
 The code lives in `web/src/styles/` (`tokens.css`, `base.css`, `components.css`) and
 `web/src/ui.tsx`. Components use the tokens only: no raw colours or sizes outside `tokens.css`.
@@ -119,7 +131,8 @@ leader panels and sliders reflow on their own between those sizes.
 - Do add new colours as tokens in `tokens.css` with both a light and a dark value.
 - Do keep link text equal to the thing it names (team, player, season); decoration such as
   stamps is `aria-hidden`.
-- Don't use real team colours, logos, wordmarks, jersey designs or player photos.
+- Don't use real team colours, logos, wordmarks, jersey designs or player photos in the
+  Original source or in committed files; the NHL source only hotlinks them.
 - Don't imitate a named card set, game or broadcast graphic package.
 - Don't let a table widen the page; wrap it in `<TableScroll>`.
 
@@ -128,4 +141,4 @@ leader panels and sliders reflow on their own between those sizes.
 Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px wide:
 [phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
 [phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
-[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png).
+[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
