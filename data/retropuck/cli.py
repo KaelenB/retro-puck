@@ -5,7 +5,7 @@ retropuck import nhl season <season_id> [--seed TOR] [--game-types 2 3]
 retropuck import nst season|backfill ...
 retropuck export-schemas <out_dir>
 retropuck ledger sync [--from S] [--to S]
-retropuck acquire [--once] [--nhl-hourly-cap N]
+retropuck acquire [--once]   (pause and speed live in acq.control, set from the Coverage page)
 retropuck ingest PATH... --season S --situation SIT [--playoffs]
 """
 
@@ -15,10 +15,11 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sqlalchemy import create_engine
+from sqlalchemy import Connection, create_engine
 
+from retropuck.acq.control import Control, read_control
 from retropuck.acq.hot import HotRefresher
-from retropuck.acq.ledger import season_list, sync_ledger
+from retropuck.acq.ledger import season_list, seed_season_items, sync_ledger
 from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
@@ -33,6 +34,9 @@ from retropuck.schemas import export_schemas
 from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient
 from retropuck.sources.nst.client import NstClient, redact
+
+CYCLE_S = 300.0  # one NST refill period
+CONTROL_POLL_S = 10.0  # how quickly a pause or speed change is noticed while idle
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -69,7 +73,6 @@ def build_parser() -> argparse.ArgumentParser:
     ledger_sync.add_argument("--to", dest="last", type=int, help="last season, e.g. 20252026")
     acquire = top.add_parser("acquire", help="run the budget-aware acquisition loop")
     acquire.add_argument("--once", action="store_true", help="run a single cycle and exit")
-    acquire.add_argument("--nhl-hourly-cap", type=int, default=DEFAULT_NHL_HOURLY_CAP)
     ingest = top.add_parser("ingest", help="load NST CSV exports from files or folders")
     ingest.add_argument("paths", type=Path, nargs="+")
     ingest.add_argument("--season", type=int, required=True, help="e.g. 20232024")
@@ -144,12 +147,32 @@ def run_ingest(args: argparse.Namespace) -> int:
 def run_acquire(args: argparse.Namespace) -> int:
     engine = create_engine(database_url())
     key = nst_api_key()
-    window = HourlyWindow(args.nhl_hourly_cap)
+    window = HourlyWindow(DEFAULT_NHL_HOURLY_CAP)  # read_control sets the live cap
     with engine.connect() as conn:
         nhl = NhlClient(conn)
         nst = NstClient(conn, key=key) if key else None
         hot = HotRefresher()
+        try:
+            added = seed_season_items(conn, nhl)
+            conn.commit()
+            if added:
+                print(f"ledger: {added} seasons queued for discovery", file=sys.stderr)
+        except Exception as exc:  # retried on the next start; hot data still flows
+            conn.rollback()
+            print(f"season list failed: {redact(str(exc), key)}", file=sys.stderr)
+        last: Control | None = None
         while True:
+            control = read_control(conn)
+            conn.commit()
+            if control != last:
+                print(f"controls: {control}", file=sys.stderr)
+                last = control
+            if control.paused:
+                if args.once:
+                    return 0
+                time.sleep(CONTROL_POLL_S)
+                continue
+            cycle_start = time.monotonic()
             try:
                 touched = hot.maybe_refresh(conn, nhl, now=datetime.now(UTC))
                 conn.commit()
@@ -158,19 +181,35 @@ def run_acquire(args: argparse.Namespace) -> int:
             except Exception as exc:  # the backfill keeps going if the daily schedule fails
                 conn.rollback()
                 print(f"hot refresh failed: {redact(str(exc), key)}", file=sys.stderr)
-            res = run_cycle(conn, nhl, nst, now=datetime.now(UTC), nhl_window=window, nst_key=key)
+            res = run_cycle(
+                conn,
+                nhl,
+                nst,
+                now=datetime.now(UTC),
+                nhl_window=window,
+                nst_key=key,
+                control=control,
+                should_stop=lambda c=control: _changed(conn, c),
+            )
             print(
                 f"cycle: {res.planned} planned, {res.done} done, {res.retrying} retrying, "
                 f"{res.failed} failed, {res.unavailable} unavailable"
-                + (", NST paused" if res.nst_on_hold else ""),
+                + (", NST paused" if res.nst_on_hold else "")
+                + (", stopped early: controls changed" if res.paused else ""),
                 file=sys.stderr,
             )
             if args.once:
                 return 0
-            if nst is not None:
-                nst.buckets.wait_for_next_refill()
-            else:
-                time.sleep(300)
+            # Wait out the rest of the 5-minute cycle, waking early when the controls change.
+            while time.monotonic() - cycle_start < CYCLE_S and not _changed(conn, control):
+                time.sleep(CONTROL_POLL_S)
+
+
+def _changed(conn: Connection, control: Control) -> bool:
+    """True when the controls differ from the ones this cycle started with."""
+    current = read_control(conn)
+    conn.commit()
+    return current != control
 
 
 def run_ledger(args: argparse.Namespace) -> int:

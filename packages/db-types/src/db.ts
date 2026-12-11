@@ -29,6 +29,29 @@ export type Numeric = ColumnType<string, number | string, number | string>;
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
+export interface AcqControl {
+  /**
+   * Always 1: a single settings row.
+   */
+  id: Generated<number>;
+  /**
+   * NHL API budget per hour, 0 to 3600 (1 s spacing is the ceiling).
+   */
+  nhl_calls_per_hour: Generated<number>;
+  /**
+   * Share of NST's token refill the runner may spend, 0 to 100.
+   */
+  nst_budget_pct: Generated<number>;
+  /**
+   * True stops all fetching within one unit of work; acquire keeps polling.
+   */
+  paused: Generated<boolean>;
+  /**
+   * Last change (UTC).
+   */
+  updated_at: Generated<Timestamp>;
+}
+
 export interface AcqCoverage {
   dataset: string | null;
   done: number | null;
@@ -1484,6 +1507,7 @@ export interface XrefTeamAliasUnmatched {
 }
 
 export interface DB {
+  "acq.control": AcqControl;
   "acq.coverage": AcqCoverage;
   "acq.work_item": AcqWorkItem;
   "coverage.season_coverage": CoverageSeasonCoverage;

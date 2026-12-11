@@ -9,13 +9,16 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Connection, select, update
 
+from retropuck.acq.control import Control, nhl_cycle_calls, nst_cycle_tokens
 from retropuck.acq.ledger import (
     HOT_PRIORITY,
     NHL_GAME,
+    NHL_SEASON,
     NST_PLAYER_DATASETS,
     NST_TEAMTABLE,
     WorkItem,
     parse_nst_key,
+    sync_season,
 )
 from retropuck.acq.planner import plan_cycle
 from retropuck.db import tables as t
@@ -57,6 +60,7 @@ class CycleResult:
     retrying: int = 0
     unavailable: int = 0
     nst_on_hold: bool = False
+    paused: bool = False
 
 
 def backoff(attempts: int) -> timedelta:
@@ -97,6 +101,8 @@ def _now() -> datetime:
 def _execute(conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | None) -> None:
     if item.dataset == NHL_GAME:
         import_game(conn, nhl, int(item.key))
+    elif item.dataset == NHL_SEASON:
+        sync_season(conn, nhl, item.season_id)
     elif item.dataset == NST_TEAMTABLE or item.dataset in NST_PLAYER_DATASETS:
         if nst is None:
             raise NstAuthError("NST_API_KEY is not set")
@@ -123,23 +129,39 @@ def run_cycle(
     nhl_window: HourlyWindow,
     nst_key: str | None = None,
     commit: bool = True,
+    control: Control | None = None,
+    should_stop: Callable[[], bool] | None = None,
 ) -> CycleResult:
     """Plan and run one cycle. With commit, each unit commits on its own, so a crash loses
-    at most one unit's status (its raw payloads are already stored and get reused)."""
+    at most one unit's status (its raw payloads are already stored and get reused).
+    With control, the cycle spends only its share of the configured rates; should_stop is
+    checked before every unit, so a pause takes effect within one unit."""
     result = CycleResult(nst_on_hold=nst is None)
+    if control is not None and control.paused:
+        result.paused = True
+        return result
     nst_tokens = 0
     if nst is not None:
         nst.buckets.refill()
         nst_tokens = min(nst.buckets.standard, nst.buckets.burst)
+    if control is not None:
+        nhl_window.cap = control.nhl_calls_per_hour
+    nhl_calls = nhl_window.remaining()
+    if control is not None:
+        nst_tokens = nst_cycle_tokens(control, nst_tokens)
+        nhl_calls = nhl_cycle_calls(control, nhl_calls)
     plan = plan_cycle(
         load_candidates(conn, now),
         nst_tokens=nst_tokens,
-        nhl_calls=nhl_window.remaining(),
+        nhl_calls=nhl_calls,
         now=now,
         nst_on_hold=result.nst_on_hold,
     )
     result.planned = len(plan)
     for item in plan:
+        if should_stop is not None and should_stop():
+            result.paused = True
+            break
         if item.source == "nst" and result.nst_on_hold:
             continue
         if item.source == "nhl":

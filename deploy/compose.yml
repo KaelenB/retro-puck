@@ -47,6 +47,8 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://retropuck:${POSTGRES_PASSWORD:?set in .env}@db:5432/retropuck
+      # Every route but /health needs this as a bearer token; empty means the API stays locked.
+      RETRO_PUCK_ADMIN_KEY: ${RETRO_PUCK_ADMIN_KEY:-}
     depends_on:
       db:
         condition: service_healthy

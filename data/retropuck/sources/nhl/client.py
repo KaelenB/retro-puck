@@ -27,6 +27,11 @@ class NhlNotFound(Exception):
     """The NHL API returned 404 for a URL."""
 
 
+# Minimum spacing between nhle.com requests. The unofficial API's community guidance is 0.5-1 s
+# for bulk pulls, with backoff on 429; acq.control caps the hourly rate at 3600 to match.
+MIN_INTERVAL_S = 1.0
+
+
 @dataclass(frozen=True, slots=True)
 class RawPayload:
     id: int
@@ -41,7 +46,7 @@ class NhlClient:
         conn: Connection,
         *,
         transport: httpx.BaseTransport | None = None,
-        min_interval_s: float = 2.0,
+        min_interval_s: float = MIN_INTERVAL_S,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:

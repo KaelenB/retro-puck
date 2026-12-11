@@ -61,9 +61,9 @@ def test_min_interval_enforced(db_conn: Connection) -> None:
     t = FakeTime()
     client = make_client(db_conn, ok({}), t)
     client.get("x", "a")
-    t.now += 0.5
+    t.now += 0.25
     client.get("x", "b")
-    assert t.slept == [pytest.approx(1.5)]
+    assert t.slept == [pytest.approx(0.75)]  # 1 s minimum spacing
 
 
 def test_same_body_twice_not_duplicated(db_conn: Connection) -> None:

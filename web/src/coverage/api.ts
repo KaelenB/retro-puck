@@ -1,23 +1,27 @@
 import type { CoverageResponse } from "@retro-puck/api/coverage";
+import { apiFetch } from "../auth";
 
 export type { CoverageResponse, CoverageRow } from "@retro-puck/api/coverage";
 
 export async function fetchCoverage(signal?: AbortSignal): Promise<CoverageResponse> {
-  const res = await fetch("/api/coverage", { signal });
+  const res = await apiFetch("/api/coverage", { signal });
   if (!res.ok) throw new Error(`coverage request failed: ${String(res.status)}`);
   return (await res.json()) as CoverageResponse;
 }
 
 export const DATASET_LABELS: Record<string, string> = {
   "nhl.game": "NHL games",
+  "nhl.season": "NHL season schedules",
   "nst.teamtable": "NST team tables",
   "nst.skaters_std": "NST skaters (individual)",
   "nst.skaters_oi": "NST skaters (on-ice)",
   "nst.goalies": "NST goalies",
 };
 
-/** "about 3 days", "about 5 hours", "under an hour", or "complete". */
-export function formatEta(hours: number): string {
+/** "about 3 days", "about 5 hours", "under an hour", "complete", "paused" or "not running". */
+export function formatEta(hours: number | null, paused = false): string {
+  if (paused) return "paused";
+  if (hours === null) return "not running (speed 0)";
   if (hours <= 0) return "complete";
   if (hours < 1) return "under an hour";
   if (hours < 48) return `about ${String(Math.round(hours))} hours`;

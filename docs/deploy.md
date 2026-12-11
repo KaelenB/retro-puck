@@ -41,17 +41,14 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
    Each deploy runs `deploy/write-env.sh`, which keeps `/opt/retro-puck/.env` (mode 600) in step. The first deploy creates the file with a generated `POSTGRES_PASSWORD` and `WEB_PORT=8095`. Every deploy sets `NST_API_KEY` from the repo's `NST_API_KEY` Actions secret, so rotating the key means updating the secret and re-running the deploy. It also sets `WEB_PORT` from the `WEB_PORT` repo variable (default 8095), which the streamflix nginx route for `retro-puck.kaelenb.duckdns.org` proxies to. Never commit this file.
 
 5. Run the first deploy: GitHub, **Actions > deploy > Run workflow** on `master`.
-6. Build the ledger once (this walks every season's schedule, about two hours at the NHL rate limit):
-
-   ```bash
-   cd /tmp && curl -fsSLO https://raw.githubusercontent.com/KaelenB/retro-puck/master/deploy/compose.yml
-   sudo -u ghrunner docker compose -p retro-puck -f compose.yml --env-file /opt/retro-puck/.env \
-     run -d --rm acquire ledger sync
-   ```
-
-   After that, `acquire` keeps it current on its own (hot refresh adds new games as they go final).
+6. Nothing to run for the backlog. On start, `acquire` queues one `nhl.season` ledger row per NHL season. It works through them newest first within the NHL hourly cap: each one walks that season's club schedules (up to 32 calls) and adds its games and NST tables to the ledger. Hot refresh adds new games as they go final. `retropuck ledger sync` still exists to build the ledger in one go.
 
 7. Open `https://retro-puck.kaelenb.duckdns.org` (or `http://<optiplex>:8095` on the LAN) to see the Coverage page.
+
+## Access and controls
+
+- The API and the UI are locked behind `RETRO_PUCK_ADMIN_KEY`, an Actions secret that each deploy writes into `/opt/retro-puck/.env`. Every API route except `/api/health` (used by the smoke test) needs it as `Authorization: Bearer <key>`. If the key is missing, the API answers 503 instead of serving data. The page asks for the key once and keeps it in the browser.
+- The Coverage page has the acquisition controls: Pause or Resume, NHL calls per hour (0 to 3,600, which is 1 s spacing) and the share of NST's token allowance (0 to 100%). They live in `acq.control`, take effect within one unit of work, and survive restarts. NST's own limit (150 tokens per 5 minutes) is never exceeded.
 
 ## Hardening
 

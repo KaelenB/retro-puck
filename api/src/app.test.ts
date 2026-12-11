@@ -8,8 +8,12 @@ import { createTestDatabase } from "./test-db.ts";
 
 const baseUrl = process.env.DATABASE_URL;
 
+const KEY = "test-admin-key";
+const AUTH = { Authorization: `Bearer ${KEY}` };
+
 describe.skipIf(baseUrl === undefined)("api against Postgres", () => {
   let db: Kysely<DB>;
+  const app = () => createApp(db, { adminKey: KEY });
   let drop: () => Promise<void> = () => Promise.resolve();
 
   beforeAll(async () => {
@@ -43,13 +47,13 @@ describe.skipIf(baseUrl === undefined)("api against Postgres", () => {
   });
 
   test("health ok", async () => {
-    const res = await createApp(db).request("/health");
+    const res = await createApp(db).request("/health"); // no key configured, still open
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
   });
 
   test("coverage returns rows and totals", async () => {
-    const res = await createApp(db).request("/coverage");
+    const res = await app().request("/coverage", { headers: AUTH });
     expect(res.status).toBe(200);
     const body = (await res.json()) as CoverageResponse;
     const nhl = body.rows.find((r) => r.source === "nhl");
@@ -64,23 +68,84 @@ describe.skipIf(baseUrl === undefined)("api against Postgres", () => {
   });
 
   test("filters by source", async () => {
-    const body = (await (await createApp(db).request("/coverage?source=nst")).json()) as {
+    const body = (await (
+      await app().request("/coverage?source=nst", { headers: AUTH })
+    ).json()) as {
       rows: { source: string }[];
     };
     expect(new Set(body.rows.map((r) => r.source))).toEqual(new Set(["nst"]));
   });
 
   test("rejects bad source with 400", async () => {
-    const res = await createApp(db).request("/coverage?source=espn");
+    const res = await app().request("/coverage?source=espn", { headers: AUTH });
     expect(res.status).toBe(400);
   });
 
   test("returns 304 for matching ETag", async () => {
-    const app = createApp(db);
-    const first = await app.request("/coverage");
+    const api = app();
+    const first = await api.request("/coverage", { headers: AUTH });
     const etag = first.headers.get("etag") ?? "";
     expect(etag).not.toBe("");
-    const second = await app.request("/coverage", { headers: { "If-None-Match": etag } });
+    const second = await api.request("/coverage", { headers: { ...AUTH, "If-None-Match": etag } });
     expect(second.status).toBe(304);
+  });
+  describe("admin key", () => {
+    test("every route but /health needs the key", async () => {
+      for (const path of ["/coverage", "/acquisition/control", "/auth"]) {
+        expect((await app().request(path)).status).toBe(401);
+        const wrong = await app().request(path, { headers: { Authorization: "Bearer nope" } });
+        expect(wrong.status).toBe(401);
+      }
+      expect((await app().request("/health")).status).toBe(200);
+      expect((await app().request("/auth", { headers: AUTH })).status).toBe(200);
+    });
+
+    test("fails closed when no key is configured", async () => {
+      const res = await createApp(db).request("/coverage", { headers: AUTH });
+      expect(res.status).toBe(503);
+    });
+  });
+
+  describe("acquisition controls", () => {
+    const put = (body: unknown) =>
+      app().request("/acquisition/control", {
+        method: "PUT",
+        headers: { ...AUTH, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    const coverage = async () =>
+      (await (await app().request("/coverage", { headers: AUTH })).json()) as CoverageResponse;
+
+    test("reads the defaults", async () => {
+      const res = await app().request("/acquisition/control", { headers: AUTH });
+      expect(await res.json()).toMatchObject({
+        paused: false,
+        nhlCallsPerHour: 600,
+        nstBudgetPct: 100,
+        limits: { nhlMaxCallsPerHour: 3600, nstMaxPct: 100 },
+      });
+      expect(res.headers.get("cache-control")).toBe("no-store");
+    });
+
+    test("rejects speeds above the ceilings and unknown fields", async () => {
+      expect((await put({ nhlCallsPerHour: 3601 })).status).toBe(400);
+      expect((await put({ nstBudgetPct: 101 })).status).toBe(400);
+      expect((await put({ surprise: 1 })).status).toBe(400);
+    });
+
+    test("pause, speed change and coverage ETA follow the controls", async () => {
+      const paused = await put({ paused: true, nhlCallsPerHour: 3600 });
+      expect(paused.status).toBe(200);
+      expect(await paused.json()).toMatchObject({ paused: true, nhlCallsPerHour: 3600 });
+      let cov = await coverage();
+      expect(cov.paused).toBe(true);
+      expect(cov.etaHours).toBeNull();
+
+      await put({ paused: false, nstBudgetPct: 50 });
+      cov = await coverage();
+      expect(cov.paused).toBe(false);
+      // 10 NST tokens at 900/hour vs 3 NHL calls at 3600/hour: NST is the slower source.
+      expect(cov.etaHours).toBeCloseTo(10 / 900);
+    });
   });
 });

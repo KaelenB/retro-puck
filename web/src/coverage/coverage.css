@@ -70,3 +70,38 @@
   background: repeating-linear-gradient(45deg, #eee, #eee 4px, #f8f8f8 4px, #f8f8f8 8px);
   color: #777;
 }
+
+.coverage .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  margin: 1rem 0;
+}
+
+.coverage .controls .state {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.coverage .controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.coverage .controls output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.coverage .controls .hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: #555;
+}

@@ -66,6 +66,7 @@ jobs:
       - name: Write /opt/retro-puck/.env from secrets
         env:
           NST_API_KEY: ${{ secrets.NST_API_KEY }}
+          RETRO_PUCK_ADMIN_KEY: ${{ secrets.RETRO_PUCK_ADMIN_KEY }}
           WEB_PORT: ${{ vars.WEB_PORT || '8095' }}
         run: deploy/write-env.sh
       - name: Pull images

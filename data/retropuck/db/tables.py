@@ -577,3 +577,52 @@ work_item = Table(
     schema="acq",
     comment="Acquisition ledger: one row per expected unit of source data and its status.",
 )
+
+NHL_MAX_CALLS_PER_HOUR = 3600  # the 1 s minimum spacing between nhle.com calls
+
+control = Table(
+    "control",
+    metadata,
+    Column(
+        "id",
+        SmallInteger,
+        primary_key=True,
+        server_default=sql_text("1"),
+        comment="Always 1: a single settings row.",
+    ),
+    Column(
+        "paused",
+        Boolean,
+        nullable=False,
+        server_default=sql_text("false"),
+        comment="True stops all fetching within one unit of work; acquire keeps polling.",
+    ),
+    Column(
+        "nhl_calls_per_hour",
+        Integer,
+        nullable=False,
+        server_default=sql_text("600"),
+        comment="NHL API budget per hour, 0 to 3600 (1 s spacing is the ceiling).",
+    ),
+    Column(
+        "nst_budget_pct",
+        SmallInteger,
+        nullable=False,
+        server_default=sql_text("100"),
+        comment="Share of NST's token refill the runner may spend, 0 to 100.",
+    ),
+    Column(
+        "updated_at",
+        TIMESTAMP(timezone=True),
+        nullable=False,
+        server_default=sql_text("now()"),
+        comment="Last change (UTC).",
+    ),
+    CheckConstraint("id = 1", name="ck_control_single_row"),
+    CheckConstraint(
+        f"nhl_calls_per_hour BETWEEN 0 AND {NHL_MAX_CALLS_PER_HOUR}", name="ck_control_nhl_rate"
+    ),
+    CheckConstraint("nst_budget_pct BETWEEN 0 AND 100", name="ck_control_nst_pct"),
+    schema="acq",
+    comment="Run-time acquisition controls, edited from the Coverage page; read every unit.",
+)
