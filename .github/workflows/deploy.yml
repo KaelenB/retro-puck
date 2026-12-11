@@ -73,7 +73,18 @@ jobs:
       - name: Migrate (stops the deploy if it fails)
         run: $COMPOSE run --rm migrate
       - name: Start
-        run: $COMPOSE up -d --remove-orphans --wait
+        # An interrupted recreate can leave renamed containers (<hash>_retro-puck-acquire-1)
+        # whose names block the next `up`. If `up` fails, remove the app containers (never db
+        # or its volume) and try once more.
+        run: |
+          if ! $COMPOSE up -d --remove-orphans --wait; then
+            echo "::warning::up failed; removing app containers and retrying once"
+            for svc in acquire api web; do
+              docker ps -aq --filter "label=com.docker.compose.project=retro-puck" \
+                --filter "label=com.docker.compose.service=$svc" | xargs -r docker rm -f
+            done
+            $COMPOSE up -d --remove-orphans --wait
+          fi
       - name: Smoke test
         run: |
           port=$(grep -E '^WEB_PORT=' /opt/retro-puck/.env | cut -d= -f2)
