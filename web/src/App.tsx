@@ -1,5 +1,6 @@
 import { AuthGate } from "./AuthGate";
 import { CoveragePage } from "./coverage/CoveragePage";
+import { SettingsPage } from "./settings/SettingsPage";
 import { href, useRoute, type Route } from "./router";
 import { gameTypeOf } from "./stats/format";
 import { PlayerPage, PlayerSearch } from "./stats/PlayersPage";
@@ -12,6 +13,7 @@ const SECTIONS = [
   ["teams", "Teams"],
   ["players", "Players"],
   ["coverage", "Coverage"],
+  ["settings", "Settings"],
 ] as const;
 
 function Page({ route }: { route: Route }) {
@@ -27,6 +29,8 @@ function Page({ route }: { route: Route }) {
       return <PlayerPage playerId={id} type={type} />;
     case "coverage":
       return <CoveragePage />;
+    case "settings":
+      return <SettingsPage />;
     default:
       if (id === undefined) return <SeasonList />;
       return <SeasonPage seasonId={id} type={type} />;

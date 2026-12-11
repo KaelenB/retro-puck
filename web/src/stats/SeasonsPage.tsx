@@ -4,6 +4,7 @@ import { href } from "../router";
 import { svPct, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
+import { TeamMark } from "../marks";
 import { Panel, TableScroll } from "../ui";
 
 export function SeasonList() {
@@ -86,13 +87,16 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                     {s.standings.map((r) => (
                       <tr key={r.teamId}>
                         <th scope="row">
-                          <a
-                            href={href(`teams/${String(r.teamId)}/${String(s.seasonId)}`, {
-                              type: type === "playoffs" ? type : undefined,
-                            })}
-                          >
-                            {r.name}
-                          </a>
+                          <span className="with-mark">
+                            <TeamMark id={r.teamId} abbrev={r.abbrev} name={r.name} size="sm" />
+                            <a
+                              href={href(`teams/${String(r.teamId)}/${String(s.seasonId)}`, {
+                                type: type === "playoffs" ? type : undefined,
+                              })}
+                            >
+                              {r.name}
+                            </a>
+                          </span>
                         </th>
                         <td>{r.gp}</td>
                         <td>{r.wins}</td>

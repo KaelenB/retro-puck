@@ -13,8 +13,10 @@ RUN npm run build -w packages/db-types && npm run build -w api
 RUN npm ci --omit=dev --ignore-scripts --workspace api --include-workspace-root=false
 
 FROM node:26-slim
-ENV NODE_ENV=production PORT=8787
+ENV NODE_ENV=production PORT=8787 ASSETS_DIR=/data/assets
 WORKDIR /app
+# Custom images volume; created here so a fresh named volume is owned by the node user.
+RUN mkdir -p /data/assets && chown node:node /data/assets
 COPY --from=build /repo/node_modules ./node_modules
 COPY --from=build /repo/api/package.json ./package.json
 COPY --from=build /repo/api/dist ./dist

@@ -2,6 +2,7 @@ import type { DB } from "@kaelenb/retropuck-db";
 import { Hono } from "hono";
 import type { Kysely } from "kysely";
 import { requireAdminKey } from "./auth.ts";
+import { AssetStore, assetRoutes } from "./routes/assets.ts";
 import { controlRoutes } from "./routes/control.ts";
 import { coverageRoutes } from "./routes/coverage.ts";
 import { playerRoutes } from "./routes/players.ts";
@@ -11,6 +12,8 @@ import { teamRoutes } from "./routes/teams.ts";
 export interface AppOptions {
   /** RETRO_PUCK_ADMIN_KEY: required as a bearer token on every route but /health. */
   adminKey?: string;
+  /** ASSETS_DIR: where custom team logos and player portraits are stored. */
+  assetsDir?: string;
 }
 
 export function createApp(db: Kysely<DB>, options: AppOptions = {}) {
@@ -22,5 +25,6 @@ export function createApp(db: Kysely<DB>, options: AppOptions = {}) {
     .route("/acquisition/control", controlRoutes(db))
     .route("/seasons", seasonRoutes(db))
     .route("/teams", teamRoutes(db))
-    .route("/players", playerRoutes(db));
+    .route("/players", playerRoutes(db))
+    .route("/assets", assetRoutes(db, new AssetStore(options.assetsDir ?? "assets")));
 }

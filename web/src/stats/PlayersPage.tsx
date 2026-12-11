@@ -5,6 +5,8 @@ import { href } from "../router";
 import { num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
+import { firstTeam } from "../images";
+import { PlayerPhoto } from "../marks";
 import { Panel, TableScroll } from "../ui";
 
 const SEARCH_DELAY_MS = 200;
@@ -52,9 +54,14 @@ export function PlayerSearch({ initial }: { initial: string }) {
             <ul className="hit-list">
               {state.data.map((p) => (
                 <li key={p.playerId} className="card">
-                  <span className="stamp tone-1" aria-hidden="true">
-                    {p.position ?? "?"}
-                  </span>
+                  <PlayerPhoto
+                    id={p.playerId}
+                    name={p.name}
+                    position={p.position}
+                    seasonId={p.lastSeason}
+                    team={firstTeam(p.teams)}
+                    variant="thumb"
+                  />
                   <div className="card-body">
                     <a className="card-title" href={href(`players/${String(p.playerId)}`)}>
                       {p.name}
@@ -127,14 +134,14 @@ function Career({ p }: { p: PlayerDetail }) {
   );
 }
 
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter((w) => w !== "")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+/** Latest season row, for the NHL headshot URL (season and team). */
+function latest(p: PlayerDetail): { seasonId: number | null; team: string | null } {
+  const rows: { seasonId: number; teams: string }[] = p.seasons;
+  const last = rows.reduce<(typeof rows)[number] | null>(
+    (best, r) => (best === null || r.seasonId > best.seasonId ? r : best),
+    null,
+  );
+  return { seasonId: last?.seasonId ?? null, team: firstTeam(last?.teams) };
 }
 
 function SkaterTables({ p }: { p: Extract<PlayerDetail, { kind: "skater" }> }) {
@@ -324,10 +331,13 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
           <h2>Player</h2>
         ) : (
           <div className="panel player-card">
-            <div className="monogram" aria-hidden="true">
-              {initials(p.name)}
-              {p.position !== null && <span className="stamp">{p.position}</span>}
-            </div>
+            <PlayerPhoto
+              id={p.playerId}
+              name={p.name}
+              position={p.position}
+              {...latest(p)}
+              variant="card"
+            />
             <div className="page-head">
               <h2>{p.name}</h2>
               <Bio p={p} />

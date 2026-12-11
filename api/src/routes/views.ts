@@ -206,3 +206,28 @@ export interface PlayerBase {
 export type PlayerDetail =
   | (PlayerBase & { kind: "skater"; seasons: PlayerSkaterSeason[]; nst: NstSkaterRow[] })
   | (PlayerBase & { kind: "goalie"; seasons: PlayerGoalieSeason[]; nst: NstGoalieRow[] });
+
+/** Kinds of custom image in the asset store (docs/design/custom-assets.md). */
+export type AssetKind = "team" | "player";
+
+/** GET /assets: ids that have a custom image. */
+export interface AssetIndex {
+  team: number[];
+  player: number[];
+}
+
+export interface MissingAsset {
+  id: number;
+  name: string;
+  /** Team tri-code in its latest season, or the player's position. */
+  code: string | null;
+  firstSeason: number | null;
+  lastSeason: number | null;
+}
+
+/** GET /assets/missing: subjects still without a custom image, for a generator to work through. */
+export interface MissingAssets {
+  kind: AssetKind;
+  total: number;
+  items: MissingAsset[];
+}

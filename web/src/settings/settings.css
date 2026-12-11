@@ -1,0 +1,135 @@
+/* Settings: image-source switch and the custom image manager. */
+
+.source-picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.source-picker p {
+  margin: 0;
+}
+
+/* Radio group drawn as the segmented switch (see .toggle). */
+.segmented {
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px;
+  gap: 3px;
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-pill);
+  background: var(--rp-paper-raised);
+  box-shadow: var(--rp-shadow-offset-sm);
+}
+
+.segmented label {
+  position: relative;
+  flex: 1;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--rp-tap) - 8px);
+  padding: 0 var(--rp-space-4);
+  border-radius: var(--rp-radius-pill);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-md);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+  white-space: nowrap;
+  transition:
+    background-color var(--rp-dur) var(--rp-ease),
+    color var(--rp-dur) var(--rp-ease);
+}
+
+.segmented input:checked + span {
+  background: var(--rp-ink);
+  color: var(--rp-paper);
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--rp-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .segmented {
+    align-self: stretch;
+  }
+}
+
+.asset-list {
+  list-style: none;
+  margin: var(--rp-space-4) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--rp-space-3);
+}
+
+.asset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rp-space-3);
+  padding: var(--rp-space-2) var(--rp-space-3);
+  border: 1px dashed var(--rp-rule);
+  border-radius: var(--rp-radius-sm);
+  min-width: 0;
+}
+
+.asset-name {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.asset-row .card-body {
+  flex: 1 1 9rem;
+}
+
+.asset-actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--rp-space-2);
+  flex: none;
+}
+
+.btn.small,
+button.small {
+  min-height: 2.25rem;
+  padding: 0 var(--rp-space-3);
+  font-size: var(--rp-text-sm);
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.asset-actions input:focus-visible + .btn {
+  outline: 3px solid var(--rp-focus);
+}
+
+.error-text {
+  color: var(--rp-red-deep);
+}

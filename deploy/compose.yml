@@ -49,6 +49,10 @@ services:
       DATABASE_URL: postgresql://retropuck:${POSTGRES_PASSWORD:?set in .env}@db:5432/retropuck
       # Every route but /health needs this as a bearer token; empty means the API stays locked.
       RETRO_PUCK_ADMIN_KEY: ${RETRO_PUCK_ADMIN_KEY:-}
+      ASSETS_DIR: /data/assets
+    # Custom team logos and player portraits (docs/design/custom-assets.md); not in git or Postgres.
+    volumes:
+      - assets:/data/assets
     depends_on:
       db:
         condition: service_healthy
@@ -63,3 +67,4 @@ services:
 
 volumes:
   pgdata:
+  assets:
