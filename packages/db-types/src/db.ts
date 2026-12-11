@@ -146,6 +146,55 @@ export interface CoverageSeasonCoverage {
   source: string;
 }
 
+export interface MartGoalieSeason {
+  game_type: number | null;
+  goals_against: number | null;
+  gp: number | null;
+  losses: number | null;
+  ot_losses: number | null;
+  player_id: number | null;
+  saves: number | null;
+  season_id: number | null;
+  shots_against: number | null;
+  shutouts: number | null;
+  starts: number | null;
+  team_id: number | null;
+  toi_seconds: number | null;
+  wins: number | null;
+}
+
+export interface MartSkaterSeason {
+  assists: number | null;
+  blocks: number | null;
+  game_type: number | null;
+  goals: number | null;
+  gp: number | null;
+  hits: number | null;
+  pim: number | null;
+  player_id: number | null;
+  plus_minus: number | null;
+  points: number | null;
+  pp_goals: number | null;
+  season_id: number | null;
+  shots: number | null;
+  team_id: number | null;
+  toi_seconds: number | null;
+}
+
+export interface MartTeamSeason {
+  game_type: number | null;
+  goals_against: number | null;
+  goals_for: number | null;
+  gp: number | null;
+  losses: number | null;
+  ot_losses: number | null;
+  points: number | null;
+  season_id: number | null;
+  team_id: number | null;
+  ties: number | null;
+  wins: number | null;
+}
+
 export interface NhlFranchise {
   /**
    * NHL franchise id.
@@ -1511,6 +1560,9 @@ export interface DB {
   "acq.coverage": AcqCoverage;
   "acq.work_item": AcqWorkItem;
   "coverage.season_coverage": CoverageSeasonCoverage;
+  "mart.goalie_season": MartGoalieSeason;
+  "mart.skater_season": MartSkaterSeason;
+  "mart.team_season": MartTeamSeason;
   "nhl.franchise": NhlFranchise;
   "nhl.game": NhlGame;
   "nhl.goalie_game_stats": NhlGoalieGameStats;

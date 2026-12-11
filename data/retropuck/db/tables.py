@@ -626,3 +626,14 @@ control = Table(
     schema="acq",
     comment="Run-time acquisition controls, edited from the Coverage page; read every unit.",
 )
+
+
+# Objects created with raw SQL in migrations because the metadata can't express them, such as
+# expression indexes. Alembic's autogenerate and the schema test skip them.
+UNMANAGED = frozenset({("index", "ix_player_name_trgm")})
+
+
+def include_object(
+    obj: object, name: str | None, type_: str, reflected: bool, compare_to: object
+) -> bool:
+    return (type_, name) not in UNMANAGED

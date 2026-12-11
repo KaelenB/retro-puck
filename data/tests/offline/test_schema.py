@@ -4,7 +4,7 @@ from alembic.migration import MigrationContext
 from sqlalchemy import Connection, Engine, text
 
 from retropuck.db.partitions import ensure_season_partitions
-from retropuck.db.tables import metadata
+from retropuck.db.tables import include_object, metadata
 from tests.conftest import alembic_config
 
 SCHEMAS = ("raw", "nhl", "xref", "coverage", "nst")
@@ -101,6 +101,8 @@ def test_partition_bounds_match_season(db_conn: Connection) -> None:
 
 def test_table_objects_match_migrations(db_engine: Engine) -> None:
     with db_engine.connect() as conn:
-        ctx = MigrationContext.configure(conn, opts={"include_schemas": True})
+        ctx = MigrationContext.configure(
+            conn, opts={"include_schemas": True, "include_object": include_object}
+        )
         diff = compare_metadata(ctx, metadata)
     assert diff == []

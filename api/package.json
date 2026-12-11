@@ -27,6 +27,9 @@
     },
     "./control": {
       "types": "./src/routes/control.ts"
+    },
+    "./views": {
+      "types": "./src/routes/views.ts"
     }
   }
 }
