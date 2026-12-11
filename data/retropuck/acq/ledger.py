@@ -36,6 +36,8 @@ GAME_TYPES = (2, 3)
 BACKFILL_PRIORITY = 10
 # Discover every season before backfilling games, so coverage totals and the ETA are complete.
 DISCOVERY_PRIORITY = 5
+# The current season's games go before any history (Kaelen 2026-12-04: today first, then backfill).
+CURRENT_PRIORITY = 1
 HOT_PRIORITY = 0
 
 
@@ -77,10 +79,12 @@ def nhl_season_item(season_id: int) -> WorkItem:
     )
 
 
-def nhl_game_items(season_id: int, games: Iterable[ScheduleGame]) -> list[WorkItem]:
+def nhl_game_items(
+    season_id: int, games: Iterable[ScheduleGame], *, priority: int = BACKFILL_PRIORITY
+) -> list[WorkItem]:
     """Final regular-season and playoff games. Unplayed games join once they go final."""
     return [
-        nhl_game_item(season_id, g.id)
+        nhl_game_item(season_id, g.id, priority=priority)
         for g in sorted(games, key=lambda g: g.id)
         if g.game_type in GAME_TYPES and g.game_state in FINAL_STATES
     ]
@@ -148,10 +152,13 @@ def season_list(client: NhlClient) -> list[int]:
     return sorted(SeasonList.model_validate(client.get("season_list", "season").body).root)
 
 
-def sync_season(conn: Connection, client: NhlClient, season_id: int) -> int:
-    """Add the season's final games and NST tables to the ledger. Returns rows inserted."""
+def sync_season(
+    conn: Connection, client: NhlClient, season_id: int, *, priority: int = BACKFILL_PRIORITY
+) -> int:
+    """Add the season's final games and NST tables to the ledger. Returns rows inserted.
+    New game rows get `priority` (CURRENT_PRIORITY for the season in progress)."""
     _, games = discover_season_games(client, season_id)
-    inserted = insert_items(conn, nhl_game_items(season_id, games.values()))
+    inserted = insert_items(conn, nhl_game_items(season_id, games.values(), priority=priority))
     inserted += insert_items(conn, nst_season_items(season_id))
     mark_loaded_games_done(conn)
     return inserted

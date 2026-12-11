@@ -11,6 +11,8 @@ from sqlalchemy import Connection, select, update
 
 from retropuck.acq.control import Control, nhl_cycle_calls, nst_cycle_tokens
 from retropuck.acq.ledger import (
+    BACKFILL_PRIORITY,
+    CURRENT_PRIORITY,
     HOT_PRIORITY,
     NHL_GAME,
     NHL_SEASON,
@@ -102,7 +104,11 @@ def _execute(conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | 
     if item.dataset == NHL_GAME:
         import_game(conn, nhl, int(item.key))
     elif item.dataset == NHL_SEASON:
-        sync_season(conn, nhl, item.season_id)
+        # A hot season row is the season in progress: its games go before all history.
+        current = item.priority == HOT_PRIORITY
+        sync_season(
+            conn, nhl, item.season_id, priority=CURRENT_PRIORITY if current else BACKFILL_PRIORITY
+        )
     elif item.dataset == NST_TEAMTABLE or item.dataset in NST_PLAYER_DATASETS:
         if nst is None:
             raise NstAuthError("NST_API_KEY is not set")
