@@ -4,7 +4,11 @@ from typing import Any
 import httpx
 from sqlalchemy import Connection, select, text, update
 
+from retropuck.acq.hot import prioritise_current_season
 from retropuck.acq.ledger import (
+    CURRENT_PRIORITY,
+    DISCOVERY_PRIORITY,
+    HOT_PRIORITY,
     NHL_GAME,
     NHL_SEASON,
     NST_DATASETS,
@@ -109,3 +113,25 @@ def test_sync_ledger_marks_its_seasons_done(db_conn: Connection) -> None:
     sync_ledger(db_conn, client_for(db_conn, LedgerServer()), [20242025])
     [season] = _items(db_conn, NHL_SEASON)
     assert (season.key, season.status) == ("20242025", "done")
+
+
+def test_current_season_games_go_before_history(db_conn: Connection) -> None:
+    client = client_for(db_conn, LedgerServer())
+    seed_season_items(db_conn, client)
+    now = datetime(2026, 12, 11, tzinfo=UTC)
+    prioritise_current_season(db_conn, 20242025, now=now)
+    seasons = {r.key: r.priority for r in _items(db_conn, NHL_SEASON)}
+    assert seasons == {"20232024": DISCOVERY_PRIORITY, "20242025": HOT_PRIORITY}
+    # One season's discovery fits this window, so only the current one runs.
+    run_cycle(
+        db_conn,
+        client,
+        None,
+        now=now,
+        nhl_window=HourlyWindow(32, clock=lambda: 0.0),
+        commit=False,
+    )
+    status = {r.key: r.status for r in _items(db_conn, NHL_SEASON)}
+    assert status == {"20232024": "missing", "20242025": "done"}
+    [game] = _items(db_conn, NHL_GAME)
+    assert (game.key, game.priority) == (str(GAME), CURRENT_PRIORITY)
