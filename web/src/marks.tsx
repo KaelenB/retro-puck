@@ -38,6 +38,9 @@ function Img({
     <img
       src={light}
       alt=""
+      // A fallback size for SVGs that declare none (the NHL logos); CSS sets the real size.
+      width={64}
+      height={64}
       loading="lazy"
       decoding="async"
       referrerPolicy={external ? "no-referrer" : undefined}
