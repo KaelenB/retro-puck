@@ -18,7 +18,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 
 from retropuck.acq.hot import HotRefresher
-from retropuck.acq.ledger import season_list, sync_ledger
+from retropuck.acq.ledger import season_list, seed_season_items, sync_ledger
 from retropuck.acq.runner import DEFAULT_NHL_HOURLY_CAP, HourlyWindow, run_cycle
 from retropuck.importers.nhl import import_game, import_season
 from retropuck.importers.nst import (
@@ -149,6 +149,14 @@ def run_acquire(args: argparse.Namespace) -> int:
         nhl = NhlClient(conn)
         nst = NstClient(conn, key=key) if key else None
         hot = HotRefresher()
+        try:
+            added = seed_season_items(conn, nhl)
+            conn.commit()
+            if added:
+                print(f"ledger: {added} seasons queued for discovery", file=sys.stderr)
+        except Exception as exc:  # retried on the next start; hot data still flows
+            conn.rollback()
+            print(f"season list failed: {redact(str(exc), key)}", file=sys.stderr)
         while True:
             try:
                 touched = hot.maybe_refresh(conn, nhl, now=datetime.now(UTC))

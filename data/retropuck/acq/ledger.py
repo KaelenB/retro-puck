@@ -18,6 +18,7 @@ from retropuck.sources.nhl.models.schedule import ScheduleGame, SeasonList
 from retropuck.sources.nst.client import REQUEST_COST
 
 NHL_GAME = "nhl.game"
+NHL_SEASON = "nhl.season"  # discover a season's games and add their ledger rows
 NST_TEAMTABLE = "nst.teamtable"
 NST_SKATERS_STD = "nst.skaters_std"
 NST_SKATERS_OI = "nst.skaters_oi"
@@ -29,6 +30,7 @@ NST_PLAYER_DATASETS: dict[str, PlayerKind] = {
 }
 NST_DATASETS = (NST_TEAMTABLE, *NST_PLAYER_DATASETS)
 NHL_GAME_COST = 3  # boxscore, play-by-play, shift charts
+NHL_SEASON_COST = 32  # one club-schedule call per team, at most 32 teams
 NST_PAGE_COST = REQUEST_COST
 GAME_TYPES = (2, 3)
 BACKFILL_PRIORITY = 10
@@ -65,6 +67,10 @@ class SyncResult:
 
 def nhl_game_item(season_id: int, game_id: int, *, priority: int = BACKFILL_PRIORITY) -> WorkItem:
     return WorkItem("nhl", NHL_GAME, season_id, str(game_id), NHL_GAME_COST, priority)
+
+
+def nhl_season_item(season_id: int) -> WorkItem:
+    return WorkItem("nhl", NHL_SEASON, season_id, str(season_id), NHL_SEASON_COST)
 
 
 def nhl_game_items(season_id: int, games: Iterable[ScheduleGame]) -> list[WorkItem]:
@@ -138,12 +144,30 @@ def season_list(client: NhlClient) -> list[int]:
     return sorted(SeasonList.model_validate(client.get("season_list", "season").body).root)
 
 
+def sync_season(conn: Connection, client: NhlClient, season_id: int) -> int:
+    """Add the season's final games and NST tables to the ledger. Returns rows inserted."""
+    _, games = discover_season_games(client, season_id)
+    inserted = insert_items(conn, nhl_game_items(season_id, games.values()))
+    inserted += insert_items(conn, nst_season_items(season_id))
+    mark_loaded_games_done(conn)
+    return inserted
+
+
+def seed_season_items(conn: Connection, client: NhlClient) -> int:
+    """One nhl.season row per NHL season, so the acquire loop builds the whole ledger itself,
+    newest season first, within the NHL budget. Costs one call; safe to rerun."""
+    return insert_items(conn, [nhl_season_item(s) for s in season_list(client)])
+
+
 def sync_ledger(conn: Connection, client: NhlClient, seasons: Sequence[int] | None) -> SyncResult:
-    """Create ledger rows for the given seasons (default: every NHL season)."""
+    """Create ledger rows for the given seasons (default: every NHL season) right away."""
     result = SyncResult(seasons=list(seasons) if seasons is not None else season_list(client))
     for season_id in result.seasons:
-        _, games = discover_season_games(client, season_id)
-        result.inserted += insert_items(conn, nhl_game_items(season_id, games.values()))
-        result.inserted += insert_items(conn, nst_season_items(season_id))
-    mark_loaded_games_done(conn)
+        result.inserted += sync_season(conn, client, season_id)
+        insert_items(conn, [nhl_season_item(season_id)])
+        conn.execute(
+            update(t.work_item)
+            .where(t.work_item.c.dataset == NHL_SEASON, t.work_item.c.key == str(season_id))
+            .values(status="done", fulfilled_by="api")
+        )
     return result

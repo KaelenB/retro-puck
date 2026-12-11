@@ -12,10 +12,12 @@ from sqlalchemy import Connection, select, update
 from retropuck.acq.ledger import (
     HOT_PRIORITY,
     NHL_GAME,
+    NHL_SEASON,
     NST_PLAYER_DATASETS,
     NST_TEAMTABLE,
     WorkItem,
     parse_nst_key,
+    sync_season,
 )
 from retropuck.acq.planner import plan_cycle
 from retropuck.db import tables as t
@@ -97,6 +99,8 @@ def _now() -> datetime:
 def _execute(conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | None) -> None:
     if item.dataset == NHL_GAME:
         import_game(conn, nhl, int(item.key))
+    elif item.dataset == NHL_SEASON:
+        sync_season(conn, nhl, item.season_id)
     elif item.dataset == NST_TEAMTABLE or item.dataset in NST_PLAYER_DATASETS:
         if nst is None:
             raise NstAuthError("NST_API_KEY is not set")

@@ -10,6 +10,7 @@ export async function fetchCoverage(signal?: AbortSignal): Promise<CoverageRespo
 
 export const DATASET_LABELS: Record<string, string> = {
   "nhl.game": "NHL games",
+  "nhl.season": "NHL season schedules",
   "nst.teamtable": "NST team tables",
   "nst.skaters_std": "NST skaters (individual)",
   "nst.skaters_oi": "NST skaters (on-ice)",

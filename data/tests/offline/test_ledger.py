@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -5,12 +6,15 @@ from sqlalchemy import Connection, select, text, update
 
 from retropuck.acq.ledger import (
     NHL_GAME,
+    NHL_SEASON,
     NST_DATASETS,
     NST_GOALIES,
     NST_TEAMTABLE,
     nst_season_items,
+    seed_season_items,
     sync_ledger,
 )
+from retropuck.acq.runner import HourlyWindow, run_cycle
 from retropuck.db import tables as t
 from retropuck.importers.nhl import import_game
 from tests.offline.test_importer import GAME, FixtureServer, client_for
@@ -79,3 +83,28 @@ def test_sync_marks_loaded_games_done(db_conn: Connection) -> None:
 def test_sync_all_seasons_uses_season_list(db_conn: Connection) -> None:
     res = sync_ledger(db_conn, client_for(db_conn, LedgerServer()), None)
     assert res.seasons == [20232024, 20242025]
+
+
+def test_seed_then_runner_discovers_season(db_conn: Connection) -> None:
+    client = client_for(db_conn, LedgerServer())
+    assert seed_season_items(db_conn, client) == 2
+    assert seed_season_items(db_conn, client) == 0  # idempotent
+    seasons = {r.key: r for r in _items(db_conn, NHL_SEASON)}
+    assert set(seasons) == {"20232024", "20242025"} and seasons["20242025"].cost == 32
+    run_cycle(
+        db_conn,
+        client,
+        None,
+        now=datetime(2026, 12, 11, tzinfo=UTC),
+        nhl_window=HourlyWindow(600, clock=lambda: 0.0),
+        commit=False,
+    )
+    assert {r.status for r in _items(db_conn, NHL_SEASON)} == {"done"}
+    assert [g.key for g in _items(db_conn, NHL_GAME)] == [str(GAME)]
+    assert len(_items(db_conn, NST_TEAMTABLE)) == 28  # both seasons
+
+
+def test_sync_ledger_marks_its_seasons_done(db_conn: Connection) -> None:
+    sync_ledger(db_conn, client_for(db_conn, LedgerServer()), [20242025])
+    [season] = _items(db_conn, NHL_SEASON)
+    assert (season.key, season.status) == ("20242025", "done")
