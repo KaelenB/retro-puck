@@ -1,107 +1,186 @@
-.coverage {
-  max-width: 960px;
+/* Coverage page: acquisition controls, coverage grid and legend. */
+
+.controls .panel-body {
+  display: grid;
+  gap: var(--rp-space-4);
 }
 
-.coverage .banner {
-  background: #fff4d6;
-  border-left: 4px solid #c98a00;
-  padding: 0.5rem 0.75rem;
-}
-
-.coverage .totals {
+.controls .state {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 1rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rp-space-3);
 }
 
-.coverage .totals dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #555;
-}
-
-.coverage .totals dd {
+.controls .state p {
   margin: 0;
-  font-size: 1.4rem;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--rp-text-lg);
 }
+
+.pill {
+  display: inline-block;
+  padding: 0.1em 0.7em;
+  border-radius: var(--rp-radius-pill);
+  border: 2px solid currentColor;
+  font-family: var(--rp-font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pill.running {
+  color: var(--rp-blue);
+}
+
+.pill.paused {
+  color: var(--rp-red);
+}
+
+.controls .sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--rp-space-3) var(--rp-space-5);
+}
+
+.controls .field > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rp-space-2);
+}
+
+.controls output {
+  font-family: var(--rp-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--rp-red-deep);
+}
+
+.controls small {
+  font-weight: 400;
+}
+
+.controls .apply {
+  justify-self: start;
+}
+
+@media (max-width: 40rem) {
+  .controls .state button,
+  .controls .apply {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+
+.coverage .banner p {
+  margin: 0;
+}
+
+/* Grid: one row per season, one column per dataset. */
 
 .coverage-grid {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-sm);
   font-variant-numeric: tabular-nums;
+  padding: var(--rp-space-2);
 }
 
-.coverage-grid th,
-.coverage-grid td {
-  padding: 0.25rem 0.75rem;
-  text-align: center;
+.coverage-grid thead th {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+  padding: var(--rp-space-1) var(--rp-space-2);
+  vertical-align: bottom;
+  min-width: 5.5rem;
+  line-height: 1.1;
 }
 
-.coverage-grid tbody th {
+.coverage-grid th[scope="row"],
+.coverage-grid thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--rp-paper-raised);
   text-align: left;
-  font-weight: normal;
+  font-family: var(--rp-font-body);
+  font-weight: 600;
+  padding-right: var(--rp-space-3);
+  min-width: 0;
 }
 
 .coverage-grid .cell {
-  border: 1px solid #fff;
-  min-width: 6rem;
+  min-width: 5.5rem;
+  padding: var(--rp-space-1) var(--rp-space-2);
+  text-align: center;
+  border-radius: var(--rp-radius-sm);
 }
 
-.coverage-grid .b0 {
-  background: #f1eef6;
+.b0 {
+  background: var(--rp-ramp-0);
 }
-.coverage-grid .b1 {
-  background: #bdc9e1;
+.b1 {
+  background: var(--rp-ramp-1);
 }
-.coverage-grid .b2 {
-  background: #74a9cf;
+.b2 {
+  background: var(--rp-ramp-2);
 }
-.coverage-grid .b3 {
-  background: #2b8cbe;
-  color: #fff;
+.b3 {
+  background: var(--rp-ramp-3);
+  color: var(--rp-ramp-on-dark);
 }
-.coverage-grid .b4 {
-  background: #045a8d;
-  color: #fff;
+.b4 {
+  background: var(--rp-ramp-4);
+  color: var(--rp-ramp-on-dark);
 }
-.coverage-grid .na {
-  background: repeating-linear-gradient(45deg, #eee, #eee 4px, #f8f8f8 4px, #f8f8f8 8px);
-  color: #777;
+.na {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--rp-paper-sunk) 0 4px,
+    var(--rp-paper-raised) 4px 8px
+  );
+  color: var(--rp-ink-faint);
 }
 
-.coverage .controls {
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: var(--rp-space-3) var(--rp-space-4);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  margin: 1rem 0;
+  gap: var(--rp-space-2) var(--rp-space-4);
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+  border-top: 1px dashed var(--rp-rule);
 }
 
-.coverage .controls .state {
-  margin: 0;
+.legend li {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--rp-space-2);
 }
 
-.coverage .controls label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.9rem;
+.legend .swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  border: 1px solid var(--rp-rule);
 }
 
-.coverage .controls output {
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+.failures summary {
+  display: list-item;
+  cursor: pointer;
+  list-style-position: inside;
 }
 
-.coverage .controls .hint {
-  flex-basis: 100%;
+.failures ul {
   margin: 0;
-  color: #555;
+  padding-left: var(--rp-space-6);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-sm);
+  overflow-wrap: anywhere;
 }

@@ -1,0 +1,131 @@
+# retro-puck design guide: "Wax Pack"
+
+retro-puck looks like a stack of original hockey cards from the late 1970s and early 1980s:
+cream card stock, heavy ink outlines, a two-ink print job (rink red and ice blue) with a gold
+highlight, condensed sporty headlines and typewriter-style numbers on the "card back" tables.
+
+It is an **original** look inspired by the era. It uses no league or team logos, marks, colours
+or photos, and copies no specific card set, video game or broadcast package. Team "stamps" use
+our own four tones, picked from the team id, never a team's real colours.
+
+The code lives in `web/src/styles/` (`tokens.css`, `base.css`, `components.css`) and
+`web/src/ui.tsx`. Components use the tokens only: no raw colours or sizes outside `tokens.css`.
+
+## Principles
+
+1. **Data first.** Tables and numbers are the product. Decoration sits around them, never in
+   them.
+2. **Print, not glass.** Flat colour, solid 2 px ink outlines and a hard offset "misprint"
+   shadow. No gradients on surfaces, no blur shadows, no glassmorphism.
+3. **One hand, one thumb.** Everything works at 375 x 812 CSS px (iPhone 13 mini). Tap targets
+   are at least 44 px. Wide tables scroll sideways inside their own card, never the page.
+4. **Calm motion.** Short 160 ms eases on hover and press. All motion stops under
+   `prefers-reduced-motion`.
+5. **Day game, night game.** Light and dark schemes follow the device setting through the same
+   tokens.
+
+## Colour
+
+| Token                     | Light     | Dark      | Use                                    |
+| ------------------------- | --------- | --------- | -------------------------------------- |
+| `--rp-paper`              | `#f4ecd8` | `#121a2e` | Page background (card stock)           |
+| `--rp-paper-raised`       | `#fbf6e9` | `#1b2540` | Cards, panels, inputs                  |
+| `--rp-paper-sunk`         | `#e9dec3` | `#0d1323` | Table header rows, hover               |
+| `--rp-ink`                | `#1c2541` | `#f1e9d4` | Text, outlines, offset shadow          |
+| `--rp-ink-soft` / `faint` | `#4a5068` | `#c3bfb0` | Secondary and tertiary text            |
+| `--rp-rule`               | `#cdbf9e` | `#34405f` | Dashed table rules, dividers           |
+| `--rp-red`                | `#c8352e` | `#ef6a5c` | Primary ink: panel banners, primary UI |
+| `--rp-blue`               | `#2f6f9f` | `#7fb4dc` | Second ink: links, secondary panels    |
+| `--rp-gold`               | `#e0a526` | `#f0bb48` | Highlight: meters, focus, feature text |
+| `--rp-band`               | `#1c2541` | `#070b16` | Masthead and ink panel titles          |
+| `--rp-ramp-0` ... `-4`    | ice ramp  | ice ramp  | Coverage grid, five steps              |
+
+Text on `--rp-red`, `--rp-blue` and `--rp-band` uses `--rp-on-accent` / `--rp-on-band`. Body
+text on paper is above WCAG AA (ink on paper is about 13:1). Highlighted stat values use
+`--rp-red-deep`.
+
+## Type
+
+Fonts are self-hosted from npm (`@fontsource/*`), so the app makes no third-party font
+requests. All three are under the SIL Open Font License 1.1; copies are in
+[`licenses/`](licenses/).
+
+| Role    | Family                | Weights       | Where                                      |
+| ------- | --------------------- | ------------- | ------------------------------------------ |
+| Display | Big Shoulders Display | 700, 800, 900 | Titles, panel banners, nav, buttons, tiles |
+| Body    | IBM Plex Sans         | 400, 600      | Running text, labels, names in tables      |
+| Numbers | IBM Plex Mono         | 400, 600      | Stat cells, slider readouts, error keys    |
+
+Display text is always uppercase with slight tracking. The wordmark is display 900, slanted.
+
+Fluid scale (`clamp`, 375 px to 1280 px):
+
+| Token           | 375 px | 1280 px | Use                           |
+| --------------- | ------ | ------- | ----------------------------- |
+| `--rp-text-xs`  | 12     | 12      | Captions, crumbs, tile labels |
+| `--rp-text-sm`  | 14     | 14      | Table cells, meta             |
+| `--rp-text-md`  | 16     | 16      | Body                          |
+| `--rp-text-lg`  | 18     | 20      | Panel titles, nav, buttons    |
+| `--rp-text-xl`  | 24     | 32      | Section titles, tile values   |
+| `--rp-text-2xl` | 32     | 48      | `h2`                          |
+| `--rp-text-3xl` | 40     | 64      | Page titles                   |
+
+Inputs are never below 16 px, so iOS Safari does not zoom on focus.
+
+## Space, shape, depth
+
+- Spacing steps of 4 px: `--rp-space-1` (4) to `--rp-space-7` (48). Page gutters are fluid,
+  `--rp-gutter` 12 px on phones to 32 px on desktop. Content caps at `--rp-content-max` (72 rem).
+- Radii: 4 px for buttons, inputs and tiles; 10 px for panels and cards; pills for switches.
+- Outline: `--rp-border`, 2 px solid ink, on every card, panel, button and input.
+- Depth: `--rp-shadow-offset` (4 px) on panels and hovered cards, `--rp-shadow-offset-sm`
+  (2 px) on buttons and cards at rest. Pressing a button slides it into its shadow.
+
+## Layout and breakpoints
+
+One breakpoint, `40rem` (640 px):
+
+- **Phone (< 640 px):** masthead with the wordmark only; section nav becomes a fixed bottom tab
+  bar with icons (respects `safe-area-inset-bottom`); tiles in two columns; buttons in the
+  acquisition panel go full width.
+- **Tablet and desktop:** masthead with tagline; section nav is a sticky tab strip under the
+  masthead, the current tab drawn as a raised card tab with a red top edge.
+
+Everything else is intrinsic: grids use `repeat(auto-fit, minmax(min(100%, X), 1fr))`, so cards,
+leader panels and sliders reflow on their own between those sizes.
+
+## Components
+
+- **Panel** (`<Panel title tone note>`): a card with a banner title. Red by default, `blue`
+  for secondary content (leaders, goalies, NST), `ink` for controls and sign-in.
+- **Stat table** (`table.stats` inside `<TableScroll>`): mono numbers, right-aligned; first
+  column pinned while the rest scrolls; dashed row rules; gold row hover; `.em` marks the key
+  stat in deep red. Scroll shadows show when more columns are off screen. The scroll box is
+  focusable and labelled for keyboard users.
+- **Page head**: crumbs (small caps with a back arrow), page title, then the game-type switch.
+- **Segmented switch** (`.toggle`): Regular season / Playoffs, ink pill on the current one.
+- **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 44 px tall.
+- **Tiles** (`dl.tiles`): caption over a big display number; `.feature` inverts to ink for the
+  headline figure, optionally with a `.meter`.
+- **Cards** (`.card-grid` > `.card`): season, team and player-search results. The title link
+  stretches over the whole card. Teams and players carry a round **stamp** with a short code.
+- **Player card**: a "card front" with a striped monogram block, a position stamp, bio facts and
+  career tiles summed from the rows on screen.
+- **Banner**: gold left edge for notices, red for errors. **Loading**: a small sliding puck.
+- **Coverage grid**: five-step ice ramp plus a hatched "not available" cell and a legend.
+
+## Do and don't
+
+- Do add new colours as tokens in `tokens.css` with both a light and a dark value.
+- Do keep link text equal to the thing it names (team, player, season); decoration such as
+  stamps is `aria-hidden`.
+- Don't use real team colours, logos, wordmarks, jersey designs or player photos.
+- Don't imitate a named card set, game or broadcast graphic package.
+- Don't let a table widen the page; wrap it in `<TableScroll>`.
+
+## Reference screens
+
+Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px wide:
+[phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
+[phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
+[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png).

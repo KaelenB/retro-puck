@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { checkKey, saveKey, savedKey, UNAUTHORIZED_EVENT } from "./auth";
+import { Panel } from "./ui";
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const [signedIn, setSignedIn] = useState(savedKey() !== null);
@@ -21,45 +22,56 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (signedIn) return <>{children}</>;
 
   return (
-    <form
-      className="sign-in"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setBusy(true);
-        checkKey(key)
-          .then((ok) => {
-            if (ok) {
-              saveKey(key);
-              setKey("");
-              setError(null);
-              setSignedIn(true);
-            } else {
-              setError("That admin key was not accepted.");
-            }
-          })
-          .catch((err: unknown) => {
-            setError(err instanceof Error ? err.message : String(err));
-          })
-          .finally(() => {
-            setBusy(false);
-          });
-      }}
-    >
-      <label>
-        Admin key
-        <input
-          type="password"
-          autoComplete="current-password"
-          value={key}
-          onChange={(e) => {
-            setKey(e.target.value);
+    <main className="page">
+      <Panel title="Sign in" tone="ink" className="sign-in">
+        <form
+          className="panel-body"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setBusy(true);
+            checkKey(key)
+              .then((ok) => {
+                if (ok) {
+                  saveKey(key);
+                  setKey("");
+                  setError(null);
+                  setSignedIn(true);
+                } else {
+                  setError("That admin key was not accepted.");
+                }
+              })
+              .catch((err: unknown) => {
+                setError(err instanceof Error ? err.message : String(err));
+              })
+              .finally(() => {
+                setBusy(false);
+              });
           }}
-        />
-      </label>
-      <button type="submit" disabled={busy || key === ""}>
-        Sign in
-      </button>
-      {error !== null && <p role="alert">{error}</p>}
-    </form>
+        >
+          <p className="muted">
+            This copy of retro-puck is private. Enter the admin key to continue.
+          </p>
+          <label className="field">
+            Admin key
+            <input
+              type="password"
+              autoComplete="current-password"
+              value={key}
+              onChange={(e) => {
+                setKey(e.target.value);
+              }}
+            />
+          </label>
+          <button type="submit" className="primary" disabled={busy || key === ""}>
+            Sign in
+          </button>
+          {error !== null && (
+            <p className="banner error" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+      </Panel>
+    </main>
   );
 }

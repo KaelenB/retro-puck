@@ -56,60 +56,77 @@ export function Controls({ onChange }: Props) {
 
   const changed = nhlRate !== control.nhlCallsPerHour || nstPct !== control.nstBudgetPct;
   return (
-    <section className="controls" aria-label="Acquisition controls">
-      <p className="state">
-        Acquisition is <strong>{control.paused ? "paused" : "running"}</strong>
+    <section className="panel ink controls" aria-label="Acquisition controls">
+      <h3 className="panel-title">Acquisition</h3>
+      <div className="panel-body">
+        <div className="state">
+          <p>
+            Acquisition is{" "}
+            <strong className={control.paused ? "pill paused" : "pill running"}>
+              {control.paused ? "paused" : "running"}
+            </strong>
+          </p>
+          <button
+            type="button"
+            className={control.paused ? "secondary" : undefined}
+            onClick={() => {
+              change({ paused: !control.paused });
+            }}
+          >
+            {control.paused ? "Resume" : "Pause"}
+          </button>
+        </div>
+        <div className="sliders">
+          <label className="field">
+            <span>
+              NHL calls per hour <output>{nhlRate.toLocaleString()}</output>
+            </span>
+            <input
+              type="range"
+              aria-label="NHL calls per hour"
+              min={0}
+              max={control.limits.nhlMaxCallsPerHour}
+              step={60}
+              value={nhlRate}
+              onChange={(e) => {
+                setNhlRate(Number(e.target.value));
+              }}
+            />
+          </label>
+          <label className="field">
+            <span>
+              NST budget used <output>{nstPct}%</output>
+            </span>
+            <input
+              type="range"
+              aria-label="NST budget used"
+              min={0}
+              max={control.limits.nstMaxPct}
+              step={10}
+              value={nstPct}
+              onChange={(e) => {
+                setNstPct(Number(e.target.value));
+              }}
+            />
+            <small className="muted">Share of NST&apos;s token limit</small>
+          </label>
+        </div>
         <button
           type="button"
+          className="primary apply"
+          disabled={!changed}
           onClick={() => {
-            change({ paused: !control.paused });
+            change({ nhlCallsPerHour: nhlRate, nstBudgetPct: nstPct });
           }}
         >
-          {control.paused ? "Resume" : "Pause"}
+          Apply speed
         </button>
-      </p>
-      <label>
-        <span>
-          NHL calls per hour: <output>{nhlRate.toLocaleString()}</output>
-        </span>
-        <input
-          type="range"
-          aria-label="NHL calls per hour"
-          min={0}
-          max={control.limits.nhlMaxCallsPerHour}
-          step={60}
-          value={nhlRate}
-          onChange={(e) => {
-            setNhlRate(Number(e.target.value));
-          }}
-        />
-      </label>
-      <label>
-        <span>
-          NST budget used: <output>{nstPct}%</output> of NST&apos;s limit
-        </span>
-        <input
-          type="range"
-          aria-label="NST budget used"
-          min={0}
-          max={control.limits.nstMaxPct}
-          step={10}
-          value={nstPct}
-          onChange={(e) => {
-            setNstPct(Number(e.target.value));
-          }}
-        />
-      </label>
-      <button
-        type="button"
-        disabled={!changed}
-        onClick={() => {
-          change({ nhlCallsPerHour: nhlRate, nstBudgetPct: nstPct });
-        }}
-      >
-        Apply speed
-      </button>
-      {message !== null && <p role="status">{message}</p>}
+        {message !== null && (
+          <p className="banner" role="status">
+            {message}
+          </p>
+        )}
+      </div>
     </section>
   );
 }
