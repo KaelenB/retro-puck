@@ -91,6 +91,7 @@ def test_seed_then_runner_discovers_season(db_conn: Connection) -> None:
     assert seed_season_items(db_conn, client) == 0  # idempotent
     seasons = {r.key: r for r in _items(db_conn, NHL_SEASON)}
     assert set(seasons) == {"20232024", "20242025"} and seasons["20242025"].cost == 32
+    assert seasons["20242025"].priority == 5  # after hot work, before game backfill
     run_cycle(
         db_conn,
         client,

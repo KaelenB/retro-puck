@@ -34,6 +34,8 @@ NHL_SEASON_COST = 32  # one club-schedule call per team, at most 32 teams
 NST_PAGE_COST = REQUEST_COST
 GAME_TYPES = (2, 3)
 BACKFILL_PRIORITY = 10
+# Discover every season before backfilling games, so coverage totals and the ETA are complete.
+DISCOVERY_PRIORITY = 5
 HOT_PRIORITY = 0
 
 
@@ -70,7 +72,9 @@ def nhl_game_item(season_id: int, game_id: int, *, priority: int = BACKFILL_PRIO
 
 
 def nhl_season_item(season_id: int) -> WorkItem:
-    return WorkItem("nhl", NHL_SEASON, season_id, str(season_id), NHL_SEASON_COST)
+    return WorkItem(
+        "nhl", NHL_SEASON, season_id, str(season_id), NHL_SEASON_COST, DISCOVERY_PRIORITY
+    )
 
 
 def nhl_game_items(season_id: int, games: Iterable[ScheduleGame]) -> list[WorkItem]:
