@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchCoverage, formatEta, type CoverageResponse } from "./api";
+import { Controls } from "./Controls";
 import { CoverageGrid } from "./CoverageGrid";
 import "./coverage.css";
 
@@ -8,6 +9,7 @@ const REFRESH_MS = 60_000;
 export function CoveragePage() {
   const [data, setData] = useState<CoverageResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -27,7 +29,7 @@ export function CoveragePage() {
       controller.abort();
       clearInterval(timer);
     };
-  }, []);
+  }, [reload]);
 
   if (error !== null && data === null) return <p role="alert">Couldn't load coverage: {error}</p>;
   if (data === null) return <p>Loading coverage…</p>;
@@ -36,6 +38,11 @@ export function CoveragePage() {
   return (
     <section className="coverage">
       <h2>Data coverage</h2>
+      <Controls
+        onChange={() => {
+          setReload((n) => n + 1);
+        }}
+      />
       {data.nstOnHold && (
         <p className="banner" role="status">
           NST paused: key pending or rejected. NHL data keeps loading.
@@ -64,11 +71,11 @@ export function CoveragePage() {
         </div>
         <div>
           <dt>Estimated finish</dt>
-          <dd>{formatEta(data.etaHours)}</dd>
+          <dd>{formatEta(data.etaHours, data.paused)}</dd>
         </div>
       </dl>
       {data.rows.length === 0 ? (
-        <p>The ledger is empty. Run `retropuck ledger sync` to list the data we expect.</p>
+        <p>The ledger is empty. Acquisition fills it as it discovers each season.</p>
       ) : (
         <CoverageGrid rows={data.rows} />
       )}

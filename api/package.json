@@ -24,6 +24,9 @@
   "exports": {
     "./coverage": {
       "types": "./src/routes/coverage.ts"
+    },
+    "./control": {
+      "types": "./src/routes/control.ts"
     }
   }
 }

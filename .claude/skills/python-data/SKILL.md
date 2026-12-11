@@ -26,7 +26,7 @@ were checked on 2026-12-04.
 - Source models use `model_config = ConfigDict(extra="forbid")` in tests so API drift fails loudly.
 - Mappers are pure functions (model in, rows out); all I/O lives in `sources/` and `cli.py`.
 - Bulk loads use Postgres COPY (psycopg `cursor.copy`), never row-by-row INSERT.
-- Every HTTP call goes through the shared throttled client (≥2 s between nhle.com requests)
+- Every HTTP call goes through the shared throttled client (≥1 s between nhle.com requests, backoff on 429)
   and stores the raw payload in `raw.nhl_payload` first.
 - NST: only the official keyed API (`https://data.naturalstattrick.com/<page>.php?...&key=`), only
   through `retropuck.sources.nst.client.NstClient`. Its token bucket mirrors NST's budget:

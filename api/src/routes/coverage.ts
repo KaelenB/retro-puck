@@ -6,8 +6,6 @@ import { z } from "zod";
 
 /** Matches retropuck.acq.planner: NST refills 150 tokens per 5 minutes. */
 const NST_TOKENS_PER_HOUR = 150 * 12;
-/** Matches retropuck.acq.runner.DEFAULT_NHL_HOURLY_CAP. */
-const NHL_CALLS_PER_HOUR = 600;
 /** Prefix of retropuck.acq.runner.NST_KEY_PENDING, written on the row that got the 401. */
 const NST_PENDING_PREFIX = "NST key pending";
 
@@ -30,8 +28,11 @@ export interface CoverageRow extends CoverageCounts {
 export interface CoverageResponse {
   rows: CoverageRow[];
   totals: CoverageCounts;
-  /** Hours until every missing unit is fetched at the current limits. */
-  etaHours: number;
+  /** Hours until every missing unit is fetched at the current speed; null while paused or a
+   * source with work left has a speed of 0. */
+  etaHours: number | null;
+  /** True while acquisition is paused from the controls. */
+  paused: boolean;
   /** True while NST answers 401 (key pending or rejected). */
   nstOnHold: boolean;
   failures: { source: string; dataset: string; key: string; lastError: string | null }[];
@@ -56,8 +57,14 @@ export function coverageRoutes(db: Kysely<DB>) {
       ])
       .$if(source !== undefined, (q) => q.where("source", "=", source ?? ""))
       .executeTakeFirstOrThrow();
-    const etag = `W/"cov-${source ?? "all"}-${stamp.ts}-${stamp.n}"`;
-    c.header("Cache-Control", "public, max-age=30, stale-while-revalidate=300");
+    // Same row as routes/control.ts; read inline so the web app can import these types.
+    const control = await db
+      .selectFrom("acq.control")
+      .select(["paused", "nhl_calls_per_hour", "nst_budget_pct", "updated_at"])
+      .executeTakeFirst();
+    const controlStamp = control?.updated_at.getTime() ?? 0;
+    const etag = `W/"cov-${source ?? "all"}-${stamp.ts}-${stamp.n}-${String(controlStamp)}"`;
+    c.header("Cache-Control", "private, max-age=30, stale-while-revalidate=300");
     c.header("ETag", etag);
     if (c.req.header("If-None-Match") === etag) return c.body(null, 304);
 
@@ -100,10 +107,18 @@ export function coverageRoutes(db: Kysely<DB>) {
       .groupBy("source")
       .execute();
     const cost = Object.fromEntries(remaining.map((r) => [r.source, Number(r.cost)]));
-    const etaHours = Math.max(
-      (cost.nst ?? 0) / NST_TOKENS_PER_HOUR,
-      (cost.nhl ?? 0) / NHL_CALLS_PER_HOUR,
-    );
+    const paused = control?.paused ?? false;
+    const rates = {
+      nst: (NST_TOKENS_PER_HOUR * (control?.nst_budget_pct ?? 100)) / 100,
+      nhl: control?.nhl_calls_per_hour ?? 600,
+    };
+    const hours = (["nst", "nhl"] as const).map((s) => {
+      const left = cost[s] ?? 0;
+      if (left === 0) return 0;
+      return rates[s] > 0 ? left / rates[s] : Infinity;
+    });
+    const slowest = Math.max(...hours);
+    const etaHours = paused || !Number.isFinite(slowest) ? null : slowest;
 
     const pending = await db
       .selectFrom("acq.work_item")
@@ -127,6 +142,7 @@ export function coverageRoutes(db: Kysely<DB>) {
       rows,
       totals,
       etaHours,
+      paused,
       nstOnHold: pending !== undefined,
       failures,
     };

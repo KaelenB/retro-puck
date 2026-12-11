@@ -45,6 +45,11 @@ Backups: `.github/workflows/backup.yml` runs `pg_dump` nightly at 02:00 Edmonton
 
 7. Open `https://retro-puck.kaelenb.duckdns.org` (or `http://<optiplex>:8095` on the LAN) to see the Coverage page.
 
+## Access and controls
+
+- The API and the UI are locked behind `RETRO_PUCK_ADMIN_KEY`, an Actions secret that each deploy writes into `/opt/retro-puck/.env`. Every API route except `/api/health` (used by the smoke test) needs it as `Authorization: Bearer <key>`. If the key is missing, the API answers 503 instead of serving data. The page asks for the key once and keeps it in the browser.
+- The Coverage page has the acquisition controls: Pause or Resume, NHL calls per hour (0 to 3,600, which is 1 s spacing) and the share of NST's token allowance (0 to 100%). They live in `acq.control`, take effect within one unit of work, and survive restarts. NST's own limit (150 tokens per 5 minutes) is never exceeded.
+
 ## Hardening
 
 - The runner only serves this private repo. Workflows that use it (`deploy`, `backup`) run only from `master` pushes, a schedule or a manual dispatch, never from pull requests.

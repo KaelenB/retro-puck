@@ -578,7 +578,7 @@ work_item = Table(
     comment="Acquisition ledger: one row per expected unit of source data and its status.",
 )
 
-NHL_MAX_CALLS_PER_HOUR = 1800  # the 2 s minimum spacing between nhle.com calls
+NHL_MAX_CALLS_PER_HOUR = 3600  # the 1 s minimum spacing between nhle.com calls
 
 control = Table(
     "control",
@@ -602,7 +602,7 @@ control = Table(
         Integer,
         nullable=False,
         server_default=sql_text("600"),
-        comment="NHL API budget per hour, 0 to 1800 (2 s spacing is the ceiling).",
+        comment="NHL API budget per hour, 0 to 3600 (1 s spacing is the ceiling).",
     ),
     Column(
         "nst_budget_pct",

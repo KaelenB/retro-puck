@@ -35,7 +35,7 @@ export interface AcqControl {
    */
   id: Generated<number>;
   /**
-   * NHL API budget per hour, 0 to 1800 (2 s spacing is the ceiling).
+   * NHL API budget per hour, 0 to 3600 (1 s spacing is the ceiling).
    */
   nhl_calls_per_hour: Generated<number>;
   /**

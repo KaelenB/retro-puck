@@ -18,7 +18,7 @@ def test_default_row_from_migration(db_conn: Connection) -> None:
 
 def test_limits_enforced_by_the_database(db_conn: Connection) -> None:
     with pytest.raises(IntegrityError), db_conn.begin_nested():
-        db_conn.execute(update(t.control).values(nhl_calls_per_hour=1801))
+        db_conn.execute(update(t.control).values(nhl_calls_per_hour=3601))
     with pytest.raises(IntegrityError), db_conn.begin_nested():
         db_conn.execute(update(t.control).values(nst_budget_pct=101))
     with pytest.raises(IntegrityError), db_conn.begin_nested():
@@ -26,7 +26,7 @@ def test_limits_enforced_by_the_database(db_conn: Connection) -> None:
 
 
 def test_cycle_shares() -> None:
-    assert nhl_cycle_calls(Control(nhl_calls_per_hour=1800), 1800) == 150
+    assert nhl_cycle_calls(Control(nhl_calls_per_hour=3600), 3600) == 300
     assert nhl_cycle_calls(Control(nhl_calls_per_hour=600), 20) == 20  # window nearly spent
     assert nhl_cycle_calls(Control(nhl_calls_per_hour=0), 600) == 0
     assert nst_cycle_tokens(Control(nst_budget_pct=100), 800) == 800  # NST's buckets decide

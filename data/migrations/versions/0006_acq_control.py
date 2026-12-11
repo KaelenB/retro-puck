@@ -40,7 +40,7 @@ def upgrade() -> None:
             sa.Integer(),
             server_default=sa.text("600"),
             nullable=False,
-            comment="NHL API budget per hour, 0 to 1800 (2 s spacing is the ceiling).",
+            comment="NHL API budget per hour, 0 to 3600 (1 s spacing is the ceiling).",
         ),
         sa.Column(
             "nst_budget_pct",
@@ -57,7 +57,7 @@ def upgrade() -> None:
             comment="Last change (UTC).",
         ),
         sa.CheckConstraint("id = 1", name="ck_control_single_row"),
-        sa.CheckConstraint("nhl_calls_per_hour BETWEEN 0 AND 1800", name="ck_control_nhl_rate"),
+        sa.CheckConstraint("nhl_calls_per_hour BETWEEN 0 AND 3600", name="ck_control_nhl_rate"),
         sa.CheckConstraint("nst_budget_pct BETWEEN 0 AND 100", name="ck_control_nst_pct"),
         sa.PrimaryKeyConstraint("id"),
         schema="acq",

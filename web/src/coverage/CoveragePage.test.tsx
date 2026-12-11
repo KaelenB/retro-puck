@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 import type { CoverageResponse } from "./api";
 import { formatEta } from "./api";
+import type { AcquisitionControl } from "./controlApi";
 import { CoveragePage } from "./CoveragePage";
 
 const row = (seasonId: number, dataset: string, over: Partial<CoverageResponse["rows"][0]>) => ({
@@ -33,18 +34,34 @@ function mockCoverage(body: Partial<CoverageResponse>) {
     ],
     totals: { expected: 48, done: 29, failed: 0, unavailable: 14, missing: 5, pct: 85.29 },
     etaHours: 90,
+    paused: false,
     nstOnHold: false,
     failures: [],
     ...body,
   };
   vi.stubGlobal(
     "fetch",
-    vi.fn(() => Promise.resolve(new Response(JSON.stringify(full), { status: 200 }))),
+    vi.fn((url: string) =>
+      Promise.resolve(
+        new Response(JSON.stringify(url.includes("/acquisition/control") ? CONTROL : full), {
+          status: 200,
+        }),
+      ),
+    ),
   );
 }
 
+const CONTROL: AcquisitionControl = {
+  paused: false,
+  nhlCallsPerHour: 600,
+  nstBudgetPct: 100,
+  updatedAt: "2026-12-11T00:00:00.000Z",
+  limits: { nhlMaxCallsPerHour: 3600, nstMaxPct: 100 },
+};
+
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 test("renders a cell per season and dataset", async () => {
@@ -79,4 +96,9 @@ test("formatEta", () => {
   expect(formatEta(0)).toBe("complete");
   expect(formatEta(0.4)).toBe("under an hour");
   expect(formatEta(5.2)).toBe("about 5 hours");
+});
+
+test("formatEta when paused or stopped", () => {
+  expect(formatEta(null, true)).toBe("paused");
+  expect(formatEta(null)).toBe("not running (speed 0)");
 });
