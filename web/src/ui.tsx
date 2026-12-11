@@ -1,0 +1,75 @@
+import type { ReactNode } from "react";
+
+/** A card with a banner title; see "Panel" in docs/design/README.md. */
+export function Panel({
+  title,
+  note,
+  tone,
+  className,
+  children,
+}: {
+  title: string;
+  note?: ReactNode;
+  tone?: "blue" | "ink";
+  className?: string;
+  children: ReactNode;
+}) {
+  const classes = ["panel", tone, className].filter((c) => c !== undefined).join(" ");
+  return (
+    <section className={classes}>
+      <h3 className="panel-title">
+        {title}
+        {note !== undefined && <small>{note}</small>}
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+/** Horizontal scroll box for a wide table, focusable so keyboards can scroll it. */
+export function TableScroll({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="table-scroll" role="region" aria-label={label} tabIndex={0}>
+      {children}
+    </div>
+  );
+}
+
+/** Stamp colour picked from an id, so each team keeps the same tone. Not a team colour. */
+export function tone(id: number): string {
+  return `tone-${String(Math.abs(id) % 4)}`;
+}
+
+const ICONS = {
+  seasons: (
+    <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 7h2m4 0h2m-8 4h2m4 0h2" />
+  ),
+  teams: (
+    <path d="M8 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 16 3c-.6 1.6-2.2 2.6-4 2.6S8.6 4.6 8 3Z" />
+  ),
+  players: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9c.6-3.9 3.4-6 7-6s6.4 2.1 7 6" />,
+  coverage: <path d="M4 20V10m5.3 10V4m5.4 16v-7M20 20V8M3 20h18" />,
+  puck: (
+    <>
+      <ellipse cx="12" cy="9" rx="9" ry="4" />
+      <path d="M3 9v5c0 2.2 4 4 9 4s9-1.8 9-4V9" />
+    </>
+  ),
+} as const;
+
+export function Icon({ name }: { name: keyof typeof ICONS }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
