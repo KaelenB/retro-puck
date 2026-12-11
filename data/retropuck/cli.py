@@ -30,6 +30,7 @@ from retropuck.importers.nst import (
     season_range,
 )
 from retropuck.ingest.nst_csv import csv_files, ingest_file
+from retropuck.mart import MartRefresher, refresh_marts
 from retropuck.schemas import export_schemas
 from retropuck.settings import database_url, nst_api_key
 from retropuck.sources.nhl.client import NhlClient
@@ -78,6 +79,7 @@ def build_parser() -> argparse.ArgumentParser:
     ingest.add_argument("--season", type=int, required=True, help="e.g. 20232024")
     ingest.add_argument("--situation", required=True, help="NST sit, e.g. 5v5, all, pp")
     ingest.add_argument("--playoffs", action="store_true", help="playoffs instead of regular")
+    top.add_parser("refresh-marts", help="rebuild the mart.* season views now")
     export = top.add_parser("export-schemas", help="write JSON Schema for the TS types package")
     export.add_argument("out_dir", type=Path)
     return parser
@@ -152,6 +154,7 @@ def run_acquire(args: argparse.Namespace) -> int:
         nhl = NhlClient(conn)
         nst = NstClient(conn, key=key) if key else None
         hot = HotRefresher()
+        marts = MartRefresher()
         try:
             added = seed_season_items(conn, nhl)
             conn.commit()
@@ -198,6 +201,14 @@ def run_acquire(args: argparse.Namespace) -> int:
                 + (", stopped early: controls changed" if res.paused else ""),
                 file=sys.stderr,
             )
+            marts.note_imports(res.done)
+            try:
+                if marts.maybe_refresh(conn):
+                    print("marts refreshed", file=sys.stderr)
+                conn.commit()
+            except Exception as exc:  # stale totals are better than a stopped backfill
+                conn.rollback()
+                print(f"mart refresh failed: {exc}", file=sys.stderr)
             if args.once:
                 return 0
             # Wait out the rest of the 5-minute cycle, waking early when the controls change.
@@ -230,6 +241,10 @@ def run_ledger(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "refresh-marts":
+        with create_engine(database_url()).begin() as conn:
+            refresh_marts(conn)
+        return 0
     if args.command == "export-schemas":
         for path in export_schemas(args.out_dir):
             print(path)
