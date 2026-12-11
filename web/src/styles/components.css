@@ -585,10 +585,19 @@ input[type="range"] {
   overflow: hidden;
 }
 
+/* <picture> is inline and has no size of its own; let the <img> be the grid item, so an
+   SVG without width/height attributes (the NHL logos) fills the mark instead of collapsing. */
+.mark picture,
+.monogram picture {
+  display: contents;
+}
+
 .mark.logo img,
 .mark.photo img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
 }
 
 .mark.logo img {
