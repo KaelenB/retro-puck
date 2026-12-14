@@ -5,7 +5,7 @@ export interface ShiftCharts {
   total: number;
 }
 export interface ShiftRow {
-  detailCode: number;
+  detailCode: number | null;
   duration: string | null;
   endTime: string;
   eventDescription: string | null;
