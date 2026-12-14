@@ -4,6 +4,7 @@ import { href } from "../router";
 import { plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
+import { GameCalendar } from "../games/GameCalendar";
 import { TeamMark } from "../marks";
 import { Panel, TableScroll } from "../ui";
 
@@ -58,6 +59,7 @@ export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
         <GameTypeToggle path={`teams/${teamId}`} type={type} />
       </header>
       <Status state={state} what="team" />
+      {t !== null && <GameCalendar kind="team" id={teamId} />}
       {t !== null &&
         (t.seasons.length === 0 ? (
           <p>No games loaded for this team yet.</p>

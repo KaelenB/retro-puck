@@ -1,5 +1,6 @@
 import { AuthGate } from "./AuthGate";
 import { CoveragePage } from "./coverage/CoveragePage";
+import { GamePage } from "./games/GamePage";
 import { SettingsPage } from "./settings/SettingsPage";
 import { href, useRoute, type Route } from "./router";
 import { gameTypeOf } from "./stats/format";
@@ -27,6 +28,9 @@ function Page({ route }: { route: Route }) {
     case "players":
       if (id === undefined) return <PlayerSearch initial={route.query.get("q") ?? ""} />;
       return <PlayerPage playerId={id} type={type} />;
+    case "games":
+      if (id === undefined) return <TeamList />;
+      return <GamePage key={id} gameId={id} />;
     case "coverage":
       return <CoveragePage />;
     case "settings":

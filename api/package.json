@@ -28,6 +28,9 @@
     "./control": {
       "types": "./src/routes/control.ts"
     },
+    "./game-views": {
+      "types": "./src/routes/game-views.ts"
+    },
     "./views": {
       "types": "./src/routes/views.ts"
     }

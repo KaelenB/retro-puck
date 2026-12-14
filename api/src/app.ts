@@ -5,6 +5,7 @@ import { requireAdminKey } from "./auth.ts";
 import { AssetStore, assetRoutes } from "./routes/assets.ts";
 import { controlRoutes } from "./routes/control.ts";
 import { coverageRoutes } from "./routes/coverage.ts";
+import { gameRoutes } from "./routes/games.ts";
 import { playerRoutes } from "./routes/players.ts";
 import { seasonRoutes } from "./routes/seasons.ts";
 import { teamRoutes } from "./routes/teams.ts";
@@ -26,5 +27,6 @@ export function createApp(db: Kysely<DB>, options: AppOptions = {}) {
     .route("/seasons", seasonRoutes(db))
     .route("/teams", teamRoutes(db))
     .route("/players", playerRoutes(db))
+    .route("/games", gameRoutes(db))
     .route("/assets", assetRoutes(db, new AssetStore(options.assetsDir ?? "assets")));
 }

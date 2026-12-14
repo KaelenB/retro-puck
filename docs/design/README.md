@@ -125,6 +125,18 @@ leader panels and sliders reflow on their own between those sizes.
   career tiles summed from the rows on screen.
 - **Banner**: gold left edge for notices, red for errors. **Loading**: a small sliding puck.
 - **Coverage grid**: five-step ice ramp plus a hatched "not available" cell and a legend.
+- **Calendar** (`web/src/games/GameCalendar.tsx`): a month grid of a team's games, or of a
+  player's team's games with the player's line, on the team and player pages. Each game is an
+  outlined chip linking to its review: opponent (`vs` home, `@` away), a result badge (red
+  filled W, ink L, blue OTL) and the score; upcoming games are dashed with the local puck-drop
+  time; a gold corner marks playoffs; hatching marks a final whose box score hasn't loaded.
+  Today gets a gold inset outline. Season and month sit in the page query, so back returns to the
+  same month. On phones weekday names shorten to one letter and the month stepper drops its
+  labels.
+- **Game review** (`#/games/{id}`): a scoreboard card (status pill, both teams with marks, big
+  display scores, the winner in red), then period tables, team comparison bars (away blue on
+  the left, home red on the right), scoring summary, an original line-drawn rink shot map (home
+  shoots right), penalties and each team's skaters and goalies.
 
 ## Do and don't
 
@@ -141,4 +153,4 @@ leader panels and sliders reflow on their own between those sizes.
 Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px wide:
 [phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
 [phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
-[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png). Games: [desktop calendar](screens/desktop-calendar.png), [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png), [phone game, dark](screens/mobile-game-dark.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
