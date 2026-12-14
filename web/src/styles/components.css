@@ -197,6 +197,33 @@ table.stats .em {
   color: var(--rp-red-deep);
 }
 
+table.stats thead abbr {
+  text-decoration: none;
+}
+
+/* Career-high cell: a gold underline, explained in the panel note. */
+table.stats .best {
+  font-weight: 700;
+  text-decoration: underline 3px var(--rp-gold);
+  text-underline-offset: 4px;
+}
+
+/* Career totals row. */
+table.stats tfoot > tr > * {
+  font-weight: 700;
+  background: var(--rp-paper-sunk);
+  border-top: var(--rp-border);
+  border-bottom: 0;
+}
+
+table.stats tfoot th[scope="row"] {
+  font-family: var(--rp-font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--rp-paper-sunk);
+}
+
 table.stats .neg {
   color: var(--rp-ink-faint);
 }
@@ -710,6 +737,253 @@ table.stats .with-mark {
   .player-card {
     gap: var(--rp-space-4);
   }
+}
+
+.player-id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-2);
+  min-width: 0;
+}
+
+.player-line {
+  margin: 0 0 var(--rp-space-2);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-red-deep);
+}
+
+/* Phones: the name sits beside the card picture, and the bio runs full width below. */
+@media (max-width: 40rem) {
+  .player-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "photo name"
+      "photo line"
+      "facts facts"
+      "tiles tiles";
+    align-items: end;
+    row-gap: var(--rp-space-2);
+  }
+
+  .player-card > .monogram {
+    grid-area: photo;
+    align-self: start;
+  }
+
+  .player-id {
+    display: contents;
+  }
+
+  .player-id h2 {
+    grid-area: name;
+    font-size: var(--rp-text-2xl);
+    line-height: 0.95;
+  }
+
+  .player-line {
+    grid-area: line;
+    align-self: start;
+    margin: 0;
+  }
+
+  .player-id .facts {
+    grid-area: facts;
+    margin-top: var(--rp-space-3);
+    gap: var(--rp-space-2) var(--rp-space-4);
+  }
+
+  .player-card .tiles {
+    grid-area: tiles;
+    margin-top: var(--rp-space-3);
+  }
+
+  /* An odd headline tile spans both columns instead of leaving a gap. */
+  .player-card .tile.feature:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Season chart: stacked bars drawn in HTML. The season table is its table view. */
+
+.season-chart {
+  margin: 0;
+  padding: var(--rp-space-3) var(--rp-space-4) var(--rp-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--rp-space-2) var(--rp-space-4);
+}
+
+.chart-readout {
+  margin: 0;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-sm);
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.chart-flag {
+  margin-right: var(--rp-space-2);
+  padding: 0 var(--rp-space-1);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--rp-gold);
+  color: var(--rp-band);
+  border-radius: var(--rp-radius-sm);
+}
+
+.chart-legend {
+  display: flex;
+  gap: var(--rp-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+}
+
+.chart-legend li::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--series);
+}
+
+.series-1 {
+  --series: var(--rp-series-1);
+}
+
+.series-2 {
+  --series: var(--rp-series-2);
+}
+
+.chart-plot {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.chart-grid {
+  position: absolute;
+  inset: 0 0 1.5rem 0;
+  pointer-events: none;
+}
+
+.chart-grid span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed var(--rp-rule);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  line-height: 1;
+  color: var(--rp-ink-faint);
+}
+
+.chart-grid span:first-child {
+  border-bottom: var(--rp-border);
+}
+
+.chart-bars {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart-bars li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-bars button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--rp-chart-h);
+  cursor: pointer;
+  border-radius: var(--rp-radius-sm) var(--rp-radius-sm) 0 0;
+}
+
+.chart-bars button:hover:not(:disabled),
+.chart-bars button:active:not(:disabled) {
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.chart-bars button:focus-visible {
+  outline: 3px solid var(--rp-focus);
+  outline-offset: 1px;
+}
+
+.chart-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: min(100%, 2.25rem);
+  transition: opacity var(--rp-dur) var(--rp-ease);
+}
+
+.chart-stack > span {
+  flex-basis: 0;
+  min-height: 1px;
+  background: var(--series);
+}
+
+.chart-stack > span:last-child {
+  border-radius: var(--rp-radius-sm) var(--rp-radius-sm) 0 0;
+}
+
+.chart-plot:hover .chart-bars li:not(.on) .chart-stack,
+.chart-plot:focus-within .chart-bars li:not(.on) .chart-stack {
+  opacity: 0.45;
+}
+
+.chart-bars li.on .chart-stack {
+  outline: 2px solid var(--rp-ink);
+  outline-offset: 1px;
+  border-radius: var(--rp-radius-sm) var(--rp-radius-sm) 0 0;
+}
+
+.chart-x {
+  height: 1.5rem;
+  padding-top: var(--rp-space-1);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 /* Search box and hit list. */

@@ -34,6 +34,11 @@
   --rp-ramp-4: #1c3d63;
   --rp-ramp-on-dark: #fffaf0;
 
+  /* Chart series, in fixed order (1 = goals / wins, 2 = assists). Validated together for
+   * colour-vision deficiency against --rp-paper-raised in each scheme. */
+  --rp-series-1: #c8352e;
+  --rp-series-2: #2f6f9f;
+
   /* Type */
   --rp-font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
   --rp-font-body:
@@ -73,6 +78,7 @@
   --rp-header-h: 3.5rem;
   --rp-tabbar-h: 3.75rem;
   --rp-tap: 44px;
+  --rp-chart-h: clamp(9rem, 7rem + 8vw, 13rem);
 
   /* Motion */
   --rp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -106,6 +112,9 @@
     --rp-ramp-3: #4f8fbf;
     --rp-ramp-4: #9cc9e8;
     --rp-ramp-on-dark: #121a2e;
+
+    --rp-series-1: #ef6a5c;
+    --rp-series-2: #4a9ad8;
 
     --rp-shadow-offset: 4px 4px 0 #050811;
     --rp-shadow-offset-sm: 2px 2px 0 #050811;
