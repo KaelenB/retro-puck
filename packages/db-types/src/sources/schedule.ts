@@ -14,7 +14,7 @@ export interface ScheduleGame {
   condensedGameFr?: string | null;
   easternUTCOffset: string;
   gameCenterLink: string;
-  gameDate: string;
+  gameDate?: string | null;
   gameOutcome?: GameOutcome | null;
   gameScheduleState: string;
   gameState: string;
