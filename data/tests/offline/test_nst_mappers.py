@@ -5,6 +5,7 @@ from retropuck.db.load import upsert
 from retropuck.db.tables import nst_team_season, team
 from retropuck.fixtures import NST_FIXTURE_DIR
 from retropuck.mappers.nst import NstShapeError, map_team_season
+from retropuck.sources.nst.columns import TEAM_STANDINGS_COLUMNS
 from retropuck.sources.nst.parse import parse_table
 from retropuck.xref.teams import record_unmatched, team_ids_for
 
@@ -76,3 +77,19 @@ def test_team_rows_load_idempotently(db_conn: Connection) -> None:
     )
     assert upsert(db_conn, nst_team_season, rows) == 30
     assert upsert(db_conn, nst_team_season, rows) == 0
+
+
+def test_playoff_table_without_standings_columns() -> None:
+    # Seen 2026-12: NST playoff team tables have no otl/row/points/point_pct.
+    html = teamtable()
+    table = parse_table(html, "teams")
+    for c in TEAM_STANDINGS_COLUMNS:
+        table.columns.remove(c)
+        for r in table.rows:
+            del r[c]
+    rows, _ = map_team_season(
+        table, season_id=20122013, game_type=3, situation="5v4", team_ids=ids_for_all(html)
+    )
+    assert len(rows) == 30 and rows[0]["points"] is None and rows[0]["cf"] is not None
+    with pytest.raises(NstShapeError, match="missing="):
+        map_team_season(table, season_id=20122013, game_type=2, situation="5v4", team_ids={})

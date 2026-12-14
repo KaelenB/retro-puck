@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -5,6 +6,8 @@ import pytest
 from retropuck.fixtures import FIXTURE_DIR
 from retropuck.sources.nhl.models import Boxscore, PlayByPlay, model_for_fixture
 from retropuck.sources.nhl.models.base import toi_to_seconds
+from retropuck.sources.nhl.models.schedule import ClubSchedule
+from retropuck.sources.nhl.models.shifts import ShiftCharts
 
 FIXTURES = sorted(FIXTURE_DIR.glob("*.json"))
 
@@ -45,3 +48,21 @@ def test_shootout_plays_are_period_5_so() -> None:
 @pytest.mark.parametrize(("toi", "seconds"), [("17:23", 1043), ("00:00", 0), ("65:12", 3912)])
 def test_toi_to_seconds(toi: str, seconds: int) -> None:
     assert toi_to_seconds(toi) == seconds
+
+
+def test_club_schedule_without_edge_fields_or_logos() -> None:
+    # Seen 2026-12: no nextSeason/clubTimezone for some seasons, games without logos.
+    raw = json.loads(load("schedule_tor_20242025"))
+    for k in ("previousSeason", "nextSeason", "clubTimezone", "clubUTCOffset"):
+        raw.pop(k, None)
+    for side in ("awayTeam", "homeTeam"):
+        raw["games"][0][side].pop("logo")
+        raw["games"][0][side].pop("darkLogo")
+    sched = ClubSchedule.model_validate(raw)
+    assert sched.next_season is None and sched.games[0].home_team.logo is None
+
+
+def test_shift_without_detail_code() -> None:
+    raw = json.loads(load("shifts_2024020001"))
+    raw["data"][0]["detailCode"] = None
+    assert ShiftCharts.model_validate(raw).data[0].detail_code is None

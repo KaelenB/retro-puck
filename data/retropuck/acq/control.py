@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import Connection, select
 
+from retropuck.acq.ledger import NHL_SEASON_COST
 from retropuck.db import tables as t
 from retropuck.sources.nst.client import REQUEST_COST, STANDARD_REFILL
 
@@ -31,9 +32,18 @@ def read_control(conn: Connection) -> Control:
     return Control(bool(row.paused), int(row.nhl_calls_per_hour), int(row.nst_budget_pct))
 
 
+# The largest NHL unit (one season's schedule, a call per team). A cycle may always spend this
+# much, or a slow rate (under 384 calls an hour) would never fit a season and stall the queue.
+# The hourly window still holds the hour to the configured rate.
+NHL_MIN_CYCLE_CALLS = NHL_SEASON_COST
+
+
 def nhl_cycle_calls(control: Control, remaining_this_hour: int) -> int:
-    """NHL calls one cycle may spend: an even share of the hourly rate, within the window."""
-    share = math.ceil(control.nhl_calls_per_hour / CYCLES_PER_HOUR)
+    """NHL calls one cycle may spend: an even share of the hourly rate (at least the largest
+    unit), within what the hourly window has left."""
+    if control.nhl_calls_per_hour <= 0:
+        return 0
+    share = max(math.ceil(control.nhl_calls_per_hour / CYCLES_PER_HOUR), NHL_MIN_CYCLE_CALLS)
     return max(0, min(remaining_this_hour, share))
 
 

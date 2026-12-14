@@ -67,12 +67,12 @@ export interface ScheduleTeam {
   airlineLink?: string | null;
   awaySplitSquad?: boolean | null;
   commonName: Localized;
-  darkLogo: string;
+  darkLogo?: string | null;
   homeSplitSquad?: boolean | null;
   hotelDesc?: string | null;
   hotelLink?: string | null;
   id: number;
-  logo: string;
+  logo?: string | null;
   placeName: Localized;
   placeNameWithPreposition: Localized;
   score?: number | null;

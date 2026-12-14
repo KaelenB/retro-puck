@@ -17,8 +17,9 @@ class ScheduleTeam(NhlModel):
     common_name: Localized
     place_name: Localized
     place_name_with_preposition: Localized
-    logo: str
-    dark_logo: str
+    # Some schedule games come without logos (seen 2026-12 on recent and old seasons).
+    logo: str | None = None
+    dark_logo: str | None = None
     score: int | None = None
     away_split_squad: bool | None = None
     home_split_squad: bool | None = None
@@ -58,11 +59,13 @@ class ScheduleGame(NhlModel):
 
 
 class ClubSchedule(NhlModel):
-    previous_season: int
-    current_season: int
-    next_season: int
-    club_timezone: str
-    club_utc_offset: str = Field(alias="clubUTCOffset")
+    # Only games are used. The edge fields are missing for a club's first or last season and
+    # for seasons it didn't play (games: []).
+    previous_season: int | None = None
+    current_season: int | None = None
+    next_season: int | None = None
+    club_timezone: str | None = None
+    club_utc_offset: str | None = Field(default=None, alias="clubUTCOffset")
     games: list[ScheduleGame]
 
 

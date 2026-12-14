@@ -10,6 +10,8 @@ from retropuck.sources.nst.columns import (
     SKATER_OI_STAT_COLUMNS,
     SKATER_STD_COLUMNS,
     SKATER_STD_STAT_COLUMNS,
+    TEAM_PLAYOFF_COLUMNS,
+    TEAM_STANDINGS_COLUMNS,
     TEAM_STAT_COLUMNS,
     TEAM_TABLE_COLUMNS,
 )
@@ -38,7 +40,10 @@ def map_team_season(
     team_ids: Mapping[str, int],
 ) -> tuple[list[Row], list[str]]:
     """Rows for nst.team_season plus team names that could not be resolved."""
-    check_columns("teamtable", table, TEAM_TABLE_COLUMNS)
+    if game_type == 3 and not set(TEAM_STANDINGS_COLUMNS) & set(table.columns):
+        check_columns("teamtable", table, TEAM_PLAYOFF_COLUMNS)
+    else:
+        check_columns("teamtable", table, TEAM_TABLE_COLUMNS)
     rows: list[Row] = []
     unmatched: list[str] = []
     for r in table.rows:
@@ -54,7 +59,7 @@ def map_team_season(
             "team_id": team_id,
             "team_name": name,
         }
-        row.update({c: to_number(r[c]) for c in TEAM_STAT_COLUMNS})
+        row.update({c: to_number(r[c]) if c in r else None for c in TEAM_STAT_COLUMNS})
         rows.append(row)
     return rows, unmatched
 

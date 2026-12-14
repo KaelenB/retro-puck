@@ -73,7 +73,7 @@ def test_should_stop_ends_cycle_before_next_unit(db_conn: Connection) -> None:
 
 
 def test_speed_caps_nhl_work_per_cycle(db_conn: Connection) -> None:
-    insert_items(db_conn, [nhl_game_item(20242025, GAME + i) for i in range(5)])
+    insert_items(db_conn, [nhl_game_item(20242025, GAME + i) for i in range(20)])
     res = run_cycle(
         db_conn,
         client_for(db_conn, FixtureServer()),
@@ -81,6 +81,12 @@ def test_speed_caps_nhl_work_per_cycle(db_conn: Connection) -> None:
         now=NOW,
         nhl_window=window(),
         commit=False,
-        control=Control(nhl_calls_per_hour=72),  # 6 calls per cycle = 2 games
+        control=Control(nhl_calls_per_hour=72),  # 6 a cycle, raised to the 32-call minimum
     )
-    assert res.planned == 2
+    assert res.planned == 10  # 3 calls a game
+
+
+def test_slow_rate_still_fits_a_season() -> None:
+    # 360/hour is 30 a cycle, less than one season's 32 calls; the hour still caps the total.
+    assert nhl_cycle_calls(Control(nhl_calls_per_hour=360), 360) == 32
+    assert nhl_cycle_calls(Control(nhl_calls_per_hour=360), 10) == 10
