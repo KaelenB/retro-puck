@@ -10,7 +10,7 @@ export interface ShiftRow {
   endTime: string;
   eventDescription: string | null;
   eventDetails: string | null;
-  eventNumber: number;
+  eventNumber: number | null;
   firstName: string;
   gameId: number;
   hexValue: string;
