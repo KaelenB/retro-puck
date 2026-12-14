@@ -145,6 +145,8 @@ export interface PlayerSkaterSeason {
   shots: number;
   ppGoals: number;
   toiPerGame: number | null;
+  /** Total ice time in seconds, for exact career averages; null before ice time was kept. */
+  toi: number | null;
 }
 
 export interface PlayerGoalieSeason {
@@ -158,6 +160,11 @@ export interface PlayerGoalieSeason {
   shutouts: number;
   svPct: number | null;
   gaa: number | null;
+  /** Raw counts behind svPct and gaa, so career rates can be computed exactly. */
+  saves: number;
+  shotsAgainst: number;
+  goalsAgainst: number;
+  toi: number | null;
 }
 
 /** Natural Stat Trick season row for a skater (on-ice and individual), 2007-08 on. */
