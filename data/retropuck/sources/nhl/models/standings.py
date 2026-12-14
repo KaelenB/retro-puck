@@ -1,6 +1,7 @@
 from datetime import date
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
+from pydantic.alias_generators import to_camel
 
 from retropuck.sources.nhl.models.base import Localized, NhlModel
 
@@ -93,3 +94,32 @@ class StandingRow(NhlModel):
 class Standings(NhlModel):
     wild_card_indicator: bool
     standings: list[StandingRow]
+
+
+# Unknown fields are always ignored here, even in strict test mode.
+LENIENT = ConfigDict(
+    alias_generator=to_camel,
+    validate_by_name=True,
+    validate_by_alias=True,
+    frozen=True,
+    extra="ignore",
+)
+
+
+class AlignmentRow(NhlModel):
+    """The few standings fields the season importer reads. Old seasons leave conference (before
+    1974-75) and division (before 1926-27, 1938-74) blank, so both are optional; other fields
+    are ignored, since their shape varies by era."""
+
+    model_config = LENIENT
+    season_id: int
+    team_abbrev: Localized
+    conference_name: str | None = None
+    division_name: str | None = None
+
+
+class StandingsAlignment(NhlModel):
+    """standings/{date}, read only for each team's conference and division that season."""
+
+    model_config = LENIENT
+    standings: list[AlignmentRow]

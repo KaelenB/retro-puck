@@ -7,6 +7,7 @@ import { controlRoutes } from "./routes/control.ts";
 import { coverageRoutes } from "./routes/coverage.ts";
 import { playerRoutes } from "./routes/players.ts";
 import { seasonRoutes } from "./routes/seasons.ts";
+import { standingsRoutes } from "./routes/standings.ts";
 import { teamRoutes } from "./routes/teams.ts";
 
 export interface AppOptions {
@@ -24,6 +25,7 @@ export function createApp(db: Kysely<DB>, options: AppOptions = {}) {
     .route("/coverage", coverageRoutes(db))
     .route("/acquisition/control", controlRoutes(db))
     .route("/seasons", seasonRoutes(db))
+    .route("/standings", standingsRoutes(db))
     .route("/teams", teamRoutes(db))
     .route("/players", playerRoutes(db))
     .route("/assets", assetRoutes(db, new AssetStore(options.assetsDir ?? "assets")));

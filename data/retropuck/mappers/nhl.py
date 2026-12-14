@@ -1,5 +1,8 @@
 """Pure mappers: NHL payload models -> table rows (dicts keyed by column name)."""
 
+from collections import Counter
+from collections.abc import Iterable
+from datetime import date
 from typing import Any
 
 from retropuck.sources.nhl.models import Boxscore, PlayByPlay, Roster, ShiftCharts
@@ -7,6 +10,7 @@ from retropuck.sources.nhl.models.base import toi_to_seconds
 from retropuck.sources.nhl.models.boxscore import GameTeam, GoalieLine, SkaterLine
 from retropuck.sources.nhl.models.pbp import Play, PlayDetails
 from retropuck.sources.nhl.models.schedule import ScheduleGame, ScheduleTeam
+from retropuck.sources.nhl.models.standings import StandingsAlignment
 
 Row = dict[str, Any]
 
@@ -296,3 +300,53 @@ def map_schedule_game(g: ScheduleGame) -> Row:
         "last_period_type": g.game_outcome.last_period_type if g.game_outcome else None,
         "special_event": None,
     }
+
+
+def map_season_schedule(season_id: int, games: Iterable[ScheduleGame]) -> Row:
+    """Season dates and games per team from the regular-season schedule (played or not)."""
+    regular = [g for g in games if g.game_type == 2 and g.season == season_id]
+    dates = [g.game_date for g in regular if g.game_date is not None]
+    per_team = Counter(team.id for g in regular for team in (g.away_team, g.home_team))
+    return {
+        "season_id": season_id,
+        "start_date": min(dates, default=None),
+        "end_date": max(dates, default=None),
+        "regular_season_games": max(per_team.values(), default=None),
+    }
+
+
+def standings_date(season: Row, today: date) -> date | None:
+    """A regular-season day up to today whose standings carry the season's alignment: the last
+    scheduled day for a finished season, today for the one in progress, None before it starts."""
+    start: date | None = season["start_date"]
+    end: date | None = season["end_date"]
+    if start is None or end is None or today < start:
+        return None
+    return min(today, end)
+
+
+def map_alignment(
+    season_id: int, games: Iterable[ScheduleGame], standings: StandingsAlignment
+) -> list[Row]:
+    """Conference and division per team that season, matched on the season's tri-codes."""
+    teams = {
+        team.abbrev: team.id
+        for g in games
+        if g.season == season_id
+        for team in (g.away_team, g.home_team)
+    }
+    rows: list[Row] = []
+    for s in standings.standings:
+        abbrev = s.team_abbrev.default
+        if s.season_id != season_id or abbrev not in teams:
+            continue
+        rows.append(
+            {
+                "team_id": teams[abbrev],
+                "season_id": season_id,
+                "abbrev": abbrev,
+                "conference": s.conference_name or None,
+                "division": s.division_name or None,
+            }
+        )
+    return rows
