@@ -5,11 +5,13 @@ import { href, useRoute, type Route } from "./router";
 import { gameTypeOf } from "./stats/format";
 import { PlayerPage, PlayerSearch } from "./stats/PlayersPage";
 import { SeasonList, SeasonPage } from "./stats/SeasonsPage";
+import { StandingsPage, viewOf } from "./stats/StandingsPage";
 import { RosterPage, TeamList, TeamPage } from "./stats/TeamsPage";
 import { Icon } from "./ui";
 
 const SECTIONS = [
   ["seasons", "Seasons"],
+  ["standings", "Standings"],
   ["teams", "Teams"],
   ["players", "Players"],
   ["coverage", "Coverage"],
@@ -27,6 +29,8 @@ function Page({ route }: { route: Route }) {
     case "players":
       if (id === undefined) return <PlayerSearch initial={route.query.get("q") ?? ""} />;
       return <PlayerPage playerId={id} type={type} />;
+    case "standings":
+      return <StandingsPage season={route.query.get("season")} view={viewOf(route.query)} />;
     case "coverage":
       return <CoveragePage />;
     case "settings":

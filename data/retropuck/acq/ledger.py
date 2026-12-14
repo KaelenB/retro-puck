@@ -19,6 +19,7 @@ from retropuck.sources.nst.client import REQUEST_COST
 
 NHL_GAME = "nhl.game"
 NHL_SEASON = "nhl.season"  # discover a season's games and add their ledger rows
+NHL_SEASON_META = "nhl.season_meta"  # season dates, games per team, conference and division
 NST_TEAMTABLE = "nst.teamtable"
 NST_SKATERS_STD = "nst.skaters_std"
 NST_SKATERS_OI = "nst.skaters_oi"
@@ -31,11 +32,14 @@ NST_PLAYER_DATASETS: dict[str, PlayerKind] = {
 NST_DATASETS = (NST_TEAMTABLE, *NST_PLAYER_DATASETS)
 NHL_GAME_COST = 3  # boxscore, play-by-play, shift charts
 NHL_SEASON_COST = 32  # one club-schedule call per team, at most 32 teams
+NHL_SEASON_META_COST = 1  # one standings call; club schedules come from raw storage
 NST_PAGE_COST = REQUEST_COST
 GAME_TYPES = (2, 3)
 BACKFILL_PRIORITY = 10
 # Discover every season before backfilling games, so coverage totals and the ETA are complete.
 DISCOVERY_PRIORITY = 5
+# Right after discovery, whose stored club schedules it reads.
+META_PRIORITY = 6
 # The current season's games go before any history (Kaelen 2026-12-04: today first, then backfill).
 CURRENT_PRIORITY = 1
 HOT_PRIORITY = 0
@@ -76,6 +80,12 @@ def nhl_game_item(season_id: int, game_id: int, *, priority: int = BACKFILL_PRIO
 def nhl_season_item(season_id: int) -> WorkItem:
     return WorkItem(
         "nhl", NHL_SEASON, season_id, str(season_id), NHL_SEASON_COST, DISCOVERY_PRIORITY
+    )
+
+
+def nhl_season_meta_item(season_id: int) -> WorkItem:
+    return WorkItem(
+        "nhl", NHL_SEASON_META, season_id, str(season_id), NHL_SEASON_META_COST, META_PRIORITY
     )
 
 
@@ -160,14 +170,19 @@ def sync_season(
     _, games = discover_season_games(client, season_id)
     inserted = insert_items(conn, nhl_game_items(season_id, games.values(), priority=priority))
     inserted += insert_items(conn, nst_season_items(season_id))
+    inserted += insert_items(conn, [nhl_season_meta_item(season_id)])
     mark_loaded_games_done(conn)
     return inserted
 
 
 def seed_season_items(conn: Connection, client: NhlClient) -> int:
-    """One nhl.season row per NHL season, so the acquire loop builds the whole ledger itself,
-    newest season first, within the NHL budget. Costs one call; safe to rerun."""
-    return insert_items(conn, [nhl_season_item(s) for s in season_list(client)])
+    """One nhl.season and one nhl.season_meta row per NHL season, so the acquire loop builds
+    the whole ledger itself, newest season first, within the NHL budget. Costs one call; safe
+    to rerun (seasons discovered before season_meta existed get their row here)."""
+    seasons = season_list(client)
+    return insert_items(conn, [nhl_season_item(s) for s in seasons]) + insert_items(
+        conn, [nhl_season_meta_item(s) for s in seasons]
+    )
 
 
 def sync_ledger(conn: Connection, client: NhlClient, seasons: Sequence[int] | None) -> SyncResult:

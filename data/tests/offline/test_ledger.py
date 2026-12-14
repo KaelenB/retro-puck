@@ -63,7 +63,7 @@ def test_sync_adds_final_games_only(db_conn: Connection) -> None:
     assert games[0].cost == 3 and games[0].status == "missing"
     assert len(_items(db_conn, NST_TEAMTABLE)) == 14
     assert len(_items(db_conn, NST_GOALIES)) == 14
-    assert res.inserted == 57
+    assert res.inserted == 58  # 1 game, 56 NST tables, 1 season_meta
 
 
 def test_sync_is_idempotent_and_keeps_status(db_conn: Connection) -> None:
@@ -91,7 +91,7 @@ def test_sync_all_seasons_uses_season_list(db_conn: Connection) -> None:
 
 def test_seed_then_runner_discovers_season(db_conn: Connection) -> None:
     client = client_for(db_conn, LedgerServer())
-    assert seed_season_items(db_conn, client) == 2
+    assert seed_season_items(db_conn, client) == 4  # season + season_meta per season
     assert seed_season_items(db_conn, client) == 0  # idempotent
     seasons = {r.key: r for r in _items(db_conn, NHL_SEASON)}
     assert set(seasons) == {"20232024", "20242025"} and seasons["20242025"].cost == 32
