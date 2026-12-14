@@ -11,10 +11,12 @@ from retropuck.acq.ledger import (
     HOT_PRIORITY,
     NHL_GAME,
     NHL_SEASON,
+    NHL_SEASON_META,
     NST_DATASETS,
     insert_items,
     nhl_game_item,
     nhl_season_item,
+    nhl_season_meta_item,
     nst_season_items,
 )
 from retropuck.db import tables as t
@@ -75,10 +77,13 @@ def refresh_hot(conn: Connection, nhl: NhlClient, *, now: datetime) -> int:
 def prioritise_current_season(conn: Connection, season_id: int, *, now: datetime) -> int:
     """Discover the season in progress first (and again once a day), and fetch its games
     before any older season's."""
-    item = nhl_season_item(season_id)
-    item.priority = HOT_PRIORITY
-    touched = insert_items(conn, [item])
-    row = (t.work_item.c.dataset == NHL_SEASON) & (t.work_item.c.key == str(season_id))
+    items = [nhl_season_item(season_id), nhl_season_meta_item(season_id)]
+    for item in items:
+        item.priority = HOT_PRIORITY
+    touched = insert_items(conn, items)
+    row = t.work_item.c.dataset.in_([NHL_SEASON, NHL_SEASON_META]) & (
+        t.work_item.c.key == str(season_id)
+    )
     touched += conn.execute(
         update(t.work_item)
         .where(row, t.work_item.c.status == "missing", t.work_item.c.priority != HOT_PRIORITY)

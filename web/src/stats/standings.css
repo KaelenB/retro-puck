@@ -1,0 +1,262 @@
+/* Standings page: view switch, group rows, cut line, clinch and tiebreak tags, bracket. */
+
+.standings-title {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.season-pick select {
+  min-height: var(--rp-tap);
+  padding: 0 var(--rp-space-6) 0 var(--rp-space-3);
+  font-family: var(--rp-font-display);
+  /* 16 px stops iOS Safari zooming the page on focus. */
+  font-size: max(var(--rp-text-lg), 16px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--rp-ink);
+  background: var(--rp-paper-raised);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+}
+
+.standings-meta {
+  margin: 0;
+  font-size: var(--rp-text-sm);
+}
+
+/* Six views: the switch scrolls sideways on phones instead of widening the page. */
+.toggle.views {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toggle.views a {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* One team-column width, so stacked division and conference tables line up. */
+@media (min-width: 40rem) {
+  table.standings thead th:first-child {
+    width: 17rem;
+  }
+}
+
+table.standings td.rank,
+table.standings th.rank {
+  color: var(--rp-ink-faint);
+}
+
+table.standings .group-row th {
+  position: static;
+  padding-top: var(--rp-space-2);
+  padding-bottom: var(--rp-space-1);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-sm);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--rp-blue);
+  background: var(--rp-paper-raised);
+  box-shadow: none;
+  border-bottom: var(--rp-border);
+}
+
+table.standings tbody + tbody .group-row th {
+  border-top: var(--rp-border);
+}
+
+table.standings tr.cut > * {
+  border-bottom: 3px double var(--rp-red);
+}
+
+table.standings button.sort {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+table.standings th[aria-sort="descending"] {
+  color: var(--rp-red-deep);
+}
+
+table.standings th[aria-sort="descending"] button.sort::after {
+  content: "\00a0\25BE";
+}
+
+.sort-note {
+  margin: 0;
+  padding: var(--rp-space-2) var(--rp-space-4);
+  font-size: var(--rp-text-sm);
+  border-top: 2px dashed var(--rp-rule);
+}
+
+.sort-note button.link {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--rp-blue);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+abbr.clinch,
+abbr.tiebreak {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.15rem;
+  padding: 0 var(--rp-space-1);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: var(--rp-radius-sm);
+}
+
+abbr.clinch {
+  text-transform: lowercase;
+  color: var(--rp-on-accent);
+  background: var(--rp-blue);
+}
+
+abbr.clinch.c-p,
+abbr.clinch.c-z {
+  color: var(--rp-ink);
+  background: var(--rp-gold);
+}
+
+abbr.clinch.c-e {
+  color: var(--rp-ink-faint);
+  background: transparent;
+  border: 1px solid var(--rp-rule);
+}
+
+abbr.tiebreak {
+  color: var(--rp-ink-soft);
+  background: var(--rp-paper-sunk);
+  border: 1px dashed var(--rp-rule);
+}
+
+.standings-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-2);
+  font-size: var(--rp-text-sm);
+  color: var(--rp-ink-soft);
+}
+
+.standings-legend p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rp-space-2) var(--rp-space-4);
+  align-items: center;
+}
+
+.standings-legend span {
+  display: inline-flex;
+  gap: var(--rp-space-1);
+  align-items: center;
+}
+
+/* Playoff bracket: four first-round series per conference, each a small card. */
+
+.bracket,
+.bracket ol,
+.outside {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bracket {
+  display: grid;
+  gap: var(--rp-space-3);
+}
+
+.series {
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+  background: var(--rp-paper);
+}
+
+/* The two halves of the bracket: winners of series 1 and 2 meet, as do 3 and 4. */
+.series:nth-child(2) {
+  margin-bottom: var(--rp-space-3);
+}
+
+.seed,
+.outside li {
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+  min-height: var(--rp-tap);
+  padding: var(--rp-space-1) var(--rp-space-3);
+}
+
+.seed + .seed {
+  border-top: 2px dashed var(--rp-rule);
+}
+
+.seed .with-mark,
+.outside .with-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+  min-width: 0;
+  flex: 1;
+  font-weight: 600;
+}
+
+.seed a,
+.outside a {
+  color: var(--rp-ink);
+  text-decoration-color: var(--rp-rule);
+  overflow-wrap: anywhere;
+}
+
+.seed-tag {
+  flex: none;
+  min-width: 2.75rem;
+  font-family: var(--rp-font-display);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--rp-red-deep);
+}
+
+.seed-pts {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-sm);
+  color: var(--rp-ink-soft);
+}
+
+.outside-title {
+  margin: var(--rp-space-4) 0 var(--rp-space-1);
+  font-size: var(--rp-text-md);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--rp-ink-soft);
+}
+
+.outside li + li {
+  border-top: 2px dashed var(--rp-rule);
+}

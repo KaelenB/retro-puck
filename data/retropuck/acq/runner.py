@@ -16,6 +16,7 @@ from retropuck.acq.ledger import (
     HOT_PRIORITY,
     NHL_GAME,
     NHL_SEASON,
+    NHL_SEASON_META,
     NST_PLAYER_DATASETS,
     NST_TEAMTABLE,
     WorkItem,
@@ -24,7 +25,7 @@ from retropuck.acq.ledger import (
 )
 from retropuck.acq.planner import plan_cycle
 from retropuck.db import tables as t
-from retropuck.importers.nhl import import_game
+from retropuck.importers.nhl import discover_season_games, import_game, import_season_meta
 from retropuck.importers.nst import import_nst_page, import_nst_player_page
 from retropuck.sources.nhl.client import NhlClient, NhlNotFound
 from retropuck.sources.nst.client import NstAuthError, NstClient, redact
@@ -100,9 +101,14 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-def _execute(conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | None) -> None:
+def _execute(
+    conn: Connection, item: WorkItem, nhl: NhlClient, nst: NstClient | None, now: datetime
+) -> None:
     if item.dataset == NHL_GAME:
         import_game(conn, nhl, int(item.key))
+    elif item.dataset == NHL_SEASON_META:
+        _, games = discover_season_games(nhl, item.season_id)
+        import_season_meta(conn, nhl, item.season_id, games.values(), today=now.date())
     elif item.dataset == NHL_SEASON:
         # A hot season row is the season in progress: its games go before all history.
         current = item.priority == HOT_PRIORITY
@@ -174,7 +180,7 @@ def run_cycle(
             nhl_window.spend(item.cost)
         try:
             with conn.begin_nested():
-                _execute(conn, item, nhl, nst)
+                _execute(conn, item, nhl, nst, now)
             _set(conn, item, status="done", fulfilled_by="api", last_error=None, note=None)
             result.done += 1
         except NstAuthError:

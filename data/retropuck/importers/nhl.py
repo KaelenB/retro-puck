@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
+from datetime import date
 
 from sqlalchemy import Connection
 
@@ -11,6 +12,7 @@ from retropuck.mappers import nhl as m
 from retropuck.sources.nhl.client import NhlClient, NhlNotFound
 from retropuck.sources.nhl.models import Boxscore, ClubSchedule, PlayByPlay, ShiftCharts
 from retropuck.sources.nhl.models.schedule import ScheduleGame
+from retropuck.sources.nhl.models.standings import StandingsAlignment
 
 FINAL_STATES = frozenset({"OFF", "FINAL"})
 
@@ -84,6 +86,34 @@ def discover_season_games(
                 if team not in seen and team not in queue:
                     queue.append(team)
     return seen, games
+
+
+def import_season_meta(
+    conn: Connection,
+    client: NhlClient,
+    season_id: int,
+    games: Iterable[ScheduleGame],
+    *,
+    today: date,
+) -> int:
+    """Season dates, games per team, and each team's conference and division (one standings
+    call; a finished season reads its last day, stored once and reused, and the season in
+    progress reads today). Returns the number of teams aligned."""
+    games = list(games)
+    season = m.map_season_schedule(season_id, games)
+    upsert(conn, t.season, [m.map_season_stub(season_id)], update=False)
+    if season["regular_season_games"] is not None:
+        upsert(conn, t.season, [season])
+    day = m.standings_date(season, today)
+    if day is None:
+        return 0
+    standings = StandingsAlignment.model_validate(
+        client.get_cached("standings", f"standings/{day.isoformat()}").body
+    )
+    rows = m.map_alignment(season_id, games, standings)
+    upsert(conn, t.team, [r for g in games for r in m.map_schedule_teams(g)], update=False)
+    upsert(conn, t.team_season, rows)
+    return len(rows)
 
 
 def import_season(

@@ -238,3 +238,108 @@ export interface MissingAssets {
   total: number;
   items: MissingAsset[];
 }
+
+/** Win-loss line, e.g. home or last-10 record. */
+export interface WinLoss {
+  wins: number;
+  losses: number;
+  otLosses: number;
+  ties: number;
+}
+
+/** The NHL tie-breaking step that put a team below the team listed just above it. */
+export type TiebreakKey = "points" | "gp" | "rw" | "row" | "wins" | "h2h" | "diff" | "gf" | "name";
+
+/**
+ * Clinched or eliminated, as of the games loaded: p Presidents' Trophy, z conference,
+ * y division, x playoff spot, e eliminated.
+ */
+export type Clinch = "p" | "z" | "y" | "x" | "e";
+
+export interface StandingsTeam {
+  teamId: number;
+  name: string;
+  abbrev: string | null;
+  conference: string | null;
+  division: string | null;
+  gp: number;
+  wins: number;
+  losses: number;
+  otLosses: number;
+  ties: number;
+  points: number;
+  /** Points / (2 x games played), 3 decimals; null before a game. */
+  pointsPct: number | null;
+  /** Regulation wins. */
+  rw: number;
+  /** Regulation plus overtime wins (no shootout wins). */
+  row: number;
+  shootoutWins: number;
+  shootoutLosses: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  home: WinLoss;
+  away: WinLoss;
+  lastTen: WinLoss;
+  /** "W3", "L1", "OT2", "T1"; null before a game. */
+  streak: string | null;
+  /** Games left, when the season's games per team are known. */
+  remaining: number | null;
+  /** Points at the current rate over a full season. */
+  pace: number | null;
+  clinch: Clinch | null;
+}
+
+/** One team's place in an ordered group; `by` names the step that split it from the team above. */
+export interface Ranked {
+  teamId: number;
+  by: TiebreakKey | null;
+}
+
+export interface StandingsGroup {
+  name: string;
+  rows: Ranked[];
+}
+
+export interface PlayoffSeed {
+  teamId: number;
+  /** "A1", "A2", "WC1"... with the division's first letter. */
+  seed: string;
+}
+
+export interface PlayoffConference {
+  name: string;
+  /** Round-one series, top of the bracket first: the higher seed has home ice. */
+  series: { high: PlayoffSeed; low: PlayoffSeed }[];
+  /** First teams outside, with points behind the last wild card. */
+  outside: { teamId: number; pointsBack: number }[];
+}
+
+export interface StandingsResponse {
+  /** null when no regular-season game is loaded yet. */
+  seasonId: number | null;
+  label: string | null;
+  /** Seasons with standings, newest first. */
+  seasons: { seasonId: number; label: string }[];
+  gamesPerTeam: number | null;
+  /** Date of the last game counted. */
+  through: string | null;
+  /** Every team has played its full schedule. */
+  complete: boolean;
+  /** OT and shootout losses earn a point (from 1999-2000). */
+  otLossPoint: boolean;
+  /** Teams in league order. */
+  teams: StandingsTeam[];
+  league: Ranked[];
+  /** Empty while conference and division alignment is not loaded. */
+  conferences: (StandingsGroup & { divisions: StandingsGroup[] })[];
+  /** Divisions in league order of their leaders, also for seasons without conferences. */
+  divisions: StandingsGroup[];
+  /** Division top three and the wild-card race per conference; null when the season's
+   * alignment is not two conferences of two divisions. */
+  wildCard: { name: string; divisions: StandingsGroup[]; race: Ranked[] }[] | null;
+  /** If the playoffs started today, in the current format; null when wildCard is. */
+  playoffs: PlayoffConference[] | null;
+  /** The season used another playoff format, so the bracket is "as if". */
+  playoffsHypothetical: boolean;
+}

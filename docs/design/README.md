@@ -135,6 +135,12 @@ leader panels and sliders reflow on their own between those sizes.
   least half the busiest season's games.
 - **Banner**: gold left edge for notices, red for errors. **Loading**: a small sliding puck.
 - **Coverage grid**: five-step ice ramp plus a hatched "not available" cell and a legend.
+- **Standings**: a scrolling segmented switch for the views (wild card, division, conference,
+  league, playoffs, splits); blue group rows for divisions and "Wild card"; a red double rule
+  under the last playoff spot; small mono tags after a team for clinch marks (gold for
+  Presidents' Trophy and conference, blue for division and playoff spot, outlined for
+  eliminated) and for the tiebreak step that split it from the team above. The playoff view is
+  a bracket of small series cards with seed tags in deep red.
 
 ## Do and don't
 
@@ -152,4 +158,6 @@ Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px w
 [phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
 [phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
 [desktop player](screens/desktop-player.png), [phone player](screens/mobile-player.png),
-[phone player chart, dark](screens/mobile-player-chart-dark.png), [desktop coverage](screens/desktop-coverage.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[phone player chart, dark](screens/mobile-player-chart-dark.png), [desktop coverage](screens/desktop-coverage.png),
+[phone standings](screens/standings-mobile-wildcard.png),
+[desktop playoff picture](screens/standings-desktop-playoffs.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
