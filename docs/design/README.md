@@ -38,19 +38,20 @@ The code lives in `web/src/styles/` (`tokens.css`, `base.css`, `components.css`)
 
 ## Colour
 
-| Token                     | Light     | Dark      | Use                                    |
-| ------------------------- | --------- | --------- | -------------------------------------- |
-| `--rp-paper`              | `#f4ecd8` | `#121a2e` | Page background (card stock)           |
-| `--rp-paper-raised`       | `#fbf6e9` | `#1b2540` | Cards, panels, inputs                  |
-| `--rp-paper-sunk`         | `#e9dec3` | `#0d1323` | Table header rows, hover               |
-| `--rp-ink`                | `#1c2541` | `#f1e9d4` | Text, outlines, offset shadow          |
-| `--rp-ink-soft` / `faint` | `#4a5068` | `#c3bfb0` | Secondary and tertiary text            |
-| `--rp-rule`               | `#cdbf9e` | `#34405f` | Dashed table rules, dividers           |
-| `--rp-red`                | `#c8352e` | `#ef6a5c` | Primary ink: panel banners, primary UI |
-| `--rp-blue`               | `#2f6f9f` | `#7fb4dc` | Second ink: links, secondary panels    |
-| `--rp-gold`               | `#e0a526` | `#f0bb48` | Highlight: meters, focus, feature text |
-| `--rp-band`               | `#1c2541` | `#070b16` | Masthead and ink panel titles          |
-| `--rp-ramp-0` ... `-4`    | ice ramp  | ice ramp  | Coverage grid, five steps              |
+| Token                     | Light                 | Dark                  | Use                                    |
+| ------------------------- | --------------------- | --------------------- | -------------------------------------- |
+| `--rp-paper`              | `#f4ecd8`             | `#121a2e`             | Page background (card stock)           |
+| `--rp-paper-raised`       | `#fbf6e9`             | `#1b2540`             | Cards, panels, inputs                  |
+| `--rp-paper-sunk`         | `#e9dec3`             | `#0d1323`             | Table header rows, hover               |
+| `--rp-ink`                | `#1c2541`             | `#f1e9d4`             | Text, outlines, offset shadow          |
+| `--rp-ink-soft` / `faint` | `#4a5068`             | `#c3bfb0`             | Secondary and tertiary text            |
+| `--rp-rule`               | `#cdbf9e`             | `#34405f`             | Dashed table rules, dividers           |
+| `--rp-red`                | `#c8352e`             | `#ef6a5c`             | Primary ink: panel banners, primary UI |
+| `--rp-blue`               | `#2f6f9f`             | `#7fb4dc`             | Second ink: links, secondary panels    |
+| `--rp-gold`               | `#e0a526`             | `#f0bb48`             | Highlight: meters, focus, feature text |
+| `--rp-band`               | `#1c2541`             | `#070b16`             | Masthead and ink panel titles          |
+| `--rp-ramp-0` ... `-4`    | ice ramp              | ice ramp              | Coverage grid, five steps              |
+| `--rp-series-1` / `-2`    | `#c8352e` / `#2f6f9f` | `#ef6a5c` / `#4a9ad8` | Chart series in fixed order            |
 
 Text on `--rp-red`, `--rp-blue` and `--rp-band` uses `--rp-on-accent` / `--rp-on-band`. Body
 text on paper is above WCAG AA (ink on paper is about 13:1). Highlighted stat values use
@@ -121,8 +122,17 @@ leader panels and sliders reflow on their own between those sizes.
   headline figure, optionally with a `.meter`.
 - **Cards** (`.card-grid` > `.card`): season, team and player-search results. The title link
   stretches over the whole card. Teams and players carry a round **stamp** with a short code.
-- **Player card**: a "card front" with a striped monogram block, a position stamp, bio facts and
-  career tiles summed from the rows on screen.
+- **Player card**: a "card front" with a striped monogram block, a position stamp, a red career
+  line (latest team, season span, season count), bio facts (age, imperial and metric size) and
+  career tiles summed from the rows on screen. Rates (points per game, save %, GAA) come from the
+  raw counts, not an average of season rates. On phones the name sits beside the picture and the
+  bio and tiles run full width; an odd headline tile spans both columns.
+- **Season chart** (`<SeasonChart>`): stacked bars in HTML, one per season, in `--rp-series-N`
+  colours with a legend for two series. A readout above the plot shows the hovered or focused
+  season and falls back to the career high. The season table under it is its table view.
+- **Career rows**: season tables end with a `tfoot` career row on sunk paper. Career highs get a
+  gold underline (`.best`), explained in the panel note; rate highs only count seasons with at
+  least half the busiest season's games.
 - **Banner**: gold left edge for notices, red for errors. **Loading**: a small sliding puck.
 - **Coverage grid**: five-step ice ramp plus a hatched "not available" cell and a legend.
 - **Calendar** (`web/src/games/GameCalendar.tsx`): a month grid of a team's games, or of a
@@ -159,7 +169,8 @@ leader panels and sliders reflow on their own between those sizes.
 Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px wide:
 [phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
 [phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
-[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png),
+[desktop player](screens/desktop-player.png), [phone player](screens/mobile-player.png),
+[phone player chart, dark](screens/mobile-player-chart-dark.png), [desktop coverage](screens/desktop-coverage.png),
 [phone standings](screens/standings-mobile-wildcard.png),
 [desktop playoff picture](screens/standings-desktop-playoffs.png). Games: [desktop calendar](screens/desktop-calendar.png),
 [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png),

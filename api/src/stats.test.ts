@@ -260,7 +260,13 @@ describe.skipIf(baseUrl === undefined)("seasons, teams and players", () => {
   test("skater page has season totals and NST 5v5 and all only", async () => {
     const { body } = await get<PlayerDetail>(`/players/${String(MCDAVID)}`);
     expect(body.kind).toBe("skater");
-    expect(body.seasons[0]).toMatchObject({ goals: 2, assists: 3, points: 5, teams: "EDM" });
+    expect(body.seasons[0]).toMatchObject({
+      goals: 2,
+      assists: 3,
+      points: 5,
+      teams: "EDM",
+      toi: 2700,
+    });
     expect(body.nst).toEqual([
       expect.objectContaining({ situation: "5v5", cfPct: 58.1, ixg: 21.5 }),
     ]);
@@ -269,6 +275,13 @@ describe.skipIf(baseUrl === undefined)("seasons, teams and players", () => {
   test("goalie page uses goalie stats", async () => {
     const { body } = await get<PlayerDetail>(`/players/${String(SKINNER)}`);
     expect(body.kind).toBe("goalie");
-    expect(body.seasons[0]).toMatchObject({ gp: 2, wins: 1, svPct: 0.92 });
+    expect(body.seasons[0]).toMatchObject({
+      gp: 2,
+      wins: 1,
+      svPct: 0.92,
+      saves: 46,
+      shotsAgainst: 50,
+      toi: 7300,
+    });
   });
 });

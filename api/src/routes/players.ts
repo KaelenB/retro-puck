@@ -147,6 +147,10 @@ export function playerRoutes(db: Kysely<DB>) {
             shutouts: s.shutouts,
             svPct: svPct(s.saves, s.shots),
             gaa: gaa(s.ga, s.toi),
+            saves: s.saves,
+            shotsAgainst: s.shots,
+            goalsAgainst: s.ga,
+            toi: s.toi,
           })),
           nst: nst.map((r) => ({
             seasonId: r.season_id,
@@ -233,6 +237,7 @@ export function playerRoutes(db: Kysely<DB>) {
           shots: s.shots,
           ppGoals: s.pp_goals,
           toiPerGame: s.toi !== null && s.gp > 0 ? Math.round(s.toi / s.gp) : null,
+          toi: s.toi,
         })),
         nst: nst.map((r) => ({
           seasonId: r.season_id,
