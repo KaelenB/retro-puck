@@ -20,6 +20,7 @@ import {
 import { GameTypeToggle } from "./GameTypeToggle";
 import { SeasonChart } from "./SeasonChart";
 import { Status } from "./Status";
+import { GameCalendar } from "../games/GameCalendar";
 import { firstTeam } from "../images";
 import { PlayerPhoto } from "../marks";
 import { Panel, TableScroll } from "../ui";
@@ -584,6 +585,7 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
         <GameTypeToggle path={`players/${playerId}`} type={type} />
       </header>
       <Status state={state} what="player" />
+      {p !== null && <GameCalendar kind="player" id={playerId} />}
       {p?.kind === "skater" && <SkaterTables p={p} type={type} />}
       {p?.kind === "goalie" && <GoalieTables p={p} type={type} />}
     </section>

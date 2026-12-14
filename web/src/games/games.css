@@ -1,0 +1,816 @@
+/* Game calendar and game review. Tokens only; see docs/design/README.md ("Calendar", "Game"). */
+
+/* Calendar: season picker and month stepper. */
+
+.cal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--rp-space-3);
+  padding: var(--rp-space-3) var(--rp-space-4);
+  border-bottom: var(--rp-border);
+}
+
+.cal-season select {
+  min-height: var(--rp-tap);
+  padding: 0 var(--rp-space-3);
+  font: inherit;
+  font-size: max(1rem, 16px);
+  font-weight: 600;
+  color: var(--rp-ink);
+  background: var(--rp-paper);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+  cursor: pointer;
+}
+
+.cal-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--rp-space-2);
+  flex: 1 1 20rem;
+}
+
+.cal-nav h4 {
+  margin: 0;
+  text-align: center;
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-xl);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cal-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rp-space-1);
+  min-height: var(--rp-tap);
+  min-width: var(--rp-tap);
+  padding: 0 var(--rp-space-3);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--rp-ink);
+}
+
+a.cal-step {
+  background: var(--rp-paper-raised);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+  transition:
+    transform var(--rp-dur) var(--rp-ease),
+    box-shadow var(--rp-dur) var(--rp-ease),
+    background-color var(--rp-dur) var(--rp-ease);
+}
+
+a.cal-step:hover {
+  background: var(--rp-gold-pale);
+}
+
+a.cal-step:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cal-nav .cal-step:first-child {
+  justify-self: start;
+}
+
+.cal-nav .cal-step:last-child {
+  justify-self: end;
+}
+
+/* Calendar grid. */
+
+table.cal {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+table.cal th {
+  padding: var(--rp-space-2) 0;
+  background: var(--rp-paper-sunk);
+  border-bottom: var(--rp-border);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+table.cal th abbr {
+  text-decoration: none;
+}
+
+table.cal td {
+  height: 6.5rem;
+  padding: var(--rp-space-1);
+  vertical-align: top;
+  border-right: 1px dashed var(--rp-rule);
+  border-bottom: 1px dashed var(--rp-rule);
+  position: relative;
+}
+
+table.cal td:last-child {
+  border-right: none;
+}
+
+table.cal tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.cal td.off {
+  background: var(--rp-paper-sunk);
+}
+
+table.cal td.today {
+  box-shadow: inset 0 0 0 3px var(--rp-gold);
+}
+
+.cal-day {
+  display: block;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-faint);
+  text-align: right;
+  line-height: 1.2;
+}
+
+td.today .cal-day {
+  color: var(--rp-ink);
+  font-weight: 600;
+}
+
+/* One game in a day cell: the whole block is the link. */
+
+.cal-game {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: var(--rp-space-1);
+  padding: var(--rp-space-1) var(--rp-space-2);
+  min-height: var(--rp-tap);
+  text-decoration: none;
+  color: var(--rp-ink);
+  background: var(--rp-paper);
+  border: 1.5px solid var(--rp-ink);
+  border-radius: var(--rp-radius-sm);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--rp-dur) var(--rp-ease),
+    box-shadow var(--rp-dur) var(--rp-ease),
+    background-color var(--rp-dur) var(--rp-ease);
+}
+
+.cal-game:hover,
+.cal-game:focus-visible {
+  background: var(--rp-gold-pale);
+  box-shadow: var(--rp-shadow-offset-sm);
+  transform: translate(-1px, -1px);
+}
+
+.cal-game.upcoming {
+  border-style: dashed;
+  border-color: var(--rp-ink-faint);
+}
+
+/* Box score still loading: hatched like the coverage grid's "not loaded" cell. */
+.cal-game.pending,
+.swatch.pending {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--rp-paper) 0 4px,
+    var(--rp-paper-sunk) 4px 8px
+  );
+}
+
+/* Playoff game: a gold corner. */
+.cal-game.playoff::after,
+.swatch.playoff::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-style: solid;
+  border-width: 0 12px 12px 0;
+  border-color: transparent var(--rp-gold) transparent transparent;
+}
+
+.cal-opp {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-md);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.cal-at {
+  font-family: var(--rp-font-body);
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  color: var(--rp-ink-soft);
+  margin-right: 3px;
+  text-transform: lowercase;
+}
+
+.cal-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rp-space-1);
+}
+
+.cal-badge {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 3px;
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-xs);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  border: 1.5px solid var(--rp-ink);
+  border-radius: 3px;
+}
+
+.r-w .cal-badge,
+.cal-badge.r-w {
+  background: var(--rp-red);
+  border-color: var(--rp-red);
+  color: var(--rp-on-accent);
+}
+
+.r-otl .cal-badge,
+.r-t .cal-badge,
+.cal-badge.r-otl {
+  border-color: var(--rp-blue);
+  color: var(--rp-blue);
+}
+
+.cal-score,
+.cal-time,
+.cal-line {
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cal-score small {
+  margin-left: 3px;
+  font-size: inherit;
+  color: var(--rp-ink-soft);
+}
+
+.cal-time {
+  color: var(--rp-ink-soft);
+  white-space: normal;
+}
+
+.cal-line {
+  font-weight: 600;
+  color: var(--rp-red-deep);
+}
+
+.cal-line.dnp {
+  font-weight: 400;
+  color: var(--rp-ink-faint);
+}
+
+/* Footer: month and season totals, legend. */
+
+.cal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rp-space-3);
+  padding: var(--rp-space-3) var(--rp-space-4);
+  border-top: var(--rp-border);
+  background: var(--rp-paper-sunk);
+}
+
+.cal-sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rp-space-4);
+  margin: 0;
+}
+
+.cal-sums div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rp-space-2);
+}
+
+.cal-sums dt {
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+.cal-sums dd {
+  margin: 0;
+  font-family: var(--rp-font-mono);
+  font-weight: 600;
+}
+
+.cal-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rp-space-2) var(--rp-space-4);
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+}
+
+.cal-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rp-space-1);
+}
+
+.swatch {
+  display: inline-block;
+  position: relative;
+  width: 1.25rem;
+  height: 1rem;
+  border: 1.5px solid var(--rp-ink);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--rp-paper);
+}
+
+/* Phones: seven narrow columns, so cells shrink to the essentials. */
+@media (max-width: 40rem) {
+  .cal-controls {
+    padding: var(--rp-space-3);
+  }
+
+  .cal-season {
+    flex: 1 1 100%;
+  }
+
+  .cal-season select {
+    width: 100%;
+  }
+
+  .cal-step span {
+    display: none;
+  }
+
+  table.cal th abbr + span {
+    display: none;
+  }
+
+  table.cal td {
+    height: 5.25rem;
+    padding: 2px;
+  }
+
+  .cal-game {
+    padding: 2px 3px;
+    gap: 1px;
+    border-width: 1px;
+  }
+
+  .cal-opp {
+    font-size: var(--rp-text-sm);
+  }
+
+  .cal-at {
+    display: block;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .cal-score small {
+    display: none;
+  }
+
+  .cal-game.playoff::after {
+    border-width: 0 8px 8px 0;
+  }
+}
+
+/* Game review: scoreboard. */
+
+.scoreboard {
+  padding: var(--rp-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.sb-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rp-space-2);
+}
+
+.sb-state,
+.sb-tag {
+  padding: 2px var(--rp-space-3);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-md);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-pill);
+}
+
+.sb-state {
+  background: var(--rp-ink);
+  color: var(--rp-paper);
+}
+
+.sb-tag {
+  background: var(--rp-gold);
+  color: var(--rp-band);
+}
+
+.sb-teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--rp-space-3);
+}
+
+.sb-team {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--rp-space-3);
+  min-width: 0;
+}
+
+.sb-team.home {
+  grid-template-columns: auto 1fr auto;
+  direction: rtl;
+}
+
+.sb-team.home > * {
+  direction: ltr;
+}
+
+.sb-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sb-team.home .sb-name {
+  text-align: right;
+}
+
+.sb-where {
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-ink-faint);
+}
+
+.sb-name a {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-xl);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--rp-ink);
+  overflow-wrap: anywhere;
+}
+
+.sb-name a:hover {
+  color: var(--rp-blue);
+}
+
+.sb-score {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-3xl);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--rp-ink-faint);
+}
+
+.sb-team.won .sb-score {
+  color: var(--rp-red);
+}
+
+.sb-at {
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rp-ink-faint);
+}
+
+.sb-meta {
+  margin: 0;
+  text-align: center;
+  font-size: var(--rp-text-sm);
+  color: var(--rp-ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .sb-teams {
+    grid-template-columns: 1fr;
+    gap: var(--rp-space-2);
+  }
+
+  .sb-team.home {
+    direction: ltr;
+  }
+
+  .sb-team.home .sb-name {
+    text-align: left;
+  }
+
+  .sb-at {
+    display: none;
+  }
+
+  .sb-name a {
+    font-size: var(--rp-text-lg);
+  }
+
+  .sb-score {
+    font-size: var(--rp-text-2xl);
+  }
+}
+
+/* Two-up layout for the review panels. */
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--rp-space-5);
+  align-items: start;
+}
+
+.game-grid:empty {
+  display: none;
+}
+
+.game-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-5);
+  min-width: 0;
+}
+
+.game-col:empty {
+  display: none;
+}
+
+table.stats.periods + table.stats.periods,
+.table-scroll + .table-scroll {
+  border-top: var(--rp-border);
+}
+
+/* Team comparison bars: away share on the left, in blue; home on the right, in red. */
+
+.vs-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--rp-space-2);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.vs {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.vs-row dt {
+  text-align: center;
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+.vs-row dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 4rem 1fr 4rem;
+  align-items: center;
+  gap: var(--rp-space-2);
+}
+
+.vs-val {
+  font-family: var(--rp-font-mono);
+  font-weight: 600;
+}
+
+.vs-val:last-child {
+  text-align: right;
+}
+
+.vs-bar {
+  display: block;
+  height: 0.75rem;
+  background: var(--rp-red);
+  border: 1.5px solid var(--rp-ink);
+  border-radius: var(--rp-radius-pill);
+  overflow: hidden;
+}
+
+.vs-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--rp-blue);
+  border-right: 1.5px solid var(--rp-ink);
+}
+
+/* Scoring summary. */
+
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-4);
+}
+
+.events h4 {
+  margin: 0 0 var(--rp-space-2);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px dashed var(--rp-rule);
+}
+
+.events ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 3rem auto 1fr auto;
+  align-items: center;
+  gap: var(--rp-space-3);
+}
+
+.ev-time,
+.ev-score {
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-sm);
+  font-weight: 600;
+}
+
+.ev-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ev-sub {
+  display: block;
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+}
+
+.ev-tag {
+  margin-left: var(--rp-space-2);
+  padding: 0 4px;
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: var(--rp-gold);
+  color: var(--rp-band);
+  border-radius: 3px;
+}
+
+table.stats.penalties td.name {
+  font-family: var(--rp-font-body);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Shot map: original line drawing of a rink. */
+
+.shotmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.rink {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rink .ice {
+  fill: var(--rp-paper);
+  stroke: var(--rp-ink);
+  stroke-width: 1;
+}
+
+.rink .red-line,
+.rink .goal-line {
+  stroke: var(--rp-red);
+  stroke-width: 1;
+}
+
+.rink .red-line {
+  stroke-width: 1.5;
+}
+
+.rink .blue-line {
+  stroke: var(--rp-blue);
+  stroke-width: 1.5;
+}
+
+.rink .circle {
+  fill: none;
+  stroke: var(--rp-rule);
+  stroke-width: 0.6;
+}
+
+.rink .crease {
+  fill: var(--rp-blue-pale);
+  stroke: var(--rp-red);
+  stroke-width: 0.5;
+}
+
+.rink .shot {
+  stroke-width: 0.6;
+}
+
+.rink .shot.away {
+  fill: var(--rp-blue);
+  stroke: var(--rp-blue);
+}
+
+.rink .shot.home {
+  fill: var(--rp-red);
+  stroke: var(--rp-red);
+}
+
+.rink .shot.miss {
+  fill: none;
+}
+
+.rink .shot.goal {
+  fill: var(--rp-gold);
+  stroke: var(--rp-ink);
+  stroke-width: 0.8;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--rp-ink-soft);
+}
+
+.dot.goal {
+  background: var(--rp-gold);
+  border-color: var(--rp-ink);
+}
+
+.dot.shot {
+  background: var(--rp-ink-soft);
+}
+
+.small {
+  margin: 0;
+  font-size: var(--rp-text-xs);
+}
