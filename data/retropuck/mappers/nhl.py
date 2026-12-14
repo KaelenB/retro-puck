@@ -285,7 +285,7 @@ def map_schedule_game(g: ScheduleGame) -> Row:
         "game_id": g.id,
         "season_id": g.season,
         "game_type": g.game_type,
-        "game_date": g.game_date,
+        "game_date": g.game_date or g.start_time_utc.date(),
         "start_time_utc": g.start_time_utc,
         "venue": g.venue.default,
         "home_team_id": g.home_team.id,

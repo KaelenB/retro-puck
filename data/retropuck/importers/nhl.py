@@ -78,6 +78,8 @@ def discover_season_games(
             if g.season != season_id:
                 continue
             games[g.id] = g
+            if g.game_type not in (2, 3):
+                continue  # exhibition opponents (e.g. European clubs) have no NHL schedule
             for team in (g.away_team.abbrev, g.home_team.abbrev):
                 if team not in seen and team not in queue:
                     queue.append(team)

@@ -33,7 +33,7 @@ class ScheduleGame(NhlModel):
     id: int
     season: int
     game_type: int
-    game_date: date
+    game_date: date | None = None  # missing on some old exhibition games (1990-91)
     venue: Localized
     neutral_site: bool
     start_time_utc: datetime = Field(alias="startTimeUTC")
@@ -71,8 +71,6 @@ class ClubSchedule(NhlModel):
 
 class DayScheduleGame(ScheduleGame):
     """A game in the league-wide daily schedule; the date lives on the enclosing day."""
-
-    game_date: date | None = None  # pyright: ignore[reportIncompatibleVariableOverride]
 
 
 class GameDay(NhlModel):

@@ -7,8 +7,10 @@ import pytest
 from sqlalchemy import Connection, text
 
 from retropuck.fixtures import FIXTURE_DIR
-from retropuck.importers.nhl import import_game, import_season
+from retropuck.importers.nhl import discover_season_games, import_game, import_season
+from retropuck.mappers.nhl import map_schedule_game
 from retropuck.sources.nhl.client import NhlClient
+from retropuck.sources.nhl.models.schedule import ScheduleGame
 
 GAME = 2024020001
 
@@ -127,3 +129,22 @@ def test_cli_parses(argv: list[str]) -> None:
     from retropuck.cli import build_parser
 
     build_parser().parse_args(argv)
+
+
+def test_exhibition_game_without_date_is_skipped_not_walked(db_conn: Connection) -> None:
+    # Seen 2026-12 for 1990-91: a preseason game vs a European club, no gameDate.
+    server = FixtureServer()
+    exhibition = copy.deepcopy(server.schedule["games"][1])
+    exhibition.update(id=2024010214, gameType=1, gameState="OFF")
+    del exhibition["gameDate"]
+    exhibition["awayTeam"].update(id=7783, abbrev="MUN")
+    server.schedule["games"].append(exhibition)
+    seen, games = discover_season_games(client_for(db_conn, server), 20242025)
+    assert 2024010214 in games and "MUN" not in seen
+
+
+def test_schedule_game_date_falls_back_to_start_time() -> None:
+    raw = trimmed_schedule()["games"][0]
+    del raw["gameDate"]
+    g = ScheduleGame.model_validate(raw)
+    assert map_schedule_game(g)["game_date"] == g.start_time_utc.date()
