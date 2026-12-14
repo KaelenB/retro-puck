@@ -15,7 +15,7 @@ class ShiftRow(NhlModel):
     start_time: str
     end_time: str
     duration: str | None
-    detail_code: int
+    detail_code: int | None  # null on some rows (seen 2026-12)
     event_number: int
     event_description: str | None
     event_details: str | None

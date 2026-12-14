@@ -79,6 +79,12 @@ TEAM_TABLE_COLUMNS: tuple[str, ...] = (
 )
 # Columns that identify the row rather than measure something.
 TEAM_KEY_COLUMNS = frozenset({"rank", "team"})
+# Standings columns NST leaves out of playoff team tables (seen 2026-12): stored as null there.
+TEAM_STANDINGS_COLUMNS: tuple[str, ...] = ("otl", "row", "points", "point_pct")
+TEAM_PLAYOFF_COLUMNS: tuple[str, ...] = tuple(
+    c for c in TEAM_TABLE_COLUMNS if c not in TEAM_STANDINGS_COLUMNS
+)
+
 TEAM_STAT_COLUMNS: tuple[str, ...] = tuple(
     c for c in TEAM_TABLE_COLUMNS if c not in TEAM_KEY_COLUMNS
 )
