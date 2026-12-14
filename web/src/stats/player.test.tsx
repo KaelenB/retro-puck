@@ -103,6 +103,8 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) => {
+      // The schedule panel (games calendar) is tested in games/games.test.tsx.
+      if (url.startsWith("/api/games/")) return new Promise<Response>(() => undefined);
       const body = url.startsWith("/api/players/8400001")
         ? skater
         : url.startsWith("/api/players/8400002")

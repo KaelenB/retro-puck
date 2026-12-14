@@ -586,8 +586,8 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
       </header>
       <Status state={state} what="player" />
       {p !== null && <GameCalendar kind="player" id={playerId} />}
-      {p?.kind === "skater" && <SkaterTables p={p} />}
-      {p?.kind === "goalie" && <GoalieTables p={p} />}
+      {p?.kind === "skater" && <SkaterTables p={p} type={type} />}
+      {p?.kind === "goalie" && <GoalieTables p={p} type={type} />}
     </section>
   );
 }
