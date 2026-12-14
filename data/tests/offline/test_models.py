@@ -65,4 +65,6 @@ def test_club_schedule_without_edge_fields_or_logos() -> None:
 def test_shift_without_detail_code() -> None:
     raw = json.loads(load("shifts_2024020001"))
     raw["data"][0]["detailCode"] = None
-    assert ShiftCharts.model_validate(raw).data[0].detail_code is None
+    raw["data"][0]["eventNumber"] = None
+    row = ShiftCharts.model_validate(raw).data[0]
+    assert row.detail_code is None and row.event_number is None
