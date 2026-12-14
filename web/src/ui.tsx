@@ -44,6 +44,7 @@ const ICONS = {
   seasons: (
     <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 7h2m4 0h2m-8 4h2m4 0h2" />
   ),
+  standings: <path d="M4 20V13h5v7M9 20V6h6v14M15 20v-9h5v9M3 20h18" />,
   teams: (
     <path d="M8 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 16 3c-.6 1.6-2.2 2.6-4 2.6S8.6 4.6 8 3Z" />
   ),

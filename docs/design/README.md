@@ -137,6 +137,12 @@ leader panels and sliders reflow on their own between those sizes.
   display scores, the winner in red), then period tables, team comparison bars (away blue on
   the left, home red on the right), scoring summary, an original line-drawn rink shot map (home
   shoots right), penalties and each team's skaters and goalies.
+- **Standings**: a scrolling segmented switch for the views (wild card, division, conference,
+  league, playoffs, splits); blue group rows for divisions and "Wild card"; a red double rule
+  under the last playoff spot; small mono tags after a team for clinch marks (gold for
+  Presidents' Trophy and conference, blue for division and playoff spot, outlined for
+  eliminated) and for the tiebreak step that split it from the team above. The playoff view is
+  a bracket of small series cards with seed tags in deep red.
 
 ## Do and don't
 
@@ -153,4 +159,8 @@ leader panels and sliders reflow on their own between those sizes.
 Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px wide:
 [phone, light 1](screens/mobile-light-a.png), [phone, light 2](screens/mobile-light-b.png),
 [phone, dark](screens/mobile-dark.png), [desktop season](screens/desktop-season.png),
-[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png). Games: [desktop calendar](screens/desktop-calendar.png), [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png), [phone game, dark](screens/mobile-game-dark.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[desktop player](screens/desktop-player.png), [desktop coverage](screens/desktop-coverage.png),
+[phone standings](screens/standings-mobile-wildcard.png),
+[desktop playoff picture](screens/standings-desktop-playoffs.png). Games: [desktop calendar](screens/desktop-calendar.png),
+[phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png),
+[phone game, dark](screens/mobile-game-dark.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
