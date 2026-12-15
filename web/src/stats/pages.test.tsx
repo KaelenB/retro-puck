@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "../App";
 import { clearApiCache } from "../data";
@@ -160,7 +160,10 @@ test("season page names the tab, signs the goal differential and explains header
   window.location.hash = "#/seasons/20232024";
   render(<App />);
   await screen.findByRole("link", { name: "Edmonton Oilers" });
-  expect(document.title).toBe("2023-24 season · retro-puck");
+  // The title is set in an effect, which can land a tick after the table renders.
+  await waitFor(() => {
+    expect(document.title).toBe("2023-24 season · retro-puck");
+  });
   expect(screen.getByText("+2")).toBeInTheDocument();
   expect(screen.getAllByTitle("Games played").length).toBeGreaterThan(0);
 });
@@ -217,5 +220,7 @@ test("team page takes the season from the path", async () => {
   await screen.findByRole("link", { name: "Connor McDavid" });
   expect(calls).toContain("/api/teams/22/seasons/20222023");
   expect(screen.getByLabelText("Record")).toHaveTextContent("50-30-2");
-  expect(document.title).toBe("Edmonton Oilers 2022-23 · retro-puck");
+  await waitFor(() => {
+    expect(document.title).toBe("Edmonton Oilers 2022-23 · retro-puck");
+  });
 });
