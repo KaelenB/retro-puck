@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useApi } from "../data";
 import { TeamMark } from "../marks";
 import { href } from "../router";
-import { Panel, TableScroll, usePageTitle } from "../ui";
+import { PageHead, Panel, TableScroll, usePageTitle } from "../ui";
 import { dateLabel, DASH, num, perGame, plusMinus, svPct } from "./format";
 import { Status } from "./Status";
 import "./standings.css";
@@ -674,10 +674,20 @@ export function StandingsPage({ season, view }: { season: string | null; view: S
   });
   return (
     <section>
-      <header className="page-head">
-        <div className="title-row standings-title">
-          <h2>Standings</h2>
-          {s !== null && s.seasons.length > 0 && (
+      <PageHead
+        title="Standings"
+        meta={
+          s !== null &&
+          s.through !== null && (
+            <p>
+              {s.complete ? "Final" : "Through"} {dateLabel(s.through)}
+              {s.gamesPerTeam !== null && ` · ${String(s.gamesPerTeam)} games per team`}
+            </p>
+          )
+        }
+        actions={
+          s !== null &&
+          s.seasons.length > 0 && (
             <label className="season-pick">
               <span className="visually-hidden">Season</span>
               <select
@@ -696,14 +706,9 @@ export function StandingsPage({ season, view }: { season: string | null; view: S
                 ))}
               </select>
             </label>
-          )}
-        </div>
-        {s !== null && s.through !== null && (
-          <p className="muted standings-meta">
-            {s.complete ? "Final" : "Through"} {dateLabel(s.through)}
-            {s.gamesPerTeam !== null && ` · ${String(s.gamesPerTeam)} games per team`}
-          </p>
-        )}
+          )
+        }
+      >
         <nav className="toggle views" aria-label="Standings view" ref={views}>
           {VIEWS.map(([key, label]) => (
             <a
@@ -715,7 +720,7 @@ export function StandingsPage({ season, view }: { season: string | null; view: S
             </a>
           ))}
         </nav>
-      </header>
+      </PageHead>
       <Status state={state} what="standings" />
       {s !== null && seasonId === null && (
         <Notice>

@@ -13,7 +13,7 @@ import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { LineupChart } from "../games/LineupChart";
 import { TeamMark } from "../marks";
-import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
+import { Abbr, PageHead, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 
 const typeArg = (type: GameType) => ({ type: type === "playoffs" ? type : undefined });
 
@@ -22,9 +22,7 @@ export function TeamList() {
   usePageTitle("Teams");
   return (
     <section>
-      <header className="page-head">
-        <h2>Teams</h2>
-      </header>
+      <PageHead title="Teams" />
       <Status state={state} what="teams" />
       {state.data?.length === 0 && <p>No teams loaded yet. Acquisition adds them as it runs.</p>}
       {state.data !== null && state.data.length > 0 && (
@@ -57,18 +55,16 @@ export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
   usePageTitle(t?.name ?? "Team");
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href("teams")}>Teams</a>
-        </p>
-        <div className="title-row">
-          {t !== null && (
+      <PageHead
+        title={t?.name ?? "Team"}
+        crumbs={<a href={href("teams")}>Teams</a>}
+        mark={
+          t !== null && (
             <TeamMark id={t.teamId} abbrev={t.seasons[0]?.abbrev ?? null} name={t.name} size="lg" />
-          )}
-          <h2>{t?.name ?? "Team"}</h2>
-        </div>
-        <GameTypeToggle path={`teams/${teamId}`} type={type} />
-      </header>
+          )
+        }
+        actions={<GameTypeToggle path={`teams/${teamId}`} type={type} />}
+      />
       <Status state={state} what="team" />
       {t !== null && <GameCalendar kind="team" id={teamId} />}
       {t !== null &&
@@ -140,21 +136,21 @@ export function RosterPage({
   usePageTitle(r === null ? "Team" : `${r.name} ${r.label}`);
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href(`teams/${teamId}`, typeArg(type))}>{r?.name ?? "Team"}</a>
-          <a href={href(`seasons/${seasonId}`, typeArg(type))}>{r?.label ?? seasonId} season</a>
-        </p>
-        <div className="title-row">
-          {r !== null && (
+      <PageHead
+        title={`${r?.name ?? "Team"} ${r?.label ?? ""}`.trim()}
+        crumbs={
+          <>
+            <a href={href(`teams/${teamId}`, typeArg(type))}>{r?.name ?? "Team"}</a>
+            <a href={href(`seasons/${seasonId}`, typeArg(type))}>{r?.label ?? seasonId} season</a>
+          </>
+        }
+        mark={
+          r !== null && (
             <TeamMark id={r.teamId} abbrev={r.record?.abbrev ?? null} name={r.name} size="lg" />
-          )}
-          <h2>
-            {r?.name ?? "Team"} {r?.label ?? ""}
-          </h2>
-        </div>
-        <GameTypeToggle path={`teams/${teamId}/${seasonId}`} type={type} />
-      </header>
+          )
+        }
+        actions={<GameTypeToggle path={`teams/${teamId}/${seasonId}`} type={type} />}
+      />
       <Status state={state} what="roster" />
       {r !== null && (
         <>

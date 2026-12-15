@@ -1,6 +1,6 @@
 /* Shared components. Each block matches a section of docs/design/README.md. */
 
-/* Page head: crumbs, title, facts and the game-type switch. */
+/* Page head (PageHead in ui.tsx): mark, crumbs over title over facts, controls on the right. */
 
 .page-head {
   display: flex;
@@ -8,16 +8,54 @@
   gap: var(--rp-space-3);
 }
 
+.page-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rp-space-2) var(--rp-space-4);
+  min-width: 0;
+}
+
+.page-id {
+  flex: 1 1 10rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-1);
+}
+
+.page-head h2 {
+  font-size: var(--rp-text-title);
+  overflow-wrap: anywhere;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rp-space-1) var(--rp-space-3);
+  font-size: var(--rp-text-sm);
+  color: var(--rp-ink-soft);
+}
+
+.page-meta > * {
+  margin: 0;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rp-space-2) var(--rp-space-3);
+  margin-left: auto;
+}
+
+/* Kept for pages that still lay out their own title row. */
 .title-row {
   display: flex;
   align-items: center;
   gap: var(--rp-space-4);
   min-width: 0;
-}
-
-.page-head h2 {
-  font-size: var(--rp-text-3xl);
-  overflow-wrap: anywhere;
 }
 
 .crumbs {
@@ -28,7 +66,7 @@
   text-transform: uppercase;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--rp-space-2);
+  gap: var(--rp-space-1) var(--rp-space-3);
 }
 
 .crumbs a {
@@ -37,6 +75,36 @@
 
 .crumbs a::before {
   content: "\2190\00a0";
+}
+
+/* Columns and Stack (ui.tsx): side by side from --rp-cols-min. */
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rp-space-4);
+  align-items: start;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-4);
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .cols.half {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cols.main-side {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .cols.side-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
 }
 
 .muted {
@@ -60,7 +128,7 @@
   justify-content: space-between;
   gap: var(--rp-space-3);
   margin: 0;
-  padding: var(--rp-space-2) var(--rp-space-4);
+  padding: var(--rp-space-1) var(--rp-space-3);
   background: var(--rp-red);
   color: var(--rp-on-accent);
   font-size: var(--rp-text-lg);
@@ -88,7 +156,7 @@
 }
 
 .panel-body {
-  padding: var(--rp-space-4);
+  padding: var(--rp-space-3);
 }
 
 .panel-body > :last-child {
@@ -98,7 +166,7 @@
 .panel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-  gap: var(--rp-space-5);
+  gap: var(--rp-space-4);
   align-items: start;
 }
 
@@ -133,12 +201,13 @@ table.stats {
   border-spacing: 0;
   font-family: var(--rp-font-mono);
   font-size: var(--rp-text-sm);
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
 table.stats th,
 table.stats td {
-  padding: var(--rp-space-2) var(--rp-space-3);
+  padding: var(--rp-space-1) var(--rp-space-3);
   text-align: right;
   white-space: nowrap;
   border-bottom: 1px dashed var(--rp-rule);
@@ -293,11 +362,11 @@ table.stats .neg {
 .toggle a {
   display: inline-flex;
   align-items: center;
-  min-height: calc(var(--rp-tap) - 8px);
-  padding: 0 var(--rp-space-4);
+  min-height: var(--rp-control);
+  padding: 0 var(--rp-space-3);
   border-radius: var(--rp-radius-pill);
   font-family: var(--rp-font-display);
-  font-size: var(--rp-text-md);
+  font-size: var(--rp-text-sm);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -308,6 +377,12 @@ table.stats .neg {
     color var(--rp-dur) var(--rp-ease);
 }
 
+@media (pointer: coarse) {
+  .toggle a {
+    min-height: calc(var(--rp-tap) - 8px);
+  }
+}
+
 .toggle a:hover {
   color: var(--rp-ink);
 }
@@ -315,6 +390,30 @@ table.stats .neg {
 .toggle a[aria-current="page"] {
   background: var(--rp-ink);
   color: var(--rp-paper);
+}
+
+/* Season picker: a select styled like a button, for page heads and panels (.season-pick). */
+
+.season-pick select {
+  min-height: var(--rp-tap);
+  padding: 0 var(--rp-space-5) 0 var(--rp-space-3);
+  font-family: var(--rp-font-display);
+  /* 16 px stops iOS Safari zooming the page on focus. */
+  font-size: max(var(--rp-text-md), 16px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--rp-ink);
+  background: var(--rp-paper-raised);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+  cursor: pointer;
+}
+
+@media (pointer: fine) {
+  .season-pick select {
+    min-height: calc(var(--rp-control) + var(--rp-space-1));
+  }
 }
 
 /* Buttons. */
@@ -342,6 +441,16 @@ button,
     transform var(--rp-dur) var(--rp-ease),
     box-shadow var(--rp-dur) var(--rp-ease),
     background-color var(--rp-dur) var(--rp-ease);
+}
+
+/* Mouse screens get compact buttons; touch screens keep the full tap size. */
+@media (pointer: fine) {
+  button,
+  .btn {
+    min-height: calc(var(--rp-control) + var(--rp-space-1));
+    padding: 0 var(--rp-space-4);
+    font-size: var(--rp-text-md);
+  }
 }
 
 button:hover:not(:disabled) {
@@ -459,8 +568,8 @@ input[type="range"] {
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-  gap: var(--rp-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 11rem));
+  gap: var(--rp-space-2);
   margin: 0;
 }
 
@@ -472,7 +581,7 @@ input[type="range"] {
 
 .tile {
   margin: 0;
-  padding: var(--rp-space-3);
+  padding: var(--rp-space-2) var(--rp-space-3);
   background: var(--rp-paper-raised);
   border: var(--rp-border);
   border-radius: var(--rp-radius-sm);
@@ -497,7 +606,7 @@ input[type="range"] {
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .tile.feature {

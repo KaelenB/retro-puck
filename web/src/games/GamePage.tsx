@@ -11,7 +11,7 @@ import { TeamMark } from "../marks";
 import { href } from "../router";
 import { count, DASH, dateLabel, fractionPct, plusMinus, svPct, toi } from "../stats/format";
 import { Status } from "../stats/Status";
-import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
+import { Abbr, PageHead, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 import { startTime } from "./calendar";
 import { ShiftChart } from "./ShiftChart";
 import "./games.css";
@@ -538,9 +538,11 @@ export function GamePage({ gameId }: { gameId: string }) {
   usePageTitle(g === null ? "Game" : `${code(g.away)} at ${code(g.home)}, ${dateLabel(g.date)}`);
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          {g === null ? (
+      <PageHead
+        title={g === null ? "Game" : `${g.away.name} at ${g.home.name}, ${gameDate(g.date)}`}
+        hideTitle
+        crumbs={
+          g === null ? (
             <a href={href("teams")}>Teams</a>
           ) : (
             <>
@@ -562,12 +564,9 @@ export function GamePage({ gameId }: { gameId: string }) {
               </a>
               <a href={href(`seasons/${String(g.seasonId)}`)}>{g.label} season</a>
             </>
-          )}
-        </p>
-        <h2 className="visually-hidden">
-          {g === null ? "Game" : `${g.away.name} at ${g.home.name}, ${gameDate(g.date)}`}
-        </h2>
-      </header>
+          )
+        }
+      />
       <Status state={state} what="game" />
       {g !== null && (
         <>

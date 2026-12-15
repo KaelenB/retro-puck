@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { useSort } from "./ui";
+import { Columns, PageHead, Stack, useSort } from "./ui";
 
 interface Row {
   name: string;
@@ -61,4 +61,38 @@ test("ascending columns put the lowest first and missing values last", () => {
     "aria-sort",
     "ascending",
   );
+});
+
+test("PageHead puts crumbs, title, facts and controls in one header", () => {
+  render(
+    <PageHead
+      title="Harbor City Comets"
+      crumbs={<a href="#/teams">Teams</a>}
+      meta={<span>32-35-8</span>}
+      actions={<button type="button">Playoffs</button>}
+    />,
+  );
+  const head = screen.getByRole("banner");
+  expect(within(head).getByRole("heading", { name: "Harbor City Comets" })).toBeVisible();
+  expect(within(head).getByRole("link", { name: "Teams" })).toBeInTheDocument();
+  expect(within(head).getByText("32-35-8")).toBeInTheDocument();
+  expect(within(head).getByRole("button", { name: "Playoffs" })).toBeInTheDocument();
+});
+
+test("PageHead can keep its title for screen readers only", () => {
+  render(<PageHead title="Game" hideTitle />);
+  expect(screen.getByRole("heading", { name: "Game" })).toHaveClass("visually-hidden");
+});
+
+test("Columns takes a layout class and Stack stacks its children", () => {
+  const { container } = render(
+    <Columns layout="main-side">
+      <Stack>
+        <p>a</p>
+      </Stack>
+      <p>b</p>
+    </Columns>,
+  );
+  expect(container.firstChild).toHaveClass("cols", "main-side");
+  expect(container.querySelector(".stack")).toContainElement(screen.getByText("a"));
 });

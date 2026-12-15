@@ -13,7 +13,7 @@ import {
   type ImageSource,
 } from "../images";
 import { Status } from "../stats/Status";
-import { Panel, tone, usePageTitle } from "../ui";
+import { PageHead, Panel, tone, usePageTitle } from "../ui";
 import "./settings.css";
 
 const HELP: Record<ImageSource, string> = {
@@ -179,9 +179,7 @@ export function SettingsPage() {
   usePageTitle("Settings");
   return (
     <section>
-      <header className="page-head">
-        <h2>Settings</h2>
-      </header>
+      <PageHead title="Settings" />
       <Panel title="Logos and pictures" tone="ink">
         <div className="panel-body">
           <SourcePicker />

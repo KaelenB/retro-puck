@@ -45,37 +45,43 @@ function Page({ route }: { route: Route }) {
   }
 }
 
+function Masthead({ current }: { current: string | null }) {
+  return (
+    <header className="masthead">
+      <div className="masthead-inner">
+        <a className="wordmark" href={href("seasons")}>
+          <Icon name="puck" />
+          <h1>retro-puck</h1>
+        </a>
+        {current !== null && (
+          <nav className="site-nav" aria-label="Sections">
+            <ul>
+              {SECTIONS.map(([path, label]) => (
+                <li key={path}>
+                  <a href={href(path)} aria-current={current === path ? "page" : undefined}>
+                    <Icon name={path} />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <p className="tagline">Every season, every box score</p>
+      </div>
+    </header>
+  );
+}
+
 export function App() {
   const route = useRoute();
   const current = route.parts[0] ?? "seasons";
   return (
-    <>
-      <header className="masthead">
-        <div className="masthead-inner">
-          <a className="wordmark" href={href("seasons")}>
-            <Icon name="puck" />
-            <h1>retro-puck</h1>
-          </a>
-          <p className="tagline">Every season, every box score</p>
-        </div>
-      </header>
-      <AuthGate>
-        <nav className="site-nav" aria-label="Sections">
-          <ul>
-            {SECTIONS.map(([path, label]) => (
-              <li key={path}>
-                <a href={href(path)} aria-current={current === path ? "page" : undefined}>
-                  <Icon name={path} />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <main className="page">
-          <Page route={route} />
-        </main>
-      </AuthGate>
-    </>
+    <AuthGate signedOut={<Masthead current={null} />}>
+      <Masthead current={current} />
+      <main className="page">
+        <Page route={route} />
+      </main>
+    </AuthGate>
   );
 }

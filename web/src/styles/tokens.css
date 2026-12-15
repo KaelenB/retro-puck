@@ -54,6 +54,8 @@
   --rp-text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
   --rp-text-2xl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
   --rp-text-3xl: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  /* Page titles: big enough to anchor the page, small enough to share a row with controls. */
+  --rp-text-title: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
 
   /* Spacing: 4 px base. */
   --rp-space-1: 0.25rem;
@@ -74,10 +76,14 @@
   --rp-shadow-offset-sm: 2px 2px 0 var(--rp-ink);
 
   /* Layout */
-  --rp-content-max: 72rem;
-  --rp-header-h: 3.5rem;
+  --rp-content-max: 96rem;
+  --rp-header-h: 3rem;
   --rp-tabbar-h: 3.75rem;
   --rp-tap: 44px;
+  /* Controls on mouse screens; touch screens keep --rp-tap. */
+  --rp-control: 2rem;
+  /* Two-column layouts start here. */
+  --rp-cols-min: 64rem;
   --rp-chart-h: clamp(9rem, 7rem + 8vw, 13rem);
 
   /* Motion */

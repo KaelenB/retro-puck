@@ -3,7 +3,7 @@ import { fetchCoverage, formatEta, type CoverageResponse } from "./api";
 import { Controls } from "./Controls";
 import { CoverageGrid } from "./CoverageGrid";
 import "./coverage.css";
-import { Panel, TableScroll, usePageTitle } from "../ui";
+import { PageHead, Panel, TableScroll, usePageTitle } from "../ui";
 import { count, percent } from "../stats/format";
 
 const REFRESH_MS = 60_000;
@@ -45,9 +45,7 @@ export function CoveragePage() {
   const { totals } = data;
   return (
     <section className="coverage">
-      <header className="page-head">
-        <h2>Data coverage</h2>
-      </header>
+      <PageHead title="Data coverage" />
       <Controls
         onChange={() => {
           setReload((n) => n + 1);

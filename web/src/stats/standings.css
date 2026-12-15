@@ -1,30 +1,5 @@
 /* Standings page: view switch, group rows, cut line, clinch and tiebreak tags, bracket. */
 
-.standings-title {
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.season-pick select {
-  min-height: var(--rp-tap);
-  padding: 0 var(--rp-space-6) 0 var(--rp-space-3);
-  font-family: var(--rp-font-display);
-  /* 16 px stops iOS Safari zooming the page on focus. */
-  font-size: max(var(--rp-text-lg), 16px);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: var(--rp-ink);
-  background: var(--rp-paper-raised);
-  border: var(--rp-border);
-  border-radius: var(--rp-radius-sm);
-  box-shadow: var(--rp-shadow-offset-sm);
-}
-
-.standings-meta {
-  margin: 0;
-  font-size: var(--rp-text-sm);
-}
-
 /* Six views: the switch scrolls sideways on phones instead of widening the page. */
 .toggle.views {
   max-width: 100%;

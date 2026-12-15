@@ -1,5 +1,67 @@
 import { useEffect, useState, type ReactNode } from "react";
 
+/**
+ * The head of every page, on one row: an optional mark (logo, picture), then crumbs, title and
+ * facts stacked, then the page's controls (season picker, game-type switch) on the right. On
+ * phones the controls wrap under the title. See "Page head" in docs/design/README.md.
+ */
+export function PageHead({
+  title,
+  crumbs,
+  mark,
+  meta,
+  actions,
+  hideTitle = false,
+  children,
+}: {
+  title: string;
+  crumbs?: ReactNode;
+  mark?: ReactNode;
+  meta?: ReactNode;
+  actions?: ReactNode;
+  /** Keep the title for screen readers only, when the page's first panel says it already. */
+  hideTitle?: boolean;
+  /** A second row under the head, for a view switch too wide to share the title row. */
+  children?: ReactNode;
+}) {
+  return (
+    <header className="page-head">
+      <div className="page-head-row">
+        {mark}
+        <div className="page-id">
+          {crumbs !== undefined && <p className="crumbs">{crumbs}</p>}
+          <h2 className={hideTitle ? "visually-hidden" : undefined}>{title}</h2>
+          {meta !== undefined && <div className="page-meta">{meta}</div>}
+        </div>
+        {actions !== undefined && <div className="page-actions">{actions}</div>}
+      </div>
+      {children}
+    </header>
+  );
+}
+
+/**
+ * Side-by-side columns on wide screens (from --rp-cols-min), one column on narrower ones.
+ * `half` splits evenly; `main-side` gives the first column two thirds; `side-main` the second.
+ */
+export function Columns({
+  layout = "half",
+  className,
+  children,
+}: {
+  layout?: "half" | "main-side" | "side-main";
+  className?: string;
+  children: ReactNode;
+}) {
+  const classes = ["cols", layout, className].filter((c) => c !== undefined).join(" ");
+  return <div className={classes}>{children}</div>;
+}
+
+/** A column of panels with the page's gap between them, for use inside Columns. */
+export function Stack({ children }: { children: ReactNode }) {
+  return <div className="stack">{children}</div>;
+}
+
 /** A card with a banner title; see "Panel" in docs/design/README.md. */
 export function Panel({
   title,

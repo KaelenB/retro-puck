@@ -28,7 +28,7 @@ import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { firstTeam } from "../images";
 import { PlayerPhoto } from "../marks";
-import { Panel, TableScroll, usePageTitle } from "../ui";
+import { PageHead, Panel, TableScroll, usePageTitle } from "../ui";
 
 const SEARCH_DELAY_MS = 200;
 
@@ -51,9 +51,7 @@ export function PlayerSearch({ initial }: { initial: string }) {
 
   return (
     <section>
-      <header className="page-head">
-        <h2>Players</h2>
-      </header>
+      <PageHead title="Players" />
       <label className="field search">
         Search players
         <input

@@ -5,16 +5,14 @@ import { count, num, plusMinus, svPct, typeQuery, type GameType } from "./format
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { TeamMark } from "../marks";
-import { Abbr, Panel, TableScroll, usePageTitle } from "../ui";
+import { Abbr, PageHead, Panel, TableScroll, usePageTitle } from "../ui";
 
 export function SeasonList() {
   const state = useApi<SeasonSummary[]>("/seasons");
   usePageTitle("Seasons");
   return (
     <section>
-      <header className="page-head">
-        <h2>Seasons</h2>
-      </header>
+      <PageHead title="Seasons" />
       <Status state={state} what="seasons" />
       {state.data?.length === 0 && <p>No seasons loaded yet. Acquisition adds them as it runs.</p>}
       {state.data !== null && state.data.length > 0 && (
@@ -55,13 +53,11 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
   usePageTitle(`${s?.label ?? seasonId} season`);
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href("seasons")}>Seasons</a>
-        </p>
-        <h2>{s?.label ?? seasonId}</h2>
-        <GameTypeToggle path={`seasons/${seasonId}`} type={type} />
-      </header>
+      <PageHead
+        title={s?.label ?? seasonId}
+        crumbs={<a href={href("seasons")}>Seasons</a>}
+        actions={<GameTypeToggle path={`seasons/${seasonId}`} type={type} />}
+      />
       <Status state={state} what="season" />
       {s !== null && (
         <>

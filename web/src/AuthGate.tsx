@@ -2,7 +2,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { checkKey, saveKey, savedKey, UNAUTHORIZED_EVENT } from "./auth";
 import { Panel } from "./ui";
 
-export function AuthGate({ children }: { children: ReactNode }) {
+/** Shows its children once the admin key is accepted, and a sign-in form (under `signedOut`,
+ * the shell without section tabs) until then. */
+export function AuthGate({ signedOut, children }: { signedOut: ReactNode; children: ReactNode }) {
   const [signedIn, setSignedIn] = useState(savedKey() !== null);
   const [key, setKey] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -22,56 +24,59 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (signedIn) return <>{children}</>;
 
   return (
-    <main className="page">
-      <Panel title="Sign in" tone="ink" className="sign-in">
-        <form
-          className="panel-body"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setBusy(true);
-            checkKey(key)
-              .then((ok) => {
-                if (ok) {
-                  saveKey(key);
-                  setKey("");
-                  setError(null);
-                  setSignedIn(true);
-                } else {
-                  setError("That admin key was not accepted.");
-                }
-              })
-              .catch((err: unknown) => {
-                setError(err instanceof Error ? err.message : String(err));
-              })
-              .finally(() => {
-                setBusy(false);
-              });
-          }}
-        >
-          <p className="muted">
-            This copy of retro-puck is private. Enter the admin key to continue.
-          </p>
-          <label className="field">
-            Admin key
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={key}
-              onChange={(e) => {
-                setKey(e.target.value);
-              }}
-            />
-          </label>
-          <button type="submit" className="primary" disabled={busy || key === ""}>
-            Sign in
-          </button>
-          {error !== null && (
-            <p className="banner error" role="alert">
-              {error}
+    <>
+      {signedOut}
+      <main className="page">
+        <Panel title="Sign in" tone="ink" className="sign-in">
+          <form
+            className="panel-body"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setBusy(true);
+              checkKey(key)
+                .then((ok) => {
+                  if (ok) {
+                    saveKey(key);
+                    setKey("");
+                    setError(null);
+                    setSignedIn(true);
+                  } else {
+                    setError("That admin key was not accepted.");
+                  }
+                })
+                .catch((err: unknown) => {
+                  setError(err instanceof Error ? err.message : String(err));
+                })
+                .finally(() => {
+                  setBusy(false);
+                });
+            }}
+          >
+            <p className="muted">
+              This copy of retro-puck is private. Enter the admin key to continue.
             </p>
-          )}
-        </form>
-      </Panel>
-    </main>
+            <label className="field">
+              Admin key
+              <input
+                type="password"
+                autoComplete="current-password"
+                value={key}
+                onChange={(e) => {
+                  setKey(e.target.value);
+                }}
+              />
+            </label>
+            <button type="submit" className="primary" disabled={busy || key === ""}>
+              Sign in
+            </button>
+            {error !== null && (
+              <p className="banner error" role="alert">
+                {error}
+              </p>
+            )}
+          </form>
+        </Panel>
+      </main>
+    </>
   );
 }
