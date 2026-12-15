@@ -38,9 +38,3 @@ export function bucket(pct: number, available: number): string {
   if (pct >= 25) return "b1";
   return "b0";
 }
-
-/** "1917-18" from 19171918. */
-export function seasonLabel(seasonId: number): string {
-  const start = Math.floor(seasonId / 10000);
-  return `${String(start)}-${String(seasonId % 100).padStart(2, "0")}`;
-}

@@ -586,7 +586,6 @@ td.today .cal-day {
   display: none;
 }
 
-table.stats.periods + table.stats.periods,
 .table-scroll + .table-scroll {
   border-top: var(--rp-border);
 }
@@ -716,10 +715,11 @@ table.stats.periods + table.stats.periods,
   border-radius: 3px;
 }
 
-table.stats.penalties td.name {
-  font-family: var(--rp-font-body);
-  text-align: left;
-  white-space: nowrap;
+/* Box score tables: a fixed name column, so the away and home tables line up. */
+
+table.stats.box th[scope="row"],
+table.stats.box thead th:first-child {
+  width: 13rem;
 }
 
 /* Shot map: original line drawing of a rink. */

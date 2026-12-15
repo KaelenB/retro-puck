@@ -14,7 +14,7 @@ import { useApi } from "../data";
 import { TeamMark } from "../marks";
 import { href } from "../router";
 import { Panel, TableScroll } from "../ui";
-import { plusMinus } from "./format";
+import { dateLabel, DASH, num, perGame, plusMinus, svPct } from "./format";
 import { Status } from "./Status";
 import "./standings.css";
 
@@ -60,18 +60,6 @@ function record(r: WinLoss, ties: boolean): string {
   const parts = [r.wins, r.losses, r.otLosses];
   if (ties) parts.push(r.ties);
   return parts.join("-");
-}
-
-function pct(v: number | null): string {
-  return v === null ? "–" : v.toFixed(3).replace(/^0/, "");
-}
-
-function dateLabel(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 function TeamCell({
@@ -146,7 +134,7 @@ function columns(ties: boolean): Column[] {
       label: "P%",
       title: "Points percentage",
       sort: (t) => t.pointsPct ?? 0,
-      cell: (t) => pct(t.pointsPct),
+      cell: (t) => svPct(t.pointsPct),
     },
     n("rw", "RW", "Regulation wins"),
     n("row", "ROW", "Regulation and overtime wins"),
@@ -171,7 +159,7 @@ function columns(ties: boolean): Column[] {
       label: "STRK",
       title: "Current streak",
       sort: null,
-      cell: (t) => t.streak ?? "–",
+      cell: (t) => t.streak ?? DASH,
     },
   ];
 }
@@ -219,28 +207,28 @@ function splitColumns(ties: boolean): Column[] {
       label: "STRK",
       title: "Current streak",
       sort: null,
-      cell: (t) => t.streak ?? "–",
+      cell: (t) => t.streak ?? DASH,
     },
     {
       key: "gfpg",
       label: "GF/GP",
       title: "Goals for per game",
       sort: (t) => (t.gp > 0 ? t.goalsFor / t.gp : 0),
-      cell: (t) => (t.gp > 0 ? (t.goalsFor / t.gp).toFixed(2) : "–"),
+      cell: (t) => perGame(t.goalsFor, t.gp),
     },
     {
       key: "gapg",
       label: "GA/GP",
       title: "Goals against per game (fewest first)",
       sort: (t) => (t.gp > 0 ? -t.goalsAgainst / t.gp : 0),
-      cell: (t) => (t.gp > 0 ? (t.goalsAgainst / t.gp).toFixed(2) : "–"),
+      cell: (t) => perGame(t.goalsAgainst, t.gp),
     },
     {
       key: "pace",
       label: "Pace",
       title: "Points over a full season at the current rate",
       sort: (t) => t.pace ?? 0,
-      cell: (t) => (t.pace === null ? "–" : String(t.pace)),
+      cell: (t) => num(t.pace),
       em: true,
     },
     {
@@ -248,7 +236,7 @@ function splitColumns(ties: boolean): Column[] {
       label: "Left",
       title: "Games left",
       sort: null,
-      cell: (t) => (t.remaining === null ? "–" : String(t.remaining)),
+      cell: (t) => num(t.remaining),
     },
   ];
 }

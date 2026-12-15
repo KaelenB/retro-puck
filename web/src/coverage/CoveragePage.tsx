@@ -4,6 +4,7 @@ import { Controls } from "./Controls";
 import { CoverageGrid } from "./CoverageGrid";
 import "./coverage.css";
 import { Panel, TableScroll } from "../ui";
+import { count, percent } from "../stats/format";
 
 const REFRESH_MS = 60_000;
 
@@ -59,26 +60,26 @@ export function CoveragePage() {
       <dl className="tiles" aria-label="Totals">
         <div className="tile feature">
           <dt>Complete</dt>
-          <dd>{totals.pct.toFixed(1)}%</dd>
+          <dd>{percent(totals.pct, { sign: true })}</dd>
           <div className="meter" aria-hidden="true">
             <span style={{ width: `${Math.min(100, totals.pct).toFixed(1)}%` }} />
           </div>
         </div>
         <div className="tile">
           <dt>Processed</dt>
-          <dd>{totals.done.toLocaleString()}</dd>
+          <dd>{count(totals.done)}</dd>
         </div>
         <div className="tile">
           <dt>Missing</dt>
-          <dd>{totals.missing.toLocaleString()}</dd>
+          <dd>{count(totals.missing)}</dd>
         </div>
         <div className="tile">
           <dt>Failed</dt>
-          <dd>{totals.failed.toLocaleString()}</dd>
+          <dd>{count(totals.failed)}</dd>
         </div>
         <div className="tile">
           <dt>Not available</dt>
-          <dd>{totals.unavailable.toLocaleString()}</dd>
+          <dd>{count(totals.unavailable)}</dd>
         </div>
         <div className="tile">
           <dt>Estimated finish</dt>

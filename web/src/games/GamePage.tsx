@@ -9,7 +9,7 @@ import type {
 import { useApi } from "../data";
 import { TeamMark } from "../marks";
 import { href } from "../router";
-import { plusMinus, svPct, toi } from "../stats/format";
+import { count, DASH, dateLabel, fractionPct, plusMinus, svPct, toi } from "../stats/format";
 import { Status } from "../stats/Status";
 import { Panel, TableScroll } from "../ui";
 import { startTime } from "./calendar";
@@ -17,15 +17,7 @@ import "./games.css";
 
 const code = (s: GameSide) => s.abbrev ?? s.name.slice(0, 3).toUpperCase();
 
-function gameDate(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
+const gameDate = (date: string) => dateLabel(date, "long");
 
 function status(g: GameDetail): string {
   if (g.home.score !== null) {
@@ -62,7 +54,7 @@ function Scoreboard({ g }: { g: GameDetail }) {
           <a href={href(`teams/${String(s.teamId)}`)}>{s.name}</a>
         </div>
         <span className="sb-score" aria-label={`${s.name} ${String(s.score ?? "")}`}>
-          {s.score ?? "–"}
+          {s.score ?? DASH}
         </span>
       </div>
     );
@@ -96,54 +88,60 @@ function Periods({ g }: { g: GameDetail }) {
     [g.home, "home"],
   ];
   const so = g.shootout.length > 0;
-  const table = (what: "goals" | "shots") => (
-    <TableScroll label={what === "goals" ? "Goals by period" : "Shots by period"}>
-      <table className="stats periods">
-        <thead>
-          <tr>
-            <th scope="col">{what === "goals" ? "Goals" : "Shots"}</th>
-            {g.periods.map((p) => (
-              <th key={p.period} scope="col">
-                {p.period}
-              </th>
-            ))}
-            {what === "goals" && so && <th scope="col">SO</th>}
-            <th scope="col">T</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([s, k]) => (
-            <tr key={k}>
-              <th scope="row">{code(s)}</th>
-              {g.periods.map((p) => (
-                <td key={p.period}>{p[k][what]}</td>
-              ))}
-              {what === "goals" && so && (
-                <td>{g.shootout.filter((a) => a.scored && a.teamId === s.teamId).length}</td>
-              )}
-              <td className="em">
-                {what === "goals" && s.score !== null
-                  ? s.score
-                  : g.periods.reduce((a, p) => a + p[k][what], 0)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </TableScroll>
+  // Goals and shots share one table so their period columns line up; each half starts with
+  // its own header row.
+  const head = (what: "goals" | "shots") => (
+    <tr className={what === "goals" ? undefined : "subhead"}>
+      <th scope="col">{what === "goals" ? "Goals" : "Shots"}</th>
+      {g.periods.map((p) => (
+        <th key={p.period} scope="col">
+          {p.period}
+        </th>
+      ))}
+      {so && <th scope="col">{what === "goals" ? "SO" : ""}</th>}
+      <th scope="col">T</th>
+    </tr>
   );
+  const body = (what: "goals" | "shots") =>
+    rows.map(([s, k]) => (
+      <tr key={`${what}-${k}`}>
+        <th scope="row">{code(s)}</th>
+        {g.periods.map((p) => (
+          <td key={p.period}>{p[k][what]}</td>
+        ))}
+        {so && (
+          <td>
+            {what === "goals"
+              ? g.shootout.filter((a) => a.scored && a.teamId === s.teamId).length
+              : ""}
+          </td>
+        )}
+        <td className="em">
+          {what === "goals" && s.score !== null
+            ? s.score
+            : g.periods.reduce((a, p) => a + p[k][what], 0)}
+        </td>
+      </tr>
+    ));
   return (
     <Panel title="By period" tone="blue">
-      {table("goals")}
-      {table("shots")}
+      <TableScroll label="Goals and shots by period">
+        <table className="stats periods">
+          <thead>{head("goals")}</thead>
+          <tbody>{body("goals")}</tbody>
+          <tbody>
+            {head("shots")}
+            {body("shots")}
+          </tbody>
+        </table>
+      </TableScroll>
     </Panel>
   );
 }
 
 function TeamStats({ g }: { g: GameDetail }) {
   if (g.teamStats.length === 0) return null;
-  const fmt = (v: number | null, pct: boolean) =>
-    v === null ? "–" : pct ? `${(v * 100).toFixed(1)}%` : String(v);
+  const fmt = (v: number | null, pct: boolean) => (pct ? fractionPct(v, { sign: true }) : count(v));
   return (
     <Panel title="Team stats">
       <div className="panel-body">
@@ -278,9 +276,15 @@ function Penalties({ g }: { g: GameDetail }) {
           <thead>
             <tr>
               <th scope="col">Time</th>
-              <th scope="col">Team</th>
-              <th scope="col">Player</th>
-              <th scope="col">Infraction</th>
+              <th scope="col" className="text">
+                Team
+              </th>
+              <th scope="col" className="text">
+                Player
+              </th>
+              <th scope="col" className="text">
+                Infraction
+              </th>
               <th scope="col">Min</th>
             </tr>
           </thead>
@@ -292,14 +296,14 @@ function Penalties({ g }: { g: GameDetail }) {
                   <th scope="row">
                     {p.period} {toi(p.time)}
                   </th>
-                  <td>{t === null ? "" : code(t)}</td>
-                  <td className="name">{p.player === null ? "Bench" : <Player p={p.player} />}</td>
-                  <td className="name">
+                  <td className="text">{t === null ? DASH : code(t)}</td>
+                  <td className="text">{p.player === null ? "Bench" : <Player p={p.player} />}</td>
+                  <td className="text">
                     {p.infraction === null
                       ? ""
                       : p.infraction.charAt(0).toUpperCase() + p.infraction.slice(1)}
                   </td>
-                  <td>{p.minutes ?? ""}</td>
+                  <td>{p.minutes ?? DASH}</td>
                 </tr>
               );
             })}
@@ -387,7 +391,7 @@ function Skaters({ side, rows, shifts }: { side: GameSide; rows: GameSkater[]; s
   return (
     <Panel title={`${code(side)} skaters`}>
       <TableScroll label={`${side.name} skaters`}>
-        <table className="stats">
+        <table className="stats box">
           <thead>
             <tr>
               <th scope="col">Player</th>
@@ -411,18 +415,18 @@ function Skaters({ side, rows, shifts }: { side: GameSide; rows: GameSkater[]; s
                 <th scope="row">
                   <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
                 </th>
-                <td>{p.position ?? ""}</td>
+                <td>{p.position ?? DASH}</td>
                 <td>{p.goals}</td>
                 <td>{p.assists}</td>
                 <td className="em">{p.points}</td>
                 <td>{plusMinus(p.plusMinus)}</td>
                 <td>{p.shots}</td>
                 <td>{p.pim}</td>
-                <td>{p.hits ?? "–"}</td>
-                <td>{p.blocks ?? "–"}</td>
-                <td>{p.faceoffPct === null ? "–" : (p.faceoffPct * 100).toFixed(0)}</td>
+                <td>{count(p.hits)}</td>
+                <td>{count(p.blocks)}</td>
+                <td>{fractionPct(p.faceoffPct)}</td>
                 <td>{toi(p.toi)}</td>
-                {shifts && <td>{p.shifts ?? "–"}</td>}
+                {shifts && <td>{count(p.shifts)}</td>}
               </tr>
             ))}
           </tbody>
@@ -437,7 +441,7 @@ function Goalies({ side, rows }: { side: GameSide; rows: GameGoalie[] }) {
   return (
     <Panel title={`${code(side)} goalies`} tone="blue">
       <TableScroll label={`${side.name} goalies`}>
-        <table className="stats">
+        <table className="stats box">
           <thead>
             <tr>
               <th scope="col">Goalie</th>
@@ -455,7 +459,7 @@ function Goalies({ side, rows }: { side: GameSide; rows: GameGoalie[] }) {
                 <th scope="row">
                   <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
                 </th>
-                <td>{p.decision ?? ""}</td>
+                <td>{p.decision ?? DASH}</td>
                 <td>{p.shotsAgainst}</td>
                 <td>{p.saves}</td>
                 <td>{p.goalsAgainst}</td>

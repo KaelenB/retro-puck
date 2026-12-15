@@ -1,7 +1,7 @@
 import type { SeasonDetail, SeasonSummary } from "@retro-puck/api/views";
 import { useApi } from "../data";
 import { href } from "../router";
-import { svPct, typeQuery, type GameType } from "./format";
+import { count, num, svPct, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { TeamMark } from "../marks";
@@ -30,8 +30,8 @@ export function SeasonList() {
                     {s.label}
                   </a>
                   <span className="card-meta">
-                    {s.teams} teams · {s.gamesLoaded.toLocaleString()}
-                    {scheduled !== null && <> of {scheduled.toLocaleString()}</>} games
+                    {s.teams} teams · {count(s.gamesLoaded)}
+                    {scheduled !== null && <> of {count(scheduled)}</>} games
                   </span>
                   {pct !== null && (
                     <div className="meter" aria-hidden="true">
@@ -168,7 +168,7 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                         <td>{g.gp}</td>
                         <td>{g.wins}</td>
                         <td className="em">{svPct(g.svPct)}</td>
-                        <td>{g.gaa?.toFixed(2) ?? "–"}</td>
+                        <td>{num(g.gaa, 2)}</td>
                       </tr>
                     ))}
                   </tbody>
