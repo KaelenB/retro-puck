@@ -220,5 +220,7 @@ test("team page takes the season from the path", async () => {
   await screen.findByRole("link", { name: "Connor McDavid" });
   expect(calls).toContain("/api/teams/22/seasons/20222023");
   expect(screen.getByLabelText("Record")).toHaveTextContent("50-30-2");
-  expect(document.title).toBe("Edmonton Oilers 2022-23 · retro-puck");
+  await waitFor(() => {
+    expect(document.title).toBe("Edmonton Oilers 2022-23 · retro-puck");
+  });
 });
