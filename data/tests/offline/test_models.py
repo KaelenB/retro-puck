@@ -66,8 +66,9 @@ def test_shift_without_detail_code() -> None:
     raw = json.loads(load("shifts_2024020001"))
     raw["data"][0]["detailCode"] = None
     raw["data"][0]["eventNumber"] = None
+    raw["data"][0]["hexValue"] = None
     row = ShiftCharts.model_validate(raw).data[0]
-    assert row.detail_code is None and row.event_number is None
+    assert row.detail_code is None and row.event_number is None and row.hex_value is None
 
 
 def test_club_schedule_game_with_bare_period_descriptor() -> None:
