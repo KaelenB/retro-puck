@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "../App";
 import { clearApiCache } from "../data";
@@ -107,7 +107,10 @@ test("season page names the tab, signs the goal differential and explains header
   window.location.hash = "#/seasons/20232024";
   render(<App />);
   await screen.findByRole("link", { name: "Edmonton Oilers" });
-  expect(document.title).toBe("2023-24 season · retro-puck");
+  // The title is set in an effect, which can land a tick after the table renders.
+  await waitFor(() => {
+    expect(document.title).toBe("2023-24 season · retro-puck");
+  });
   expect(screen.getByText("+2")).toBeInTheDocument();
   expect(screen.getAllByTitle("Games played").length).toBeGreaterThan(0);
 });
