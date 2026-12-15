@@ -187,3 +187,89 @@ export interface GameDetail {
   skaters: { home: GameSkater[]; away: GameSkater[] };
   goalies: { home: GameGoalie[]; away: GameGoalie[] };
 }
+
+/** Forwards, defense or goalies: the row groups of the shift and lineup charts. */
+export type LineupGroup = "F" | "D" | "G";
+
+/** One shift, in seconds into its period. */
+export interface ShiftSpan {
+  period: number;
+  start: number;
+  end: number;
+}
+
+export interface ShiftPlayer {
+  playerId: number;
+  name: string;
+  position: string | null;
+  group: LineupGroup;
+  /** Sum of shift lengths, seconds. */
+  toi: number;
+  shifts: ShiftSpan[];
+}
+
+export interface ShiftPeriod {
+  period: number;
+  /** "1st", "OT", "2OT". */
+  label: string;
+  /** Seconds: 20:00 for regulation, the last shift's end for a period cut short by a goal. */
+  length: number;
+}
+
+/** A goal or penalty to mark on the shift chart's time axis. */
+export interface ShiftEvent {
+  kind: "goal" | "penalty";
+  period: number;
+  time: number;
+  teamId: number | null;
+  /** "Goal, Avery Stone (PP)" or "Penalty, Casey Moor, 2 min high sticking". */
+  label: string;
+}
+
+/** GET /games/{id}/shifts: every shift of a game for the shift chart (shootout left out). */
+export interface GameShifts {
+  gameId: number;
+  gameType: number;
+  home: GameSide;
+  away: GameSide;
+  periods: ShiftPeriod[];
+  players: { home: ShiftPlayer[]; away: ShiftPlayer[] };
+  events: ShiftEvent[];
+}
+
+/** A game column of the team lineup chart. */
+export interface LineupGame {
+  gameId: number;
+  date: string;
+  home: boolean;
+  /** Opponent tri-code that season, or its name. */
+  opponent: string;
+  result: GameResult | null;
+}
+
+/** A player's game in the lineup chart; null in `games` means not in the lineup. */
+export interface LineupCell {
+  /** Seconds; null when the box score has no ice time (before 1997-98). */
+  toi: number | null;
+}
+
+export interface LineupPlayer {
+  playerId: number;
+  name: string;
+  position: string | null;
+  group: LineupGroup;
+  /** One entry per game in `TeamLineup.games`, in order. */
+  games: (LineupCell | null)[];
+}
+
+/** GET /games/teams/{id}/lineup?season=&type=: who dressed in each of a team's games that
+ * season, with ice time. Only games whose box score is loaded are columns. */
+export interface TeamLineup {
+  teamId: number;
+  name: string;
+  seasonId: number;
+  label: string;
+  gameType: number;
+  games: LineupGame[];
+  players: LineupPlayer[];
+}

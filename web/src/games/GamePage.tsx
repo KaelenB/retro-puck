@@ -13,6 +13,7 @@ import { count, DASH, dateLabel, fractionPct, plusMinus, svPct, toi } from "../s
 import { Status } from "../stats/Status";
 import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 import { startTime } from "./calendar";
+import { ShiftChart } from "./ShiftChart";
 import "./games.css";
 
 const code = (s: GameSide) => s.abbrev ?? s.name.slice(0, 3).toUpperCase();
@@ -587,6 +588,7 @@ export function GamePage({ gameId }: { gameId: string }) {
           <Goalies side={g.away} rows={g.goalies.away} />
           <Skaters side={g.home} rows={g.skaters.home} shifts={g.loaded.shifts} />
           <Goalies side={g.home} rows={g.goalies.home} />
+          {g.loaded.shifts && <ShiftChart gameId={g.gameId} />}
         </>
       )}
     </section>

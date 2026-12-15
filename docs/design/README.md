@@ -174,6 +174,21 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   display scores, the winner in red), then period tables, team comparison bars (away blue on
   the left, home red on the right), scoring summary, an original line-drawn rink shot map (home
   shoots right), penalties and each team's skaters and goalies.
+- **Gantt** (`web/src/games/Gantt.tsx`): one row per player, bars on a shared axis, grouped
+  forwards / defense / goalies under sunk-paper group rows. The name column (with a short mono
+  note such as TOI or GP) stays pinned while the plot scrolls sideways; phones show last names
+  only. Major ticks (period breaks, month starts) draw a rule down the plot. A readout above the
+  plot names the hovered or tapped bar; the bars themselves are hidden from screen readers and
+  a "Table view" disclosure under the chart carries the same numbers. Two uses:
+  - **Shift chart** (game review, when shifts are loaded): every shift on one game clock
+    (regulation 20:00 periods, overtime to its end, shootout left out), away team blue
+    (`--rp-series-2`) and home team red (`--rp-series-1`) as in the team comparison bars. Goals
+    are dots on the axis with a dashed rule in the scoring team's colour; penalties are hollow
+    diamonds.
+  - **Lineup by game** (team season page): a cell per game the player dressed for, shaded on
+    the coverage ramp by ice time (under 12:00, 12:00+, 16:00+, 20:00+; a goalie's full game is
+    the top step), a dashed outline for a backup goalie who didn't play, and a gap for a game
+    out of the lineup. Only games with a loaded box score are columns.
 - **Standings**: a scrolling segmented switch for the views (wild card, division, conference,
   league, playoffs, splits); blue group rows for divisions and "Wild card"; a red double rule
   under the last playoff spot; small mono tags after a team for clinch marks (gold for
@@ -201,4 +216,5 @@ Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px w
 [phone standings](screens/standings-mobile-wildcard.png),
 [desktop playoff picture](screens/standings-desktop-playoffs.png). Games: [desktop calendar](screens/desktop-calendar.png),
 [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png),
-[phone game, dark](screens/mobile-game-dark.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[phone game, dark](screens/mobile-game-dark.png), [desktop shift chart](screens/desktop-shift-chart.png),
+[phone shift chart, dark](screens/mobile-shift-chart-dark.png), [desktop lineup by game](screens/desktop-lineup.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).

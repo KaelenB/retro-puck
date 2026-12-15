@@ -11,6 +11,7 @@ import { DASH, num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
+import { LineupChart } from "../games/LineupChart";
 import { TeamMark } from "../marks";
 import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 
@@ -190,6 +191,7 @@ export function RosterPage({
           ) : (
             <RosterGoalies rows={r.goalies} />
           )}
+          <LineupChart teamId={teamId} seasonId={seasonId} type={type} />
         </>
       )}
     </section>
