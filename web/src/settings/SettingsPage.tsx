@@ -13,7 +13,7 @@ import {
   type ImageSource,
 } from "../images";
 import { Status } from "../stats/Status";
-import { PageHead, Panel, tone, usePageTitle } from "../ui";
+import { Columns, PageHead, Panel, tone, usePageTitle } from "../ui";
 import "./settings.css";
 
 const HELP: Record<ImageSource, string> = {
@@ -180,12 +180,14 @@ export function SettingsPage() {
   return (
     <section>
       <PageHead title="Settings" />
-      <Panel title="Logos and pictures" tone="ink">
-        <div className="panel-body">
-          <SourcePicker />
-        </div>
-      </Panel>
-      <CustomImages />
+      <Columns layout="side-main">
+        <Panel title="Logos and pictures" tone="ink">
+          <div className="panel-body">
+            <SourcePicker />
+          </div>
+        </Panel>
+        <CustomImages />
+      </Columns>
     </section>
   );
 }

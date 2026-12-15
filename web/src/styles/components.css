@@ -667,6 +667,10 @@ input[type="range"] {
   .stat-line > div {
     border-bottom: 1px dashed var(--rp-rule);
   }
+
+  .stat-line dt {
+    white-space: normal;
+  }
 }
 
 /* Stat tiles: big numbers with a small caption. */
@@ -746,8 +750,29 @@ input[type="range"] {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--rp-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--rp-space-3);
+}
+
+/* Phones: one compact row per card, smaller marks. */
+@media (max-width: 40rem) {
+  .card-grid {
+    gap: var(--rp-space-2);
+  }
+
+  .card {
+    gap: var(--rp-space-2);
+    padding: var(--rp-space-2);
+  }
+
+  .card .mark.md {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .card-title {
+    font-size: var(--rp-text-md);
+  }
 }
 
 .card {
@@ -755,7 +780,7 @@ input[type="range"] {
   display: flex;
   align-items: center;
   gap: var(--rp-space-3);
-  padding: var(--rp-space-3) var(--rp-space-4);
+  padding: var(--rp-space-2) var(--rp-space-3);
   background: var(--rp-paper-raised);
   border: var(--rp-border);
   border-radius: var(--rp-radius);

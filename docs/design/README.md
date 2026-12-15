@@ -163,6 +163,10 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
 - **Switch** (`Switch`): the segmented switch with buttons, for views inside a page that share
   one panel (a player's Box score / NST 5v5 / NST all situations). Use it instead of a second
   panel with the same rows. A panel's switch goes in its `tools` strip under the title.
+- **Coverage page**: totals as a StatLine with the overall meter under it; the by-season grid
+  and failures beside the acquisition controls.
+- **Settings page**: the image-source switch in a narrow column beside the custom image list.
+- **Card lists** (seasons, teams, player search): compact cards, one row each on phones.
 - **Team page**: one page per team, on the latest season unless the path or `?season=` names
   one. Record in the head, roster (skaters and goalies in one panel) beside the schedule and the
   franchise history, whose rows switch seasons; lineup chart below.

@@ -72,6 +72,11 @@
   }
 }
 
+/* Overall progress under the totals line. */
+.coverage-meter {
+  max-width: 40rem;
+}
+
 .coverage .banner p {
   margin: 0;
 }
