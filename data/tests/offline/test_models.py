@@ -68,3 +68,18 @@ def test_shift_without_detail_code() -> None:
     raw["data"][0]["eventNumber"] = None
     row = ShiftCharts.model_validate(raw).data[0]
     assert row.detail_code is None and row.event_number is None
+
+
+def test_club_schedule_game_with_bare_period_descriptor() -> None:
+    # Seen 2026-12 in 2022-23 club schedules: periodDescriptor is {"maxRegulationPeriods": 3}.
+    raw = json.loads(load("schedule_tor_20242025"))
+    raw["games"][1]["periodDescriptor"] = {"maxRegulationPeriods": 3}
+    pd = ClubSchedule.model_validate(raw).games[1].period_descriptor
+    assert pd.number is None and pd.period_type is None and pd.max_regulation_periods == 3
+
+
+def test_play_period_descriptor_still_requires_number() -> None:
+    raw = json.loads(load("pbp_regular"))
+    raw["plays"][0]["periodDescriptor"] = {"maxRegulationPeriods": 3}
+    with pytest.raises(ValueError, match="number"):
+        PlayByPlay.model_validate(raw)

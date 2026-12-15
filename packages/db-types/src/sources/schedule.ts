@@ -22,7 +22,7 @@ export interface ScheduleGame {
   homeTeam: ScheduleTeam;
   id: number;
   neutralSite: boolean;
-  periodDescriptor: PeriodDescriptor;
+  periodDescriptor: SchedulePeriodDescriptor;
   season: number;
   seriesStatus?: {
     [k: string]: unknown;
@@ -70,8 +70,8 @@ export interface Localized {
 export interface GameOutcome {
   lastPeriodType: string;
 }
-export interface PeriodDescriptor {
+export interface SchedulePeriodDescriptor {
   maxRegulationPeriods: number;
-  number: number;
-  periodType: string;
+  number?: number | null;
+  periodType?: string | null;
 }
