@@ -7,8 +7,15 @@ from retropuck.sources.nhl.models.base import (
     JsonObject,
     Localized,
     NhlModel,
-    PeriodDescriptor,
 )
+
+
+class SchedulePeriodDescriptor(NhlModel):
+    # Some schedule games carry only maxRegulationPeriods (seen 2026-12 in 2022-23 club
+    # schedules). Nothing reads the period from the schedule; play-by-play keeps it required.
+    number: int | None = None
+    period_type: str | None = None
+    max_regulation_periods: int
 
 
 class ScheduleTeam(NhlModel):
@@ -45,7 +52,7 @@ class ScheduleGame(NhlModel):
     tv_broadcasts: list[JsonObject]
     away_team: ScheduleTeam
     home_team: ScheduleTeam
-    period_descriptor: PeriodDescriptor
+    period_descriptor: SchedulePeriodDescriptor
     game_outcome: GameOutcome | None = None
     winning_goalie: JsonObject | None = None
     winning_goal_scorer: JsonObject | None = None
