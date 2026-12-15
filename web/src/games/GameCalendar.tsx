@@ -83,10 +83,19 @@ function GameCell({ g }: { g: CalendarGame }) {
 
 /** Month calendar of a team's games, or of a player's team's games with the player's line.
  * Season and month live in the page's query (?season=20242025&month=2024-12), so the back
- * button from a game returns to the same month. */
-export function GameCalendar({ kind, id }: { kind: "team" | "player"; id: string }) {
+ * button from a game returns to the same month. A page that picks the season itself passes
+ * `season`, and the calendar drops its own picker. */
+export function GameCalendar({
+  kind,
+  id,
+  season: fixed,
+}: {
+  kind: "team" | "player";
+  id: string;
+  season?: string;
+}) {
   const route = useRoute();
-  const asked = route.query.get("season");
+  const asked = fixed ?? route.query.get("season");
   const season = asked !== null && /^\d{8}$/.test(asked) ? asked : null;
   const state = useApi<Calendar>(
     `/games/${kind}s/${id}${season === null ? "" : `?season=${season}`}`,
@@ -135,21 +144,23 @@ export function GameCalendar({ kind, id }: { kind: "team" | "player"; id: string
   return (
     <Panel title="Schedule" note={cal.label ?? undefined} className="calendar">
       <div className="cal-controls">
-        <label className="field cal-season">
-          Season
-          <select
-            value={String(cal.seasonId)}
-            onChange={(e) => {
-              window.location.hash = link({ season: e.target.value, month: undefined });
-            }}
-          >
-            {cal.seasons.map((s) => (
-              <option key={s} value={s}>
-                {seasonLabel(s)}
-              </option>
-            ))}
-          </select>
-        </label>
+        {fixed === undefined && (
+          <label className="season-pick cal-season">
+            <span className="visually-hidden">Season</span>
+            <select
+              value={String(cal.seasonId)}
+              onChange={(e) => {
+                window.location.hash = link({ season: e.target.value, month: undefined });
+              }}
+            >
+              {cal.seasons.map((s) => (
+                <option key={s} value={s}>
+                  {seasonLabel(s)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <nav className="cal-nav" aria-label="Month">
           {prev === undefined ? (
             <span className="cal-step" aria-hidden="true" />

@@ -194,3 +194,42 @@ test("a player with no seasons explains that history is still loading", async ()
     await screen.findByText(/No playoff games are loaded for this player yet/),
   ).toBeInTheDocument();
 });
+
+test("the season table switches between box score and each NST situation", async () => {
+  const nstRow = (situation: string, xgfPct: number) => ({
+    seasonId: 19871988,
+    label: "1987-88",
+    situation,
+    teams: "NFL",
+    gp: 60,
+    toi: 900,
+    cfPct: 51,
+    xgfPct,
+    hdcfPct: 50,
+    gfPct: 55,
+    pdo: 1.01,
+    offZoneStartPct: 52,
+    ixg: 10,
+    icf: 200,
+  });
+  const withNst = { ...skater, nst: [nstRow("5v5", 53.1), nstRow("all", 54.2)] };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string) =>
+      url.startsWith("/api/games/")
+        ? new Promise<Response>(() => undefined)
+        : Promise.resolve(new Response(JSON.stringify(withNst))),
+    ),
+  );
+  window.location.hash = "#/players/8400001";
+  render(<App />);
+  const box = await screen.findByRole("button", { name: "Box score" });
+  expect(box).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("rowheader", { name: "Career" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "NST 5v5" }));
+  expect(screen.getByText("53.1")).toBeInTheDocument();
+  expect(screen.queryByText("54.2")).toBeNull();
+  expect(screen.queryByRole("rowheader", { name: "Career" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "NST all situations" }));
+  expect(screen.getByText("54.2")).toBeInTheDocument();
+});

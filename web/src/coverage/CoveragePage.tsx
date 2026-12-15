@@ -3,7 +3,7 @@ import { fetchCoverage, formatEta, type CoverageResponse } from "./api";
 import { Controls } from "./Controls";
 import { CoverageGrid } from "./CoverageGrid";
 import "./coverage.css";
-import { Panel, TableScroll, usePageTitle } from "../ui";
+import { Columns, PageHead, Panel, Stack, StatLine, TableScroll, usePageTitle } from "../ui";
 import { count, percent } from "../stats/format";
 
 const REFRESH_MS = 60_000;
@@ -45,72 +45,60 @@ export function CoveragePage() {
   const { totals } = data;
   return (
     <section className="coverage">
-      <header className="page-head">
-        <h2>Data coverage</h2>
-      </header>
-      <Controls
-        onChange={() => {
-          setReload((n) => n + 1);
-        }}
-      />
+      <PageHead title="Data coverage">
+        <StatLine
+          label="Totals"
+          stats={[
+            { label: "Complete", value: percent(totals.pct, { sign: true }), feature: true },
+            { label: "Processed", value: count(totals.done) },
+            { label: "Missing", value: count(totals.missing) },
+            { label: "Failed", value: count(totals.failed) },
+            { label: "Not available", value: count(totals.unavailable) },
+            { label: "Estimated finish", value: formatEta(data.etaHours, data.paused) },
+          ]}
+        />
+        <div className="meter coverage-meter" aria-hidden="true">
+          <span style={{ width: `${Math.min(100, totals.pct).toFixed(1)}%` }} />
+        </div>
+      </PageHead>
       {data.nstOnHold && (
         <p className="banner" role="status">
           NST paused: key pending or rejected. NHL data keeps loading.
         </p>
       )}
-      <dl className="tiles" aria-label="Totals">
-        <div className="tile feature">
-          <dt>Complete</dt>
-          <dd>{percent(totals.pct, { sign: true })}</dd>
-          <div className="meter" aria-hidden="true">
-            <span style={{ width: `${Math.min(100, totals.pct).toFixed(1)}%` }} />
-          </div>
-        </div>
-        <div className="tile">
-          <dt>Processed</dt>
-          <dd>{count(totals.done)}</dd>
-        </div>
-        <div className="tile">
-          <dt>Missing</dt>
-          <dd>{count(totals.missing)}</dd>
-        </div>
-        <div className="tile">
-          <dt>Failed</dt>
-          <dd>{count(totals.failed)}</dd>
-        </div>
-        <div className="tile">
-          <dt>Not available</dt>
-          <dd>{count(totals.unavailable)}</dd>
-        </div>
-        <div className="tile">
-          <dt>Estimated finish</dt>
-          <dd>{formatEta(data.etaHours, data.paused)}</dd>
-        </div>
-      </dl>
-      {data.rows.length === 0 ? (
-        <p>The ledger is empty. Acquisition fills it as it discovers each season.</p>
-      ) : (
-        <Panel title="By season" note="share of each dataset loaded">
-          <TableScroll label="Coverage by season">
-            <CoverageGrid rows={data.rows} />
-          </TableScroll>
-          <Legend />
-        </Panel>
-      )}
-      {data.failures.length > 0 && (
-        <details className="panel failures">
-          <summary className="panel-title">
-            {data.failures.length} failed {data.failures.length === 1 ? "unit" : "units"}
-          </summary>
-          <ul className="panel-body">
-            {data.failures.map((f) => (
-              <li key={`${f.dataset}|${f.key}`}>
-                {f.dataset} {f.key}: {f.lastError ?? "unknown error"}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <Columns layout="main-side">
+        <Stack>
+          {data.rows.length === 0 ? (
+            <p>The ledger is empty. Acquisition fills it as it discovers each season.</p>
+          ) : (
+            <Panel title="By season" note="share of each dataset loaded">
+              <TableScroll label="Coverage by season">
+                <CoverageGrid rows={data.rows} />
+              </TableScroll>
+              <Legend />
+            </Panel>
+          )}
+          {data.failures.length > 0 && (
+            <details className="panel failures">
+              <summary className="panel-title">
+                {data.failures.length} failed {data.failures.length === 1 ? "unit" : "units"}
+              </summary>
+              <ul className="panel-body">
+                {data.failures.map((f) => (
+                  <li key={`${f.dataset}|${f.key}`}>
+                    {f.dataset} {f.key}: {f.lastError ?? "unknown error"}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </Stack>
+        <Controls
+          onChange={() => {
+            setReload((n) => n + 1);
+          }}
+        />
+      </Columns>
     </section>
   );
 }

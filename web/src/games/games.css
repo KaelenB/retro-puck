@@ -2,28 +2,19 @@
 
 /* Calendar: season picker and month stepper. */
 
+/* The calendar sizes its cells to its own width (a container), so it fits a side column. */
+.calendar {
+  container: calendar / inline-size;
+}
+
 .cal-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--rp-space-3);
-  padding: var(--rp-space-3) var(--rp-space-4);
+  gap: var(--rp-space-2) var(--rp-space-3);
+  padding: var(--rp-space-2) var(--rp-space-3);
   border-bottom: var(--rp-border);
-}
-
-.cal-season select {
-  min-height: var(--rp-tap);
-  padding: 0 var(--rp-space-3);
-  font: inherit;
-  font-size: max(1rem, 16px);
-  font-weight: 600;
-  color: var(--rp-ink);
-  background: var(--rp-paper);
-  border: var(--rp-border);
-  border-radius: var(--rp-radius-sm);
-  box-shadow: var(--rp-shadow-offset-sm);
-  cursor: pointer;
 }
 
 .cal-nav {
@@ -31,14 +22,14 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--rp-space-2);
-  flex: 1 1 20rem;
+  flex: 1 1 12rem;
 }
 
 .cal-nav h4 {
   margin: 0;
   text-align: center;
   font-family: var(--rp-font-display);
-  font-size: var(--rp-text-xl);
+  font-size: var(--rp-text-lg);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -53,7 +44,7 @@
   min-width: var(--rp-tap);
   padding: 0 var(--rp-space-3);
   font-family: var(--rp-font-display);
-  font-size: var(--rp-text-lg);
+  font-size: var(--rp-text-md);
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -81,6 +72,13 @@ a.cal-step:active {
   box-shadow: none;
 }
 
+@media (pointer: fine) {
+  .cal-step {
+    min-height: var(--rp-control);
+    min-width: var(--rp-control);
+  }
+}
+
 .cal-nav .cal-step:first-child {
   justify-self: start;
 }
@@ -98,7 +96,7 @@ table.cal {
 }
 
 table.cal th {
-  padding: var(--rp-space-2) 0;
+  padding: var(--rp-space-1) 0;
   background: var(--rp-paper-sunk);
   border-bottom: var(--rp-border);
   font-family: var(--rp-font-display);
@@ -114,7 +112,7 @@ table.cal th abbr {
 }
 
 table.cal td {
-  height: 6.5rem;
+  height: 5rem;
   padding: var(--rp-space-1);
   vertical-align: top;
   border-right: 1px dashed var(--rp-rule);
@@ -299,7 +297,7 @@ td.today .cal-day {
   justify-content: space-between;
   align-items: center;
   gap: var(--rp-space-3);
-  padding: var(--rp-space-3) var(--rp-space-4);
+  padding: var(--rp-space-2) var(--rp-space-3);
   border-top: var(--rp-border);
   background: var(--rp-paper-sunk);
 }
@@ -359,20 +357,9 @@ td.today .cal-day {
   background: var(--rp-paper);
 }
 
-/* Phones: seven narrow columns, so cells shrink to the essentials. */
-@media (max-width: 40rem) {
-  .cal-controls {
-    padding: var(--rp-space-3);
-  }
-
-  .cal-season {
-    flex: 1 1 100%;
-  }
-
-  .cal-season select {
-    width: 100%;
-  }
-
+/* Narrow calendars (phones, side columns): seven narrow columns, so cells shrink to the
+   essentials. */
+@container calendar (max-width: 40rem) {
   .cal-step span {
     display: none;
   }
@@ -382,7 +369,7 @@ td.today .cal-day {
   }
 
   table.cal td {
-    height: 5.25rem;
+    height: 4.25rem;
     padding: 2px;
   }
 
@@ -413,8 +400,11 @@ td.today .cal-day {
 
 /* Game review: scoreboard. */
 
+/* Scoreboard: teams and score, status in the middle, linescore (goals and shots by period)
+   under it, date and venue last. */
+
 .scoreboard {
-  padding: var(--rp-space-4);
+  padding: var(--rp-space-3) var(--rp-space-4);
   display: flex;
   flex-direction: column;
   gap: var(--rp-space-3);
@@ -422,9 +412,18 @@ td.today .cal-day {
 
 .sb-status {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--rp-space-2);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rp-space-1);
+}
+
+/* Linescore: the period table, centred and only as wide as it needs. */
+.sb-line {
+  align-self: center;
+  width: min(100%, 34rem);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  overflow: hidden;
 }
 
 .sb-state,
@@ -509,7 +508,7 @@ td.today .cal-day {
 
 .sb-score {
   font-family: var(--rp-font-display);
-  font-size: var(--rp-text-3xl);
+  font-size: var(--rp-text-2xl);
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -553,6 +552,12 @@ td.today .cal-day {
     display: none;
   }
 
+  .sb-status {
+    order: -1;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
   .sb-name a {
     font-size: var(--rp-text-lg);
   }
@@ -560,30 +565,6 @@ td.today .cal-day {
   .sb-score {
     font-size: var(--rp-text-2xl);
   }
-}
-
-/* Two-up layout for the review panels. */
-
-.game-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-  gap: var(--rp-space-5);
-  align-items: start;
-}
-
-.game-grid:empty {
-  display: none;
-}
-
-.game-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rp-space-5);
-  min-width: 0;
-}
-
-.game-col:empty {
-  display: none;
 }
 
 .table-scroll + .table-scroll {
@@ -606,7 +587,7 @@ td.today .cal-day {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--rp-space-3);
+  gap: var(--rp-space-2);
 }
 
 .vs-row dt {
@@ -656,7 +637,7 @@ td.today .cal-day {
 .events {
   display: flex;
   flex-direction: column;
-  gap: var(--rp-space-4);
+  gap: var(--rp-space-3);
 }
 
 .events h4 {
@@ -675,7 +656,17 @@ td.today .cal-day {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--rp-space-3);
+  gap: var(--rp-space-2);
+}
+
+/* Penalties sit in the same timeline as goals, quieter: no score, smaller mark. */
+.event.penalty {
+  color: var(--rp-ink-soft);
+  font-size: var(--rp-text-sm);
+}
+
+.event.penalty .mark {
+  opacity: 0.7;
 }
 
 .event {

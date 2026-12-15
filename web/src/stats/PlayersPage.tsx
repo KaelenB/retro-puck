@@ -28,7 +28,7 @@ import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { firstTeam } from "../images";
 import { PlayerPhoto } from "../marks";
-import { Panel, TableScroll, usePageTitle } from "../ui";
+import { Columns, PageHead, Panel, StatLine, Switch, TableScroll, usePageTitle } from "../ui";
 
 const SEARCH_DELAY_MS = 200;
 
@@ -51,9 +51,7 @@ export function PlayerSearch({ initial }: { initial: string }) {
 
   return (
     <section>
-      <header className="page-head">
-        <h2>Players</h2>
-      </header>
+      <PageHead title="Players" />
       <label className="field search">
         Search players
         <input
@@ -200,14 +198,14 @@ function CareerTiles({ p }: { p: PlayerDetail }) {
   }
   if (p.seasons.length === 0) return null;
   return (
-    <dl className="tiles" aria-label="Career totals">
-      {tiles.map(([k, v], i) => (
-        <div key={k} className={i === tiles.length - 1 ? "tile feature" : "tile"}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
+    <StatLine
+      label="Career totals"
+      stats={tiles.map(([label, value], i) => ({
+        label,
+        value,
+        feature: i === tiles.length - 1,
+      }))}
+    />
   );
 }
 
@@ -275,7 +273,29 @@ function NoSeasons({ type }: { type: GameType }) {
 
 const BEST_NOTE = "Gold underline: career high";
 
-function SkaterTables({ p, type }: { p: Skater; type: GameType }) {
+function SkaterChart({ p }: { p: Skater }) {
+  const rows = p.seasons;
+  if (rows.length < 2) return null;
+  return (
+    <Panel title="Points by season">
+      <SeasonChart
+        label="Goals and assists by season"
+        series={[
+          { name: "Goals", slot: 1 },
+          { name: "Assists", slot: 2 },
+        ]}
+        bars={rows.map((s) => ({
+          id: s.seasonId,
+          label: s.label,
+          values: [s.goals, s.assists],
+          readout: `${s.label}: ${String(s.points)} points (${String(s.goals)} G, ${String(s.assists)} A) in ${String(s.gp)} games`,
+        }))}
+      />
+    </Panel>
+  );
+}
+
+function SkaterSeasons({ p }: { p: Skater }) {
   const rows = p.seasons;
   const isBest = bests(rows, {
     gp: { value: (s) => s.gp },
@@ -292,150 +312,141 @@ function SkaterTables({ p, type }: { p: Skater; type: GameType }) {
   const shots = sum(rows, (s) => s.shots);
   const points = sum(rows, (s) => s.points);
   return (
-    <>
-      {rows.length === 0 ? (
-        <NoSeasons type={type} />
-      ) : (
-        <>
-          {rows.length > 1 && (
-            <Panel title="Points by season">
-              <SeasonChart
-                label="Goals and assists by season"
-                series={[
-                  { name: "Goals", slot: 1 },
-                  { name: "Assists", slot: 2 },
-                ]}
-                bars={rows.map((s) => ({
-                  id: s.seasonId,
-                  label: s.label,
-                  values: [s.goals, s.assists],
-                  readout: `${s.label}: ${String(s.points)} points (${String(s.goals)} G, ${String(s.assists)} A) in ${String(s.gp)} games`,
-                }))}
-              />
-            </Panel>
-          )}
-          <Panel title="Season by season" note={rows.length > 1 ? BEST_NOTE : undefined}>
-            <TableScroll label="Season by season">
-              <table className="stats">
-                <thead>
-                  <tr>
-                    <th scope="col">Season</th>
-                    <th scope="col">Team</th>
-                    <th scope="col">GP</th>
-                    <th scope="col">G</th>
-                    <th scope="col">A</th>
-                    <th scope="col">P</th>
-                    <th scope="col">
-                      <abbr title="Points per game">P/GP</abbr>
-                    </th>
-                    <th scope="col">+/-</th>
-                    <th scope="col">PIM</th>
-                    <th scope="col">
-                      <abbr title="Power-play goals">PPG</abbr>
-                    </th>
-                    <th scope="col">S</th>
-                    <th scope="col">
-                      <abbr title="Shooting percentage">S%</abbr>
-                    </th>
-                    <th scope="col">
-                      <abbr title="Ice time per game">TOI/GP</abbr>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((s) => (
-                    <tr key={s.seasonId}>
-                      <th scope="row">
-                        <a href={href(`seasons/${String(s.seasonId)}`)}>{s.label}</a>
-                      </th>
-                      <td>{s.teams}</td>
-                      <Cell best={isBest(s, "gp")}>{s.gp}</Cell>
-                      <Cell best={isBest(s, "goals")}>{s.goals}</Cell>
-                      <Cell best={isBest(s, "assists")}>{s.assists}</Cell>
-                      <Cell best={isBest(s, "points")} em>
-                        {s.points}
-                      </Cell>
-                      <Cell best={isBest(s, "ppg")}>{perGame(s.points, s.gp)}</Cell>
-                      <Cell best={isBest(s, "plusMinus")}>{plusMinus(s.plusMinus)}</Cell>
-                      <td>{s.pim}</td>
-                      <Cell best={isBest(s, "ppGoals")}>{s.ppGoals}</Cell>
-                      <Cell best={isBest(s, "shots")}>{s.shots}</Cell>
-                      <td>{pct(s.goals, s.shots)}</td>
-                      <td>{toi(s.toiPerGame)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                {rows.length > 1 && (
-                  <tfoot>
-                    <tr>
-                      <th scope="row">Career</th>
-                      <td>{teamsCell(rows)}</td>
-                      <td>{gp}</td>
-                      <td>{goals}</td>
-                      <td>{sum(rows, (s) => s.assists)}</td>
-                      <td className="em">{points}</td>
-                      <td>{perGame(points, gp)}</td>
-                      <td>{plusMinus(sum(rows, (s) => s.plusMinus))}</td>
-                      <td>{sum(rows, (s) => s.pim)}</td>
-                      <td>{sum(rows, (s) => s.ppGoals)}</td>
-                      <td>{shots}</td>
-                      <td>{pct(goals, shots)}</td>
-                      <td>{toi(careerToiPerGame(rows))}</td>
-                    </tr>
-                  </tfoot>
-                )}
-              </table>
-            </TableScroll>
-          </Panel>
-        </>
-      )}
-      {p.nst.length > 0 && (
-        <Panel title="Natural Stat Trick" tone="blue">
-          <TableScroll label="Natural Stat Trick">
-            <table className="stats">
-              <thead>
-                <tr>
-                  <th scope="col">Season</th>
-                  <th scope="col">Situation</th>
-                  <th scope="col">GP</th>
-                  <th scope="col">TOI</th>
-                  <th scope="col">CF%</th>
-                  <th scope="col">xGF%</th>
-                  <th scope="col">HDCF%</th>
-                  <th scope="col">GF%</th>
-                  <th scope="col">PDO</th>
-                  <th scope="col">OZS%</th>
-                  <th scope="col">ixG</th>
-                  <th scope="col">iCF</th>
-                </tr>
-              </thead>
-              <tbody>
-                {p.nst.map((r) => (
-                  <tr key={`${String(r.seasonId)}-${r.situation}`}>
-                    <th scope="row">{r.label}</th>
-                    <td>{r.situation === "all" ? "All" : r.situation}</td>
-                    <td>{count(r.gp)}</td>
-                    <td>{toiMinutes(r.toi)}</td>
-                    <td>{percent(r.cfPct)}</td>
-                    <td className="em">{percent(r.xgfPct)}</td>
-                    <td>{percent(r.hdcfPct)}</td>
-                    <td>{percent(r.gfPct)}</td>
-                    <td>{num(r.pdo, 3)}</td>
-                    <td>{percent(r.offZoneStartPct)}</td>
-                    <td>{num(r.ixg, 2)}</td>
-                    <td>{count(r.icf)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
-        </Panel>
-      )}
-    </>
+    <TableScroll label="Season by season">
+      <table className="stats">
+        <thead>
+          <tr>
+            <th scope="col">Season</th>
+            <th scope="col">Team</th>
+            <th scope="col">GP</th>
+            <th scope="col">G</th>
+            <th scope="col">A</th>
+            <th scope="col">P</th>
+            <th scope="col">
+              <abbr title="Points per game">P/GP</abbr>
+            </th>
+            <th scope="col">+/-</th>
+            <th scope="col">PIM</th>
+            <th scope="col">
+              <abbr title="Power-play goals">PPG</abbr>
+            </th>
+            <th scope="col">S</th>
+            <th scope="col">
+              <abbr title="Shooting percentage">S%</abbr>
+            </th>
+            <th scope="col">
+              <abbr title="Ice time per game">TOI/GP</abbr>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => (
+            <tr key={s.seasonId}>
+              <th scope="row">
+                <a href={href(`seasons/${String(s.seasonId)}`)}>{s.label}</a>
+              </th>
+              <td>{s.teams}</td>
+              <Cell best={isBest(s, "gp")}>{s.gp}</Cell>
+              <Cell best={isBest(s, "goals")}>{s.goals}</Cell>
+              <Cell best={isBest(s, "assists")}>{s.assists}</Cell>
+              <Cell best={isBest(s, "points")} em>
+                {s.points}
+              </Cell>
+              <Cell best={isBest(s, "ppg")}>{perGame(s.points, s.gp)}</Cell>
+              <Cell best={isBest(s, "plusMinus")}>{plusMinus(s.plusMinus)}</Cell>
+              <td>{s.pim}</td>
+              <Cell best={isBest(s, "ppGoals")}>{s.ppGoals}</Cell>
+              <Cell best={isBest(s, "shots")}>{s.shots}</Cell>
+              <td>{pct(s.goals, s.shots)}</td>
+              <td>{toi(s.toiPerGame)}</td>
+            </tr>
+          ))}
+        </tbody>
+        {rows.length > 1 && (
+          <tfoot>
+            <tr>
+              <th scope="row">Career</th>
+              <td>{teamsCell(rows)}</td>
+              <td>{gp}</td>
+              <td>{goals}</td>
+              <td>{sum(rows, (s) => s.assists)}</td>
+              <td className="em">{points}</td>
+              <td>{perGame(points, gp)}</td>
+              <td>{plusMinus(sum(rows, (s) => s.plusMinus))}</td>
+              <td>{sum(rows, (s) => s.pim)}</td>
+              <td>{sum(rows, (s) => s.ppGoals)}</td>
+              <td>{shots}</td>
+              <td>{pct(goals, shots)}</td>
+              <td>{toi(careerToiPerGame(rows))}</td>
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </TableScroll>
   );
 }
 
-function GoalieTables({ p, type }: { p: Goalie; type: GameType }) {
+function SkaterNst({ rows }: { rows: Skater["nst"] }) {
+  return (
+    <TableScroll label="Natural Stat Trick">
+      <table className="stats">
+        <thead>
+          <tr>
+            <th scope="col">Season</th>
+            <th scope="col">GP</th>
+            <th scope="col">TOI</th>
+            <th scope="col">CF%</th>
+            <th scope="col">xGF%</th>
+            <th scope="col">HDCF%</th>
+            <th scope="col">GF%</th>
+            <th scope="col">PDO</th>
+            <th scope="col">OZS%</th>
+            <th scope="col">ixG</th>
+            <th scope="col">iCF</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${String(r.seasonId)}-${r.situation}`}>
+              <th scope="row">{r.label}</th>
+              <td>{count(r.gp)}</td>
+              <td>{toiMinutes(r.toi)}</td>
+              <td>{percent(r.cfPct)}</td>
+              <td className="em">{percent(r.xgfPct)}</td>
+              <td>{percent(r.hdcfPct)}</td>
+              <td>{percent(r.gfPct)}</td>
+              <td>{num(r.pdo, 3)}</td>
+              <td>{percent(r.offZoneStartPct)}</td>
+              <td>{num(r.ixg, 2)}</td>
+              <td>{count(r.icf)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  );
+}
+
+function GoalieChart({ p }: { p: Goalie }) {
+  const rows = p.seasons;
+  if (rows.length < 2) return null;
+  return (
+    <Panel title="Wins by season">
+      <SeasonChart
+        label="Wins by season"
+        series={[{ name: "Wins", slot: 1 }]}
+        bars={rows.map((s) => ({
+          id: s.seasonId,
+          label: s.label,
+          values: [s.wins],
+          readout: `${s.label}: ${String(s.wins)} wins in ${String(s.gp)} games, ${svPct(s.svPct)} save %`,
+        }))}
+      />
+    </Panel>
+  );
+}
+
+function GoalieSeasons({ p }: { p: Goalie }) {
   const rows = p.seasons;
   const isBest = bests(rows, {
     gp: { value: (s) => s.gp },
@@ -446,120 +457,138 @@ function GoalieTables({ p, type }: { p: Goalie; type: GameType }) {
   });
   const career = goalieRates(rows);
   return (
-    <>
-      {rows.length === 0 ? (
-        <NoSeasons type={type} />
-      ) : (
-        <>
-          {rows.length > 1 && (
-            <Panel title="Wins by season">
-              <SeasonChart
-                label="Wins by season"
-                series={[{ name: "Wins", slot: 1 }]}
-                bars={rows.map((s) => ({
-                  id: s.seasonId,
-                  label: s.label,
-                  values: [s.wins],
-                  readout: `${s.label}: ${String(s.wins)} wins in ${String(s.gp)} games, ${svPct(s.svPct)} save %`,
-                }))}
-              />
-            </Panel>
-          )}
-          <Panel title="Season by season" note={rows.length > 1 ? BEST_NOTE : undefined}>
-            <TableScroll label="Season by season">
-              <table className="stats">
-                <thead>
-                  <tr>
-                    <th scope="col">Season</th>
-                    <th scope="col">Team</th>
-                    <th scope="col">GP</th>
-                    <th scope="col">W</th>
-                    <th scope="col">L</th>
-                    <th scope="col">OTL</th>
-                    <th scope="col">SO</th>
-                    <th scope="col">
-                      <abbr title="Shots against">SA</abbr>
-                    </th>
-                    <th scope="col">SV%</th>
-                    <th scope="col">GAA</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((s) => (
-                    <tr key={s.seasonId}>
-                      <th scope="row">
-                        <a href={href(`seasons/${String(s.seasonId)}`)}>{s.label}</a>
-                      </th>
-                      <td>{s.teams}</td>
-                      <Cell best={isBest(s, "gp")}>{s.gp}</Cell>
-                      <Cell best={isBest(s, "wins")}>{s.wins}</Cell>
-                      <td>{s.losses}</td>
-                      <td>{s.otLosses}</td>
-                      <Cell best={isBest(s, "shutouts")}>{s.shutouts}</Cell>
-                      <td>{s.shotsAgainst}</td>
-                      <Cell best={isBest(s, "svPct")} em>
-                        {svPct(s.svPct)}
-                      </Cell>
-                      <Cell best={isBest(s, "gaa")}>{num(s.gaa, 2)}</Cell>
-                    </tr>
-                  ))}
-                </tbody>
-                {rows.length > 1 && (
-                  <tfoot>
-                    <tr>
-                      <th scope="row">Career</th>
-                      <td>{teamsCell(rows)}</td>
-                      <td>{sum(rows, (s) => s.gp)}</td>
-                      <td>{sum(rows, (s) => s.wins)}</td>
-                      <td>{sum(rows, (s) => s.losses)}</td>
-                      <td>{sum(rows, (s) => s.otLosses)}</td>
-                      <td>{sum(rows, (s) => s.shutouts)}</td>
-                      <td>{sum(rows, (s) => s.shotsAgainst)}</td>
-                      <td className="em">{svPct(career.svPct)}</td>
-                      <td>{num(career.gaa, 2)}</td>
-                    </tr>
-                  </tfoot>
-                )}
-              </table>
-            </TableScroll>
-          </Panel>
-        </>
-      )}
-      {p.nst.length > 0 && (
-        <Panel title="Natural Stat Trick" tone="blue">
-          <TableScroll label="Natural Stat Trick">
-            <table className="stats">
-              <thead>
-                <tr>
-                  <th scope="col">Season</th>
-                  <th scope="col">Situation</th>
-                  <th scope="col">GP</th>
-                  <th scope="col">TOI</th>
-                  <th scope="col">SV%</th>
-                  <th scope="col">GSAA</th>
-                  <th scope="col">HDSV%</th>
-                  <th scope="col">xGA</th>
-                </tr>
-              </thead>
-              <tbody>
-                {p.nst.map((r) => (
-                  <tr key={`${String(r.seasonId)}-${r.situation}`}>
-                    <th scope="row">{r.label}</th>
-                    <td>{r.situation === "all" ? "All" : r.situation}</td>
-                    <td>{count(r.gp)}</td>
-                    <td>{toiMinutes(r.toi)}</td>
-                    <td>{svPctFromPercent(r.svPct)}</td>
-                    <td className="em">{num(r.gsaa, 2)}</td>
-                    <td>{svPctFromPercent(r.hdsvPct)}</td>
-                    <td>{num(r.xgAgainst, 2)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
-        </Panel>
-      )}
-    </>
+    <TableScroll label="Season by season">
+      <table className="stats">
+        <thead>
+          <tr>
+            <th scope="col">Season</th>
+            <th scope="col">Team</th>
+            <th scope="col">GP</th>
+            <th scope="col">W</th>
+            <th scope="col">L</th>
+            <th scope="col">OTL</th>
+            <th scope="col">SO</th>
+            <th scope="col">
+              <abbr title="Shots against">SA</abbr>
+            </th>
+            <th scope="col">SV%</th>
+            <th scope="col">GAA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => (
+            <tr key={s.seasonId}>
+              <th scope="row">
+                <a href={href(`seasons/${String(s.seasonId)}`)}>{s.label}</a>
+              </th>
+              <td>{s.teams}</td>
+              <Cell best={isBest(s, "gp")}>{s.gp}</Cell>
+              <Cell best={isBest(s, "wins")}>{s.wins}</Cell>
+              <td>{s.losses}</td>
+              <td>{s.otLosses}</td>
+              <Cell best={isBest(s, "shutouts")}>{s.shutouts}</Cell>
+              <td>{s.shotsAgainst}</td>
+              <Cell best={isBest(s, "svPct")} em>
+                {svPct(s.svPct)}
+              </Cell>
+              <Cell best={isBest(s, "gaa")}>{num(s.gaa, 2)}</Cell>
+            </tr>
+          ))}
+        </tbody>
+        {rows.length > 1 && (
+          <tfoot>
+            <tr>
+              <th scope="row">Career</th>
+              <td>{teamsCell(rows)}</td>
+              <td>{sum(rows, (s) => s.gp)}</td>
+              <td>{sum(rows, (s) => s.wins)}</td>
+              <td>{sum(rows, (s) => s.losses)}</td>
+              <td>{sum(rows, (s) => s.otLosses)}</td>
+              <td>{sum(rows, (s) => s.shutouts)}</td>
+              <td>{sum(rows, (s) => s.shotsAgainst)}</td>
+              <td className="em">{svPct(career.svPct)}</td>
+              <td>{num(career.gaa, 2)}</td>
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </TableScroll>
+  );
+}
+
+function GoalieNst({ rows }: { rows: Goalie["nst"] }) {
+  return (
+    <TableScroll label="Natural Stat Trick">
+      <table className="stats">
+        <thead>
+          <tr>
+            <th scope="col">Season</th>
+            <th scope="col">GP</th>
+            <th scope="col">TOI</th>
+            <th scope="col">SV%</th>
+            <th scope="col">GSAA</th>
+            <th scope="col">HDSV%</th>
+            <th scope="col">xGA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${String(r.seasonId)}-${r.situation}`}>
+              <th scope="row">{r.label}</th>
+              <td>{count(r.gp)}</td>
+              <td>{toiMinutes(r.toi)}</td>
+              <td>{svPctFromPercent(r.svPct)}</td>
+              <td className="em">{num(r.gsaa, 2)}</td>
+              <td>{svPctFromPercent(r.hdsvPct)}</td>
+              <td>{num(r.xgAgainst, 2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  );
+}
+
+/** NST situations in the order they first appear, with a short label for the switch. */
+function situations(rows: { situation: string }[]): string[] {
+  return [...new Set(rows.map((r) => r.situation))];
+}
+
+const situationLabel = (s: string) => (s === "all" ? "NST all situations" : `NST ${s}`);
+
+/**
+ * Season-by-season box score and the Natural Stat Trick tables in one panel, with a switch
+ * between them, so a player's career is one table on screen at a time.
+ */
+function CareerPanel({ p }: { p: PlayerDetail }) {
+  const sits = situations(p.nst);
+  const hasBox = p.seasons.length > 0;
+  const [view, setView] = useState(hasBox ? "box" : (sits[0] ?? "box"));
+  const options: (readonly [string, string])[] = [
+    ...(hasBox ? [["box", "Box score"] as const] : []),
+    ...sits.map((s) => [s, situationLabel(s)] as const),
+  ];
+  const shown =
+    (view === "box" && hasBox) || sits.includes(view) ? view : (options[0]?.[0] ?? "box");
+  const many = p.seasons.length > 1;
+  let body: ReactNode;
+  if (shown === "box")
+    body = p.kind === "skater" ? <SkaterSeasons p={p} /> : <GoalieSeasons p={p} />;
+  else if (p.kind === "skater")
+    body = <SkaterNst rows={p.nst.filter((r) => r.situation === shown)} />;
+  else body = <GoalieNst rows={p.nst.filter((r) => r.situation === shown)} />;
+  return (
+    <Panel
+      title="Season by season"
+      note={shown === "box" ? (many ? BEST_NOTE : undefined) : "Natural Stat Trick"}
+      tools={
+        options.length > 1 && (
+          <Switch label="Table" options={options} value={shown} onChange={setView} />
+        )
+      }
+    >
+      {body}
+    </Panel>
   );
 }
 
@@ -567,16 +596,15 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
   const state = useApi<PlayerDetail>(`/players/${playerId}${typeQuery(type)}`);
   const p = state.data;
   usePageTitle(p?.name ?? "Player");
+  const chart =
+    p === null ? null : p.kind === "skater" ? <SkaterChart p={p} /> : <GoalieChart p={p} />;
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href("players")}>Players</a>
-        </p>
-        {p === null ? (
-          <h2>Player</h2>
-        ) : (
-          <div className="panel player-card">
+      <PageHead
+        title={p?.name ?? "Player"}
+        crumbs={<a href={href("players")}>Players</a>}
+        mark={
+          p !== null && (
             <PlayerPhoto
               id={p.playerId}
               name={p.name}
@@ -584,20 +612,35 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
               {...latest(p)}
               variant="card"
             />
-            <div className="player-id">
-              <h2>{p.name}</h2>
+          )
+        }
+        meta={
+          p !== null && (
+            <>
               <Career p={p} />
               <Bio p={p} />
-            </div>
-            <CareerTiles p={p} />
-          </div>
-        )}
-        <GameTypeToggle path={`players/${playerId}`} type={type} />
-      </header>
+            </>
+          )
+        }
+        actions={<GameTypeToggle path={`players/${playerId}`} type={type} />}
+      >
+        {p !== null && <CareerTiles p={p} />}
+      </PageHead>
       <Status state={state} what="player" />
-      {p !== null && <GameCalendar kind="player" id={playerId} />}
-      {p?.kind === "skater" && <SkaterTables p={p} type={type} />}
-      {p?.kind === "goalie" && <GoalieTables p={p} type={type} />}
+      {p !== null && (
+        <>
+          {chart === null ? (
+            <GameCalendar kind="player" id={playerId} />
+          ) : (
+            <Columns>
+              <GameCalendar kind="player" id={playerId} />
+              {chart}
+            </Columns>
+          )}
+          {p.seasons.length === 0 && <NoSeasons type={type} />}
+          {(p.seasons.length > 0 || p.nst.length > 0) && <CareerPanel p={p} />}
+        </>
+      )}
     </section>
   );
 }

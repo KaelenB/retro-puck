@@ -13,7 +13,17 @@ import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { LineupChart } from "../games/LineupChart";
 import { TeamMark } from "../marks";
-import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
+import {
+  Abbr,
+  Columns,
+  PageHead,
+  Panel,
+  Stack,
+  StatLine,
+  TableScroll,
+  usePageTitle,
+  useSort,
+} from "../ui";
 
 const typeArg = (type: GameType) => ({ type: type === "playoffs" ? type : undefined });
 
@@ -22,9 +32,7 @@ export function TeamList() {
   usePageTitle("Teams");
   return (
     <section>
-      <header className="page-head">
-        <h2>Teams</h2>
-      </header>
+      <PageHead title="Teams" />
       <Status state={state} what="teams" />
       {state.data?.length === 0 && <p>No teams loaded yet. Acquisition adds them as it runs.</p>}
       {state.data !== null && state.data.length > 0 && (
@@ -50,151 +58,213 @@ export function TeamList() {
   );
 }
 
-export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
-  const state = useApi<TeamDetail>(`/teams/${teamId}${typeQuery(type)}`);
-  const t = state.data;
-  const ties = t?.seasons.some((s) => s.ties > 0) ?? false;
-  usePageTitle(t?.name ?? "Team");
+/** Season id from the route: the path (#/teams/1/20242025) or ?season=, if well formed. */
+function seasonArg(value: string | null | undefined): string | null {
+  return value != null && /^\d{8}$/.test(value) ? value : null;
+}
+
+/**
+ * One page per team: the chosen season (latest by default) with its record, roster, schedule
+ * and lineup chart, and the franchise's season-by-season history beside it to switch seasons.
+ */
+export function TeamPage({
+  teamId,
+  season,
+  type,
+}: {
+  teamId: string;
+  season: string | null | undefined;
+  type: GameType;
+}) {
+  const detail = useApi<TeamDetail>(`/teams/${teamId}${typeQuery(type)}`);
+  const t = detail.data;
+  const asked = seasonArg(season);
+  const seasonId = asked ?? (t?.seasons[0] === undefined ? null : String(t.seasons[0].seasonId));
+  const roster = useApi<TeamRoster>(
+    seasonId === null ? null : `/teams/${teamId}/seasons/${seasonId}${typeQuery(type)}`,
+  );
+  const r = roster.data;
+  const rec = r?.record ?? t?.seasons.find((x) => String(x.seasonId) === seasonId) ?? null;
+  const name = t?.name ?? r?.name ?? "Team";
+  const label = r?.label ?? rec?.label ?? null;
+  usePageTitle(label === null ? name : `${name} ${label}`);
+  const seasonHref = (id: string) => href(`teams/${teamId}/${id}`, typeArg(type));
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href("teams")}>Teams</a>
-        </p>
-        <div className="title-row">
-          {t !== null && (
-            <TeamMark id={t.teamId} abbrev={t.seasons[0]?.abbrev ?? null} name={t.name} size="lg" />
-          )}
-          <h2>{t?.name ?? "Team"}</h2>
-        </div>
-        <GameTypeToggle path={`teams/${teamId}`} type={type} />
-      </header>
-      <Status state={state} what="team" />
-      {t !== null && <GameCalendar kind="team" id={teamId} />}
-      {t !== null &&
-        (t.seasons.length === 0 ? (
-          <p>No games loaded for this team yet.</p>
-        ) : (
-          <Panel title="Season by season" note={`${String(t.seasons.length)} seasons`}>
-            <TableScroll label="Season by season">
-              <table className="stats">
-                <thead>
-                  <tr>
-                    <th scope="col">Season</th>
-                    {(["GP", "W", "L", "OTL"] as const).map((k) => (
-                      <th key={k} scope="col">
-                        <Abbr k={k} />
-                      </th>
-                    ))}
-                    {ties && (
-                      <th scope="col">
-                        <Abbr k="T" />
-                      </th>
-                    )}
-                    {(["PTS", "GF", "GA", "DIFF"] as const).map((k) => (
-                      <th key={k} scope="col">
-                        <Abbr k={k} />
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.seasons.map((s) => (
-                    <tr key={s.seasonId}>
-                      <th scope="row">
-                        <a href={href(`teams/${teamId}/${String(s.seasonId)}`, typeArg(type))}>
-                          {s.label}
-                        </a>
-                      </th>
-                      <td>{s.gp}</td>
-                      <td>{s.wins}</td>
-                      <td>{s.losses}</td>
-                      <td>{s.otLosses}</td>
-                      {ties && <td>{s.ties}</td>}
-                      <td className="em">{s.points}</td>
-                      <td>{s.goalsFor}</td>
-                      <td>{s.goalsAgainst}</td>
-                      <td>{plusMinus(s.goalsFor - s.goalsAgainst)}</td>
-                    </tr>
+      <PageHead
+        title={name}
+        crumbs={
+          <>
+            <a href={href("teams")}>Teams</a>
+            {seasonId !== null && (
+              <a href={href(`seasons/${seasonId}`, typeArg(type))}>
+                {label ?? seasonLabel(Number(seasonId))} season
+              </a>
+            )}
+          </>
+        }
+        mark={
+          t !== null && (
+            <TeamMark
+              id={t.teamId}
+              abbrev={rec?.abbrev ?? t.seasons[0]?.abbrev ?? null}
+              name={t.name}
+              size="lg"
+            />
+          )
+        }
+        meta={rec?.division != null && <p>{rec.division}</p>}
+        actions={
+          <>
+            {t !== null && t.seasons.length > 0 && (
+              <label className="season-pick">
+                <span className="visually-hidden">Season</span>
+                <select
+                  value={seasonId ?? ""}
+                  onChange={(e) => {
+                    window.location.hash = seasonHref(e.target.value);
+                  }}
+                >
+                  {asked !== null && !t.seasons.some((x) => String(x.seasonId) === asked) && (
+                    <option value={asked}>{seasonLabel(Number(asked))}</option>
+                  )}
+                  {t.seasons.map((x) => (
+                    <option key={x.seasonId} value={x.seasonId}>
+                      {x.label}
+                    </option>
                   ))}
-                </tbody>
-              </table>
-            </TableScroll>
-          </Panel>
-        ))}
+                </select>
+              </label>
+            )}
+            <GameTypeToggle
+              path={seasonId === null ? `teams/${teamId}` : `teams/${teamId}/${seasonId}`}
+              type={type}
+            />
+          </>
+        }
+      >
+        {rec !== null && (
+          <StatLine
+            label="Record"
+            stats={[
+              {
+                label: "Record",
+                value: `${String(rec.wins)}-${String(rec.losses)}-${String(rec.otLosses)}${rec.ties > 0 ? `-${String(rec.ties)}` : ""}`,
+                feature: true,
+              },
+              { label: "Points", value: rec.points },
+              { label: "GP", value: rec.gp },
+              { label: "GF", value: rec.goalsFor },
+              { label: "GA", value: rec.goalsAgainst },
+              { label: "Diff", value: plusMinus(rec.goalsFor - rec.goalsAgainst) },
+            ]}
+          />
+        )}
+      </PageHead>
+      <Status state={detail} what="team" />
+      {t !== null && t.seasons.length === 0 && asked === null && (
+        <p>No games loaded for this team yet.</p>
+      )}
+      {seasonId !== null && (
+        <>
+          <Columns layout="main-side">
+            <Stack>
+              <Status state={roster} what="roster" />
+              {r !== null && <Roster r={r} />}
+            </Stack>
+            <Stack>
+              <GameCalendar kind="team" id={teamId} season={seasonId} />
+              {t !== null && t.seasons.length > 0 && (
+                <History t={t} current={seasonId} seasonHref={seasonHref} />
+              )}
+            </Stack>
+          </Columns>
+          {r !== null && <LineupChart teamId={teamId} seasonId={seasonId} type={type} />}
+        </>
+      )}
     </section>
   );
 }
 
-export function RosterPage({
-  teamId,
-  seasonId,
-  type,
+/** Franchise history; the row for the season on screen is marked, the others switch to it. */
+function History({
+  t,
+  current,
+  seasonHref,
 }: {
-  teamId: string;
-  seasonId: string;
-  type: GameType;
+  t: TeamDetail;
+  current: string;
+  seasonHref: (id: string) => string;
 }) {
-  const state = useApi<TeamRoster>(`/teams/${teamId}/seasons/${seasonId}${typeQuery(type)}`);
-  const r = state.data;
-  usePageTitle(r === null ? "Team" : `${r.name} ${r.label}`);
+  const ties = t.seasons.some((s) => s.ties > 0);
   return (
-    <section>
-      <header className="page-head">
-        <p className="crumbs">
-          <a href={href(`teams/${teamId}`, typeArg(type))}>{r?.name ?? "Team"}</a>
-          <a href={href(`seasons/${seasonId}`, typeArg(type))}>{r?.label ?? seasonId} season</a>
-        </p>
-        <div className="title-row">
-          {r !== null && (
-            <TeamMark id={r.teamId} abbrev={r.record?.abbrev ?? null} name={r.name} size="lg" />
-          )}
-          <h2>
-            {r?.name ?? "Team"} {r?.label ?? ""}
-          </h2>
-        </div>
-        <GameTypeToggle path={`teams/${teamId}/${seasonId}`} type={type} />
-      </header>
-      <Status state={state} what="roster" />
-      {r !== null && (
-        <>
-          {r.record !== null && (
-            <dl className="tiles" aria-label="Record">
-              <div className="tile feature">
-                <dt>Record</dt>
-                <dd>
-                  {r.record.wins}-{r.record.losses}-{r.record.otLosses}
-                  {r.record.ties > 0 && `-${String(r.record.ties)}`}
-                </dd>
-              </div>
-              <div className="tile">
-                <dt>Points</dt>
-                <dd>{r.record.points}</dd>
-              </div>
-              <div className="tile">
-                <dt>Goals for</dt>
-                <dd>{r.record.goalsFor}</dd>
-              </div>
-              <div className="tile">
-                <dt>Goals against</dt>
-                <dd>{r.record.goalsAgainst}</dd>
-              </div>
-            </dl>
-          )}
-          {r.skaters.length === 0 ? (
-            <p>No skater stats loaded.</p>
-          ) : (
-            <RosterSkaters rows={r.skaters} />
-          )}
-          {r.goalies.length === 0 ? (
-            <p>No goalie stats loaded.</p>
-          ) : (
-            <RosterGoalies rows={r.goalies} />
-          )}
-          <LineupChart teamId={teamId} seasonId={seasonId} type={type} />
-        </>
+    <Panel title="Season by season" tone="blue" note={`${String(t.seasons.length)} seasons`}>
+      <TableScroll label="Season by season">
+        <table className="stats">
+          <thead>
+            <tr>
+              <th scope="col">Season</th>
+              {(["GP", "W", "L", "OTL"] as const).map((k) => (
+                <th key={k} scope="col">
+                  <Abbr k={k} />
+                </th>
+              ))}
+              {ties && (
+                <th scope="col">
+                  <Abbr k="T" />
+                </th>
+              )}
+              {(["PTS", "GF", "GA", "DIFF"] as const).map((k) => (
+                <th key={k} scope="col">
+                  <Abbr k={k} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {t.seasons.map((s) => {
+              const on = String(s.seasonId) === current;
+              return (
+                <tr key={s.seasonId} className={on ? "current" : undefined}>
+                  <th scope="row">
+                    <a href={seasonHref(String(s.seasonId))} aria-current={on ? "page" : undefined}>
+                      {s.label}
+                    </a>
+                  </th>
+                  <td>{s.gp}</td>
+                  <td>{s.wins}</td>
+                  <td>{s.losses}</td>
+                  <td>{s.otLosses}</td>
+                  {ties && <td>{s.ties}</td>}
+                  <td className="em">{s.points}</td>
+                  <td>{s.goalsFor}</td>
+                  <td>{s.goalsAgainst}</td>
+                  <td>{plusMinus(s.goalsFor - s.goalsAgainst)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </TableScroll>
+    </Panel>
+  );
+}
+
+/** Skaters and goalies of one team season in one panel: two tables, one header each. */
+function Roster({ r }: { r: TeamRoster }) {
+  return (
+    <Panel title="Roster" note={`${String(r.skaters.length + r.goalies.length)} players`}>
+      {r.skaters.length === 0 ? (
+        <p className="panel-body muted">No skater stats loaded.</p>
+      ) : (
+        <RosterSkaters rows={r.skaters} />
       )}
-    </section>
+      {r.goalies.length === 0 ? (
+        <p className="panel-body muted">No goalie stats loaded.</p>
+      ) : (
+        <RosterGoalies rows={r.goalies} />
+      )}
+    </Panel>
   );
 }
 
@@ -212,46 +282,44 @@ const SKATER_SORT: Record<string, (p: RosterSkater) => number | null> = {
 function RosterSkaters({ rows }: { rows: RosterSkater[] }) {
   const { rows: sorted, header } = useSort(rows, SKATER_SORT);
   return (
-    <Panel title="Skaters">
-      <TableScroll label="Skaters">
-        <table className="stats">
-          <thead>
-            <tr>
-              <th scope="col">Player</th>
-              <th scope="col">
-                <Abbr k="Pos" />
+    <TableScroll label="Skaters">
+      <table className="stats">
+        <thead>
+          <tr>
+            <th scope="col">Player</th>
+            <th scope="col">
+              <Abbr k="Pos" />
+            </th>
+            {header("gp", <Abbr k="GP" />)}
+            {header("goals", <Abbr k="G" />)}
+            {header("assists", <Abbr k="A" />)}
+            {header("points", <Abbr k="P" />)}
+            {header("plusMinus", <Abbr k="+/-" />)}
+            {header("pim", <Abbr k="PIM" />)}
+            {header("shots", <Abbr k="S" />)}
+            {header("toi", <Abbr k="TOI/GP" />)}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((p) => (
+            <tr key={p.playerId}>
+              <th scope="row">
+                <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
               </th>
-              {header("gp", <Abbr k="GP" />)}
-              {header("goals", <Abbr k="G" />)}
-              {header("assists", <Abbr k="A" />)}
-              {header("points", <Abbr k="P" />)}
-              {header("plusMinus", <Abbr k="+/-" />)}
-              {header("pim", <Abbr k="PIM" />)}
-              {header("shots", <Abbr k="S" />)}
-              {header("toi", <Abbr k="TOI/GP" />)}
+              <td>{p.position ?? DASH}</td>
+              <td>{p.gp}</td>
+              <td>{p.goals}</td>
+              <td>{p.assists}</td>
+              <td className="em">{p.points}</td>
+              <td>{plusMinus(p.plusMinus)}</td>
+              <td>{p.pim}</td>
+              <td>{p.shots}</td>
+              <td>{toi(p.toiPerGame)}</td>
             </tr>
-          </thead>
-          <tbody>
-            {sorted.map((p) => (
-              <tr key={p.playerId}>
-                <th scope="row">
-                  <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
-                </th>
-                <td>{p.position ?? DASH}</td>
-                <td>{p.gp}</td>
-                <td>{p.goals}</td>
-                <td>{p.assists}</td>
-                <td className="em">{p.points}</td>
-                <td>{plusMinus(p.plusMinus)}</td>
-                <td>{p.pim}</td>
-                <td>{p.shots}</td>
-                <td>{toi(p.toiPerGame)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
-    </Panel>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
   );
 }
 
@@ -268,39 +336,37 @@ const GOALIE_SORT: Record<string, (g: RosterGoalie) => number | null> = {
 function RosterGoalies({ rows }: { rows: RosterGoalie[] }) {
   const { rows: sorted, header } = useSort(rows, GOALIE_SORT, ["gaa"]);
   return (
-    <Panel title="Goalies" tone="blue">
-      <TableScroll label="Goalies">
-        <table className="stats">
-          <thead>
-            <tr>
-              <th scope="col">Goalie</th>
-              {header("gp", <Abbr k="GP" />)}
-              {header("wins", <Abbr k="W" />)}
-              {header("losses", <Abbr k="L" />)}
-              {header("otLosses", <Abbr k="OTL" />)}
-              {header("shutouts", <Abbr k="SO" />)}
-              {header("svPct", <Abbr k="SV%" />)}
-              {header("gaa", <Abbr k="GAA" />)}
+    <TableScroll label="Goalies">
+      <table className="stats roster-goalies">
+        <thead>
+          <tr>
+            <th scope="col">Goalie</th>
+            {header("gp", <Abbr k="GP" />)}
+            {header("wins", <Abbr k="W" />)}
+            {header("losses", <Abbr k="L" />)}
+            {header("otLosses", <Abbr k="OTL" />)}
+            {header("shutouts", <Abbr k="SO" />)}
+            {header("svPct", <Abbr k="SV%" />)}
+            {header("gaa", <Abbr k="GAA" />)}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((g) => (
+            <tr key={g.playerId}>
+              <th scope="row">
+                <a href={href(`players/${String(g.playerId)}`)}>{g.name}</a>
+              </th>
+              <td>{g.gp}</td>
+              <td>{g.wins}</td>
+              <td>{g.losses}</td>
+              <td>{g.otLosses}</td>
+              <td>{g.shutouts}</td>
+              <td className="em">{svPct(g.svPct)}</td>
+              <td>{num(g.gaa, 2)}</td>
             </tr>
-          </thead>
-          <tbody>
-            {sorted.map((g) => (
-              <tr key={g.playerId}>
-                <th scope="row">
-                  <a href={href(`players/${String(g.playerId)}`)}>{g.name}</a>
-                </th>
-                <td>{g.gp}</td>
-                <td>{g.wins}</td>
-                <td>{g.losses}</td>
-                <td>{g.otLosses}</td>
-                <td>{g.shutouts}</td>
-                <td className="em">{svPct(g.svPct)}</td>
-                <td>{num(g.gaa, 2)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
-    </Panel>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
   );
 }

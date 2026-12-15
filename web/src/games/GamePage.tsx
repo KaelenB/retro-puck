@@ -11,7 +11,18 @@ import { TeamMark } from "../marks";
 import { href } from "../router";
 import { count, DASH, dateLabel, fractionPct, plusMinus, svPct, toi } from "../stats/format";
 import { Status } from "../stats/Status";
-import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
+import { useState } from "react";
+import {
+  Abbr,
+  Columns,
+  PageHead,
+  Panel,
+  Stack,
+  Switch,
+  TableScroll,
+  usePageTitle,
+  useSort,
+} from "../ui";
 import { startTime } from "./calendar";
 import { ShiftChart } from "./ShiftChart";
 import "./games.css";
@@ -62,18 +73,19 @@ function Scoreboard({ g }: { g: GameDetail }) {
   };
   return (
     <section className="panel scoreboard" aria-label="Score">
-      <div className="sb-status">
-        <span className="sb-state">{status(g)}</span>
-        {g.gameType === 3 && <span className="sb-tag">Playoffs</span>}
-        {g.specialEvent !== null && <span className="sb-tag">{g.specialEvent}</span>}
-      </div>
       <div className="sb-teams">
         {side(g.away, "away")}
-        <span className="sb-at" aria-hidden="true">
-          at
-        </span>
+        <div className="sb-status">
+          <span className="sb-state">{status(g)}</span>
+          {g.gameType === 3 && <span className="sb-tag">Playoffs</span>}
+          {g.specialEvent !== null && <span className="sb-tag">{g.specialEvent}</span>}
+          <span className="sb-at" aria-hidden="true">
+            at
+          </span>
+        </div>
         {side(g.home, "home")}
       </div>
+      <Periods g={g} />
       <p className="sb-meta">
         {gameDate(g.date)}
         {g.venue !== null && ` · ${g.venue}`}
@@ -125,7 +137,7 @@ function Periods({ g }: { g: GameDetail }) {
       </tr>
     ));
   return (
-    <Panel title="By period" tone="blue">
+    <div className="sb-line">
       <TableScroll label="Goals and shots by period">
         <table className="stats periods">
           <thead>{head("goals")}</thead>
@@ -136,7 +148,7 @@ function Periods({ g }: { g: GameDetail }) {
           </tbody>
         </table>
       </TableScroll>
-    </Panel>
+    </div>
   );
 }
 
@@ -179,44 +191,70 @@ function TeamStats({ g }: { g: GameDetail }) {
   );
 }
 
-function Scoring({ g }: { g: GameDetail }) {
-  if (g.goals.length === 0 && g.shootout.length === 0) return null;
-  const periods = [...new Set(g.goals.map((x) => x.period))];
+function periodTitle(p: string): string {
+  if (p === "SO") return "Shootout";
+  return p.endsWith("OT") ? `${p} overtime`.replace("OT overtime", "Overtime") : `${p} period`;
+}
+
+type LogEntry =
+  | { kind: "goal"; time: number; goal: GameDetail["goals"][number] }
+  | { kind: "penalty"; time: number; penalty: GameDetail["penalties"][number] };
+
+/** Goals and penalties in one timeline, period by period, then the shootout. */
+function GameLog({ g }: { g: GameDetail }) {
+  if (g.goals.length === 0 && g.penalties.length === 0 && g.shootout.length === 0) return null;
+  const order = g.periods.map((p) => p.period);
+  const periods = [
+    ...new Set([...order, ...g.goals.map((x) => x.period), ...g.penalties.map((x) => x.period)]),
+  ].filter((p) => g.goals.some((x) => x.period === p) || g.penalties.some((x) => x.period === p));
   const team = (id: number | null) => (id === g.home.teamId ? g.home : g.away);
+  const entries = (p: string): LogEntry[] =>
+    [
+      ...g.goals
+        .filter((x) => x.period === p)
+        .map((goal) => ({ kind: "goal" as const, time: goal.time, goal })),
+      ...g.penalties
+        .filter((x) => x.period === p)
+        .map((penalty) => ({ kind: "penalty" as const, time: penalty.time, penalty })),
+    ].sort((x, y) => x.time - y.time || (x.kind === "goal" ? -1 : 1));
+  const title =
+    g.penalties.length === 0
+      ? "Scoring"
+      : g.goals.length === 0
+        ? "Penalties"
+        : "Scoring and penalties";
   return (
-    <Panel title="Scoring">
+    <Panel
+      title={title}
+      note={`${String(g.goals.length)} goals · ${String(g.penalties.length)} penalties`}
+    >
       <div className="panel-body events">
         {periods.map((p) => (
           <section key={p}>
-            <h4>
-              {p.endsWith("OT")
-                ? `${p} overtime`.replace("OT overtime", "Overtime")
-                : `${p} period`}
-            </h4>
+            <h4>{periodTitle(p)}</h4>
             <ol>
-              {g.goals
-                .filter((x) => x.period === p)
-                .map((x, i) => (
+              {entries(p).map((e, i) =>
+                e.kind === "goal" ? (
                   <li key={i} className="event">
-                    <span className="ev-time">{toi(x.time)}</span>
+                    <span className="ev-time">{toi(e.goal.time)}</span>
                     <TeamMark
-                      id={x.teamId}
-                      abbrev={team(x.teamId).abbrev}
-                      name={team(x.teamId).name}
+                      id={e.goal.teamId}
+                      abbrev={team(e.goal.teamId).abbrev}
+                      name={team(e.goal.teamId).name}
                       size="sm"
                     />
                     <span className="ev-body">
-                      {x.scorer === null ? "Goal" : <Player p={x.scorer} />}
-                      {x.strength !== null && x.strength !== "EV" && (
-                        <span className="ev-tag">{x.strength}</span>
+                      {e.goal.scorer === null ? "Goal" : <Player p={e.goal.scorer} />}
+                      {e.goal.strength !== null && e.goal.strength !== "EV" && (
+                        <span className="ev-tag">{e.goal.strength}</span>
                       )}
                       <span className="ev-sub">
-                        {x.assists.length === 0 ? (
+                        {e.goal.assists.length === 0 ? (
                           "Unassisted"
                         ) : (
                           <>
                             Assists:{" "}
-                            {x.assists.map((a, j) => (
+                            {e.goal.assists.map((a, j) => (
                               <span key={a.playerId}>
                                 {j > 0 && ", "}
                                 <Player p={a} />
@@ -224,16 +262,39 @@ function Scoring({ g }: { g: GameDetail }) {
                             ))}
                           </>
                         )}
-                        {x.shotType !== null && ` · ${x.shotType}`}
+                        {e.goal.shotType !== null && ` · ${e.goal.shotType}`}
                       </span>
                     </span>
-                    {x.awayScore !== null && x.homeScore !== null && (
+                    {e.goal.awayScore !== null && e.goal.homeScore !== null && (
                       <span className="ev-score">
-                        {x.awayScore}-{x.homeScore}
+                        {e.goal.awayScore}-{e.goal.homeScore}
                       </span>
                     )}
                   </li>
-                ))}
+                ) : (
+                  <li key={i} className="event penalty">
+                    <span className="ev-time">{toi(e.penalty.time)}</span>
+                    <TeamMark
+                      id={e.penalty.teamId ?? 0}
+                      abbrev={team(e.penalty.teamId).abbrev}
+                      name={team(e.penalty.teamId).name}
+                      size="sm"
+                    />
+                    <span className="ev-body">
+                      {e.penalty.player === null ? "Bench" : <Player p={e.penalty.player} />}
+                      <span className="ev-sub">
+                        {e.penalty.infraction === null
+                          ? "Penalty"
+                          : e.penalty.infraction.charAt(0).toUpperCase() +
+                            e.penalty.infraction.slice(1)}
+                      </span>
+                    </span>
+                    <span className="ev-score muted">
+                      {e.penalty.minutes === null ? DASH : `${String(e.penalty.minutes)} min`}
+                    </span>
+                  </li>
+                ),
+              )}
             </ol>
           </section>
         ))}
@@ -262,57 +323,6 @@ function Scoring({ g }: { g: GameDetail }) {
           </section>
         )}
       </div>
-    </Panel>
-  );
-}
-
-function Penalties({ g }: { g: GameDetail }) {
-  if (g.penalties.length === 0) return null;
-  const team = (id: number | null) =>
-    id === g.home.teamId ? g.home : id === g.away.teamId ? g.away : null;
-  return (
-    <Panel title="Penalties" tone="blue" note={String(g.penalties.length)}>
-      <TableScroll label="Penalties">
-        <table className="stats penalties">
-          <thead>
-            <tr>
-              <th scope="col">Time</th>
-              <th scope="col" className="text">
-                Team
-              </th>
-              <th scope="col" className="text">
-                Player
-              </th>
-              <th scope="col" className="text">
-                Infraction
-              </th>
-              <th scope="col">
-                <Abbr k="Min" />
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {g.penalties.map((p, i) => {
-              const t = team(p.teamId);
-              return (
-                <tr key={i}>
-                  <th scope="row">
-                    {p.period} {toi(p.time)}
-                  </th>
-                  <td className="text">{t === null ? DASH : code(t)}</td>
-                  <td className="text">{p.player === null ? "Bench" : <Player p={p.player} />}</td>
-                  <td className="text">
-                    {p.infraction === null
-                      ? ""
-                      : p.infraction.charAt(0).toUpperCase() + p.infraction.slice(1)}
-                  </td>
-                  <td>{p.minutes ?? DASH}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </TableScroll>
     </Panel>
   );
 }
@@ -407,104 +417,130 @@ function Skaters({ side, rows, shifts }: { side: GameSide; rows: GameSkater[]; s
   const { rows: sorted, header } = useSort(rows, SKATER_SORT);
   if (rows.length === 0) return null;
   return (
-    <Panel title={`${code(side)} skaters`}>
-      <TableScroll label={`${side.name} skaters`}>
-        <table className="stats box">
-          <thead>
-            <tr>
-              <th scope="col">Player</th>
-              <th scope="col">
-                <Abbr k="Pos" />
+    <TableScroll label={`${side.name} skaters`}>
+      <table className="stats box">
+        <thead>
+          <tr>
+            <th scope="col">Player</th>
+            <th scope="col">
+              <Abbr k="Pos" />
+            </th>
+            {header("goals", <Abbr k="G" />)}
+            {header("assists", <Abbr k="A" />)}
+            {header("points", <Abbr k="P" />)}
+            {header("plusMinus", <Abbr k="+/-" />)}
+            {header("shots", <Abbr k="S" />)}
+            {header("pim", <Abbr k="PIM" />)}
+            {header("hits", <Abbr k="HIT" />)}
+            {header("blocks", <Abbr k="BLK" />)}
+            {header("faceoffPct", <Abbr k="FO%" />)}
+            {header("toi", <Abbr k="TOI" />)}
+            {shifts && header("shifts", <Abbr k="SHF" />)}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((p) => (
+            <tr key={p.playerId}>
+              <th scope="row">
+                <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
               </th>
-              {header("goals", <Abbr k="G" />)}
-              {header("assists", <Abbr k="A" />)}
-              {header("points", <Abbr k="P" />)}
-              {header("plusMinus", <Abbr k="+/-" />)}
-              {header("shots", <Abbr k="S" />)}
-              {header("pim", <Abbr k="PIM" />)}
-              {header("hits", <Abbr k="HIT" />)}
-              {header("blocks", <Abbr k="BLK" />)}
-              {header("faceoffPct", <Abbr k="FO%" />)}
-              {header("toi", <Abbr k="TOI" />)}
-              {shifts && header("shifts", <Abbr k="SHF" />)}
+              <td>{p.position ?? DASH}</td>
+              <td>{p.goals}</td>
+              <td>{p.assists}</td>
+              <td className="em">{p.points}</td>
+              <td>{plusMinus(p.plusMinus)}</td>
+              <td>{p.shots}</td>
+              <td>{p.pim}</td>
+              <td>{count(p.hits)}</td>
+              <td>{count(p.blocks)}</td>
+              <td>{fractionPct(p.faceoffPct)}</td>
+              <td>{toi(p.toi)}</td>
+              {shifts && <td>{count(p.shifts)}</td>}
             </tr>
-          </thead>
-          <tbody>
-            {sorted.map((p) => (
-              <tr key={p.playerId}>
-                <th scope="row">
-                  <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
-                </th>
-                <td>{p.position ?? DASH}</td>
-                <td>{p.goals}</td>
-                <td>{p.assists}</td>
-                <td className="em">{p.points}</td>
-                <td>{plusMinus(p.plusMinus)}</td>
-                <td>{p.shots}</td>
-                <td>{p.pim}</td>
-                <td>{count(p.hits)}</td>
-                <td>{count(p.blocks)}</td>
-                <td>{fractionPct(p.faceoffPct)}</td>
-                <td>{toi(p.toi)}</td>
-                {shifts && <td>{count(p.shifts)}</td>}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
-    </Panel>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
   );
 }
 
 function Goalies({ side, rows }: { side: GameSide; rows: GameGoalie[] }) {
   if (rows.length === 0) return null;
   return (
-    <Panel title={`${code(side)} goalies`} tone="blue">
-      <TableScroll label={`${side.name} goalies`}>
-        <table className="stats box">
-          <thead>
-            <tr>
-              <th scope="col">Goalie</th>
-              <th scope="col">
-                <Abbr k="Dec" />
+    <TableScroll label={`${side.name} goalies`}>
+      <table className="stats box">
+        <thead>
+          <tr>
+            <th scope="col">Goalie</th>
+            <th scope="col">
+              <Abbr k="Dec" />
+            </th>
+            <th scope="col">
+              <Abbr k="SA" />
+            </th>
+            <th scope="col">
+              <Abbr k="SV" />
+            </th>
+            <th scope="col">
+              <Abbr k="GA" />
+            </th>
+            <th scope="col">
+              <Abbr k="SV%" />
+            </th>
+            <th scope="col">
+              <Abbr k="TOI" />
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((p) => (
+            <tr key={p.playerId}>
+              <th scope="row">
+                <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
               </th>
-              <th scope="col">
-                <Abbr k="SA" />
-              </th>
-              <th scope="col">
-                <Abbr k="SV" />
-              </th>
-              <th scope="col">
-                <Abbr k="GA" />
-              </th>
-              <th scope="col">
-                <Abbr k="SV%" />
-              </th>
-              <th scope="col">
-                <Abbr k="TOI" />
-              </th>
+              <td>{p.decision ?? DASH}</td>
+              <td>{p.shotsAgainst}</td>
+              <td>{p.saves}</td>
+              <td>{p.goalsAgainst}</td>
+              <td className="em">{svPct(p.svPct)}</td>
+              <td>{toi(p.toi)}</td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((p) => (
-              <tr key={p.playerId}>
-                <th scope="row">
-                  <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
-                </th>
-                <td>{p.decision ?? DASH}</td>
-                <td>{p.shotsAgainst}</td>
-                <td>{p.saves}</td>
-                <td>{p.goalsAgainst}</td>
-                <td className="em">{svPct(p.svPct)}</td>
-                <td>{toi(p.toi)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  );
+}
+
+/** Both teams' box scores in one panel: a switch picks the team; skaters, then goalies. */
+function BoxScore({ g }: { g: GameDetail }) {
+  const [which, setWhich] = useState<"away" | "home">("away");
+  const side = which === "away" ? g.away : g.home;
+  const empty = (k: "away" | "home") => g.skaters[k].length === 0 && g.goalies[k].length === 0;
+  if (empty("away") && empty("home")) return null;
+  return (
+    <Panel
+      title="Box score"
+      tools={
+        <Switch
+          label="Team"
+          options={[
+            ["away", g.away.name],
+            ["home", g.home.name],
+          ]}
+          value={which}
+          onChange={setWhich}
+        />
+      }
+    >
+      <Skaters key={which} side={side} rows={g.skaters[which]} shifts={g.loaded.shifts} />
+      <Goalies side={side} rows={g.goalies[which]} />
     </Panel>
   );
 }
+
+const hasLog = (g: GameDetail) =>
+  g.goals.length > 0 || g.penalties.length > 0 || g.shootout.length > 0;
 
 function Missing({ g }: { g: GameDetail }) {
   if (g.home.score === null) {
@@ -538,9 +574,11 @@ export function GamePage({ gameId }: { gameId: string }) {
   usePageTitle(g === null ? "Game" : `${code(g.away)} at ${code(g.home)}, ${dateLabel(g.date)}`);
   return (
     <section>
-      <header className="page-head">
-        <p className="crumbs">
-          {g === null ? (
+      <PageHead
+        title={g === null ? "Game" : `${g.away.name} at ${g.home.name}, ${gameDate(g.date)}`}
+        hideTitle
+        crumbs={
+          g === null ? (
             <a href={href("teams")}>Teams</a>
           ) : (
             <>
@@ -562,32 +600,29 @@ export function GamePage({ gameId }: { gameId: string }) {
               </a>
               <a href={href(`seasons/${String(g.seasonId)}`)}>{g.label} season</a>
             </>
-          )}
-        </p>
-        <h2 className="visually-hidden">
-          {g === null ? "Game" : `${g.away.name} at ${g.home.name}, ${gameDate(g.date)}`}
-        </h2>
-      </header>
+          )
+        }
+      />
       <Status state={state} what="game" />
       {g !== null && (
         <>
           <Scoreboard g={g} />
           <Missing g={g} />
-          <div className="game-grid">
-            <Periods g={g} />
-            <TeamStats g={g} />
-          </div>
-          <div className="game-grid">
-            <Scoring g={g} />
-            <div className="game-col">
+          {hasLog(g) ? (
+            <Columns layout="main-side">
+              <GameLog g={g} />
+              <Stack>
+                <TeamStats g={g} />
+                <ShotMap g={g} />
+              </Stack>
+            </Columns>
+          ) : (
+            <Columns>
+              <TeamStats g={g} />
               <ShotMap g={g} />
-              <Penalties g={g} />
-            </div>
-          </div>
-          <Skaters side={g.away} rows={g.skaters.away} shifts={g.loaded.shifts} />
-          <Goalies side={g.away} rows={g.goalies.away} />
-          <Skaters side={g.home} rows={g.skaters.home} shifts={g.loaded.shifts} />
-          <Goalies side={g.home} rows={g.goalies.home} />
+            </Columns>
+          )}
+          <BoxScore g={g} />
           {g.loaded.shifts && <ShiftChart gameId={g.gameId} />}
         </>
       )}

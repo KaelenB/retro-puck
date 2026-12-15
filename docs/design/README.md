@@ -73,22 +73,23 @@ Display text is always uppercase with slight tracking. The wordmark is display 9
 
 Fluid scale (`clamp`, 375 px to 1280 px):
 
-| Token           | 375 px | 1280 px | Use                           |
-| --------------- | ------ | ------- | ----------------------------- |
-| `--rp-text-xs`  | 12     | 12      | Captions, crumbs, tile labels |
-| `--rp-text-sm`  | 14     | 14      | Table cells, meta             |
-| `--rp-text-md`  | 16     | 16      | Body                          |
-| `--rp-text-lg`  | 18     | 20      | Panel titles, nav, buttons    |
-| `--rp-text-xl`  | 24     | 32      | Section titles, tile values   |
-| `--rp-text-2xl` | 32     | 48      | `h2`                          |
-| `--rp-text-3xl` | 40     | 64      | Page titles                   |
+| Token             | 375 px | 1280 px | Use                           |
+| ----------------- | ------ | ------- | ----------------------------- |
+| `--rp-text-xs`    | 12     | 12      | Captions, crumbs, tile labels |
+| `--rp-text-sm`    | 14     | 14      | Table cells, meta             |
+| `--rp-text-md`    | 16     | 16      | Body                          |
+| `--rp-text-lg`    | 18     | 20      | Panel titles, nav, buttons    |
+| `--rp-text-xl`    | 24     | 32      | Section titles, tile values   |
+| `--rp-text-title` | 28     | 40      | Page titles (`PageHead`)      |
+| `--rp-text-2xl`   | 32     | 48      | `h2`                          |
+| `--rp-text-3xl`   | 40     | 64      | Page titles                   |
 
 Inputs are never below 16 px, so iOS Safari does not zoom on focus.
 
 ## Space, shape, depth
 
 - Spacing steps of 4 px: `--rp-space-1` (4) to `--rp-space-7` (48). Page gutters are fluid,
-  `--rp-gutter` 12 px on phones to 32 px on desktop. Content caps at `--rp-content-max` (72 rem).
+  `--rp-gutter` 12 px on phones to 32 px on desktop. Content caps at `--rp-content-max` (96 rem), so wide screens get room for two columns.
 - Radii: 4 px for buttons, inputs and tiles; 10 px for panels and cards; pills for switches.
 - Outline: `--rp-border`, 2 px solid ink, on every card, panel, button and input.
 - Depth: `--rp-shadow-offset` (4 px) on panels and hovered cards, `--rp-shadow-offset-sm`
@@ -96,13 +97,22 @@ Inputs are never below 16 px, so iOS Safari does not zoom on focus.
 
 ## Layout and breakpoints
 
-One breakpoint, `40rem` (640 px):
+Two breakpoints, `40rem` (640 px) for the shell and `--rp-cols-min` (64 rem, 1024 px) for
+columns:
 
-- **Phone (< 640 px):** masthead with the wordmark only; section nav becomes a fixed bottom tab
-  bar with icons (respects `safe-area-inset-bottom`); tiles in two columns; buttons in the
-  acquisition panel go full width.
-- **Tablet and desktop:** masthead with tagline; section nav is a sticky tab strip under the
-  masthead, the current tab drawn as a raised card tab with a red top edge.
+- **Phone (< 640 px):** a slim masthead with the wordmark only, which scrolls away; section nav
+  becomes a fixed bottom tab bar with icons (respects `safe-area-inset-bottom`); tiles in two
+  columns; buttons in the acquisition panel go full width.
+- **Tablet and desktop:** one sticky ink bar holds the wordmark and the section tabs (the tagline
+  shows only above 80 rem). The current tab is a paper tab with a gold top edge, standing on the
+  red pinstripe.
+- **Wide (≥ 1024 px):** `Columns` (ui.tsx) puts related panels side by side: `half`,
+  `main-side` (2:1) or `side-main` (1:2); each column is a `Stack`. Below that they stack.
+
+Density: put related things side by side before stacking them, keep the page title on the same
+row as the page's controls, and prefer one table with a `tr.subhead` or a view switch over two
+panels with the same columns. Table rows are 4 px padded; controls are `--rp-control` (32 px)
+tall on mouse screens and keep the 44 px `--rp-tap` on touch screens (`pointer: coarse`).
 
 Everything else is intrinsic: grids use `repeat(auto-fit, minmax(min(100%, X), 1fr))`, so cards,
 leader panels and sliders reflow on their own between those sizes.
@@ -142,9 +152,27 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   with an arrow.
 - **Tab title**: every page calls `usePageTitle("Harbor City Comets")`, giving
   "Harbor City Comets · retro-puck".
-- **Page head**: crumbs (small caps with a back arrow), page title, then the game-type switch.
+- **Page head** (`PageHead`): one row with an optional mark, then crumbs (small caps with a back
+  arrow) over the title over a line of facts (`meta`), then the page's controls (`actions`:
+  season picker, game-type switch) at the right. On phones the controls wrap under the title. A
+  wide view switch goes in a second row (children).
+- **Season picker** (`.season-pick select`): a select drawn like a button.
+- **Stat line** (`StatLine`): joined cells, caption over number, the compact form of tiles for
+  a page head (team record, player career totals). The `feature` cell is ink. Three to a row on
+  phones.
+- **Switch** (`Switch`): the segmented switch with buttons, for views inside a page that share
+  one panel (a player's Box score / NST 5v5 / NST all situations). Use it instead of a second
+  panel with the same rows. A panel's switch goes in its `tools` strip under the title.
+- **Coverage page**: totals as a StatLine with the overall meter under it; the by-season grid
+  and failures beside the acquisition controls.
+- **Settings page**: the image-source switch in a narrow column beside the custom image list.
+- **Card lists** (seasons, teams, player search): compact cards, one row each on phones.
+- **Team page**: one page per team, on the latest season unless the path or `?season=` names
+  one. Record in the head, roster (skaters and goalies in one panel) beside the schedule and the
+  franchise history, whose rows switch seasons; lineup chart below.
 - **Segmented switch** (`.toggle`): Regular season / Playoffs, ink pill on the current one.
-- **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 44 px tall.
+- **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 36 px tall with a mouse,
+  44 px on touch screens.
 - **Tiles** (`dl.tiles`): caption over a big display number; `.feature` inverts to ink for the
   headline figure, optionally with a `.meter`.
 - **Cards** (`.card-grid` > `.card`): season, team and player-search results. The title link
@@ -168,12 +196,15 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   filled W, ink L, blue OTL) and the score; upcoming games are dashed with the local puck-drop
   time; a gold corner marks playoffs; hatching marks a final whose box score hasn't loaded.
   Today gets a gold inset outline. Season and month sit in the page query, so back returns to the
-  same month. On phones weekday names shorten to one letter and the month stepper drops its
-  labels.
-- **Game review** (`#/games/{id}`): a scoreboard card (status pill, both teams with marks, big
-  display scores, the winner in red), then period tables, team comparison bars (away blue on
-  the left, home red on the right), scoring summary, an original line-drawn rink shot map (home
-  shoots right), penalties and each team's skaters and goalies.
+  same month. The calendar is a size container: when it is narrow (a phone, or a side column)
+  weekday names shorten to one letter, cells shrink and the month stepper drops its labels.
+- **Game review** (`#/games/{id}`): a scoreboard card (both teams with marks and display
+  scores, the winner in red, the status pill between them) with the linescore (goals and shots
+  by period, one table) built in. Below, on wide screens: one timeline of goals and penalties by
+  period (penalties quieter, with minutes in place of the score) beside team comparison bars
+  (away blue on the left, home red on the right) and an original line-drawn rink shot map (home
+  shoots right). Then one box score panel with a team switch (skaters, then goalies), and the
+  shift chart.
 - **Gantt** (`web/src/games/Gantt.tsx`): one row per player, bars on a shared axis, grouped
   forwards / defense / goalies under sunk-paper group rows. The name column (with a short mono
   note such as TOI or GP) stays pinned while the plot scrolls sideways; phones show last names
