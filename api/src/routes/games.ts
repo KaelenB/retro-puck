@@ -10,18 +10,25 @@ import type {
   GameGoalie,
   GamePlayerRef,
   GameResult,
+  GameShifts,
   GameSkater,
   GameSide,
   GoalEvent,
+  LineupGroup,
+  LineupPlayer,
   PenaltyEvent,
   PeriodLine,
   PlayerGameLine,
+  ShiftEvent,
+  ShiftPeriod,
+  ShiftPlayer,
   ShootoutAttempt,
   ShotPoint,
   Strength,
+  TeamLineup,
   TeamStatLine,
 } from "./game-views.ts";
-import { idParam, seasonLabel, svPct } from "./params.ts";
+import { gameTypeQuery, idParam, seasonLabel, svPct } from "./params.ts";
 
 /** Regular season and playoffs; preseason and All-Star games stay off the calendars. */
 const CALENDAR_TYPES = [2, 3];
@@ -35,6 +42,39 @@ const seasonQuery = z.object({
     .refine((s) => s > 19000000 && s < 30000000, "season id like 20242025")
     .optional(),
 });
+
+const lineupQuery = gameTypeQuery.extend({
+  season: z.coerce
+    .number()
+    .int()
+    .refine((s) => s > 19000000 && s < 30000000, "season id like 20242025"),
+});
+
+/** Regulation period length, seconds. */
+const PERIOD_S = 20 * 60;
+
+/** Row group from an NHL position code (C, L, R, D, G). */
+export function groupOf(position: string | null): LineupGroup {
+  return position === "G" ? "G" : position === "D" ? "D" : "F";
+}
+
+const GROUP_ORDER: Record<LineupGroup, number> = { F: 0, D: 1, G: 2 };
+
+/** Shift chart periods: regulation runs 20:00; overtime runs to its last shift's end. */
+export function shiftPeriods(
+  shifts: { period: number; end_s: number }[],
+  gameType: number,
+): ShiftPeriod[] {
+  const ends = new Map<number, number>();
+  for (const s of shifts) ends.set(s.period, Math.max(ends.get(s.period) ?? 0, s.end_s));
+  return [...ends.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([period, end]) => ({
+      period,
+      label: periodLabel(period, period <= 3 ? "REG" : "OT", gameType),
+      length: period <= 3 ? Math.max(PERIOD_S, end) : end,
+    }));
+}
 
 const n = (v: number | null | undefined): number => v ?? 0;
 const sumOrNull = (vals: (number | null)[]): number | null =>
@@ -364,6 +404,240 @@ export function gameRoutes(db: Kysely<DB>) {
         return c.json(body);
       },
     )
+    .get(
+      "/teams/:id/lineup",
+      zValidator("param", idParam),
+      zValidator("query", lineupQuery),
+      async (c) => {
+        const { id } = c.req.valid("param");
+        const { season, type } = c.req.valid("query");
+        const team = await db
+          .selectFrom("nhl.team")
+          .select(["team_id", "full_name"])
+          .where("team_id", "=", id)
+          .executeTakeFirst();
+        if (team === undefined) return c.json({ error: "team not found" }, 404);
+        // Only games with this team's box score: an unloaded game would read as a scratch.
+        const rows = await games()
+          .where("g.season_id", "=", season)
+          .where("g.game_type", "=", type)
+          .where((eb) => eb.or([eb("g.home_team_id", "=", id), eb("g.away_team_id", "=", id)]))
+          .where((eb) =>
+            eb.exists(
+              eb
+                .selectFrom("nhl.skater_game_stats as s")
+                .select("s.game_id")
+                .whereRef("s.game_id", "=", "g.game_id")
+                .where("s.team_id", "=", id),
+            ),
+          )
+          .execute();
+        const ids = rows.map((r) => r.game_id);
+        const [skaterLines, goalieLines] =
+          ids.length === 0
+            ? [[], []]
+            : await Promise.all([
+                db
+                  .selectFrom("nhl.skater_game_stats as s")
+                  .leftJoin("nhl.player as p", "p.player_id", "s.player_id")
+                  .select([
+                    "s.player_id",
+                    "s.game_id",
+                    "s.toi_seconds",
+                    "p.position",
+                    sql<string | null>`p.first_name || ' ' || p.last_name`.as("name"),
+                  ])
+                  .where("s.team_id", "=", id)
+                  .where("s.game_id", "in", ids)
+                  .execute(),
+                db
+                  .selectFrom("nhl.goalie_game_stats as s")
+                  .leftJoin("nhl.player as p", "p.player_id", "s.player_id")
+                  .select([
+                    "s.player_id",
+                    "s.game_id",
+                    "s.toi_seconds",
+                    sql<string>`'G'`.as("position"),
+                    sql<string | null>`p.first_name || ' ' || p.last_name`.as("name"),
+                  ])
+                  .where("s.team_id", "=", id)
+                  .where("s.game_id", "in", ids)
+                  .execute(),
+              ]);
+        const column = new Map(ids.map((g, i) => [g, i]));
+        const players = new Map<number, LineupPlayer>();
+        const gp = new Map<number, number>();
+        const total = new Map<number, number>();
+        for (const l of [...skaterLines, ...goalieLines]) {
+          let p = players.get(l.player_id);
+          if (p === undefined) {
+            p = {
+              playerId: l.player_id,
+              name: l.name ?? `#${String(l.player_id)}`,
+              position: l.position,
+              group: groupOf(l.position),
+              games: ids.map(() => null),
+            };
+            players.set(l.player_id, p);
+          }
+          const i = column.get(l.game_id);
+          if (i === undefined) continue;
+          p.games[i] = { toi: l.toi_seconds };
+          // A dressed backup goalie with no ice time is in the lineup but didn't play.
+          if (p.group !== "G" || n(l.toi_seconds) > 0)
+            gp.set(p.playerId, (gp.get(p.playerId) ?? 0) + 1);
+          total.set(p.playerId, (total.get(p.playerId) ?? 0) + n(l.toi_seconds));
+        }
+        const body: TeamLineup = {
+          teamId: id,
+          name: team.full_name,
+          seasonId: season,
+          label: seasonLabel(season),
+          gameType: type,
+          games: rows.map((r) => {
+            const home = r.home_team_id === id;
+            return {
+              gameId: r.game_id,
+              date: r.date,
+              home,
+              opponent:
+                (home ? r.away_abbrev : r.home_abbrev) ?? (home ? r.away_name : r.home_name),
+              result: resultFor(id, r),
+            };
+          }),
+          players: [...players.values()].sort(
+            (a, b) =>
+              GROUP_ORDER[a.group] - GROUP_ORDER[b.group] ||
+              (gp.get(b.playerId) ?? 0) - (gp.get(a.playerId) ?? 0) ||
+              (total.get(b.playerId) ?? 0) - (total.get(a.playerId) ?? 0),
+          ),
+        };
+        return c.json(body);
+      },
+    )
+    .get("/:id/shifts", zValidator("param", idParam), async (c) => {
+      const { id } = c.req.valid("param");
+      const g = await games().where("g.game_id", "=", id).executeTakeFirst();
+      if (g === undefined) return c.json({ error: "game not found" }, 404);
+      const [shiftRows, plays] = await Promise.all([
+        db
+          .selectFrom("nhl.shift as s")
+          .leftJoin("nhl.player as p", "p.player_id", "s.player_id")
+          .select([
+            "s.player_id",
+            "s.team_id",
+            "s.period",
+            "s.start_s",
+            "s.end_s",
+            "s.duration_s",
+            "p.position",
+            sql<string | null>`p.first_name || ' ' || p.last_name`.as("name"),
+          ])
+          .where("s.game_id", "=", id)
+          // A regular-season period past overtime is the shootout, which has no shifts to show.
+          .$if(g.game_type !== 3, (q) => q.where("s.period", "<=", 4))
+          .orderBy("s.period")
+          .orderBy("s.start_s")
+          .execute(),
+        db
+          .selectFrom("nhl.play_event")
+          .select([
+            "period",
+            "time_in_period_s",
+            "type_desc",
+            "situation_code",
+            "event_owner_team_id",
+            "player_1_id",
+            "player_3_id",
+            "details",
+          ])
+          .where("game_id", "=", id)
+          .where("type_desc", "in", ["goal", "penalty"])
+          .where("period_type", "!=", "SO")
+          .orderBy("sort_order")
+          .execute(),
+      ]);
+
+      const players = new Map<number, ShiftPlayer>();
+      const teamOf = new Map<number, number>();
+      for (const s of shiftRows) {
+        let p = players.get(s.player_id);
+        if (p === undefined) {
+          p = {
+            playerId: s.player_id,
+            name: s.name ?? `#${String(s.player_id)}`,
+            position: s.position,
+            group: groupOf(s.position),
+            toi: 0,
+            shifts: [],
+          };
+          players.set(s.player_id, p);
+          teamOf.set(s.player_id, s.team_id);
+        }
+        p.toi += s.duration_s;
+        p.shifts.push({ period: s.period, start: s.start_s, end: s.end_s });
+      }
+      const side = (team: number) =>
+        [...players.values()]
+          .filter((p) => teamOf.get(p.playerId) === team)
+          .sort((a, b) => GROUP_ORDER[a.group] - GROUP_ORDER[b.group] || b.toi - a.toi);
+
+      const names = new Map([...players.values()].map((p) => [p.playerId, p.name]));
+      const missing = plays
+        .map((p) => p.player_1_id ?? p.player_3_id)
+        .filter((pid): pid is number => pid !== null && !names.has(pid));
+      if (missing.length > 0) {
+        const extra = await db
+          .selectFrom("nhl.player")
+          .select(["player_id", sql<string>`first_name || ' ' || last_name`.as("name")])
+          .where("player_id", "in", missing)
+          .execute();
+        for (const r of extra) names.set(r.player_id, r.name);
+      }
+      const who = (pid: number | null) => (pid === null ? null : (names.get(pid) ?? null));
+      const events: ShiftEvent[] = plays
+        .filter((p) => g.game_type === 3 || p.period <= 4)
+        .map((p) => {
+          if (p.type_desc === "goal") {
+            const strength = strengthOf(p.situation_code, p.event_owner_team_id === g.home_team_id);
+            const scorer = who(p.player_1_id);
+            return {
+              kind: "goal",
+              period: p.period,
+              time: p.time_in_period_s,
+              teamId: p.event_owner_team_id,
+              label: `Goal${scorer === null ? "" : `, ${scorer}`}${strength !== null && strength !== "EV" ? ` (${strength})` : ""}`,
+            };
+          }
+          const player = who(p.player_1_id ?? p.player_3_id);
+          const minutes = detailNum(p.details, "duration");
+          const infraction = detailStr(p.details, "descKey")?.replace(/-/g, " ");
+          const what = [minutes === null ? null : `${String(minutes)} min`, infraction ?? null]
+            .filter((x) => x !== null)
+            .join(" ");
+          return {
+            kind: "penalty",
+            period: p.period,
+            time: p.time_in_period_s,
+            teamId: p.event_owner_team_id,
+            label: ["Penalty", player ?? "bench", what].filter((x) => x !== "").join(", "),
+          };
+        });
+
+      const body: GameShifts = {
+        gameId: g.game_id,
+        gameType: g.game_type,
+        ...sides(g),
+        // Overtime ends with the winning goal, which can come after the last shift change.
+        periods: shiftPeriods(
+          [...shiftRows, ...events.map((e) => ({ period: e.period, end_s: e.time }))],
+          g.game_type,
+        ),
+        players: { home: side(g.home_team_id), away: side(g.away_team_id) },
+        events,
+      };
+      return c.json(body);
+    })
     .get("/:id", zValidator("param", idParam), async (c) => {
       const { id } = c.req.valid("param");
       const g = await games().where("g.game_id", "=", id).executeTakeFirst();

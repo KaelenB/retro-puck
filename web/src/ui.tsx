@@ -108,6 +108,7 @@ const GLOSSARY = {
   BLK: "Blocked shots",
   "FO%": "Faceoff win percentage",
   SHF: "Shifts",
+  Avg: "Average shift length",
   Dec: "Decision",
   SA: "Shots against",
   SV: "Saves",

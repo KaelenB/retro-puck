@@ -1,0 +1,322 @@
+/* Gantt charts: game shift chart and team lineup by game. Tokens only; see "Gantt" in
+   docs/design/README.md. */
+
+.gantt {
+  margin: 0;
+  padding: var(--rp-space-3) var(--rp-space-4) var(--rp-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.gantt-scroll {
+  border: 1px solid var(--rp-rule);
+  border-radius: var(--rp-radius-sm);
+}
+
+.gantt-plot {
+  --gantt-name: 11rem;
+  position: relative;
+  min-width: calc(var(--gantt-name) + var(--gantt-min));
+}
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: var(--gantt-name) 1fr;
+  min-height: 1.375rem;
+}
+
+/* Names stay put while the plot scrolls sideways. */
+.gantt-name {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+  min-width: 0;
+  padding: 0 var(--rp-space-2);
+  font-size: var(--rp-text-xs);
+  white-space: nowrap;
+  background: var(--rp-paper-raised);
+  border-right: 1px solid var(--rp-rule);
+  border-bottom: 1px dashed var(--rp-rule);
+}
+
+.gantt-name a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.gantt-name small {
+  margin-left: auto;
+  font-family: var(--rp-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--rp-ink-faint);
+}
+
+.gantt-track {
+  position: relative;
+  border-bottom: 1px dashed var(--rp-rule);
+}
+
+.gantt-group .gantt-row:not(.gantt-group-head):hover > * {
+  background: var(--rp-gold-pale);
+}
+
+.gantt-group-head > * {
+  background: var(--rp-paper-sunk);
+}
+
+.gantt-group-head .gantt-name {
+  font-family: var(--rp-font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+  background: var(--rp-paper-sunk);
+}
+
+/* Axis: period or month labels below, goal and penalty markers above. */
+.gantt-axis {
+  min-height: 2.25rem;
+}
+
+.gantt-axis .gantt-name,
+.gantt-axis .gantt-track {
+  border-bottom: var(--rp-border);
+}
+
+.gantt-tick {
+  position: absolute;
+  bottom: 0;
+  height: 0.875rem;
+  padding-left: 3px;
+  border-left: 1px solid var(--rp-rule);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  line-height: 1;
+  color: var(--rp-ink-faint);
+  white-space: nowrap;
+}
+
+.gantt-tick.major {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 1px;
+  border-left: 1.5px solid var(--rp-ink);
+  font-family: var(--rp-font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-ink);
+}
+
+.gantt-marker {
+  position: absolute;
+  top: 3px;
+  z-index: 2;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: translateX(-50%);
+  cursor: pointer;
+  background: var(--series);
+  border: 1.5px solid var(--rp-ink);
+  border-radius: 50%;
+}
+
+.gantt-marker.penalty {
+  top: 5px;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+  border-color: var(--series);
+  background: var(--rp-paper-raised);
+}
+
+.gantt-marker.on {
+  background: var(--rp-gold);
+}
+
+.gantt-marker.home,
+.gantt-bar.home {
+  --series: var(--rp-series-1);
+}
+
+.gantt-marker.away,
+.gantt-bar.away {
+  --series: var(--rp-series-2);
+}
+
+/* Hairlines down the plot: period breaks and month starts, and each goal. */
+.gantt-rules {
+  position: absolute;
+  inset: 0 0 0 var(--gantt-name);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gantt-rules .rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--rp-rule);
+}
+
+.gantt-rules .rule.goal {
+  border-left: 1.5px dashed var(--series);
+}
+
+.gantt-rules .rule.penalty {
+  display: none;
+}
+
+.gantt-rules .rule.home {
+  --series: var(--rp-series-1);
+}
+
+.gantt-rules .rule.away {
+  --series: var(--rp-series-2);
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  min-width: 2px;
+  cursor: pointer;
+  background: var(--series, var(--rp-ink-soft));
+  border-radius: 2px;
+  /* Back-to-back shifts stay two bars. */
+  border-right: 1px solid var(--rp-paper-raised);
+}
+
+.gantt-bar.on {
+  z-index: 2;
+  background: var(--rp-gold);
+  outline: 1.5px solid var(--rp-ink);
+}
+
+/* Lineup cells: one per game, a hairline apart, shaded by ice time. */
+.gantt-bar.cell {
+  top: 0.2rem;
+  bottom: 0.2rem;
+  border-radius: 0;
+  border-right: 1px solid var(--rp-paper-raised);
+}
+
+.step-1 {
+  --series: var(--rp-ramp-1);
+}
+
+.step-2 {
+  --series: var(--rp-ramp-2);
+}
+
+.step-3 {
+  --series: var(--rp-ramp-3);
+}
+
+.step-4 {
+  --series: var(--rp-ramp-4);
+}
+
+.step-na {
+  --series: repeating-linear-gradient(
+    135deg,
+    var(--rp-ramp-2) 0 3px,
+    var(--rp-paper-raised) 3px 5px
+  );
+}
+
+.gantt-bar.backup {
+  background: transparent;
+  border: 1.5px dashed var(--rp-ink-faint);
+}
+
+.gantt .chart-legend {
+  flex-wrap: wrap;
+  gap: var(--rp-space-2) var(--rp-space-4);
+}
+
+.gantt .chart-legend li {
+  white-space: nowrap;
+}
+
+/* Legend keys beyond the plain series squares. */
+.gantt-key.goal::before {
+  background: var(--rp-ink-soft);
+  border-radius: 50%;
+}
+
+.gantt-key.penalty::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: transparent;
+  border: 1.5px solid var(--rp-ink-soft);
+  transform: rotate(45deg);
+}
+
+.gantt-steps li::before {
+  border: 1px solid var(--rp-rule);
+}
+
+.gantt-steps .backup::before {
+  background: transparent;
+  border: 1.5px dashed var(--rp-ink-faint);
+}
+
+/* Table view under the chart. */
+.gantt-table {
+  border-top: 1px solid var(--rp-rule);
+}
+
+.gantt-table summary {
+  padding: var(--rp-space-2) var(--rp-space-4);
+  min-height: var(--rp-tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-sm);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+.gantt-table[open] summary {
+  border-bottom: 1px solid var(--rp-rule);
+}
+
+table.stats td.gantt-list {
+  min-width: 22rem;
+  white-space: normal;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .gantt {
+    padding: var(--rp-space-3);
+  }
+
+  .gantt-plot {
+    --gantt-name: 8rem;
+  }
+
+  /* Last names only; the first name stays for screen readers. */
+  .gantt-first {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

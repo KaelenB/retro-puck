@@ -3,8 +3,8 @@ import { sql, type Kysely } from "kysely";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { createApp } from "./app.ts";
 import { createDb } from "./db.ts";
-import type { GameCalendar, GameDetail } from "./routes/game-views.ts";
-import { periodLabel, resultFor, strengthOf } from "./routes/games.ts";
+import type { GameCalendar, GameDetail, GameShifts, TeamLineup } from "./routes/game-views.ts";
+import { groupOf, periodLabel, resultFor, shiftPeriods, strengthOf } from "./routes/games.ts";
 import { createTestDatabase } from "./test-db.ts";
 
 const baseUrl = process.env.DATABASE_URL;
@@ -49,6 +49,31 @@ describe("game helpers", () => {
     expect(resultFor(BAY, { ...g, season_id: 19981999 })).toBe("L");
     expect(resultFor(BAY, { ...g, away_score: 3 })).toBe("T");
     expect(resultFor(BAY, { ...g, home_score: null, away_score: null })).toBeNull();
+  });
+
+  test("shift chart periods and row groups", () => {
+    expect(
+      shiftPeriods(
+        [
+          { period: 1, end_s: 1190 },
+          { period: 4, end_s: 151 },
+        ],
+        2,
+      ),
+    ).toEqual([
+      { period: 1, label: "1st", length: 1200 },
+      { period: 4, label: "OT", length: 151 },
+    ]);
+    expect(shiftPeriods([{ period: 5, end_s: 1200 }], 3)).toEqual([
+      { period: 5, label: "2OT", length: 1200 },
+    ]);
+    expect([groupOf("C"), groupOf("L"), groupOf("D"), groupOf("G"), groupOf(null)]).toEqual([
+      "F",
+      "F",
+      "D",
+      "G",
+      "F",
+    ]);
   });
 
   test("goal strength from the situation code", () => {
@@ -265,6 +290,36 @@ describe.skipIf(baseUrl === undefined)("games", () => {
           end_s: 130,
           duration_s: 40,
         },
+        {
+          game_id: G1,
+          shift_id: 3,
+          player_id: SKATER,
+          team_id: HAR,
+          period: 4,
+          start_s: 0,
+          end_s: 150,
+          duration_s: 150,
+        },
+        {
+          game_id: G1,
+          shift_id: 4,
+          player_id: OTHER,
+          team_id: BAY,
+          period: 2,
+          start_s: 100,
+          end_s: 160,
+          duration_s: 60,
+        },
+        {
+          game_id: G1,
+          shift_id: 5,
+          player_id: GOALIE,
+          team_id: BAY,
+          period: 1,
+          start_s: 0,
+          end_s: 1200,
+          duration_s: 1200,
+        },
       ])
       .execute();
   }, 120_000);
@@ -348,8 +403,78 @@ describe.skipIf(baseUrl === undefined)("games", () => {
       home: 1,
       away: 0,
     });
-    expect(body.skaters.home[0]).toMatchObject({ name: "Avery Stone", shifts: 2 });
+    expect(body.skaters.home[0]).toMatchObject({ name: "Avery Stone", shifts: 3 });
     expect(body.goalies.away[0]).toMatchObject({ svPct: 0.9 });
+  });
+
+  test("game shifts for the shift chart", async () => {
+    const { status, body } = await get<GameShifts>(`/games/${String(G1)}/shifts`);
+    expect(status).toBe(200);
+    expect(body.periods.map((p) => [p.label, p.length])).toEqual([
+      ["1st", 1200],
+      ["2nd", 1200],
+      ["OT", 360],
+    ]);
+    expect(body.players.home).toEqual([
+      {
+        playerId: SKATER,
+        name: "Avery Stone",
+        position: "C",
+        group: "F",
+        toi: 235,
+        shifts: [
+          { period: 1, start: 0, end: 45 },
+          { period: 1, start: 90, end: 130 },
+          { period: 4, start: 0, end: 150 },
+        ],
+      },
+    ]);
+    // Defense before goalies.
+    expect(body.players.away.map((p) => [p.name, p.group])).toEqual([
+      ["Casey Moor", "D"],
+      ["Robin Vale", "G"],
+    ]);
+    expect(body.events.map((e) => [e.kind, e.period, e.label])).toEqual([
+      ["goal", 1, "Goal, Avery Stone (PP)"],
+      ["penalty", 2, "Penalty, Casey Moor, 2 min high sticking"],
+      ["goal", 2, "Goal, Casey Moor"],
+      ["goal", 4, "Goal, Avery Stone"],
+    ]);
+    expect((await get(`/games/1/shifts`)).status).toBe(404);
+  });
+
+  test("team lineup by game", async () => {
+    const { body } = await get<TeamLineup>(
+      `/games/teams/${String(HAR)}/lineup?season=${String(SEASON)}`,
+    );
+    // G3 has no HAR box score lines, and G4 isn't played.
+    expect(body.games.map((g) => [g.gameId, g.opponent, g.home, g.result])).toEqual([
+      [G1, "BAY", true, "W"],
+      [G2, "BAY", false, "W"],
+    ]);
+    expect(body.players).toEqual([
+      {
+        playerId: SKATER,
+        name: "Avery Stone",
+        position: "C",
+        group: "F",
+        games: [{ toi: 1000 }, { toi: 1000 }],
+      },
+    ]);
+    const bay = await get<TeamLineup>(
+      `/games/teams/${String(BAY)}/lineup?season=${String(SEASON)}`,
+    );
+    expect(bay.body.games.map((g) => g.gameId)).toEqual([G1]);
+    expect(bay.body.players.map((p) => [p.name, p.group, p.games])).toEqual([
+      ["Casey Moor", "D", [{ toi: 1000 }]],
+      ["Robin Vale", "G", [{ toi: 3900 }]],
+    ]);
+    const empty = await get<TeamLineup>(
+      `/games/teams/${String(HAR)}/lineup?season=${String(SEASON)}&type=playoffs`,
+    );
+    expect(empty.body).toMatchObject({ gameType: 3, games: [], players: [] });
+    expect((await get(`/games/teams/999/lineup?season=${String(SEASON)}`)).status).toBe(404);
+    expect((await get(`/games/teams/${String(HAR)}/lineup`)).status).toBe(400);
   });
 
   test("a future game has no stats yet", async () => {
