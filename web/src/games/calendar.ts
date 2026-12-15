@@ -1,4 +1,5 @@
 import type { CalendarGame, GameResult, PlayerGameLine } from "@retro-puck/api/game-views";
+import { DASH, svPct } from "../stats/format";
 
 /** "2024-12" from "2024-12-03". */
 export const monthOf = (date: string): string => date.slice(0, 7);
@@ -62,7 +63,7 @@ export function monthWeeks(month: string): (string | null)[][] {
 /** "December 2024". */
 export function monthTitle(month: string, style: "long" | "short" = "long"): string {
   const [y, m] = month.split("-").map(Number) as [number, number];
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(undefined, {
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", {
     month: style,
     year: style === "long" ? "numeric" : undefined,
     timeZone: "UTC",
@@ -103,18 +104,18 @@ export function scoreLine(g: CalendarGame): string | null {
 export function shortLine(line: PlayerGameLine): string {
   if (line.kind === "goalie") {
     if (line.shotsAgainst === 0) return "0 SA";
-    return (line.saves / line.shotsAgainst).toFixed(3).replace(/^0/, "");
+    return svPct(line.saves / line.shotsAgainst);
   }
   const bits = [];
   if (line.goals > 0) bits.push(`${String(line.goals)}G`);
   if (line.assists > 0) bits.push(`${String(line.assists)}A`);
-  return bits.length === 0 ? "–" : bits.join(" ");
+  return bits.length === 0 ? DASH : bits.join(" ");
 }
 
 /** Local puck-drop time, "7:00 PM". */
 export function startTime(iso: string | null): string | null {
   if (iso === null) return null;
-  return new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
 /** Month totals for a player: games played and their line. */
@@ -132,6 +133,6 @@ export function playerMonth(games: CalendarGame[]): string | null {
   const saves = goalies.reduce((a, l) => a + l.saves, 0);
   const shots = goalies.reduce((a, l) => a + l.shotsAgainst, 0);
   const wins = goalies.filter((l) => l.decision === "W").length;
-  const sv = shots > 0 ? ` · ${(saves / shots).toFixed(3).replace(/^0/, "")}` : "";
+  const sv = shots > 0 ? ` · ${svPct(saves / shots)}` : "";
   return `${gp} · ${String(wins)} W${sv}`;
 }

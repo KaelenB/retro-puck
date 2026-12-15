@@ -144,7 +144,9 @@ table.stats td {
   border-bottom: 1px dashed var(--rp-rule);
 }
 
-table.stats thead th {
+/* Header rows: the table head, and a sub-header row inside a body (By period: Shots). */
+table.stats thead th,
+table.stats tr.subhead > th {
   font-family: var(--rp-font-display);
   font-size: var(--rp-text-sm);
   font-weight: 800;
@@ -153,10 +155,28 @@ table.stats thead th {
   color: var(--rp-ink-soft);
   background: var(--rp-paper-sunk);
   border-bottom: var(--rp-border);
+  /* Letter spacing trails the last letter; take it back so a right-aligned label ends where
+     the numbers below it end. */
+  padding-right: calc(var(--rp-space-3) - 0.08em);
+}
+
+table.stats tr.subhead > th {
+  border-top: var(--rp-border);
+}
+
+/* Text columns (names, teams, infractions) read left to right; numbers stay right-aligned. */
+table.stats .text {
+  text-align: left;
+  font-family: var(--rp-font-body);
+}
+
+table.stats thead th.text {
+  font-family: var(--rp-font-display);
 }
 
 table.stats th[scope="row"],
-table.stats thead th:first-child {
+table.stats thead th:first-child,
+table.stats tr.subhead > th:first-child {
   position: sticky;
   left: 0;
   z-index: 1;
@@ -167,7 +187,8 @@ table.stats thead th:first-child {
   box-shadow: inset -2px 0 0 var(--rp-rule);
 }
 
-table.stats thead th:first-child {
+table.stats thead th:first-child,
+table.stats tr.subhead > th:first-child {
   z-index: 2;
   background: var(--rp-paper-sunk);
   font-family: var(--rp-font-display);
@@ -178,7 +199,7 @@ table.stats tbody tr:last-child > * {
   border-bottom: 0;
 }
 
-table.stats tbody tr:hover > * {
+table.stats tbody tr:not(.subhead):hover > * {
   background: var(--rp-gold-pale);
 }
 

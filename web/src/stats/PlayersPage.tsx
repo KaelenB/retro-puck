@@ -4,16 +4,20 @@ import { useApi } from "../data";
 import { href } from "../router";
 import {
   age,
+  count,
   feetInches,
   num,
   pct,
+  percent,
   perGame,
   plusMinus,
   pounds,
   seasonLabel,
   seasonSpan,
   svPct,
+  svPctFromPercent,
   toi,
+  toiMinutes,
   typeQuery,
   type GameType,
 } from "./format";
@@ -173,20 +177,20 @@ function CareerTiles({ p }: { p: PlayerDetail }) {
     const gp = sum(p.seasons, (s) => s.gp);
     const points = sum(p.seasons, (s) => s.points);
     tiles = [
-      ["Games", gp.toLocaleString()],
-      ["Goals", sum(p.seasons, (s) => s.goals).toLocaleString()],
-      ["Assists", sum(p.seasons, (s) => s.assists).toLocaleString()],
+      ["Games", count(gp)],
+      ["Goals", count(sum(p.seasons, (s) => s.goals))],
+      ["Assists", count(sum(p.seasons, (s) => s.assists))],
       ["Points / game", perGame(points, gp)],
-      ["Points", points.toLocaleString()],
+      ["Points", count(points)],
     ];
   } else {
     const rates = goalieRates(p.seasons);
     tiles = [
-      ["Games", sum(p.seasons, (s) => s.gp).toLocaleString()],
-      ["Shutouts", sum(p.seasons, (s) => s.shutouts).toLocaleString()],
+      ["Games", count(sum(p.seasons, (s) => s.gp))],
+      ["Shutouts", count(sum(p.seasons, (s) => s.shutouts))],
       ["Save %", svPct(rates.svPct)],
       ["GAA", num(rates.gaa, 2)],
-      ["Wins", sum(p.seasons, (s) => s.wins).toLocaleString()],
+      ["Wins", count(sum(p.seasons, (s) => s.wins))],
     ];
   }
   if (p.seasons.length === 0) return null;
@@ -405,16 +409,16 @@ function SkaterTables({ p, type }: { p: Skater; type: GameType }) {
                   <tr key={`${String(r.seasonId)}-${r.situation}`}>
                     <th scope="row">{r.label}</th>
                     <td>{r.situation === "all" ? "All" : r.situation}</td>
-                    <td>{num(r.gp)}</td>
-                    <td>{num(r.toi, 0)}</td>
-                    <td>{num(r.cfPct, 1)}</td>
-                    <td className="em">{num(r.xgfPct, 1)}</td>
-                    <td>{num(r.hdcfPct, 1)}</td>
-                    <td>{num(r.gfPct, 1)}</td>
+                    <td>{count(r.gp)}</td>
+                    <td>{toiMinutes(r.toi)}</td>
+                    <td>{percent(r.cfPct)}</td>
+                    <td className="em">{percent(r.xgfPct)}</td>
+                    <td>{percent(r.hdcfPct)}</td>
+                    <td>{percent(r.gfPct)}</td>
                     <td>{num(r.pdo, 3)}</td>
-                    <td>{num(r.offZoneStartPct, 1)}</td>
+                    <td>{percent(r.offZoneStartPct)}</td>
                     <td>{num(r.ixg, 2)}</td>
-                    <td>{num(r.icf)}</td>
+                    <td>{count(r.icf)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -537,11 +541,11 @@ function GoalieTables({ p, type }: { p: Goalie; type: GameType }) {
                   <tr key={`${String(r.seasonId)}-${r.situation}`}>
                     <th scope="row">{r.label}</th>
                     <td>{r.situation === "all" ? "All" : r.situation}</td>
-                    <td>{num(r.gp)}</td>
-                    <td>{num(r.toi, 0)}</td>
-                    <td>{num(r.svPct, 2)}</td>
+                    <td>{count(r.gp)}</td>
+                    <td>{toiMinutes(r.toi)}</td>
+                    <td>{svPctFromPercent(r.svPct)}</td>
                     <td className="em">{num(r.gsaa, 2)}</td>
-                    <td>{num(r.hdsvPct, 2)}</td>
+                    <td>{svPctFromPercent(r.hdsvPct)}</td>
                     <td>{num(r.xgAgainst, 2)}</td>
                   </tr>
                 ))}

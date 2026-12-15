@@ -2,6 +2,7 @@ import type { TeamSummary } from "@retro-puck/api/views";
 import { useId, useState } from "react";
 import { apiFetch, UnauthorizedError } from "../auth";
 import { useApi } from "../data";
+import { count } from "../stats/format";
 import {
   IMAGE_SOURCES,
   invalidateAssets,
@@ -159,7 +160,7 @@ function CustomImages() {
           Your image generator pushes logos and portraits to the API (see
           docs/design/custom-assets.md). You can also upload or replace a team logo here: PNG, WebP,
           JPEG or SVG, square, up to 1 MB. Custom player portraits:{" "}
-          {(index?.player.length ?? 0).toLocaleString()}.
+          {count(index?.player.length ?? 0)}.
         </p>
         <Status state={teams} what="teams" />
         {teams.data !== null && (

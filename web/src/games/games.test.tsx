@@ -208,3 +208,33 @@ test("game review shows the score, scoring and the box score", async () => {
   expect(screen.getByRole("img", { name: /Shot map/ })).toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Bayside Otters skaters" })).toBeInTheDocument();
 });
+
+test("goals and shots by period share one table, so their columns line up", async () => {
+  window.location.hash = "#/games/2024020002";
+  render(<App />);
+  const region = await screen.findByRole("region", { name: "Goals and shots by period" });
+  const tables = within(region).getAllByRole("table");
+  expect(tables).toHaveLength(1);
+  const rows = within(tables[0] as HTMLElement).getAllByRole("row");
+  const widths = rows.map((r) => r.children.length);
+  expect(new Set(widths).size).toBe(1);
+  expect(rows.map((r) => r.firstElementChild?.textContent)).toEqual([
+    "Goals",
+    "BAY",
+    "HAR",
+    "Shots",
+    "BAY",
+    "HAR",
+  ]);
+});
+
+test("box score uses the shared formats", async () => {
+  window.location.hash = "#/games/2024020002";
+  render(<App />);
+  const region = await screen.findByRole("region", { name: "Bayside Otters skaters" });
+  const row = within(region).getByRole("row", { name: /Avery Stone/ });
+  // FO% one decimal without a sign, TOI minutes:seconds, missing shifts an en dash.
+  expect(within(row).getByText("50.0")).toBeInTheDocument();
+  expect(within(row).getByText("18:20")).toBeInTheDocument();
+  expect(screen.getByText("Saturday, November 2, 2024 · Fictional Arena")).toBeInTheDocument();
+});

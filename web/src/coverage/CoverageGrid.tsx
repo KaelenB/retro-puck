@@ -1,4 +1,5 @@
-import { bucket, DATASET_LABELS, seasonLabel, type CoverageRow } from "./api";
+import { seasonLabel, percent } from "../stats/format";
+import { bucket, DATASET_LABELS, type CoverageRow } from "./api";
 
 interface Props {
   rows: CoverageRow[];
@@ -34,7 +35,7 @@ export function CoverageGrid({ rows }: Props) {
                 `${String(r.failed)} failed, ${String(r.unavailable)} unavailable`;
               return (
                 <td key={d} className={`cell ${bucket(r.pct, available)}`} title={title}>
-                  {available === 0 ? "n/a" : `${r.pct.toFixed(0)}%`}
+                  {available === 0 ? "n/a" : percent(r.pct, { digits: 0, sign: true })}
                 </td>
               );
             })}

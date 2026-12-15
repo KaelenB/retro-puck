@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { UnauthorizedError } from "../auth";
+import { count } from "../stats/format";
 import {
   fetchControl,
   updateControl,
@@ -79,7 +80,7 @@ export function Controls({ onChange }: Props) {
         <div className="sliders">
           <label className="field">
             <span>
-              NHL calls per hour <output>{nhlRate.toLocaleString()}</output>
+              NHL calls per hour <output>{count(nhlRate)}</output>
             </span>
             <input
               type="range"

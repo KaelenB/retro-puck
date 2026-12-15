@@ -1,7 +1,7 @@
 import type { TeamDetail, TeamRoster, TeamSummary } from "@retro-puck/api/views";
 import { useApi } from "../data";
 import { href } from "../router";
-import { plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
+import { DASH, num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
@@ -187,7 +187,7 @@ export function RosterPage({
                         <th scope="row">
                           <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
                         </th>
-                        <td>{p.position ?? ""}</td>
+                        <td>{p.position ?? DASH}</td>
                         <td>{p.gp}</td>
                         <td>{p.goals}</td>
                         <td>{p.assists}</td>
@@ -233,7 +233,7 @@ export function RosterPage({
                         <td>{g.otLosses}</td>
                         <td>{g.shutouts}</td>
                         <td className="em">{svPct(g.svPct)}</td>
-                        <td>{g.gaa?.toFixed(2) ?? "–"}</td>
+                        <td>{num(g.gaa, 2)}</td>
                       </tr>
                     ))}
                   </tbody>

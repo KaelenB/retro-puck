@@ -107,6 +107,24 @@ One breakpoint, `40rem` (640 px):
 Everything else is intrinsic: grids use `repeat(auto-fit, minmax(min(100%, X), 1fr))`, so cards,
 leader panels and sliders reflow on their own between those sizes.
 
+## Number and date formats
+
+Every page formats values with the helpers in `web/src/stats/format.ts`, never with `toFixed`
+or `toLocaleString` in a component, so the same kind of value reads the same everywhere.
+
+| Value                              | Format                                               | Helper                            |
+| ---------------------------------- | ---------------------------------------------------- | --------------------------------- |
+| Missing                            | `–` (en dash)                                        | `DASH`                            |
+| Counts                             | `1,234`                                              | `count`                           |
+| Ice time, game clock               | `21:43`, also past an hour (`3910:03`)               | `toi`, `toiMinutes` (NST)         |
+| Save %, points %                   | `.915`                                               | `svPct`, `svPctFromPercent` (NST) |
+| Other percentages, in a `%` column | `52.3`                                               | `percent`, `fractionPct`, `pct`   |
+| Other percentages, standing alone  | `52.3%`                                              | same, with `sign: true`           |
+| Per-game rates (P/GP, GAA, GF/GP)  | `2.87`                                               | `perGame`, `num(v, 2)`            |
+| Plus/minus, goal differential      | `+3`, `-2`, `0`                                      | `plusMinus`                       |
+| Dates (UTC, so a day never slips)  | `Nov 2`, `Nov 2, 2024`, `Saturday, November 2, 2024` | `dateLabel`                       |
+| Seasons                            | `2024-25`                                            | `seasonLabel`                     |
+
 ## Components
 
 - **Panel** (`<Panel title tone note>`): a card with a banner title. Red by default, `blue`
@@ -114,7 +132,10 @@ leader panels and sliders reflow on their own between those sizes.
 - **Stat table** (`table.stats` inside `<TableScroll>`): mono numbers, right-aligned; first
   column pinned while the rest scrolls; dashed row rules; gold row hover; `.em` marks the key
   stat in deep red. Scroll shadows show when more columns are off screen. The scroll box is
-  focusable and labelled for keyboard users.
+  focusable and labelled for keyboard users. Text columns (names, teams, infractions) take
+  `.text` on both the header and the cells so they line up on the left. When two blocks of rows
+  share columns (goals and shots by period), they are one table with a `tr.subhead` header row
+  between them, never two tables stacked.
 - **Page head**: crumbs (small caps with a back arrow), page title, then the game-type switch.
 - **Segmented switch** (`.toggle`): Regular season / Playoffs, ink pill on the current one.
 - **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 44 px tall.

@@ -1,7 +1,7 @@
 import type { CalendarGame, GameCalendar as Calendar } from "@retro-puck/api/game-views";
 import { useApi } from "../data";
 import { href, useRoute } from "../router";
-import { seasonLabel } from "../stats/format";
+import { dateLabel, seasonLabel } from "../stats/format";
 import { Panel } from "../ui";
 import {
   localToday,
@@ -24,11 +24,7 @@ const RESULT_WORDS = { W: "win", L: "loss", OTL: "overtime loss", T: "tie" } as 
 
 function describe(g: CalendarGame): string {
   const opp = opponent(g);
-  const when = new Date(`${g.date}T12:00:00Z`).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  const when = dateLabel(g.date, "short");
   const bits = [when, `${opp.at === "vs" ? "vs" : "at"} ${opp.name}`];
   if (g.gameType === 3) bits.push("playoffs");
   if (g.result !== null) {
