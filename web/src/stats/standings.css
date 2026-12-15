@@ -1,12 +1,7 @@
 /* Standings page: view switch, group rows, cut line, clinch and tiebreak tags, bracket. */
 
-/* Six views: the switch scrolls sideways on phones instead of widening the page. */
-.toggle.views {
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
+/* Six views: the switch scrolls sideways on phones (every .toggle does, see components.css);
+   keep each label on one line. */
 .toggle.views a {
   flex: none;
   white-space: nowrap;
