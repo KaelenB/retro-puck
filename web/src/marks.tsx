@@ -1,5 +1,7 @@
 import { useState } from "react";
 import {
+  imageFailed,
+  markImageFailed,
   nhlHeadshot,
   nhlTeamLogo,
   useCustomImage,
@@ -19,7 +21,7 @@ function useSourceImage(
   const source = useImageSource();
   const custom = useCustomImage(kind, id, source === "custom");
   if (source === "custom" && custom !== null) return { source, light: custom };
-  if (source === "nhl" && nhl !== null) return { source, ...nhl };
+  if (source === "nhl" && nhl !== null && !imageFailed(nhl.light)) return { source, ...nhl };
   return null;
 }
 
@@ -82,6 +84,7 @@ export function TeamMark({
           dark={image.dark}
           external={image.source === "nhl"}
           onError={() => {
+            if (image.source === "nhl") markImageFailed(image.light);
             setBroken(image.light);
           }}
         />
@@ -136,6 +139,7 @@ export function PlayerPhoto({
         light={shown.light}
         external={shown.source === "nhl"}
         onError={() => {
+          if (shown.source === "nhl") markImageFailed(shown.light);
           setBroken(shown.light);
         }}
       />

@@ -63,8 +63,16 @@ test("custom source shows stored images and keeps original art for the rest", as
     vi.fn((url: string) => {
       calls.push(url);
       if (url === "/api/assets")
-        return Promise.resolve(new Response(JSON.stringify({ team: [22], player: [] })));
-      return Promise.resolve(new Response(new Blob(["png"]), { status: 200 }));
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              team: [22],
+              player: [],
+              versions: { team: { "22": "png-1-2" }, player: {} },
+            }),
+          ),
+        );
+      return Promise.resolve(new Response("png", { status: 200 }));
     }),
   );
   const { container } = render(
@@ -77,7 +85,23 @@ test("custom source shows stored images and keeps original art for the rest", as
     expect(container.querySelector("img")).toHaveAttribute("src", "blob:logo");
   });
   expect(screen.getByText("TOR")).toBeInTheDocument();
-  expect(calls).toEqual(["/api/assets", "/api/assets/team/22"]);
+  // The version pins the URL, so the browser can keep the image across reloads.
+  expect(calls).toEqual(["/api/assets", "/api/assets/team/22?v=png-1-2"]);
+});
+
+test("a missing NHL logo is asked for once per tab, not once per row", () => {
+  setImageSource("nhl");
+  const first = render(<TeamMark id={99} abbrev="HAM" name="Hamilton Tigers" />);
+  fireEvent.error(first.container.querySelector("img") as HTMLImageElement);
+  first.unmount();
+  const { container } = render(
+    <>
+      <TeamMark id={99} abbrev="HAM" name="Hamilton Tigers" />
+      <TeamMark id={99} abbrev="HAM" name="Hamilton Tigers" size="sm" />
+    </>,
+  );
+  expect(container.querySelector("img")).toBeNull();
+  expect(screen.getAllByText("HAM")).toHaveLength(2);
 });
 
 test("settings switch persists the choice", async () => {
@@ -85,7 +109,13 @@ test("settings switch persists the choice", async () => {
     "fetch",
     vi.fn((url: string) =>
       Promise.resolve(
-        new Response(JSON.stringify(url === "/api/assets" ? { team: [], player: [] } : [])),
+        new Response(
+          JSON.stringify(
+            url === "/api/assets"
+              ? { team: [], player: [], versions: { team: {}, player: {} } }
+              : [],
+          ),
+        ),
       ),
     ),
   );

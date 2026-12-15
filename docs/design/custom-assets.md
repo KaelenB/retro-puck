@@ -76,12 +76,33 @@ Responses: `201 {"kind":"team","id":22,"format":"png","bytes":48213}`, `400` bad
 
 ### `GET /assets`
 
-Ids that have a custom image: `{"team":[22,10],"player":[8478402]}`.
+Ids that have a custom image, and each image's current version:
 
-### `GET /assets/{kind}/{id}`
+```json
+{
+  "team": [10, 22],
+  "player": [8478402],
+  "versions": { "team": { "10": "svg-1a2-m3k9…", "22": "png-…" }, "player": { "8478402": "png-…" } }
+}
+```
+
+A version changes whenever the image is replaced. The index is sent with an `ETag` and
+`Cache-Control: private, no-cache`, so a client that sends `If-None-Match` gets a `304` until
+something changes.
+
+### `GET /assets/{kind}/{id}?v={version}`
 
 The image, with its content type (`404` if none). Served with a no-script Content Security
-Policy.
+Policy, an `ETag` (the version in quotes) and `Last-Modified`.
+
+- With `v` set to the current version from the index: `Cache-Control: private,
+max-age=31536000, immutable`. The browser keeps it and never asks again; a replaced image
+  has a new version and so a new URL. This is what the web app uses.
+- Without `v`, or with an old one: `Cache-Control: private, no-cache`, and `If-None-Match`
+  gets a `304`.
+
+Responses are `private` because they need the admin key: the browser may cache them, a shared
+proxy may not.
 
 ### `DELETE /assets/{kind}/{id}`
 

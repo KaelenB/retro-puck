@@ -3,7 +3,8 @@ import type { DB } from "@kaelenb/retropuck-db";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { sql, type Kysely } from "kysely";
-import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { z } from "zod";
 import type { AssetIndex, AssetKind, MissingAssets } from "./views.ts";
@@ -35,8 +36,30 @@ const SAFE_HEADERS = {
   "X-Content-Type-Options": "nosniff",
 };
 
+/**
+ * Caching. Images are fetched with the admin key, so every response is `private` (the browser
+ * may keep it, a shared cache may not). Each image has a version made from its format, size
+ * and modification time, which changes on every PUT because the store writes a new file.
+ * - `GET /assets/{kind}/{id}?v={version}` with the current version: cached for a year,
+ *   immutable. A replaced image gets a new version and so a new URL.
+ * - Without `v` (or with a stale one), and for the index: `no-cache` with an ETag, so the
+ *   browser revalidates and gets a bodyless 304 when nothing changed.
+ */
+const IMMUTABLE = "private, max-age=31536000, immutable";
+const REVALIDATE = "private, no-cache";
+
+/** True when an If-None-Match header lists this ETag (or `*`). */
+export function etagMatches(header: string | undefined, etag: string): boolean {
+  if (header === undefined) return false;
+  return header
+    .split(",")
+    .map((t) => t.trim().replace(/^W\//, ""))
+    .some((t) => t === "*" || t === etag);
+}
+
 const kindParam = z.object({ kind: z.enum(ASSET_KINDS) });
 const assetParam = kindParam.extend({ id: z.coerce.number().int().positive() });
+const versionQuery = z.object({ v: z.string().max(64).optional() });
 const missingQuery = z.object({
   kind: z.enum(ASSET_KINDS).default("team"),
   limit: z.coerce.number().int().min(1).max(500).default(100),
@@ -55,6 +78,11 @@ export function sniff(bytes: Uint8Array): Ext | null {
   return null;
 }
 
+/** Short version tag for a stored file; changes whenever the file is rewritten. */
+function assetVersion(ext: Ext, info: { size: number; mtimeMs: number }): string {
+  return `${ext}-${info.size.toString(36)}-${Math.round(info.mtimeMs * 1000).toString(36)}`;
+}
+
 export class AssetStore {
   constructor(private readonly dir: string) {}
 
@@ -67,17 +95,35 @@ export class AssetStore {
   }
 
   async ids(kind: AssetKind): Promise<number[]> {
-    const ids = (await this.files(kind))
-      .map((f) => /^(\d+)\.(png|webp|jpg|svg)$/.exec(f)?.[1])
-      .filter((x) => x !== undefined)
-      .map(Number);
-    return [...new Set(ids)].sort((a, b) => a - b);
+    return Object.keys(await this.versions(kind))
+      .map(Number)
+      .sort((a, b) => a - b);
   }
 
-  async read(kind: AssetKind, id: number): Promise<{ bytes: Buffer; ext: Ext } | null> {
-    for (const ext of Object.keys(TYPES) as Ext[]) {
+  /** Version of each stored image by id, from a stat of each file (no file is read). */
+  async versions(kind: AssetKind): Promise<Record<string, string>> {
+    const out: Record<string, string> = {};
+    for (const f of await this.files(kind)) {
+      const m = /^(\d+)\.(png|webp|jpg|svg)$/.exec(f);
+      if (m?.[1] === undefined || m[2] === undefined) continue;
       try {
-        return { bytes: await readFile(join(this.dir, kind, `${String(id)}.${ext}`)), ext };
+        out[String(Number(m[1]))] = assetVersion(m[2] as Ext, await stat(join(this.dir, kind, f)));
+      } catch {
+        // removed while we looked
+      }
+    }
+    return out;
+  }
+
+  async read(
+    kind: AssetKind,
+    id: number,
+  ): Promise<{ bytes: Buffer; ext: Ext; version: string; modified: Date } | null> {
+    for (const ext of Object.keys(TYPES) as Ext[]) {
+      const path = join(this.dir, kind, `${String(id)}.${ext}`);
+      try {
+        const [info, bytes] = await Promise.all([stat(path), readFile(path)]);
+        return { bytes, ext, version: assetVersion(ext, info), modified: info.mtime };
       } catch {
         // try the next format
       }
@@ -188,23 +234,52 @@ export function assetRoutes(db: Kysely<DB>, store: AssetStore) {
 
   return new Hono()
     .get("/", async (c) => {
-      const body: AssetIndex = { team: await store.ids("team"), player: await store.ids("player") };
-      return c.json(body);
+      const team = await store.versions("team");
+      const player = await store.versions("player");
+      const ids = (v: Record<string, string>) =>
+        Object.keys(v)
+          .map(Number)
+          .sort((a, b) => a - b);
+      const body: AssetIndex = {
+        team: ids(team),
+        player: ids(player),
+        versions: { team, player },
+      };
+      const json = JSON.stringify(body);
+      const etag = `"${createHash("sha256").update(json).digest("base64url").slice(0, 22)}"`;
+      c.header("ETag", etag);
+      c.header("Cache-Control", REVALIDATE);
+      if (etagMatches(c.req.header("If-None-Match"), etag)) return c.body(null, 304);
+      return c.body(json, 200, { "Content-Type": "application/json" });
     })
     .get("/missing", zValidator("query", missingQuery), async (c) => {
       const { kind, limit, offset } = c.req.valid("query");
       return c.json(await missing(kind, await store.ids(kind), limit, offset));
     })
-    .get("/:kind/:id", zValidator("param", assetParam), async (c) => {
-      const { kind, id } = c.req.valid("param");
-      const found = await store.read(kind, id);
-      if (found === null) return c.json({ error: "no image" }, 404);
-      return c.body(new Uint8Array(found.bytes), 200, {
-        ...SAFE_HEADERS,
-        "Content-Type": TYPES[found.ext],
-        "Cache-Control": "private, no-cache",
-      });
-    })
+    .get(
+      "/:kind/:id",
+      zValidator("param", assetParam),
+      zValidator("query", versionQuery),
+      async (c) => {
+        const { kind, id } = c.req.valid("param");
+        const { v } = c.req.valid("query");
+        const found = await store.read(kind, id);
+        if (found === null)
+          return c.json({ error: "no image" }, 404, { "Cache-Control": "no-store" });
+        const etag = `"${found.version}"`;
+        const headers = {
+          ...SAFE_HEADERS,
+          ETag: etag,
+          "Last-Modified": found.modified.toUTCString(),
+          "Cache-Control": v === found.version ? IMMUTABLE : REVALIDATE,
+        };
+        if (etagMatches(c.req.header("If-None-Match"), etag)) return c.body(null, 304, headers);
+        return c.body(new Uint8Array(found.bytes), 200, {
+          ...headers,
+          "Content-Type": TYPES[found.ext],
+        });
+      },
+    )
     .put(
       "/:kind/:id",
       zValidator("param", assetParam),
