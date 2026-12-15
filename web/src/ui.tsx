@@ -67,12 +67,15 @@ export function Panel({
   title,
   note,
   tone,
+  tools,
   className,
   children,
 }: {
   title: string;
   note?: ReactNode;
   tone?: "blue" | "ink";
+  /** A strip under the title for the panel's own view switch. */
+  tools?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
@@ -83,8 +86,63 @@ export function Panel({
         {title}
         {note !== undefined && <small>{note}</small>}
       </h3>
+      {tools !== undefined && <div className="panel-tools">{tools}</div>}
       {children}
     </section>
+  );
+}
+
+/** One stat in a StatLine; `feature` inverts it to ink for the headline figure. */
+export interface Stat {
+  label: string;
+  value: ReactNode;
+  feature?: boolean;
+}
+
+/**
+ * A row of joined stat cells (caption over number), the compact form of tiles for page heads:
+ * "Record 32-35-8 | Points 78 | GF 242". Wraps on phones.
+ */
+export function StatLine({ label, stats }: { label: string; stats: Stat[] }) {
+  return (
+    <dl className="stat-line" aria-label={label}>
+      {stats.map((s) => (
+        <div key={s.label} className={s.feature === true ? "feature" : undefined}>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A segmented switch between views inside a page (not a link: the URL stays the same). */
+export function Switch<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="toggle" role="group" aria-label={label}>
+      {options.map(([key, text]) => (
+        <button
+          key={key}
+          type="button"
+          aria-pressed={value === key}
+          onClick={() => {
+            onChange(key);
+          }}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
   );
 }
 

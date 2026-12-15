@@ -155,6 +155,20 @@
   color: var(--rp-on-band);
 }
 
+.panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rp-space-2);
+  padding: var(--rp-space-2) var(--rp-space-3);
+  border-bottom: var(--rp-border);
+  background: var(--rp-paper-sunk);
+}
+
+.panel-tools .toggle {
+  box-shadow: none;
+}
+
 .panel-body {
   padding: var(--rp-space-3);
 }
@@ -359,7 +373,8 @@ table.stats .neg {
   box-shadow: var(--rp-shadow-offset-sm);
 }
 
-.toggle a {
+.toggle a,
+.toggle button {
   display: inline-flex;
   align-items: center;
   min-height: var(--rp-control);
@@ -377,17 +392,35 @@ table.stats .neg {
     color var(--rp-dur) var(--rp-ease);
 }
 
+/* Switch (ui.tsx) uses buttons: drop the button card look. */
+.toggle button {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.toggle button:active:not(:disabled) {
+  transform: none;
+}
+
 @media (pointer: coarse) {
-  .toggle a {
+  .toggle a,
+  .toggle button {
     min-height: calc(var(--rp-tap) - 8px);
   }
 }
 
-.toggle a:hover {
+.toggle a:hover,
+.toggle button:hover:not(:disabled) {
   color: var(--rp-ink);
+  background: transparent;
 }
 
-.toggle a[aria-current="page"] {
+.toggle a[aria-current="page"],
+.toggle button[aria-pressed="true"],
+.toggle button[aria-pressed="true"]:hover:not(:disabled) {
   background: var(--rp-ink);
   color: var(--rp-paper);
 }
@@ -562,6 +595,75 @@ input[type="range"] {
 
 .banner.error {
   border-left-color: var(--rp-red);
+}
+
+/* Stat line (StatLine in ui.tsx): joined cells, caption over number, for page heads. */
+
+.stat-line {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  background: var(--rp-paper-raised);
+  border: var(--rp-border);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: var(--rp-shadow-offset-sm);
+  overflow: hidden;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.stat-line > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--rp-space-1) var(--rp-space-3);
+  border-right: 1px dashed var(--rp-rule);
+  min-width: 0;
+}
+
+.stat-line > div:last-child {
+  border-right: 0;
+}
+
+.stat-line dt {
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+  white-space: nowrap;
+}
+
+.stat-line dd {
+  margin: 0;
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-lg);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-line > .feature {
+  background: var(--rp-band);
+  color: var(--rp-on-band);
+}
+
+.stat-line > .feature dt {
+  color: var(--rp-gold);
+}
+
+/* Phones: equal cells, three to a row. */
+@media (max-width: 40rem) {
+  .stat-line {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: stretch;
+  }
+
+  .stat-line > div {
+    border-bottom: 1px dashed var(--rp-rule);
+  }
 }
 
 /* Stat tiles: big numbers with a small caption. */
@@ -807,21 +909,14 @@ table.stats .with-mark {
   vertical-align: middle;
 }
 
-/* Player card front: monogram, name banner and bio facts. */
-
-.player-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--rp-space-4) var(--rp-space-5);
-  align-items: center;
-  padding: var(--rp-space-4);
-}
+/* Player head: the card picture is the PageHead mark; career line and bio facts are its meta,
+   career totals a StatLine under it. */
 
 .monogram {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(5.5rem, 4rem + 6vw, 8rem);
+  width: clamp(4rem, 3rem + 3vw, 5.5rem);
   aspect-ratio: 3 / 4;
   border: var(--rp-border);
   border-radius: var(--rp-radius-sm);
@@ -834,7 +929,7 @@ table.stats .with-mark {
     var(--rp-blue);
   color: var(--rp-on-accent);
   font-family: var(--rp-font-display);
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   font-weight: 900;
   font-style: italic;
 }
@@ -853,11 +948,11 @@ table.stats .with-mark {
 
 .monogram .stamp {
   position: absolute;
-  right: -0.9rem;
-  bottom: -0.9rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: var(--rp-text-sm);
+  right: -0.7rem;
+  bottom: -0.7rem;
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--rp-text-xs);
   font-style: normal;
   --stamp-bg: var(--rp-red);
 }
@@ -865,13 +960,15 @@ table.stats .with-mark {
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--rp-space-2) var(--rp-space-5);
+  gap: var(--rp-space-1) var(--rp-space-4);
   margin: 0;
+  flex-basis: 100%;
 }
 
 .facts div {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: var(--rp-space-1);
 }
 
 .facts dt {
@@ -885,84 +982,17 @@ table.stats .with-mark {
 .facts dd {
   margin: 0;
   font-weight: 600;
-}
-
-.player-card .tiles {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 40rem) {
-  .player-card {
-    gap: var(--rp-space-4);
-  }
-}
-
-.player-id {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rp-space-2);
-  min-width: 0;
+  color: var(--rp-ink);
 }
 
 .player-line {
-  margin: 0 0 var(--rp-space-2);
+  margin: 0;
   font-family: var(--rp-font-display);
-  font-size: var(--rp-text-lg);
+  font-size: var(--rp-text-md);
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--rp-red-deep);
-}
-
-/* Phones: the name sits beside the card picture, and the bio runs full width below. */
-@media (max-width: 40rem) {
-  .player-card {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "photo name"
-      "photo line"
-      "facts facts"
-      "tiles tiles";
-    align-items: end;
-    row-gap: var(--rp-space-2);
-  }
-
-  .player-card > .monogram {
-    grid-area: photo;
-    align-self: start;
-  }
-
-  .player-id {
-    display: contents;
-  }
-
-  .player-id h2 {
-    grid-area: name;
-    font-size: var(--rp-text-2xl);
-    line-height: 0.95;
-  }
-
-  .player-line {
-    grid-area: line;
-    align-self: start;
-    margin: 0;
-  }
-
-  .player-id .facts {
-    grid-area: facts;
-    margin-top: var(--rp-space-3);
-    gap: var(--rp-space-2) var(--rp-space-4);
-  }
-
-  .player-card .tiles {
-    grid-area: tiles;
-    margin-top: var(--rp-space-3);
-  }
-
-  /* An odd headline tile spans both columns instead of leaving a gap. */
-  .player-card .tile.feature:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
 }
 
 /* Season chart: stacked bars drawn in HTML. The season table is its table view. */

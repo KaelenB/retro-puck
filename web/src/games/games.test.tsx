@@ -167,8 +167,20 @@ beforeEach(() => {
     "fetch",
     vi.fn((url: string) => {
       calls.push(url);
+      if (url.includes("/lineup")) return new Promise<Response>(() => undefined);
       if (url.startsWith("/api/games/teams/")) return json(calendar);
       if (url === "/api/games/2024020002") return json(detail);
+      if (url.startsWith("/api/teams/1/seasons/"))
+        return json({
+          teamId: 1,
+          name: "Harbour Gulls",
+          seasonId: 20242025,
+          label: "2024-25",
+          gameType: 2,
+          record: null,
+          skaters: [],
+          goalies: [],
+        });
       if (url.startsWith("/api/teams/1"))
         return json({ teamId: 1, name: "Harbour Gulls", gameType: 2, seasons: [] });
       return new Promise<Response>(() => undefined);

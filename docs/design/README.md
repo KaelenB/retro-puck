@@ -157,6 +157,15 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   season picker, game-type switch) at the right. On phones the controls wrap under the title. A
   wide view switch goes in a second row (children).
 - **Season picker** (`.season-pick select`): a select drawn like a button.
+- **Stat line** (`StatLine`): joined cells, caption over number, the compact form of tiles for
+  a page head (team record, player career totals). The `feature` cell is ink. Three to a row on
+  phones.
+- **Switch** (`Switch`): the segmented switch with buttons, for views inside a page that share
+  one panel (a player's Box score / NST 5v5 / NST all situations). Use it instead of a second
+  panel with the same rows. A panel's switch goes in its `tools` strip under the title.
+- **Team page**: one page per team, on the latest season unless the path or `?season=` names
+  one. Record in the head, roster (skaters and goalies in one panel) beside the schedule and the
+  franchise history, whose rows switch seasons; lineup chart below.
 - **Segmented switch** (`.toggle`): Regular season / Playoffs, ink pill on the current one.
 - **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 36 px tall with a mouse,
   44 px on touch screens.

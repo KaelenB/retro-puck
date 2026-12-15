@@ -5,7 +5,7 @@ import { count, num, plusMinus, svPct, typeQuery, type GameType } from "./format
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { TeamMark } from "../marks";
-import { Abbr, PageHead, Panel, TableScroll, usePageTitle } from "../ui";
+import { Abbr, Columns, PageHead, Panel, Stack, TableScroll, usePageTitle } from "../ui";
 
 export function SeasonList() {
   const state = useApi<SeasonSummary[]>("/seasons");
@@ -56,20 +56,30 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
       <PageHead
         title={s?.label ?? seasonId}
         crumbs={<a href={href("seasons")}>Seasons</a>}
+        meta={
+          s !== null &&
+          s.standings.length > 0 && (
+            <p>
+              {s.standings.length} teams ·{" "}
+              <a href={href("standings", { season: seasonId })}>Division and wild-card standings</a>
+            </p>
+          )
+        }
         actions={<GameTypeToggle path={`seasons/${seasonId}`} type={type} />}
       />
       <Status state={state} what="season" />
       {s !== null && (
-        <>
+        <Columns>
           {s.standings.length === 0 ? (
             <p>No games loaded for this season yet.</p>
           ) : (
-            <Panel title="Standings">
+            <Panel title="League table" note={type === "playoffs" ? "Playoff games" : undefined}>
               <TableScroll label="Standings">
                 <table className="stats">
                   <thead>
                     <tr>
                       <th scope="col">Team</th>
+                      <th scope="col">#</th>
                       <th scope="col">
                         <Abbr k="GP" />
                       </th>
@@ -91,18 +101,12 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                         <Abbr k="PTS" />
                       </th>
                       <th scope="col">
-                        <Abbr k="GF" />
-                      </th>
-                      <th scope="col">
-                        <Abbr k="GA" />
-                      </th>
-                      <th scope="col">
                         <Abbr k="DIFF" />
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {s.standings.map((r) => (
+                    {s.standings.map((r, i) => (
                       <tr key={r.teamId}>
                         <th scope="row">
                           <span className="with-mark">
@@ -116,15 +120,16 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                             </a>
                           </span>
                         </th>
+                        <td className="muted">{i + 1}</td>
                         <td>{r.gp}</td>
                         <td>{r.wins}</td>
                         <td>{r.losses}</td>
                         <td>{r.otLosses}</td>
                         {s.standings.some((x) => x.ties > 0) && <td>{r.ties}</td>}
                         <td className="em">{r.points}</td>
-                        <td>{r.goalsFor}</td>
-                        <td>{r.goalsAgainst}</td>
-                        <td>{plusMinus(r.goalsFor - r.goalsAgainst)}</td>
+                        <td title={`${String(r.goalsFor)} for, ${String(r.goalsAgainst)} against`}>
+                          {plusMinus(r.goalsFor - r.goalsAgainst)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -132,7 +137,7 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
               </TableScroll>
             </Panel>
           )}
-          <div className="panel-grid">
+          <Stack>
             <Panel title="Points leaders" tone="blue">
               <TableScroll label="Points leaders">
                 <table className="stats">
@@ -209,8 +214,8 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                 </table>
               </TableScroll>
             </Panel>
-          </div>
-        </>
+          </Stack>
+        </Columns>
       )}
     </section>
   );

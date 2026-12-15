@@ -7,7 +7,7 @@ import { gameTypeOf } from "./stats/format";
 import { PlayerPage, PlayerSearch } from "./stats/PlayersPage";
 import { SeasonList, SeasonPage } from "./stats/SeasonsPage";
 import { StandingsPage, viewOf } from "./stats/StandingsPage";
-import { RosterPage, TeamList, TeamPage } from "./stats/TeamsPage";
+import { TeamList, TeamPage } from "./stats/TeamsPage";
 import { Icon } from "./ui";
 
 const SECTIONS = [
@@ -25,8 +25,9 @@ function Page({ route }: { route: Route }) {
   switch (section) {
     case "teams":
       if (id === undefined) return <TeamList />;
-      if (sub === undefined) return <TeamPage key={id} teamId={id} type={type} />;
-      return <RosterPage teamId={id} seasonId={sub} type={type} />;
+      return (
+        <TeamPage key={id} teamId={id} season={sub ?? route.query.get("season")} type={type} />
+      );
     case "players":
       if (id === undefined) return <PlayerSearch initial={route.query.get("q") ?? ""} />;
       return <PlayerPage playerId={id} type={type} />;
