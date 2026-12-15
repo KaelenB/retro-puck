@@ -6,7 +6,13 @@ import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { createApp } from "./app.ts";
 import { createDb } from "./db.ts";
-import { MAX_ASSET_BYTES, sniff, type AssetIndex, type MissingAssets } from "./routes/assets.ts";
+import {
+  etagMatches,
+  MAX_ASSET_BYTES,
+  sniff,
+  type AssetIndex,
+  type MissingAssets,
+} from "./routes/assets.ts";
 import { createTestDatabase } from "./test-db.ts";
 
 const KEY = "test-admin-key";
@@ -20,6 +26,13 @@ test("sniff reads the real format, not the file name", () => {
   expect(sniff(new TextEncoder().encode("RIFF\0\0\0\0WEBPVP8 "))).toBe("webp");
   expect(sniff(SVG)).toBe("svg");
   expect(sniff(new TextEncoder().encode("<html><script>"))).toBeNull();
+});
+
+test("etagMatches accepts lists, weak tags and *", () => {
+  expect(etagMatches(undefined, '"a"')).toBe(false);
+  expect(etagMatches('"b", W/"a"', '"a"')).toBe(true);
+  expect(etagMatches("*", '"a"')).toBe(true);
+  expect(etagMatches('"b"', '"a"')).toBe(false);
 });
 
 describe("asset store routes", () => {
@@ -55,7 +68,8 @@ describe("asset store routes", () => {
   test("upload, list, serve and delete", async () => {
     expect((await put("/assets/team/22", PNG)).status).toBe(201);
     const index = (await (await app().request("/assets", { headers: AUTH })).json()) as AssetIndex;
-    expect(index).toEqual({ team: [22], player: [] });
+    expect(index).toMatchObject({ team: [22], player: [] });
+    expect(Object.keys(index.versions.team)).toEqual(["22"]);
 
     const res = await app().request("/assets/team/22", { headers: AUTH });
     expect(res.status).toBe(200);
@@ -66,6 +80,65 @@ describe("asset store routes", () => {
     const del = await app().request("/assets/team/22", { method: "DELETE", headers: AUTH });
     expect(del.status).toBe(204);
     expect((await app().request("/assets/team/22", { headers: AUTH })).status).toBe(404);
+  });
+
+  test("versioned image URLs are cached for good; plain ones revalidate with 304s", async () => {
+    await put("/assets/team/22", PNG);
+    const index = (await (await app().request("/assets", { headers: AUTH })).json()) as AssetIndex;
+    const v = index.versions.team["22"] ?? "";
+    expect(v).toMatch(/^png-/);
+
+    const plain = await app().request("/assets/team/22", { headers: AUTH });
+    expect(plain.headers.get("Cache-Control")).toBe("private, no-cache");
+    expect(plain.headers.get("ETag")).toBe(`"${v}"`);
+    expect(plain.headers.get("Last-Modified")).not.toBeNull();
+
+    const pinned = await app().request(`/assets/team/22?v=${v}`, { headers: AUTH });
+    expect(pinned.headers.get("Cache-Control")).toBe("private, max-age=31536000, immutable");
+    expect(new Uint8Array(await pinned.arrayBuffer())).toEqual(PNG);
+
+    const again = await app().request("/assets/team/22", {
+      headers: { ...AUTH, "If-None-Match": `W/"${v}"` },
+    });
+    expect(again.status).toBe(304);
+    expect(await again.text()).toBe("");
+    expect(again.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
+  });
+
+  test("replacing an image changes its version, so old URLs stop being immutable", async () => {
+    await put("/assets/team/22", PNG);
+    const v1 = ((await (await app().request("/assets", { headers: AUTH })).json()) as AssetIndex)
+      .versions.team["22"];
+    await put("/assets/team/22", SVG);
+    const v2 = ((await (await app().request("/assets", { headers: AUTH })).json()) as AssetIndex)
+      .versions.team["22"];
+    expect(v2).toMatch(/^svg-/);
+    expect(v2).not.toBe(v1);
+
+    const stale = await app().request(`/assets/team/22?v=${v1 ?? ""}`, {
+      headers: { ...AUTH, "If-None-Match": `"${v1 ?? ""}"` },
+    });
+    expect(stale.status).toBe(200);
+    expect(stale.headers.get("Cache-Control")).toBe("private, no-cache");
+    expect(stale.headers.get("Content-Type")).toBe("image/svg+xml");
+  });
+
+  test("the index answers 304 until an image changes", async () => {
+    const first = await app().request("/assets", { headers: AUTH });
+    const etag = first.headers.get("ETag") ?? "";
+    expect(first.headers.get("Cache-Control")).toBe("private, no-cache");
+    const same = await app().request("/assets", { headers: { ...AUTH, "If-None-Match": etag } });
+    expect(same.status).toBe(304);
+    await put("/assets/player/8478402", PNG);
+    const changed = await app().request("/assets", { headers: { ...AUTH, "If-None-Match": etag } });
+    expect(changed.status).toBe(200);
+    expect(((await changed.json()) as AssetIndex).player).toEqual([8478402]);
+  });
+
+  test("cached responses still need the admin key", async () => {
+    await put("/assets/team/22", PNG);
+    const res = await app().request("/assets/team/22", { headers: { "If-None-Match": "*" } });
+    expect(res.status).toBe(401);
   });
 
   test("a new format replaces the old file", async () => {

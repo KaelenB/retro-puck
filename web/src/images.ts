@@ -43,6 +43,22 @@ export function useImageSource(): ImageSource {
 
 const NHL_ASSETS = "https://assets.nhle.com";
 
+// NHL images are cached only by the browser, under the CDN's own cache headers: we never
+// proxy, copy or store them. What we add is a per-tab list of URLs that failed (an old
+// franchise with no logo, a player with no headshot that season), so a page with fifty rows
+// asks for a missing image once, not once per row and again on every remount.
+
+const failed = new Set<string>();
+
+/** Remember that an image URL failed to load, for the rest of this tab's life. */
+export function markImageFailed(url: string): void {
+  failed.add(url);
+}
+
+export function imageFailed(url: string): boolean {
+  return failed.has(url);
+}
+
 /** Team logo on the NHL CDN by tri-code; light and dark variants. */
 export function nhlTeamLogo(abbrev: string, scheme: "light" | "dark"): string {
   return `${NHL_ASSETS}/logos/nhl/svg/${encodeURIComponent(abbrev)}_${scheme}.svg`;
@@ -63,7 +79,8 @@ export function firstTeam(teams: string | null | undefined): string | null {
 // can't send the header) and shown through object URLs, cached for the session.
 
 let index: Promise<AssetIndex> | null = null;
-const blobs = new Map<string, Promise<string | null>>();
+/** Object URL per subject, with the versioned API URL it was loaded from. */
+const blobs = new Map<string, { url: string; blob: Promise<string | null> }>();
 const listeners = new Set<() => void>();
 let version = 0;
 
@@ -78,16 +95,29 @@ function loadIndex(): Promise<AssetIndex> {
   return index;
 }
 
-function loadBlob(kind: AssetKind, id: number): Promise<string | null> {
+function loadBlob(
+  kind: AssetKind,
+  id: number,
+  version: string | undefined,
+): Promise<string | null> {
   const key = `${kind}/${String(id)}`;
-  let p = blobs.get(key);
-  if (p === undefined) {
-    p = apiFetch(`/api/assets/${key}`).then(async (res) =>
-      res.ok ? URL.createObjectURL(await res.blob()) : null,
-    );
-    blobs.set(key, p);
-  }
-  return p;
+  const url = `/api/assets/${key}${version === undefined ? "" : `?v=${encodeURIComponent(version)}`}`;
+  const cached = blobs.get(key);
+  if (cached?.url === url) return cached.blob;
+  if (cached !== undefined) revoke(cached.blob);
+  // With the version in the URL the API answers `immutable`, so after the first load the
+  // browser serves this from its HTTP cache, across reloads, without asking the server.
+  const blob = apiFetch(url).then(async (res) =>
+    res.ok ? URL.createObjectURL(await res.blob()) : null,
+  );
+  blobs.set(key, { url, blob });
+  return blob;
+}
+
+function revoke(blob: Promise<string | null>): void {
+  void blob.then((u) => {
+    if (u !== null) URL.revokeObjectURL(u);
+  });
 }
 
 /** Forget cached custom images (after an upload or delete) and redraw everything. */
@@ -95,9 +125,8 @@ export function invalidateAssets(kind?: AssetKind, id?: number): void {
   index = null;
   if (kind !== undefined && id !== undefined) {
     const key = `${kind}/${String(id)}`;
-    void blobs.get(key)?.then((u) => {
-      if (u !== null) URL.revokeObjectURL(u);
-    });
+    const cached = blobs.get(key);
+    if (cached !== undefined) revoke(cached.blob);
     blobs.delete(key);
   }
   version += 1;
@@ -123,7 +152,9 @@ export function useCustomImage(kind: AssetKind, id: number, enabled: boolean): s
     if (!enabled) return;
     let live = true;
     loadIndex()
-      .then((ix) => (ix[kind].includes(id) ? loadBlob(kind, id) : null))
+      .then((ix) =>
+        ix[kind].includes(id) ? loadBlob(kind, id, ix.versions[kind][String(id)]) : null,
+      )
       .then((u) => {
         if (live) setUrl({ key, url: u });
       })
