@@ -3,7 +3,7 @@ import { fetchCoverage, formatEta, type CoverageResponse } from "./api";
 import { Controls } from "./Controls";
 import { CoverageGrid } from "./CoverageGrid";
 import "./coverage.css";
-import { Panel, TableScroll } from "../ui";
+import { Panel, TableScroll, usePageTitle } from "../ui";
 import { count, percent } from "../stats/format";
 
 const REFRESH_MS = 60_000;
@@ -12,6 +12,7 @@ export function CoveragePage() {
   const [data, setData] = useState<CoverageResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reload, setReload] = useState(0);
+  usePageTitle("Data coverage");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -98,7 +99,9 @@ export function CoveragePage() {
       )}
       {data.failures.length > 0 && (
         <details className="panel failures">
-          <summary className="panel-title">{data.failures.length} failed units</summary>
+          <summary className="panel-title">
+            {data.failures.length} failed {data.failures.length === 1 ? "unit" : "units"}
+          </summary>
           <ul className="panel-body">
             {data.failures.map((f) => (
               <li key={`${f.dataset}|${f.key}`}>

@@ -103,6 +103,15 @@ test("season page shows standings with the OT loss point and leaders", async () 
   expect(calls).toContain("/api/seasons/20232024");
 });
 
+test("season page names the tab, signs the goal differential and explains headers", async () => {
+  window.location.hash = "#/seasons/20232024";
+  render(<App />);
+  await screen.findByRole("link", { name: "Edmonton Oilers" });
+  expect(document.title).toBe("2023-24 season · retro-puck");
+  expect(screen.getByText("+2")).toBeInTheDocument();
+  expect(screen.getAllByTitle("Games played").length).toBeGreaterThan(0);
+});
+
 test("playoffs toggle asks the API for playoff games", async () => {
   window.location.hash = "#/seasons/20232024?type=playoffs";
   render(<App />);

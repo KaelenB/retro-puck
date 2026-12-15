@@ -1,14 +1,15 @@
 import type { SeasonDetail, SeasonSummary } from "@retro-puck/api/views";
 import { useApi } from "../data";
 import { href } from "../router";
-import { count, num, svPct, typeQuery, type GameType } from "./format";
+import { count, num, plusMinus, svPct, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { TeamMark } from "../marks";
-import { Panel, TableScroll } from "../ui";
+import { Abbr, Panel, TableScroll, usePageTitle } from "../ui";
 
 export function SeasonList() {
   const state = useApi<SeasonSummary[]>("/seasons");
+  usePageTitle("Seasons");
   return (
     <section>
       <header className="page-head">
@@ -51,6 +52,7 @@ export function SeasonList() {
 export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameType }) {
   const state = useApi<SeasonDetail>(`/seasons/${seasonId}${typeQuery(type)}`);
   const s = state.data;
+  usePageTitle(`${s?.label ?? seasonId} season`);
   return (
     <section>
       <header className="page-head">
@@ -72,15 +74,35 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                   <thead>
                     <tr>
                       <th scope="col">Team</th>
-                      <th scope="col">GP</th>
-                      <th scope="col">W</th>
-                      <th scope="col">L</th>
-                      <th scope="col">OTL</th>
-                      {s.standings.some((r) => r.ties > 0) && <th scope="col">T</th>}
-                      <th scope="col">PTS</th>
-                      <th scope="col">GF</th>
-                      <th scope="col">GA</th>
-                      <th scope="col">DIFF</th>
+                      <th scope="col">
+                        <Abbr k="GP" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="W" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="L" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="OTL" />
+                      </th>
+                      {s.standings.some((r) => r.ties > 0) && (
+                        <th scope="col">
+                          <Abbr k="T" />
+                        </th>
+                      )}
+                      <th scope="col">
+                        <Abbr k="PTS" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="GF" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="GA" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="DIFF" />
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -106,7 +128,7 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                         <td className="em">{r.points}</td>
                         <td>{r.goalsFor}</td>
                         <td>{r.goalsAgainst}</td>
-                        <td>{r.goalsFor - r.goalsAgainst}</td>
+                        <td>{plusMinus(r.goalsFor - r.goalsAgainst)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -122,10 +144,18 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                     <tr>
                       <th scope="col">Player</th>
                       <th scope="col">Team</th>
-                      <th scope="col">GP</th>
-                      <th scope="col">G</th>
-                      <th scope="col">A</th>
-                      <th scope="col">P</th>
+                      <th scope="col">
+                        <Abbr k="GP" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="G" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="A" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="P" />
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -152,10 +182,18 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
                     <tr>
                       <th scope="col">Goalie</th>
                       <th scope="col">Team</th>
-                      <th scope="col">GP</th>
-                      <th scope="col">W</th>
-                      <th scope="col">SV%</th>
-                      <th scope="col">GAA</th>
+                      <th scope="col">
+                        <Abbr k="GP" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="W" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="SV%" />
+                      </th>
+                      <th scope="col">
+                        <Abbr k="GAA" />
+                      </th>
                     </tr>
                   </thead>
                   <tbody>

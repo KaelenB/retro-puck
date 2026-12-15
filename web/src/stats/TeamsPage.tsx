@@ -1,4 +1,10 @@
-import type { TeamDetail, TeamRoster, TeamSummary } from "@retro-puck/api/views";
+import type {
+  RosterGoalie,
+  RosterSkater,
+  TeamDetail,
+  TeamRoster,
+  TeamSummary,
+} from "@retro-puck/api/views";
 import { useApi } from "../data";
 import { href } from "../router";
 import { DASH, num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
@@ -6,19 +12,21 @@ import { GameTypeToggle } from "./GameTypeToggle";
 import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { TeamMark } from "../marks";
-import { Panel, TableScroll } from "../ui";
+import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 
 const typeArg = (type: GameType) => ({ type: type === "playoffs" ? type : undefined });
 
 export function TeamList() {
   const state = useApi<TeamSummary[]>("/teams");
+  usePageTitle("Teams");
   return (
     <section>
       <header className="page-head">
         <h2>Teams</h2>
       </header>
       <Status state={state} what="teams" />
-      {state.data !== null && (
+      {state.data?.length === 0 && <p>No teams loaded yet. Acquisition adds them as it runs.</p>}
+      {state.data !== null && state.data.length > 0 && (
         <ul className="card-grid">
           {state.data.map((t) => (
             <li key={t.teamId} className="card">
@@ -44,6 +52,8 @@ export function TeamList() {
 export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
   const state = useApi<TeamDetail>(`/teams/${teamId}${typeQuery(type)}`);
   const t = state.data;
+  const ties = t?.seasons.some((s) => s.ties > 0) ?? false;
+  usePageTitle(t?.name ?? "Team");
   return (
     <section>
       <header className="page-head">
@@ -70,14 +80,21 @@ export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
                 <thead>
                   <tr>
                     <th scope="col">Season</th>
-                    <th scope="col">GP</th>
-                    <th scope="col">W</th>
-                    <th scope="col">L</th>
-                    <th scope="col">OTL</th>
-                    <th scope="col">T</th>
-                    <th scope="col">PTS</th>
-                    <th scope="col">GF</th>
-                    <th scope="col">GA</th>
+                    {(["GP", "W", "L", "OTL"] as const).map((k) => (
+                      <th key={k} scope="col">
+                        <Abbr k={k} />
+                      </th>
+                    ))}
+                    {ties && (
+                      <th scope="col">
+                        <Abbr k="T" />
+                      </th>
+                    )}
+                    {(["PTS", "GF", "GA", "DIFF"] as const).map((k) => (
+                      <th key={k} scope="col">
+                        <Abbr k={k} />
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -92,10 +109,11 @@ export function TeamPage({ teamId, type }: { teamId: string; type: GameType }) {
                       <td>{s.wins}</td>
                       <td>{s.losses}</td>
                       <td>{s.otLosses}</td>
-                      <td>{s.ties}</td>
+                      {ties && <td>{s.ties}</td>}
                       <td className="em">{s.points}</td>
                       <td>{s.goalsFor}</td>
                       <td>{s.goalsAgainst}</td>
+                      <td>{plusMinus(s.goalsFor - s.goalsAgainst)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -118,6 +136,7 @@ export function RosterPage({
 }) {
   const state = useApi<TeamRoster>(`/teams/${teamId}/seasons/${seasonId}${typeQuery(type)}`);
   const r = state.data;
+  usePageTitle(r === null ? "Team" : `${r.name} ${r.label}`);
   return (
     <section>
       <header className="page-head">
@@ -164,85 +183,122 @@ export function RosterPage({
           {r.skaters.length === 0 ? (
             <p>No skater stats loaded.</p>
           ) : (
-            <Panel title="Skaters">
-              <TableScroll label="Skaters">
-                <table className="stats">
-                  <thead>
-                    <tr>
-                      <th scope="col">Player</th>
-                      <th scope="col">Pos</th>
-                      <th scope="col">GP</th>
-                      <th scope="col">G</th>
-                      <th scope="col">A</th>
-                      <th scope="col">P</th>
-                      <th scope="col">+/-</th>
-                      <th scope="col">PIM</th>
-                      <th scope="col">S</th>
-                      <th scope="col">TOI/GP</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {r.skaters.map((p) => (
-                      <tr key={p.playerId}>
-                        <th scope="row">
-                          <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
-                        </th>
-                        <td>{p.position ?? DASH}</td>
-                        <td>{p.gp}</td>
-                        <td>{p.goals}</td>
-                        <td>{p.assists}</td>
-                        <td className="em">{p.points}</td>
-                        <td>{plusMinus(p.plusMinus)}</td>
-                        <td>{p.pim}</td>
-                        <td>{p.shots}</td>
-                        <td>{toi(p.toiPerGame)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableScroll>
-            </Panel>
+            <RosterSkaters rows={r.skaters} />
           )}
           {r.goalies.length === 0 ? (
             <p>No goalie stats loaded.</p>
           ) : (
-            <Panel title="Goalies" tone="blue">
-              <TableScroll label="Goalies">
-                <table className="stats">
-                  <thead>
-                    <tr>
-                      <th scope="col">Goalie</th>
-                      <th scope="col">GP</th>
-                      <th scope="col">W</th>
-                      <th scope="col">L</th>
-                      <th scope="col">OTL</th>
-                      <th scope="col">SO</th>
-                      <th scope="col">SV%</th>
-                      <th scope="col">GAA</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {r.goalies.map((g) => (
-                      <tr key={g.playerId}>
-                        <th scope="row">
-                          <a href={href(`players/${String(g.playerId)}`)}>{g.name}</a>
-                        </th>
-                        <td>{g.gp}</td>
-                        <td>{g.wins}</td>
-                        <td>{g.losses}</td>
-                        <td>{g.otLosses}</td>
-                        <td>{g.shutouts}</td>
-                        <td className="em">{svPct(g.svPct)}</td>
-                        <td>{num(g.gaa, 2)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableScroll>
-            </Panel>
+            <RosterGoalies rows={r.goalies} />
           )}
         </>
       )}
     </section>
+  );
+}
+
+const SKATER_SORT: Record<string, (p: RosterSkater) => number | null> = {
+  gp: (p) => p.gp,
+  goals: (p) => p.goals,
+  assists: (p) => p.assists,
+  points: (p) => p.points,
+  plusMinus: (p) => p.plusMinus,
+  pim: (p) => p.pim,
+  shots: (p) => p.shots,
+  toi: (p) => p.toiPerGame,
+};
+
+function RosterSkaters({ rows }: { rows: RosterSkater[] }) {
+  const { rows: sorted, header } = useSort(rows, SKATER_SORT);
+  return (
+    <Panel title="Skaters">
+      <TableScroll label="Skaters">
+        <table className="stats">
+          <thead>
+            <tr>
+              <th scope="col">Player</th>
+              <th scope="col">
+                <Abbr k="Pos" />
+              </th>
+              {header("gp", <Abbr k="GP" />)}
+              {header("goals", <Abbr k="G" />)}
+              {header("assists", <Abbr k="A" />)}
+              {header("points", <Abbr k="P" />)}
+              {header("plusMinus", <Abbr k="+/-" />)}
+              {header("pim", <Abbr k="PIM" />)}
+              {header("shots", <Abbr k="S" />)}
+              {header("toi", <Abbr k="TOI/GP" />)}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((p) => (
+              <tr key={p.playerId}>
+                <th scope="row">
+                  <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
+                </th>
+                <td>{p.position ?? DASH}</td>
+                <td>{p.gp}</td>
+                <td>{p.goals}</td>
+                <td>{p.assists}</td>
+                <td className="em">{p.points}</td>
+                <td>{plusMinus(p.plusMinus)}</td>
+                <td>{p.pim}</td>
+                <td>{p.shots}</td>
+                <td>{toi(p.toiPerGame)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+    </Panel>
+  );
+}
+
+const GOALIE_SORT: Record<string, (g: RosterGoalie) => number | null> = {
+  gp: (g) => g.gp,
+  wins: (g) => g.wins,
+  losses: (g) => g.losses,
+  otLosses: (g) => g.otLosses,
+  shutouts: (g) => g.shutouts,
+  svPct: (g) => g.svPct,
+  gaa: (g) => g.gaa,
+};
+
+function RosterGoalies({ rows }: { rows: RosterGoalie[] }) {
+  const { rows: sorted, header } = useSort(rows, GOALIE_SORT, ["gaa"]);
+  return (
+    <Panel title="Goalies" tone="blue">
+      <TableScroll label="Goalies">
+        <table className="stats">
+          <thead>
+            <tr>
+              <th scope="col">Goalie</th>
+              {header("gp", <Abbr k="GP" />)}
+              {header("wins", <Abbr k="W" />)}
+              {header("losses", <Abbr k="L" />)}
+              {header("otLosses", <Abbr k="OTL" />)}
+              {header("shutouts", <Abbr k="SO" />)}
+              {header("svPct", <Abbr k="SV%" />)}
+              {header("gaa", <Abbr k="GAA" />)}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((g) => (
+              <tr key={g.playerId}>
+                <th scope="row">
+                  <a href={href(`players/${String(g.playerId)}`)}>{g.name}</a>
+                </th>
+                <td>{g.gp}</td>
+                <td>{g.wins}</td>
+                <td>{g.losses}</td>
+                <td>{g.otLosses}</td>
+                <td>{g.shutouts}</td>
+                <td className="em">{svPct(g.svPct)}</td>
+                <td>{num(g.gaa, 2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+    </Panel>
   );
 }

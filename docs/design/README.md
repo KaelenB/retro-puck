@@ -136,6 +136,12 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   `.text` on both the header and the cells so they line up on the left. When two blocks of rows
   share columns (goals and shots by period), they are one table with a `tr.subhead` header row
   between them, never two tables stacked.
+  Column abbreviations use `<Abbr k="GP" />` (glossary in `web/src/ui.tsx`) so the header has a
+  tooltip. Player tables let you sort with `useSort`: a header click sorts best first (lowest
+  first for GAA), a second click returns to the default order, and the sorted header turns red
+  with an arrow.
+- **Tab title**: every page calls `usePageTitle("Harbor City Comets")`, giving
+  "Harbor City Comets · retro-puck".
 - **Page head**: crumbs (small caps with a back arrow), page title, then the game-type switch.
 - **Segmented switch** (`.toggle`): Regular season / Playoffs, ink pill on the current one.
 - **Buttons**: default (paper), `.primary` (red), `.secondary` (blue). 44 px tall.

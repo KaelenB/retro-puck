@@ -5,6 +5,7 @@ import { href } from "../router";
 import {
   age,
   count,
+  dateLabel,
   feetInches,
   num,
   pct,
@@ -27,13 +28,14 @@ import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { firstTeam } from "../images";
 import { PlayerPhoto } from "../marks";
-import { Panel, TableScroll } from "../ui";
+import { Panel, TableScroll, usePageTitle } from "../ui";
 
 const SEARCH_DELAY_MS = 200;
 
 export function PlayerSearch({ initial }: { initial: string }) {
   const [text, setText] = useState(initial);
   const [q, setQ] = useState(initial.trim());
+  usePageTitle("Players");
   useEffect(() => {
     const timer = setTimeout(() => {
       const next = text.trim();
@@ -109,7 +111,10 @@ function Bio({ p }: { p: PlayerDetail }) {
   const facts: [string, string | null][] = [
     ["Position", p.position],
     [p.kind === "goalie" ? "Catches" : "Shoots", p.shootsCatches],
-    ["Born", p.birthDate === null ? null : `${p.birthDate} (age ${String(age(p.birthDate))})`],
+    [
+      "Born",
+      p.birthDate === null ? null : `${dateLabel(p.birthDate)} (age ${String(age(p.birthDate))})`,
+    ],
     ["Height", p.heightCm === null ? null : `${feetInches(p.heightCm)} · ${String(p.heightCm)} cm`],
     [
       "Weight",
@@ -561,6 +566,7 @@ function GoalieTables({ p, type }: { p: Goalie; type: GameType }) {
 export function PlayerPage({ playerId, type }: { playerId: string; type: GameType }) {
   const state = useApi<PlayerDetail>(`/players/${playerId}${typeQuery(type)}`);
   const p = state.data;
+  usePageTitle(p?.name ?? "Player");
   return (
     <section>
       <header className="page-head">

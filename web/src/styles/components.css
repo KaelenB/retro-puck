@@ -222,6 +222,34 @@ table.stats thead abbr {
   text-decoration: none;
 }
 
+/* Sortable column headers (useSort in ui.tsx): the header text is a button; the sorted column
+   turns red and gets an arrow. */
+table.stats button.sort {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+table.stats th[aria-sort="descending"],
+table.stats th[aria-sort="ascending"] {
+  color: var(--rp-red-deep);
+}
+
+table.stats th[aria-sort="descending"] button.sort::after {
+  content: "\00a0\25BE";
+}
+
+table.stats th[aria-sort="ascending"] button.sort::after {
+  content: "\00a0\25B4";
+}
+
 /* Career-high cell: a gold underline, explained in the panel note. */
 table.stats .best {
   font-weight: 700;
