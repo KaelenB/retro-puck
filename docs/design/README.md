@@ -239,6 +239,21 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   eliminated) and for the tiebreak step that split it from the team above. The playoff view is
   a bracket of small series cards with seed tags in deep red.
 
+## App icon
+
+The favicon is a small card: cream stock, ink outline and offset shadow, an ink puck with an
+ice-blue face, and a red nameplate. It echoes the puck in the masthead wordmark and uses no
+league or team marks. [Preview at every size, light and dark](screens/favicon.png).
+
+- `web/public/favicon.svg` is the source. It is drawn on a 16 px grid so it stays crisp at 16
+  and 32 px, and its shadow turns gold under `prefers-color-scheme: dark` so the card keeps its
+  edge on dark tab strips.
+- `uv run web/scripts/icons.py` regenerates `favicon.ico` (16, 32, 48), `apple-touch-icon.png`
+  (180) and `icon-192.png` / `icon-512.png` from it. The PNGs put the card on a full-bleed band
+  square inside the maskable safe circle, so `icon-512.png` doubles as the maskable icon.
+- `web/public/manifest.webmanifest` and the `theme-color` tags in `web/index.html` use the
+  masthead band: `#1c2541` light, `#070b16` dark.
+
 ## Do and don't
 
 - Do add new colours as tokens in `tokens.css` with both a light and a dark value.

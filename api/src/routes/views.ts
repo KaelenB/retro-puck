@@ -221,6 +221,11 @@ export type AssetKind = "team" | "player";
 export interface AssetIndex {
   team: number[];
   player: number[];
+  /**
+   * Current version of each image, keyed by id. It changes whenever the image is replaced, so
+   * `GET /assets/{kind}/{id}?v={version}` can be cached for good.
+   */
+  versions: Record<AssetKind, Record<string, string>>;
 }
 
 export interface MissingAsset {
