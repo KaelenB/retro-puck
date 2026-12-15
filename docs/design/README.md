@@ -192,12 +192,15 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   filled W, ink L, blue OTL) and the score; upcoming games are dashed with the local puck-drop
   time; a gold corner marks playoffs; hatching marks a final whose box score hasn't loaded.
   Today gets a gold inset outline. Season and month sit in the page query, so back returns to the
-  same month. On phones weekday names shorten to one letter and the month stepper drops its
-  labels.
-- **Game review** (`#/games/{id}`): a scoreboard card (status pill, both teams with marks, big
-  display scores, the winner in red), then period tables, team comparison bars (away blue on
-  the left, home red on the right), scoring summary, an original line-drawn rink shot map (home
-  shoots right), penalties and each team's skaters and goalies.
+  same month. The calendar is a size container: when it is narrow (a phone, or a side column)
+  weekday names shorten to one letter, cells shrink and the month stepper drops its labels.
+- **Game review** (`#/games/{id}`): a scoreboard card (both teams with marks and display
+  scores, the winner in red, the status pill between them) with the linescore (goals and shots
+  by period, one table) built in. Below, on wide screens: one timeline of goals and penalties by
+  period (penalties quieter, with minutes in place of the score) beside team comparison bars
+  (away blue on the left, home red on the right) and an original line-drawn rink shot map (home
+  shoots right). Then one box score panel with a team switch (skaters, then goalies), and the
+  shift chart.
 - **Gantt** (`web/src/games/Gantt.tsx`): one row per player, bars on a shared axis, grouped
   forwards / defense / goalies under sunk-paper group rows. The name column (with a short mono
   note such as TOI or GP) stays pinned while the plot scrolls sideways; phones show last names

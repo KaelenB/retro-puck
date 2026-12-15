@@ -365,6 +365,9 @@ table.stats .neg {
 .toggle {
   display: inline-flex;
   align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 3px;
   gap: 3px;
   border: var(--rp-border);

@@ -1,5 +1,5 @@
 import type { CalendarGame, GameCalendar, GameDetail } from "@retro-puck/api/game-views";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { App } from "../App";
 import { clearApiCache } from "../data";
@@ -249,4 +249,53 @@ test("box score uses the shared formats", async () => {
   expect(within(row).getByText("50.0")).toBeInTheDocument();
   expect(within(row).getByText("18:20")).toBeInTheDocument();
   expect(screen.getByText("Saturday, November 2, 2024 · Fictional Arena")).toBeInTheDocument();
+});
+
+test("goals and penalties share one timeline, and the box score switches teams", async () => {
+  const withPenalty = {
+    ...detail,
+    penalties: [
+      {
+        period: "1st",
+        time: 60,
+        teamId: 1,
+        player: { playerId: 12, name: "Rory Vance", total: null },
+        infraction: "hooking",
+        minutes: 2,
+      },
+    ],
+    goalies: {
+      away: [],
+      home: [
+        {
+          playerId: 30,
+          name: "Kit Marlow",
+          decision: "L",
+          shotsAgainst: 12,
+          saves: 8,
+          goalsAgainst: 4,
+          svPct: 0.667,
+          toi: 3600,
+        },
+      ],
+    },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() => Promise.resolve(new Response(JSON.stringify(withPenalty)))),
+  );
+  window.location.hash = "#/games/2024020002";
+  render(<App />);
+  const title = await screen.findByRole("heading", { name: /Scoring and penalties/ });
+  const items = within(title.closest("section") as HTMLElement)
+    .getAllByRole("listitem")
+    .map((li) => li.textContent);
+  expect(items[0]).toMatch(/1:00.*Rory Vance.*Hooking.*2 min/);
+  expect(items[1]).toMatch(/2:05.*Avery Stone/);
+
+  expect(screen.getByRole("region", { name: "Bayside Otters skaters" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: HAR.name }));
+  expect(screen.queryByRole("region", { name: "Bayside Otters skaters" })).toBeNull();
+  expect(screen.getByRole("region", { name: `${HAR.name} goalies` })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Kit Marlow" })).toBeInTheDocument();
 });
