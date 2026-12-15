@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /** A card with a banner title; see "Panel" in docs/design/README.md. */
 export function Panel({
@@ -79,4 +79,91 @@ export function Icon({ name }: { name: keyof typeof ICONS }) {
       {ICONS[name]}
     </svg>
   );
+}
+
+/** What each stat column abbreviation stands for, shown as a tooltip on the header. */
+const GLOSSARY = {
+  GP: "Games played",
+  W: "Wins",
+  L: "Losses",
+  OTL: "Overtime and shootout losses",
+  T: "Ties",
+  PTS: "Points",
+  GF: "Goals for",
+  GA: "Goals against",
+  DIFF: "Goal differential",
+  Pos: "Position",
+  G: "Goals",
+  A: "Assists",
+  P: "Points",
+  "+/-": "Plus/minus",
+  PIM: "Penalty minutes",
+  S: "Shots on goal",
+  "TOI/GP": "Ice time per game",
+  TOI: "Time on ice",
+  SO: "Shutouts",
+  "SV%": "Save percentage",
+  GAA: "Goals against average",
+  HIT: "Hits",
+  BLK: "Blocked shots",
+  "FO%": "Faceoff win percentage",
+  SHF: "Shifts",
+  Dec: "Decision",
+  SA: "Shots against",
+  SV: "Saves",
+  Min: "Penalty minutes",
+} as const;
+
+export type Abbreviation = keyof typeof GLOSSARY;
+
+/** A column abbreviation with its meaning as a tooltip: <Abbr k="GP" />. */
+export function Abbr({ k }: { k: Abbreviation }) {
+  return <abbr title={GLOSSARY[k]}>{k}</abbr>;
+}
+
+/** Sort key for a table column; null values sort last. */
+export type SortKey<T> = (row: T) => number | null;
+
+/**
+ * Click-to-sort for a stats table. A header click sorts by that column, best first (highest,
+ * or lowest for `ascending` columns such as GAA); a second click returns to the default order.
+ */
+export function useSort<T>(rows: T[], keys: Record<string, SortKey<T>>, ascending: string[] = []) {
+  const [sort, setSort] = useState<string | null>(null);
+  const key = sort === null ? undefined : keys[sort];
+  const sorted =
+    key === undefined
+      ? rows
+      : [...rows].sort((a, b) => {
+          const x = key(a);
+          const y = key(b);
+          if (x === null || y === null) return x === null ? (y === null ? 0 : 1) : -1;
+          return sort !== null && ascending.includes(sort) ? x - y : y - x;
+        });
+  const header = (k: string, label: ReactNode) => (
+    <th
+      key={k}
+      scope="col"
+      aria-sort={sort === k ? (ascending.includes(k) ? "ascending" : "descending") : "none"}
+    >
+      <button
+        type="button"
+        className="sort"
+        onClick={() => {
+          setSort(sort === k ? null : k);
+        }}
+      >
+        {label}
+      </button>
+    </th>
+  );
+  return { rows: sorted, header };
+}
+
+/** Sets the browser tab title, "Harbor City Comets · retro-puck", so tabs and history entries
+ * say which page they are. */
+export function usePageTitle(title: string | null) {
+  useEffect(() => {
+    document.title = title === null || title === "" ? "retro-puck" : `${title} · retro-puck`;
+  }, [title]);
 }

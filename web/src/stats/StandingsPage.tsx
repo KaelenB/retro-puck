@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useApi } from "../data";
 import { TeamMark } from "../marks";
 import { href } from "../router";
-import { Panel, TableScroll } from "../ui";
+import { Panel, TableScroll, usePageTitle } from "../ui";
 import { dateLabel, DASH, num, perGame, plusMinus, svPct } from "./format";
 import { Status } from "./Status";
 import "./standings.css";
@@ -659,6 +659,7 @@ export function StandingsPage({ season, view }: { season: string | null; view: S
   );
   const s = state.data;
   const seasonId = s?.seasonId ?? null;
+  usePageTitle(s?.label == null ? "Standings" : `${s.label} standings`);
   const teams: Lookup = new Map((s?.teams ?? []).map((t) => [t.teamId, t]));
   // On a phone the switch scrolls: keep the current view in sight.
   const views = useRef<HTMLElement>(null);

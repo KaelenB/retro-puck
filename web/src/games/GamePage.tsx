@@ -11,7 +11,7 @@ import { TeamMark } from "../marks";
 import { href } from "../router";
 import { count, DASH, dateLabel, fractionPct, plusMinus, svPct, toi } from "../stats/format";
 import { Status } from "../stats/Status";
-import { Panel, TableScroll } from "../ui";
+import { Abbr, Panel, TableScroll, usePageTitle, useSort } from "../ui";
 import { startTime } from "./calendar";
 import "./games.css";
 
@@ -285,7 +285,9 @@ function Penalties({ g }: { g: GameDetail }) {
               <th scope="col" className="text">
                 Infraction
               </th>
-              <th scope="col">Min</th>
+              <th scope="col">
+                <Abbr k="Min" />
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -386,7 +388,22 @@ function ShotMap({ g }: { g: GameDetail }) {
   );
 }
 
+const SKATER_SORT: Record<string, (p: GameSkater) => number | null> = {
+  goals: (p) => p.goals,
+  assists: (p) => p.assists,
+  points: (p) => p.points,
+  plusMinus: (p) => p.plusMinus,
+  shots: (p) => p.shots,
+  pim: (p) => p.pim,
+  hits: (p) => p.hits,
+  blocks: (p) => p.blocks,
+  faceoffPct: (p) => p.faceoffPct,
+  toi: (p) => p.toi,
+  shifts: (p) => p.shifts,
+};
+
 function Skaters({ side, rows, shifts }: { side: GameSide; rows: GameSkater[]; shifts: boolean }) {
+  const { rows: sorted, header } = useSort(rows, SKATER_SORT);
   if (rows.length === 0) return null;
   return (
     <Panel title={`${code(side)} skaters`}>
@@ -395,22 +412,24 @@ function Skaters({ side, rows, shifts }: { side: GameSide; rows: GameSkater[]; s
           <thead>
             <tr>
               <th scope="col">Player</th>
-              <th scope="col">Pos</th>
-              <th scope="col">G</th>
-              <th scope="col">A</th>
-              <th scope="col">P</th>
-              <th scope="col">+/-</th>
-              <th scope="col">S</th>
-              <th scope="col">PIM</th>
-              <th scope="col">HIT</th>
-              <th scope="col">BLK</th>
-              <th scope="col">FO%</th>
-              <th scope="col">TOI</th>
-              {shifts && <th scope="col">SHF</th>}
+              <th scope="col">
+                <Abbr k="Pos" />
+              </th>
+              {header("goals", <Abbr k="G" />)}
+              {header("assists", <Abbr k="A" />)}
+              {header("points", <Abbr k="P" />)}
+              {header("plusMinus", <Abbr k="+/-" />)}
+              {header("shots", <Abbr k="S" />)}
+              {header("pim", <Abbr k="PIM" />)}
+              {header("hits", <Abbr k="HIT" />)}
+              {header("blocks", <Abbr k="BLK" />)}
+              {header("faceoffPct", <Abbr k="FO%" />)}
+              {header("toi", <Abbr k="TOI" />)}
+              {shifts && header("shifts", <Abbr k="SHF" />)}
             </tr>
           </thead>
           <tbody>
-            {rows.map((p) => (
+            {sorted.map((p) => (
               <tr key={p.playerId}>
                 <th scope="row">
                   <a href={href(`players/${String(p.playerId)}`)}>{p.name}</a>
@@ -445,12 +464,24 @@ function Goalies({ side, rows }: { side: GameSide; rows: GameGoalie[] }) {
           <thead>
             <tr>
               <th scope="col">Goalie</th>
-              <th scope="col">Dec</th>
-              <th scope="col">SA</th>
-              <th scope="col">SV</th>
-              <th scope="col">GA</th>
-              <th scope="col">SV%</th>
-              <th scope="col">TOI</th>
+              <th scope="col">
+                <Abbr k="Dec" />
+              </th>
+              <th scope="col">
+                <Abbr k="SA" />
+              </th>
+              <th scope="col">
+                <Abbr k="SV" />
+              </th>
+              <th scope="col">
+                <Abbr k="GA" />
+              </th>
+              <th scope="col">
+                <Abbr k="SV%" />
+              </th>
+              <th scope="col">
+                <Abbr k="TOI" />
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -503,6 +534,7 @@ function Missing({ g }: { g: GameDetail }) {
 export function GamePage({ gameId }: { gameId: string }) {
   const state = useApi<GameDetail>(`/games/${gameId}`);
   const g = state.data;
+  usePageTitle(g === null ? "Game" : `${code(g.away)} at ${code(g.home)}, ${dateLabel(g.date)}`);
   return (
     <section>
       <header className="page-head">
