@@ -220,6 +220,18 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
     the coverage ramp by ice time (under 12:00, 12:00+, 16:00+, 20:00+; a goalie's full game is
     the top step), a dashed outline for a backup goalie who didn't play, and a gap for a game
     out of the lineup. Only games with a loaded box score are columns.
+- **Leaders** (`web/src/stats/Leaders.tsx`, catalog in `api/src/routes/leader-views.ts`): a
+  blue panel of small category cards, each the top rows of one stat: rank in faint mono, the
+  name (with team or season as a mono note), the value right-aligned; the leader sits on a gold
+  strip with a bigger deep-red number. The panel's `tools` hold Switches for who (skaters,
+  goalies, teams), span (career or single season, franchise panels) and position. Only
+  categories with data show, so old seasons and missing NST tables drop cards instead of
+  showing empty ones. Phones show six cards and an "All categories" button. A card's title opens
+  `#/leaders/{scope}/{stat}`: the full ranked table with every column of the scope, the ranked
+  column in red, column headers switching the ranked stat, and a controls row (category,
+  who, span, position, minimum games, rows). Rates need a quarter of the most games played in
+  the view, which the page states. Season page: league leaders under the table and leaders;
+  team page: team leaders for the season beside franchise leaders.
 - **Standings**: a scrolling segmented switch for the views (wild card, division, conference,
   league, playoffs, splits); blue group rows for divisions and "Wild card"; a red double rule
   under the last playoff spot; small mono tags after a team for clinch marks (gold for
@@ -248,4 +260,4 @@ Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px w
 [desktop playoff picture](screens/standings-desktop-playoffs.png). Games: [desktop calendar](screens/desktop-calendar.png),
 [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png),
 [phone game, dark](screens/mobile-game-dark.png), [desktop shift chart](screens/desktop-shift-chart.png),
-[phone shift chart, dark](screens/mobile-shift-chart-dark.png), [desktop lineup by game](screens/desktop-lineup.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[phone shift chart, dark](screens/mobile-shift-chart-dark.png), [desktop lineup by game](screens/desktop-lineup.png). Leaders: [desktop league leaders](screens/desktop-leaders.png), [desktop full table, dark](screens/desktop-leaders-table-dark.png), [phone team leaders](screens/mobile-team-leaders.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).

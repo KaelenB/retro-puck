@@ -4,6 +4,7 @@ import { GamePage } from "./games/GamePage";
 import { SettingsPage } from "./settings/SettingsPage";
 import { href, useRoute, type Route } from "./router";
 import { gameTypeOf } from "./stats/format";
+import { LeadersPage, leaderFilterOf } from "./stats/Leaders";
 import { PlayerPage, PlayerSearch } from "./stats/PlayersPage";
 import { SeasonList, SeasonPage } from "./stats/SeasonsPage";
 import { StandingsPage, viewOf } from "./stats/StandingsPage";
@@ -34,6 +35,13 @@ function Page({ route }: { route: Route }) {
     case "games":
       if (id === undefined) return <TeamList />;
       return <GamePage key={id} gameId={id} />;
+    case "leaders":
+      return (
+        <LeadersPage
+          f={leaderFilterOf(id ?? "skaters", route.query, type)}
+          stat={sub ?? "points"}
+        />
+      );
     case "standings":
       return <StandingsPage season={route.query.get("season")} view={viewOf(route.query)} />;
     case "coverage":
@@ -76,7 +84,9 @@ function Masthead({ current }: { current: string | null }) {
 
 export function App() {
   const route = useRoute();
-  const current = route.parts[0] ?? "seasons";
+  const first = route.parts[0] ?? "seasons";
+  // Leaderboards belong to the team or season they were opened from.
+  const current = first === "leaders" ? (route.query.has("team") ? "teams" : "seasons") : first;
   return (
     <AuthGate signedOut={<Masthead current={null} />}>
       <Masthead current={current} />

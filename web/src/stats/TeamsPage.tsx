@@ -9,6 +9,7 @@ import { useApi } from "../data";
 import { href } from "../router";
 import { DASH, num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
+import { LeadersPanel } from "./Leaders";
 import { Status } from "./Status";
 import { GameCalendar } from "../games/GameCalendar";
 import { LineupChart } from "../games/LineupChart";
@@ -178,6 +179,28 @@ export function TeamPage({
                 <History t={t} current={seasonId} seasonHref={seasonHref} />
               )}
             </Stack>
+          </Columns>
+          <Columns>
+            <LeadersPanel
+              key={`team-${seasonId}`}
+              title="Team leaders"
+              note={label ?? undefined}
+              scopes={["skaters", "goalies"]}
+              season={seasonId}
+              team={teamId}
+              type={type}
+              top={3}
+            />
+            <LeadersPanel
+              title="Franchise leaders"
+              note="All seasons"
+              scopes={["skaters", "goalies", "teams"]}
+              spans={["career", "single"]}
+              season={null}
+              team={teamId}
+              type={type}
+              top={3}
+            />
           </Columns>
           {r !== null && <LineupChart teamId={teamId} seasonId={seasonId} type={type} />}
         </>
