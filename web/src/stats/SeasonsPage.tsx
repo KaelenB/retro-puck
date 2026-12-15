@@ -3,6 +3,7 @@ import { useApi } from "../data";
 import { href } from "../router";
 import { count, num, plusMinus, svPct, typeQuery, type GameType } from "./format";
 import { GameTypeToggle } from "./GameTypeToggle";
+import { LeadersPanel } from "./Leaders";
 import { Status } from "./Status";
 import { TeamMark } from "../marks";
 import { Abbr, Columns, PageHead, Panel, Stack, TableScroll, usePageTitle } from "../ui";
@@ -216,6 +217,16 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
             </Panel>
           </Stack>
         </Columns>
+      )}
+      {s !== null && s.standings.length > 0 && (
+        <LeadersPanel
+          title="League leaders"
+          note={type === "playoffs" ? "Playoff games" : undefined}
+          scopes={["skaters", "goalies", "teams"]}
+          season={seasonId}
+          team={null}
+          type={type}
+        />
       )}
     </section>
   );

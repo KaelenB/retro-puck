@@ -31,6 +31,10 @@
     "./game-views": {
       "types": "./src/routes/game-views.ts"
     },
+    "./leader-views": {
+      "types": "./src/routes/leader-views.ts",
+      "default": "./src/routes/leader-views.ts"
+    },
     "./views": {
       "types": "./src/routes/views.ts"
     }
