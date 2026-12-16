@@ -225,7 +225,7 @@ def map_players_from_pbp(pbp: PlayByPlay) -> list[Row]:
 def map_shifts(charts: ShiftCharts) -> list[Row]:
     rows: list[Row] = []
     for s in charts.data:
-        if s.type_code != SHIFT_TYPE_CODE:
+        if s.type_code != SHIFT_TYPE_CODE or s.player_id is None:
             continue
         if not s.start_time or not s.end_time:
             continue  # 2019-20 charts have zero-length rows with endTime "" (duration "00:00")
