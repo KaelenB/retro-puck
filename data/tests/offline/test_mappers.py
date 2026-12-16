@@ -81,3 +81,12 @@ def test_map_shifts_excludes_goal_markers() -> None:
     rows = map_shifts(charts)
     assert len(rows) == 816
     assert all(r["end_s"] - r["start_s"] == r["duration_s"] for r in rows)
+
+
+def test_map_shifts_skips_rows_without_end_time() -> None:
+    # 2019-20 shift charts have zero-length rows with endTime "" and duration "00:00".
+    charts = ShiftCharts.model_validate_json((FIXTURE_DIR / "shifts_2019020389.json").read_text())
+    assert sum(1 for s in charts.data if s.end_time == "") == 5
+    rows = map_shifts(charts)
+    assert rows
+    assert all(r["end_s"] - r["start_s"] == r["duration_s"] for r in rows)

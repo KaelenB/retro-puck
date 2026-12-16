@@ -27,8 +27,6 @@ ENDPOINTS: list[Endpoint] = [
     _game("boxscore", "playoff", 2024030111),
     _game("pbp", "playoff", 2024030111),
     _game("pbp", "old_20082009", 2008020001),
-    _game("boxscore", "20192020_389", 2019020389),
-    _game("pbp", "20192020_389", 2019020389),
     Endpoint("roster_tor_20242025", "web", "roster/TOR/20242025"),
     Endpoint("standings_20250417", "web", "standings/2025-04-17"),
     Endpoint("player_landing_8478402", "web", "player/8478402/landing"),
