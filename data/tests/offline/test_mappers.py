@@ -90,3 +90,11 @@ def test_map_shifts_skips_rows_without_end_time() -> None:
     rows = map_shifts(charts)
     assert rows
     assert all(r["end_s"] - r["start_s"] == r["duration_s"] for r in rows)
+
+
+def test_map_shifts_accepts_goal_markers_without_player() -> None:
+    # 2020-22 shift charts have goal markers (typeCode 505) with null playerId and names.
+    charts = ShiftCharts.model_validate_json((FIXTURE_DIR / "shifts_2020020056.json").read_text())
+    assert any(s.player_id is None for s in charts.data)
+    rows = map_shifts(charts)
+    assert rows and all(r["player_id"] is not None for r in rows)

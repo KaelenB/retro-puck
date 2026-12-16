@@ -11,13 +11,13 @@ export interface ShiftRow {
   eventDescription: string | null;
   eventDetails: string | null;
   eventNumber: number | null;
-  firstName: string;
+  firstName: string | null;
   gameId: number;
   hexValue: string | null;
   id: number;
-  lastName: string;
+  lastName: string | null;
   period: number;
-  playerId: number;
+  playerId: number | null;
   shiftNumber: number;
   startTime: string;
   teamAbbrev: string;

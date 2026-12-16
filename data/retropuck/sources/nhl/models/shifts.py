@@ -4,12 +4,12 @@ from retropuck.sources.nhl.models.base import NhlModel
 class ShiftRow(NhlModel):
     id: int
     game_id: int
-    player_id: int
+    player_id: int | None  # null on some goal markers (typeCode 505), seen in 2020-22 games
     team_id: int
     team_abbrev: str
     team_name: str
-    first_name: str
-    last_name: str
+    first_name: str | None
+    last_name: str | None
     period: int
     shift_number: int
     start_time: str
