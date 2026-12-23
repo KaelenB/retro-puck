@@ -45,6 +45,19 @@ def test_season_views_from_an_imported_game(db_conn: Connection) -> None:
     assert all(g["saves"] <= g["shots_against"] for g in goalies)
 
 
+def test_goalie_with_only_a_shootout_decision_counts(db_conn: Connection) -> None:
+    import_game(db_conn, client_for(db_conn, FixtureServer()), GAME)
+    db_conn.execute(
+        text(
+            "update nhl.goalie_game_stats set toi_seconds = 0, shots_against = 0, saves = 0,"
+            " goals_against = 0 where decision = 'L'"
+        )
+    )
+    refresh_marts(db_conn)
+    losses = _rows(db_conn, "select gp, losses from mart.goalie_season where losses = 1")
+    assert losses == [{"gp": 1, "losses": 1}]
+
+
 def test_refresher_waits_for_new_data_and_interval(db_conn: Connection) -> None:
     now = [0.0]
     r = MartRefresher(clock=lambda: now[0])
