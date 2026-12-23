@@ -15,8 +15,12 @@ down_revision: str | None = "0015"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-# Unknown ice time counts as played: a goalie listed without any stats has no row at all.
-PLAYED = " AND (s.toi_seconds IS NULL OR s.toi_seconds > 0 OR s.shots_against > 0)"
+# A goalie used only in a shootout has 0:00 but can take the decision. Unknown ice time counts
+# as played: a goalie listed without any stats has no row at all.
+PLAYED = (
+    " AND (s.toi_seconds IS NULL OR s.toi_seconds > 0 OR s.shots_against > 0"
+    " OR s.decision IS NOT NULL)"
+)
 
 
 def _create(played: str, comment: str) -> None:
