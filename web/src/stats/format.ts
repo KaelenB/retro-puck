@@ -9,7 +9,8 @@
  * - Other percentages: one decimal. In a table column whose header ends in "%" the cell has
  *   no sign ("52.3"); a value standing on its own has one ("52.3%").
  * - Per-game rates (points per game, GAA, goals for per game): two decimals, "2.87".
- * - Plus/minus and goal differential: signed, "+3", "-2", "0".
+ * - Plus/minus and goal differential: signed, "+3", "-2", "0". Differences between rates keep
+ *   their decimals: "+3.4", "-0.12".
  * - Dates: written out, in UTC so a game date never slips a day: "Nov 2", "Nov 2, 2024" or
  *   "Saturday, November 2, 2024".
  */
@@ -39,11 +40,6 @@ export function svPct(v: number | null | undefined): string {
   return v == null ? DASH : v.toFixed(3).replace(/^0/, "");
 }
 
-/** ".922" from a save % on a 0-100 scale, as Natural Stat Trick reports it. */
-export function svPctFromPercent(v: number | null | undefined): string {
-  return v == null ? DASH : svPct(v / 100);
-}
-
 /** Fixed decimals, "2.87"; counts should use {@link count}. */
 export function num(v: number | null | undefined, digits = 0): string {
   return v == null ? DASH : v.toFixed(digits);
@@ -70,6 +66,21 @@ export function fractionPct(
 export function plusMinus(v: number | null | undefined): string {
   if (v == null) return DASH;
   return v > 0 ? `+${String(v)}` : String(v);
+}
+
+/** "+3.4", "-0.12", "0.0": a difference between rates. */
+export function signed(v: number | null | undefined, digits: number): string {
+  if (v == null) return DASH;
+  const t = v.toFixed(digits);
+  if (Number(t) === 0) return (0).toFixed(digits);
+  return v > 0 ? `+${t}` : t;
+}
+
+/** "1st", "2nd", "3rd", "11th". */
+export function ordinal(n: number): string {
+  const teen = n % 100 >= 11 && n % 100 <= 13;
+  const suffix = teen ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
+  return `${String(n)}${suffix}`;
 }
 
 export type DateStyle = "short" | "medium" | "long";

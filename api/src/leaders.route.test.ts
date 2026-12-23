@@ -167,10 +167,20 @@ describe.skipIf(baseUrl === undefined)("leaders", () => {
         teams: "HAR",
         xg_against: 8.4,
         goals_against: 7,
-        hdsv_pct: 81.25,
+        // NST stores goalie percentages as 0-1.
+        hdsv_pct: 0.8125,
+        hd_saves: 13,
+        hd_shots_against: 16,
       })
       .execute();
-    for (const v of ["skater_season", "goalie_season", "team_season"]) {
+    for (const v of [
+      "skater_season",
+      "goalie_season",
+      "team_season",
+      "skater_analytics",
+      "goalie_analytics",
+      "team_analytics",
+    ]) {
       await sql`refresh materialized view ${sql.raw(`mart.${v}`)}`.execute(db);
     }
   }, 120_000);
@@ -255,6 +265,7 @@ describe.skipIf(baseUrl === undefined)("leaders", () => {
     expect(board(b, "gaa")).toEqual([[1, "Drew Pell", 3.5]]);
     expect(board(b, "gsax")).toEqual([[1, "Drew Pell", 1.4]]);
     expect(board(b, "hdsvPct")).toEqual([[1, "Drew Pell", 0.813]]);
+    expect(board(b, "qualityStartPct")).toEqual([[1, "Drew Pell", 50]]);
   });
 
   test("teams: one season ranked by points %", async () => {

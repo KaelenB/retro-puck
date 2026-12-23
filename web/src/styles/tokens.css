@@ -39,6 +39,16 @@
   --rp-series-1: #c8352e;
   --rp-series-2: #2f6f9f;
 
+  /* Percentile scale, weakest to best: ice blue, card-stock neutral, red-hot. Always shown with
+   * the number, so colour is never the only signal. */
+  --rp-pct-0: #2f6f9f;
+  --rp-pct-1: #a9c9dd;
+  --rp-pct-2: #e3d8bd;
+  --rp-pct-3: #f0b3a6;
+  --rp-pct-4: #c8352e;
+  --rp-pct-on-strong: #fffaf0;
+  --rp-pct-on-soft: #1c2541;
+
   /* Type */
   --rp-font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
   --rp-font-body:
@@ -118,6 +128,14 @@
     --rp-ramp-3: #4f8fbf;
     --rp-ramp-4: #9cc9e8;
     --rp-ramp-on-dark: #121a2e;
+
+    --rp-pct-0: #6fb1e0;
+    --rp-pct-1: #2f5878;
+    --rp-pct-2: #3a4461;
+    --rp-pct-3: #7d3b3d;
+    --rp-pct-4: #f07a6c;
+    --rp-pct-on-strong: #121a2e;
+    --rp-pct-on-soft: #f1e9d4;
 
     --rp-series-1: #ef6a5c;
     --rp-series-2: #4a9ad8;

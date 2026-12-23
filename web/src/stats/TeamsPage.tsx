@@ -5,6 +5,9 @@ import type {
   TeamRoster,
   TeamSummary,
 } from "@retro-puck/api/views";
+import { useState } from "react";
+import { FIRST_ANALYTICS_SEASON, LeagueMap } from "../analytics/LeagueMap";
+import { RosterPercentiles, TeamProfilePanel } from "../analytics/panels";
 import { useApi } from "../data";
 import { href } from "../router";
 import { DASH, num, plusMinus, seasonLabel, svPct, toi, typeQuery, type GameType } from "./format";
@@ -21,10 +24,16 @@ import {
   Panel,
   Stack,
   StatLine,
+  Switch,
   TableScroll,
   usePageTitle,
   useSort,
 } from "../ui";
+
+const ROSTER_VIEWS = [
+  ["box", "Box score"],
+  ["percentiles", "League percentiles"],
+] as const;
 
 const typeArg = (type: GameType) => ({ type: type === "playoffs" ? type : undefined });
 
@@ -171,7 +180,7 @@ export function TeamPage({
           <Columns layout="main-side">
             <Stack>
               <Status state={roster} what="roster" />
-              {r !== null && <Roster r={r} />}
+              {r !== null && <Roster r={r} type={type} />}
             </Stack>
             <Stack>
               <GameCalendar kind="team" id={teamId} season={seasonId} />
@@ -180,6 +189,10 @@ export function TeamPage({
               )}
             </Stack>
           </Columns>
+          <TeamProfilePanel teamId={teamId} seasonId={seasonId} type={type} />
+          {Number(seasonId) >= FIRST_ANALYTICS_SEASON && (
+            <LeagueMap key={`map-${seasonId}`} seasonId={seasonId} type={type} team={teamId} />
+          )}
           <Columns>
             <LeadersPanel
               key={`team-${seasonId}`}
@@ -273,19 +286,33 @@ function History({
   );
 }
 
-/** Skaters and goalies of one team season in one panel: two tables, one header each. */
-function Roster({ r }: { r: TeamRoster }) {
+/**
+ * Skaters and goalies of one team season in one panel, two tables with one header each: their
+ * box score totals, or where each stands in the league.
+ */
+function Roster({ r, type }: { r: TeamRoster; type: GameType }) {
+  const [view, setView] = useState<"box" | "percentiles">("box");
   return (
-    <Panel title="Roster" note={`${String(r.skaters.length + r.goalies.length)} players`}>
-      {r.skaters.length === 0 ? (
-        <p className="panel-body muted">No skater stats loaded.</p>
+    <Panel
+      title="Roster"
+      note={`${String(r.skaters.length + r.goalies.length)} players`}
+      tools={<Switch label="Roster view" options={ROSTER_VIEWS} value={view} onChange={setView} />}
+    >
+      {view === "percentiles" ? (
+        <RosterPercentiles teamId={String(r.teamId)} seasonId={String(r.seasonId)} type={type} />
       ) : (
-        <RosterSkaters rows={r.skaters} />
-      )}
-      {r.goalies.length === 0 ? (
-        <p className="panel-body muted">No goalie stats loaded.</p>
-      ) : (
-        <RosterGoalies rows={r.goalies} />
+        <>
+          {r.skaters.length === 0 ? (
+            <p className="panel-body muted">No skater stats loaded.</p>
+          ) : (
+            <RosterSkaters rows={r.skaters} />
+          )}
+          {r.goalies.length === 0 ? (
+            <p className="panel-body muted">No goalie stats loaded.</p>
+          ) : (
+            <RosterGoalies rows={r.goalies} />
+          )}
+        </>
       )}
     </Panel>
   );

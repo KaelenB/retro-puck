@@ -122,11 +122,13 @@ test("season page shows league leader cards that open the full table", async () 
   expect(screen.getByText(/Rates need 10\+ games played/)).toBeInTheDocument();
   expect(calls).toContain("/api/leaders/skaters?season=20242025&top=5");
 
-  fireEvent.click(screen.getByRole("button", { name: "Defense" }));
+  // The league map on this page has its own position switch.
+  const panel = link.closest("section") as HTMLElement;
+  fireEvent.click(within(panel).getByRole("button", { name: "Defense" }));
   await waitFor(() => {
     expect(calls).toContain("/api/leaders/skaters?season=20242025&pos=D&top=5");
   });
-  fireEvent.click(screen.getByRole("button", { name: "Goalies" }));
+  fireEvent.click(within(panel).getByRole("button", { name: "Goalies" }));
   await waitFor(() => {
     expect(calls).toContain("/api/leaders/goalies?season=20242025&top=5");
   });

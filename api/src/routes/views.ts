@@ -140,6 +140,8 @@ export interface PlayerSkaterSeason {
   goals: number;
   assists: number;
   points: number;
+  /** Points scaled to a league average of 6 goals a game; null while the season is loading. */
+  adjPoints: number | null;
   plusMinus: number;
   pim: number;
   shots: number;
@@ -193,6 +195,7 @@ export interface NstGoalieRow {
   teams: string;
   gp: number | null;
   toi: number | null;
+  /** Save percentages are 0-1 here, unlike the 0-100 shares in skater rows. */
   svPct: number | null;
   gsaa: number | null;
   hdsvPct: number | null;

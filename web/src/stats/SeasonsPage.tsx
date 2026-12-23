@@ -1,4 +1,5 @@
 import type { SeasonDetail, SeasonSummary } from "@retro-puck/api/views";
+import { FIRST_ANALYTICS_SEASON, LeagueMap } from "../analytics/LeagueMap";
 import { useApi } from "../data";
 import { href } from "../router";
 import { count, num, plusMinus, svPct, typeQuery, type GameType } from "./format";
@@ -217,6 +218,9 @@ export function SeasonPage({ seasonId, type }: { seasonId: string; type: GameTyp
             </Panel>
           </Stack>
         </Columns>
+      )}
+      {s !== null && s.standings.length > 0 && s.seasonId >= FIRST_ANALYTICS_SEASON && (
+        <LeagueMap key={seasonId} seasonId={seasonId} type={type} />
       )}
       {s !== null && s.standings.length > 0 && (
         <LeadersPanel

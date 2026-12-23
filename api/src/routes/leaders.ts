@@ -122,7 +122,7 @@ export function leaderRoutes(db: Kysely<DB>) {
 
   /** NST season columns, joined by NHL player id (NST rows cover every team a player had). */
   async function addSkaterNst(lines: LeaderLine[], season: number, type: number) {
-    const [ind, oi] = await Promise.all([
+    const [ind, oi, rates] = await Promise.all([
       db
         .selectFrom("nst.skater_season_individual")
         .select([
@@ -144,12 +144,20 @@ export function leaderRoutes(db: Kysely<DB>) {
         .where("game_type", "=", type)
         .where("situation", "=", "5v5")
         .execute(),
+      db
+        .selectFrom("mart.skater_analytics")
+        .select(["player_id", "points_60", "goals_above_x", "xgf_rel"])
+        .where("season_id", "=", season)
+        .where("game_type", "=", type)
+        .execute(),
     ]);
+    const byRates = new Map(rates.map((r) => [r.player_id, r]));
     const byInd = new Map(ind.map((r) => [r.player_id, r]));
     const byOi = new Map(oi.map((r) => [r.player_id, r]));
     for (const l of lines) {
       const i = byInd.get(l.id);
       const o = byOi.get(l.id);
+      const a = byRates.get(l.id);
       const faceoffs =
         i?.faceoffs_won == null || i.faceoffs_lost == null
           ? null
@@ -163,6 +171,9 @@ export function leaderRoutes(db: Kysely<DB>) {
         cfPct: roundTo(o?.cf_pct, "pct"),
         xgfPct: roundTo(o?.xgf_pct, "pct"),
         hdcfPct: roundTo(o?.hdcf_pct, "pct"),
+        points60: roundTo(a?.points_60, "perGame"),
+        goalsAboveX: roundTo(a?.goals_above_x, "signed1"),
+        xgfRel: roundTo(a?.xgf_rel, "signed1"),
       });
     }
   }
@@ -217,24 +228,26 @@ export function leaderRoutes(db: Kysely<DB>) {
     }));
     if (f.span === "season" && f.team === undefined && lines.length > 0) {
       const nst = await db
-        .selectFrom("nst.goalie_season")
-        .select(["player_id", "gsaa", "xg_against", "goals_against", "hdsv_pct"])
-        .where("season_id", "=", n(f.season))
-        .where("game_type", "=", f.type)
-        .where("situation", "=", "all")
+        .selectFrom("mart.goalie_analytics as a")
+        .leftJoin("nst.goalie_season as g", (j) =>
+          j
+            .onRef("g.player_id", "=", "a.player_id")
+            .onRef("g.season_id", "=", "a.season_id")
+            .onRef("g.game_type", "=", "a.game_type")
+            .on("g.situation", "=", "all"),
+        )
+        .select(["a.player_id", "g.gsaa", "a.gsax", "a.hdsv_pct", "a.quality_start_pct"])
+        .where("a.season_id", "=", n(f.season))
+        .where("a.game_type", "=", f.type)
         .execute();
       const byId = new Map(nst.map((r) => [r.player_id, r]));
       for (const l of lines) {
         const r = byId.get(l.id);
         Object.assign(l.values, {
           gsaa: roundTo(r?.gsaa, "dec1"),
-          gsax: roundTo(
-            r?.xg_against == null || r.goals_against == null
-              ? null
-              : r.xg_against - r.goals_against,
-            "dec1",
-          ),
-          hdsvPct: roundTo(r?.hdsv_pct == null ? null : r.hdsv_pct / 100, "rate"),
+          gsax: roundTo(r?.gsax, "dec1"),
+          hdsvPct: roundTo(r?.hdsv_pct, "rate"),
+          qualityStartPct: roundTo(r?.quality_start_pct, "pct"),
         });
       }
     }
@@ -255,6 +268,12 @@ export function leaderRoutes(db: Kysely<DB>) {
           .onRef("x.game_type", "=", "r.game_type")
           .on("x.situation", "=", "5v5"),
       )
+      .leftJoin("mart.team_analytics as a", (j) =>
+        j
+          .onRef("a.team_id", "=", "r.team_id")
+          .onRef("a.season_id", "=", "r.season_id")
+          .onRef("a.game_type", "=", "r.game_type"),
+      )
       .select([
         "r.team_id",
         "t.full_name",
@@ -271,6 +290,8 @@ export function leaderRoutes(db: Kysely<DB>) {
         "x.sh_pct",
         "x.sv_pct",
         "x.pdo",
+        "a.pp_gf_60",
+        "a.pk_ga_60",
       ])
       .where("r.game_type", "=", f.type)
       .$if(f.span === "season", (q) => q.where("r.season_id", "=", n(f.season)))
@@ -298,6 +319,8 @@ export function leaderRoutes(db: Kysely<DB>) {
           shPct: roundTo(r.sh_pct, "pct"),
           svPct: roundTo(r.sv_pct == null ? null : r.sv_pct / 100, "rate"),
           pdo: roundTo(r.pdo, "dec3"),
+          ppGf60: roundTo(r.pp_gf_60, "perGame"),
+          pkGa60: roundTo(r.pk_ga_60, "perGame"),
         },
       };
     });

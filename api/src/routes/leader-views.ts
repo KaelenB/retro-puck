@@ -15,11 +15,11 @@ export type LeaderSpan = "season" | "career" | "single";
 
 /**
  * How a value is shown, matching web/src/stats/format.ts: `count` "1,234", `signed` "+3",
- * `rate` ".915" (0-1 fraction), `pct` "52.3" (0-100), `perGame` "2.87", `dec1` "12.4",
+ * `signed1` "+3.4", `signed2` "-0.12", `rate` ".915" (0-1 fraction), `pct` "52.3" (0-100), `perGame` "2.87", `dec1` "12.4",
  * `dec3` "1.012", `toi` "21:43" (seconds).
  */
 export type LeaderFormat =
-  "count" | "signed" | "rate" | "pct" | "perGame" | "dec1" | "dec3" | "toi";
+  "count" | "signed" | "signed1" | "signed2" | "rate" | "pct" | "perGame" | "dec1" | "dec3" | "toi";
 
 export interface LeaderCategory {
   key: string;
@@ -100,6 +100,26 @@ export const LEADER_CATEGORIES: Record<LeaderScope, readonly LeaderCategory[]> =
       "pct",
       { qualified: true },
     ),
+    nst(
+      "xgfRel",
+      "Relative to team",
+      "xGF% Rel",
+      "On-ice expected-goal share minus the team's share the rest of the season, 5v5",
+      "signed1",
+      {
+        qualified: true,
+      },
+    ),
+    nst("points60", "Points per 60", "P/60", "Points per 60 minutes, 5v5", "perGame", {
+      qualified: true,
+    }),
+    nst(
+      "goalsAboveX",
+      "Goals above expected",
+      "G-ixG",
+      "Goals minus individual expected goals, all situations",
+      "signed1",
+    ),
     nst("faceoffPct", "Faceoff %", "FO%", "Faceoff win percentage, all situations", "pct", {
       qualified: true,
       basis: "faceoffs",
@@ -142,6 +162,14 @@ export const LEADER_CATEGORIES: Record<LeaderScope, readonly LeaderCategory[]> =
         qualified: true,
       },
     ),
+    nst(
+      "qualityStartPct",
+      "Quality starts",
+      "QS%",
+      "Share of starts at or above the league save percentage (or .885 on 20 or fewer shots)",
+      "pct",
+      { qualified: true },
+    ),
   ],
   teams: [
     nhl("pointPct", "Points %", "P%", "Points percentage: points over points available", "rate"),
@@ -165,6 +193,23 @@ export const LEADER_CATEGORIES: Record<LeaderScope, readonly LeaderCategory[]> =
     nst("shPct", "Shooting %", "SH%", "Shooting percentage, 5v5", "pct"),
     nst("svPct", "Save %", "SV%", "Save percentage, 5v5", "rate"),
     nst("pdo", "PDO", "PDO", "Shooting % plus save %, 5v5 (1.000 is average)", "dec3"),
+    nst(
+      "ppGf60",
+      "Power-play goals per 60",
+      "PP GF/60",
+      "Goals for per 60 power-play minutes",
+      "perGame",
+    ),
+    nst(
+      "pkGa60",
+      "Penalty-kill goals per 60",
+      "PK GA/60",
+      "Goals against per 60 short-handed minutes",
+      "perGame",
+      {
+        ascending: true,
+      },
+    ),
   ],
 };
 

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
+  ordinal,
+  signed,
   count,
   DASH,
   dateLabel,
@@ -11,15 +13,13 @@ import {
   plusMinus,
   seasonLabel,
   svPct,
-  svPctFromPercent,
   toi,
   toiMinutes,
 } from "./format";
 
 describe("shared display formats", () => {
   test("missing values are an en dash everywhere", () => {
-    for (const f of [count, toi, toiMinutes, svPct, svPctFromPercent, num, plusMinus])
-      expect(f(null)).toBe(DASH);
+    for (const f of [count, toi, toiMinutes, svPct, num, plusMinus]) expect(f(null)).toBe(DASH);
     expect(percent(null)).toBe(DASH);
     expect(fractionPct(undefined)).toBe(DASH);
     expect(DASH).toBe("–");
@@ -41,7 +41,6 @@ describe("shared display formats", () => {
   test("save % and points % are three decimals without the leading zero", () => {
     expect(svPct(0.9118)).toBe(".912");
     expect(svPct(1)).toBe("1.000");
-    expect(svPctFromPercent(92.17)).toBe(".922");
   });
 
   test("percentages have one decimal, with a sign only when asked", () => {
@@ -74,4 +73,25 @@ describe("shared display formats", () => {
     expect(seasonLabel(19992000)).toBe("1999-00");
     expect(seasonLabel(20242025)).toBe("2024-25");
   });
+});
+
+test("signed rates and ordinals", () => {
+  expect([signed(3.42, 1), signed(-0.123, 2), signed(-0.04, 1), signed(null, 1)]).toEqual([
+    "+3.4",
+    "-0.12",
+    "0.0",
+    DASH,
+  ]);
+  expect([1, 2, 3, 4, 11, 12, 13, 21, 102, 111].map(ordinal)).toEqual([
+    "1st",
+    "2nd",
+    "3rd",
+    "4th",
+    "11th",
+    "12th",
+    "13th",
+    "21st",
+    "102nd",
+    "111th",
+  ]);
 });
