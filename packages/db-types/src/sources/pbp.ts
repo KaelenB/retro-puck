@@ -57,6 +57,8 @@ export interface Localized {
 }
 export interface GameOutcome {
   lastPeriodType: string;
+  otPeriods?: number | null;
+  tie?: boolean | null;
 }
 export interface PeriodDescriptor {
   maxRegulationPeriods: number;
@@ -91,6 +93,7 @@ export interface PlayDetails {
   drawnByPlayerId?: number | null;
   duration?: number | null;
   eventOwnerTeamId?: number | null;
+  goalInGame?: number | null;
   goalieInNetId?: number | null;
   highlightClip?: number | null;
   highlightClipFr?: number | null;

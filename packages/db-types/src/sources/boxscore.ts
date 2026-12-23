@@ -49,6 +49,8 @@ export interface Localized {
 }
 export interface GameOutcome {
   lastPeriodType: string;
+  otPeriods?: number | null;
+  tie?: boolean | null;
 }
 export interface PeriodDescriptor {
   maxRegulationPeriods: number;
@@ -82,26 +84,30 @@ export interface SkaterLine {
   sog: number;
   sweaterNumber: number;
   takeaways: number;
-  toi: string;
+  toi?: string | null;
 }
+/**
+ * Shots and saves are missing from the oldest games. A backup who never went in may have
+ * only the identity fields and starter.
+ */
 export interface GoalieLine {
   decision?: string | null;
-  evenStrengthGoalsAgainst: number;
-  evenStrengthShotsAgainst: string;
-  goalsAgainst: number;
+  evenStrengthGoalsAgainst?: number | null;
+  evenStrengthShotsAgainst?: string | null;
+  goalsAgainst?: number | null;
   name: Localized;
-  pim: number;
+  pim?: number | null;
   playerId: number;
   position: string;
-  powerPlayGoalsAgainst: number;
-  powerPlayShotsAgainst: string;
+  powerPlayGoalsAgainst?: number | null;
+  powerPlayShotsAgainst?: string | null;
   savePctg?: number | null;
-  saveShotsAgainst: string;
-  saves: number;
-  shorthandedGoalsAgainst: number;
-  shorthandedShotsAgainst: string;
-  shotsAgainst: number;
+  saveShotsAgainst?: string | null;
+  saves?: number | null;
+  shorthandedGoalsAgainst?: number | null;
+  shorthandedShotsAgainst?: string | null;
+  shotsAgainst?: number | null;
   starter: boolean;
   sweaterNumber: number;
-  toi: string;
+  toi?: string | null;
 }

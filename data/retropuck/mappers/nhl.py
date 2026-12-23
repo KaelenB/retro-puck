@@ -119,15 +119,20 @@ def _team_lines(box: Boxscore) -> list[tuple[int, list[SkaterLine], list[GoalieL
 
 
 def map_skater_stats(box: Boxscore) -> list[Row]:
+    lines = _team_lines(box)
+    # A missing toi means "never on the ice" in a game with recorded ice time, and "unknown" in
+    # one without (before 1997-98).
+    toi_recorded = any(s.toi is not None for _, skaters, _ in lines for s in skaters)
+    missing_toi = 0 if toi_recorded else None
     rows: list[Row] = []
-    for team_id, skaters, _ in _team_lines(box):
+    for team_id, skaters, _ in lines:
         for s in skaters:
             rows.append(
                 {
                     "game_id": box.id,
                     "player_id": s.player_id,
                     "team_id": team_id,
-                    "toi_seconds": toi_to_seconds(s.toi),
+                    "toi_seconds": missing_toi if s.toi is None else toi_to_seconds(s.toi),
                     "goals": s.goals,
                     "assists": s.assists,
                     "points": s.points,
@@ -143,16 +148,23 @@ def map_skater_stats(box: Boxscore) -> list[Row]:
     return rows
 
 
+def _has_goalie_stats(g: GoalieLine) -> bool:
+    """False for a dressed backup the NHL lists by name only, who never went in."""
+    return any(v is not None for v in (g.toi, g.shots_against, g.goals_against, g.decision))
+
+
 def map_goalie_stats(box: Boxscore) -> list[Row]:
     rows: list[Row] = []
     for team_id, _, goalies in _team_lines(box):
         for g in goalies:
+            if not _has_goalie_stats(g):
+                continue
             rows.append(
                 {
                     "game_id": box.id,
                     "player_id": g.player_id,
                     "team_id": team_id,
-                    "toi_seconds": toi_to_seconds(g.toi),
+                    "toi_seconds": None if g.toi is None else toi_to_seconds(g.toi),
                     "shots_against": g.shots_against,
                     "saves": g.saves,
                     "goals_against": g.goals_against,

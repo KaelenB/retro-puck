@@ -86,6 +86,8 @@ export interface Localized {
 }
 export interface GameOutcome {
   lastPeriodType: string;
+  otPeriods?: number | null;
+  tie?: boolean | null;
 }
 export interface SchedulePeriodDescriptor {
   maxRegulationPeriods: number;
