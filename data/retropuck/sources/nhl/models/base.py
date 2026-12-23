@@ -35,6 +35,8 @@ class PeriodDescriptor(NhlModel):
 
 class GameOutcome(NhlModel):
     last_period_type: str
+    ot_periods: int | None = None
+    tie: bool | None = None
 
 
 def toi_to_seconds(toi: str) -> int:

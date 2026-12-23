@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from sqlalchemy import Connection, text
 
 from retropuck.db.load import load_game
@@ -41,6 +42,18 @@ def test_load_twice_same_counts(db_conn: Connection) -> None:
     assert first["nhl.play_event"] == len(raw("pbp_regular")["plays"])  # type: ignore[arg-type]
     load_regular(db_conn)
     assert counts(db_conn) == first
+
+
+@pytest.mark.parametrize(
+    ("name", "goalies"), [("old_19971998", 2), ("playoff_19931994", 3), ("old_19171918", 2)]
+)
+def test_load_games_with_missing_stats(db_conn: Connection, name: str, goalies: int) -> None:
+    load_game(
+        db_conn,
+        Boxscore.model_validate(raw(f"boxscore_{name}")),
+        PlayByPlay.model_validate(raw(f"pbp_{name}")),
+    )
+    assert counts(db_conn)["nhl.goalie_game_stats"] == goalies
 
 
 def test_reimport_changed_boxscore_updates_rows(db_conn: Connection) -> None:

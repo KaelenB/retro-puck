@@ -27,6 +27,13 @@ ENDPOINTS: list[Endpoint] = [
     _game("boxscore", "playoff", 2024030111),
     _game("pbp", "playoff", 2024030111),
     _game("pbp", "old_20082009", 2008020001),
+    # Older games leave stats out: unused backups, then skater ice time, then goalie shots.
+    _game("boxscore", "old_19971998", 1997020753),
+    _game("pbp", "old_19971998", 1997020753),
+    _game("boxscore", "playoff_19931994", 1993030111),
+    _game("pbp", "playoff_19931994", 1993030111),
+    _game("boxscore", "old_19171918", 1917020001),
+    _game("pbp", "old_19171918", 1917020001),
     Endpoint("roster_tor_20242025", "web", "roster/TOR/20242025"),
     Endpoint("standings_20250417", "web", "standings/2025-04-17"),
     Endpoint("player_landing_8478402", "web", "player/8478402/landing"),

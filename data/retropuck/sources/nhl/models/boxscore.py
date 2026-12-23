@@ -37,7 +37,7 @@ class SkaterLine(NhlModel):
     power_play_goals: int
     sog: int
     faceoff_winning_pctg: float
-    toi: str
+    toi: str | None = None  # not recorded before 1997-98, or dressed but never on the ice
     blocked_shots: int
     shifts: int
     giveaways: int
@@ -45,23 +45,26 @@ class SkaterLine(NhlModel):
 
 
 class GoalieLine(NhlModel):
+    """Shots and saves are missing from the oldest games. A backup who never went in may have
+    only the identity fields and starter."""
+
     player_id: int
     sweater_number: int
     name: Localized
     position: str
-    even_strength_shots_against: str
-    power_play_shots_against: str
-    shorthanded_shots_against: str
-    save_shots_against: str
-    even_strength_goals_against: int
-    power_play_goals_against: int
-    shorthanded_goals_against: int
-    pim: int
-    goals_against: int
-    toi: str
+    even_strength_shots_against: str | None = None
+    power_play_shots_against: str | None = None
+    shorthanded_shots_against: str | None = None
+    save_shots_against: str | None = None
+    even_strength_goals_against: int | None = None
+    power_play_goals_against: int | None = None
+    shorthanded_goals_against: int | None = None
+    pim: int | None = None
+    goals_against: int | None = None
+    toi: str | None = None
     starter: bool
-    shots_against: int
-    saves: int
+    shots_against: int | None = None
+    saves: int | None = None
     decision: str | None = None
     save_pctg: float | None = None
 

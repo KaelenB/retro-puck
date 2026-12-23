@@ -1,0 +1,454 @@
+{
+  "awayTeam": {
+    "abbrev": "MTL",
+    "commonName": {
+      "default": "Canadiens"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_19171918-19181919_dark.svg",
+    "id": 8,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_19171918-19181919_light.svg",
+    "placeName": {
+      "default": "Montréal"
+    },
+    "placeNameWithPreposition": {
+      "default": "Montréal",
+      "fr": "de Montréal"
+    },
+    "score": 7
+  },
+  "clock": {
+    "inIntermission": false,
+    "running": false,
+    "secondsRemaining": 0,
+    "timeRemaining": "00:00"
+  },
+  "easternUTCOffset": "-05:00",
+  "gameDate": "1917-12-19",
+  "gameOutcome": {
+    "lastPeriodType": "REG"
+  },
+  "gameScheduleState": "OK",
+  "gameState": "OFF",
+  "gameType": 2,
+  "homeTeam": {
+    "abbrev": "SEN",
+    "commonName": {
+      "default": "Senators (1917)"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEN_19171918-19331934_dark.svg",
+    "id": 36,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/SEN_19171918-19331934_light.svg",
+    "placeName": {
+      "default": "Ottawa"
+    },
+    "placeNameWithPreposition": {
+      "default": "Ottawa",
+      "fr": "d'Ottawa (1917)"
+    },
+    "score": 4
+  },
+  "id": 1917020001,
+  "limitedScoring": false,
+  "periodDescriptor": {
+    "maxRegulationPeriods": 3,
+    "number": 3,
+    "periodType": "REG"
+  },
+  "playerByGameStats": {
+    "awayTeam": {
+      "defense": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "B. Corbeau"
+          },
+          "pim": 3,
+          "playerId": 8445571,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 2,
+          "takeaways": 0
+        },
+        {
+          "assists": 2,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "J. Hall"
+          },
+          "pim": 14,
+          "playerId": 8446669,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 3,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "J. Laviolette"
+          },
+          "pim": 0,
+          "playerId": 8447348,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 6,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "B. Coutu"
+          },
+          "pim": 0,
+          "playerId": 8445744,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 9,
+          "takeaways": 0
+        }
+      ],
+      "forwards": [
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "N. Lalonde"
+          },
+          "pim": 0,
+          "playerId": 8447289,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 4,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "D. Pitre"
+          },
+          "pim": 3,
+          "playerId": 8448154,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 5,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 5,
+          "hits": 0,
+          "name": {
+            "default": "J. Malone"
+          },
+          "pim": 0,
+          "playerId": 8447594,
+          "plusMinus": 0,
+          "points": 5,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 7,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "L. Berlinquette"
+          },
+          "pim": 3,
+          "playerId": 8445071,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 8,
+          "takeaways": 0
+        }
+      ],
+      "goalies": [
+        {
+          "decision": "W",
+          "evenStrengthGoalsAgainst": 4,
+          "goalsAgainst": 4,
+          "name": {
+            "default": "G. Vezina"
+          },
+          "pim": 0,
+          "playerId": 8450137,
+          "position": "G",
+          "powerPlayGoalsAgainst": 0,
+          "shorthandedGoalsAgainst": 0,
+          "starter": true,
+          "sweaterNumber": 1,
+          "toi": "60:00"
+        }
+      ]
+    },
+    "homeTeam": {
+      "defense": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "G. Boucher"
+          },
+          "pim": 0,
+          "playerId": 8445135,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 2,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "M. Bruce"
+          },
+          "pim": 0,
+          "playerId": 8445191,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 3,
+          "takeaways": 0
+        },
+        {
+          "assists": 2,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "H. Shore"
+          },
+          "pim": 0,
+          "playerId": 8449025,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 4,
+          "takeaways": 0
+        }
+      ],
+      "forwards": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "R. Crawford"
+          },
+          "pim": 0,
+          "playerId": 8445802,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 5,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "J. Darragh"
+          },
+          "pim": 0,
+          "playerId": 8445844,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 6,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 3,
+          "hits": 0,
+          "name": {
+            "default": "C. Denneny"
+          },
+          "pim": 0,
+          "playerId": 8445874,
+          "plusMinus": 0,
+          "points": 4,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 7,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "E. Gerard"
+          },
+          "pim": 3,
+          "playerId": 8446581,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 8,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "E. Lowrey"
+          },
+          "pim": 0,
+          "playerId": 8447522,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 9,
+          "takeaways": 0
+        }
+      ],
+      "goalies": [
+        {
+          "decision": "L",
+          "evenStrengthGoalsAgainst": 7,
+          "goalsAgainst": 7,
+          "name": {
+            "default": "C. Benedict"
+          },
+          "pim": 0,
+          "playerId": 8449817,
+          "position": "G",
+          "powerPlayGoalsAgainst": 0,
+          "shorthandedGoalsAgainst": 0,
+          "starter": true,
+          "sweaterNumber": 1,
+          "toi": "60:00"
+        }
+      ]
+    }
+  },
+  "regPeriods": 3,
+  "season": 19171918,
+  "startTimeUTC": "1917-12-20T01:00:00Z",
+  "tvBroadcasts": [],
+  "venue": {
+    "default": "Laurier Avenue Arena"
+  },
+  "venueLocation": {
+    "default": "Ottawa"
+  },
+  "venueUTCOffset": "-05:00"
+}

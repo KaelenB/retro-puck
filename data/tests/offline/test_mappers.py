@@ -1,3 +1,5 @@
+import json
+
 from retropuck.fixtures import FIXTURE_DIR
 from retropuck.mappers.nhl import (
     map_events,
@@ -38,6 +40,41 @@ def test_map_goalie_stats_has_one_starter_per_team() -> None:
     rows = map_goalie_stats(box("regular"))
     starters = {r["team_id"] for r in rows if r["starter"]}
     assert len(starters) == 2
+
+
+def test_backup_goalie_without_stats_is_skipped() -> None:
+    b = box("old_19971998")
+    stats = b.player_by_game_stats
+    assert len(stats.away_team.goalies) == len(stats.home_team.goalies) == 2
+    rows = {r["player_id"]: r for r in map_goalie_stats(b)}
+    assert set(rows) == {8452157, 8458568}  # Vanbiesbrouck, Osgood; not Weekes or Hodson
+    assert rows[8452157]["toi_seconds"] == 3600
+    assert (rows[8452157]["saves"], rows[8452157]["shots_against"]) == (31, 34)
+
+
+def test_skater_without_toi_has_zero_when_the_game_recorded_ice_time() -> None:
+    body = json.loads((FIXTURE_DIR / "boxscore_old_19971998.json").read_text())
+    skater = body["playerByGameStats"]["awayTeam"]["forwards"][0]
+    del skater["toi"]
+    rows = {r["player_id"]: r for r in map_skater_stats(Boxscore.model_validate(body))}
+    assert rows[skater["playerId"]]["toi_seconds"] == 0
+
+
+def test_skaters_have_unknown_toi_before_it_was_recorded() -> None:
+    b = box("playoff_19931994")
+    rows = map_skater_stats(b)
+    assert len(rows) == 36
+    assert {r["toi_seconds"] for r in rows} == {None}
+    assert sum(r["goals"] for r in rows) == (b.home_team.score or 0) + (b.away_team.score or 0)
+    # Both away goalies played; the unused home backup has no stats.
+    assert sorted(r["toi_seconds"] for r in map_goalie_stats(b)) == [1342, 2258, 3600]
+
+
+def test_oldest_games_have_unknown_goalie_shots() -> None:
+    rows = map_goalie_stats(box("old_19171918"))
+    assert [r["decision"] for r in rows] == ["W", "L"]
+    assert all(r["shots_against"] is None and r["saves"] is None for r in rows)
+    assert all(r["goals_against"] is not None and r["toi_seconds"] == 3600 for r in rows)
 
 
 def test_shootout_goals_not_in_skater_goals() -> None:

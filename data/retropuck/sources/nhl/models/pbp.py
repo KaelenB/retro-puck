@@ -44,6 +44,7 @@ class PlayDetails(NhlModel):
     home_sog: int | None = Field(default=None, alias="homeSOG")
     away_score: int | None = None
     home_score: int | None = None
+    goal_in_game: int | None = None
     discrete_clip: int | None = None
     discrete_clip_fr: int | None = None
     highlight_clip: int | None = None
