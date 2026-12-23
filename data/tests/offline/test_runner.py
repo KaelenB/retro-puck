@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from sqlalchemy import Connection, func, select, update
+from sqlalchemy import Connection, Engine, delete, func, select, update
 
 from retropuck.acq.ledger import (
     NST_PLAYER_DATASETS,
@@ -13,6 +13,7 @@ from retropuck.acq.ledger import (
 from retropuck.acq.runner import NST_KEY_PENDING, HourlyWindow, backoff, run_cycle
 from retropuck.db import tables as t
 from retropuck.fixtures import NST_FIXTURE_DIR
+from retropuck.sources.nhl.client import NhlClient
 from retropuck.sources.nst.client import NstClient
 from tests.offline.test_importer import GAME, FixtureServer, client_for
 from tests.offline.test_nst_importer import HTML, KEY, seed_teams
@@ -236,3 +237,41 @@ def test_player_datasets_load_skater_and_goalie_tables(db_conn: Connection) -> N
         for tbl in (t.nst_skater_individual, t.nst_skater_onice, t.nst_goalie_season)
     ]
     assert counts == [924, 924, 98]
+
+
+def test_failed_game_keeps_its_payloads_for_the_retry(db_engine: Engine) -> None:
+    server = FixtureServer()
+
+    def broken_pbp(req: httpx.Request) -> httpx.Response:
+        response = server(req)
+        return httpx.Response(200, json={}) if "play-by-play" in req.url.path else response
+
+    with db_engine.connect() as conn, db_engine.connect() as raw_conn:
+        raw = raw_conn.execution_options(isolation_level="AUTOCOMMIT")
+        nhl = NhlClient(
+            conn,
+            raw_conn=raw,
+            transport=httpx.MockTransport(broken_pbp),
+            min_interval_s=0,
+            sleep=lambda s: None,
+        )
+        try:
+            insert_items(conn, [nhl_game_item(20242025, GAME)])
+            for attempt in range(2):
+                res = run_cycle(
+                    conn,
+                    nhl,
+                    None,
+                    now=NOW + attempt * timedelta(hours=1),
+                    nhl_window=window(),
+                    commit=False,
+                )
+                assert res.retrying == 1
+            # Boxscore and play-by-play were each downloaded once, not once per attempt.
+            assert len(server.paths) == 2
+            conn.rollback()
+            stored = raw.execute(select(t.nhl_payload.c.endpoint)).scalars().all()
+            assert sorted(stored) == ["boxscore", "pbp"]
+        finally:
+            conn.rollback()
+            raw.execute(delete(t.nhl_payload))

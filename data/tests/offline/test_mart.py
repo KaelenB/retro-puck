@@ -38,6 +38,9 @@ def test_season_views_from_an_imported_game(db_conn: Connection) -> None:
     assert total == home["goals_for"] + away["goals_for"] - (1 if shootout else 0)
 
     goalies = _rows(db_conn, "select * from mart.goalie_season")
+    # The box score also lists each team's unused backup; only goalies who played count.
+    assert db_conn.execute(text("select count(*) from nhl.goalie_game_stats")).scalar_one() == 4
+    assert [(g["gp"], g["starts"]) for g in goalies] == [(1, 1), (1, 1)]
     assert sum(g["wins"] for g in goalies) == 1
     assert all(g["saves"] <= g["shots_against"] for g in goalies)
 
