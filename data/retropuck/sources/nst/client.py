@@ -110,15 +110,19 @@ class NstClient:
         self,
         conn: Connection,
         *,
+        raw_conn: Connection | None = None,
         key: str | None,
         transport: httpx.BaseTransport | None = None,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
         buckets: TokenBuckets | None = None,
     ) -> None:
+        """raw_conn, when given, stores payloads: pass an autocommit connection so they survive
+        a rollback of conn and a retry reuses them instead of downloading them again."""
         if not key:
             raise NstAuthError("NST_API_KEY is not set")
         self._conn = conn
+        self._raw_conn = raw_conn or conn
         self._key = key
         self._sleep = sleep
         self._buckets = buckets or TokenBuckets(clock=clock, sleep=sleep)
@@ -211,10 +215,10 @@ class NstClient:
             .on_conflict_do_nothing(constraint="uq_nst_payload_url_sha256")
             .returning(nst_payload.c.id)
         )
-        inserted = self._conn.execute(stmt).scalar_one_or_none()
+        inserted = self._raw_conn.execute(stmt).scalar_one_or_none()
         if inserted is not None:
             return inserted
         existing = select(nst_payload.c.id).where(
             nst_payload.c.url == url, nst_payload.c.sha256 == sha
         )
-        return self._conn.execute(existing).scalar_one()
+        return self._raw_conn.execute(existing).scalar_one()

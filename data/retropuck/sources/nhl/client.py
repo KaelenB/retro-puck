@@ -45,12 +45,16 @@ class NhlClient:
         self,
         conn: Connection,
         *,
+        raw_conn: Connection | None = None,
         transport: httpx.BaseTransport | None = None,
         min_interval_s: float = MIN_INTERVAL_S,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
+        """raw_conn, when given, stores payloads: pass an autocommit connection so they survive
+        a rollback of conn and a retry reuses them instead of downloading them again."""
         self._conn = conn
+        self._raw_conn = raw_conn or conn
         self._http = httpx.Client(
             transport=transport,
             headers={"User-Agent": USER_AGENT},
@@ -136,13 +140,13 @@ class NhlClient:
             .on_conflict_do_nothing(constraint="uq_nhl_payload_url_sha256")
             .returning(nhl_payload.c.id)
         )
-        inserted = self._conn.execute(stmt).scalar_one_or_none()
+        inserted = self._raw_conn.execute(stmt).scalar_one_or_none()
         if inserted is not None:
             return inserted
         existing = select(nhl_payload.c.id).where(
             nhl_payload.c.url == url, nhl_payload.c.sha256 == sha
         )
-        return self._conn.execute(existing).scalar_one()
+        return self._raw_conn.execute(existing).scalar_one()
 
 
 def _retry_delay(response: httpx.Response, default: float) -> float:

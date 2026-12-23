@@ -15,7 +15,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sqlalchemy import Connection, create_engine
+from sqlalchemy import Connection, Engine, create_engine
 
 from retropuck.acq.control import Control, read_control
 from retropuck.acq.hot import HotRefresher
@@ -99,14 +99,19 @@ def _print_nst(res: NstSeasonResult) -> None:
         print(f"  {label}: {err}", file=sys.stderr)
 
 
+def _raw_connection(engine: Engine) -> Connection:
+    """Raw payloads commit at once, so a failed import never has to download them again."""
+    return engine.connect().execution_options(isolation_level="AUTOCOMMIT")
+
+
 def run_nst(args: argparse.Namespace) -> int:
     key = nst_api_key()
     engine = create_engine(database_url())
     seasons = [args.season_id] if args.what == "season" else season_range(args.first, args.last)
     failed = False
     try:
-        with engine.connect() as conn:
-            client = NstClient(conn, key=key)
+        with engine.connect() as conn, _raw_connection(engine) as raw:
+            client = NstClient(conn, raw_conn=raw, key=key)
             for season_id in seasons:
                 res = import_nst_season(
                     conn,
@@ -150,9 +155,9 @@ def run_acquire(args: argparse.Namespace) -> int:
     engine = create_engine(database_url())
     key = nst_api_key()
     window = HourlyWindow(DEFAULT_NHL_HOURLY_CAP)  # read_control sets the live cap
-    with engine.connect() as conn:
-        nhl = NhlClient(conn)
-        nst = NstClient(conn, key=key) if key else None
+    with engine.connect() as conn, _raw_connection(engine) as raw:
+        nhl = NhlClient(conn, raw_conn=raw)
+        nst = NstClient(conn, raw_conn=raw, key=key) if key else None
         hot = HotRefresher()
         marts = MartRefresher()
         try:
@@ -225,8 +230,8 @@ def _changed(conn: Connection, control: Control) -> bool:
 
 def run_ledger(args: argparse.Namespace) -> int:
     engine = create_engine(database_url())
-    with engine.connect() as conn:
-        client = NhlClient(conn)
+    with engine.connect() as conn, _raw_connection(engine) as raw:
+        client = NhlClient(conn, raw_conn=raw)
         seasons = [
             s
             for s in season_list(client)
@@ -258,8 +263,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.source == "nst":
         return run_nst(args)
     engine = create_engine(database_url())
-    with engine.connect() as conn:
-        client = NhlClient(conn)
+    with engine.connect() as conn, _raw_connection(engine) as raw:
+        client = NhlClient(conn, raw_conn=raw)
         if args.what == "game":
             result = import_game(conn, client, args.game_id, refetch=args.refetch)
             conn.commit()
