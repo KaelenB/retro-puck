@@ -23,7 +23,7 @@ describe.skipIf(baseUrl === undefined)("leaders", () => {
   let drop: () => Promise<void> = () => Promise.resolve();
   const get = async (path: string) => {
     const res = await createApp(db, { adminKey: KEY }).request(path, { headers: AUTH });
-    return { status: res.status, body: (await res.json()) as unknown };
+    return { status: res.status, body: await res.json() };
   };
 
   beforeAll(async () => {
