@@ -1,0 +1,2380 @@
+{
+  "awayTeam": {
+    "abbrev": "FLA",
+    "commonName": {
+      "default": "Panthers"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/FLA_19931994-19981999_dark.svg",
+    "id": 13,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_19931994-19981999_light.svg",
+    "placeName": {
+      "default": "Florida",
+      "fr": "Floride"
+    },
+    "placeNameWithPreposition": {
+      "default": "Florida",
+      "fr": "de la Floride"
+    },
+    "score": 1,
+    "sog": 29
+  },
+  "clock": {
+    "inIntermission": false,
+    "running": false,
+    "secondsRemaining": 0,
+    "timeRemaining": "00:00"
+  },
+  "displayPeriod": 1,
+  "easternUTCOffset": "-05:00",
+  "gameDate": "1998-02-27",
+  "gameOutcome": {
+    "lastPeriodType": "REG"
+  },
+  "gameScheduleState": "OK",
+  "gameState": "OFF",
+  "gameType": 2,
+  "homeTeam": {
+    "abbrev": "DET",
+    "commonName": {
+      "default": "Red Wings"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+    "id": 17,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+    "placeName": {
+      "default": "Detroit"
+    },
+    "placeNameWithPreposition": {
+      "default": "Detroit",
+      "fr": "de Detroit"
+    },
+    "score": 3,
+    "sog": 34
+  },
+  "id": 1997020753,
+  "limitedScoring": false,
+  "maxPeriods": 4,
+  "otInUse": true,
+  "periodDescriptor": {
+    "maxRegulationPeriods": 3,
+    "number": 3,
+    "periodType": "REG"
+  },
+  "plays": [
+    {
+      "details": {
+        "committedByPlayerId": 8449545,
+        "descKey": "hooking-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594281,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 1,
+      "timeInPeriod": "03:12",
+      "timeRemaining": "16:48",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8451302,
+        "descKey": "hooking-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594282,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 2,
+      "timeInPeriod": "03:17",
+      "timeRemaining": "16:43",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 1,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 0,
+        "shootingPlayerId": 8449754,
+        "shotType": "slap"
+      },
+      "eventId": 10345922,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 3,
+      "timeInPeriod": "03:36",
+      "timeRemaining": "16:24",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 2,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 0,
+        "shootingPlayerId": 8446063,
+        "shotType": "slap"
+      },
+      "eventId": 10345923,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 4,
+      "timeInPeriod": "05:24",
+      "timeRemaining": "14:36",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459427,
+        "descKey": "high-sticking",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594283,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 5,
+      "timeInPeriod": "06:23",
+      "timeRemaining": "13:37",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 2,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 1,
+        "shootingPlayerId": 8451302,
+        "shotType": "slap"
+      },
+      "eventId": 10345924,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 6,
+      "timeInPeriod": "07:30",
+      "timeRemaining": "12:30",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 2,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 2,
+        "shootingPlayerId": 8456887,
+        "shotType": "slap"
+      },
+      "eventId": 10345925,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 7,
+      "timeInPeriod": "09:42",
+      "timeRemaining": "10:18",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 3,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 2,
+        "shootingPlayerId": 8459427,
+        "shotType": "wrist"
+      },
+      "eventId": 10345926,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 8,
+      "timeInPeriod": "10:22",
+      "timeRemaining": "09:38",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8451302,
+        "assist1PlayerTotal": 22,
+        "assist2PlayerId": 8449745,
+        "assist2PlayerTotal": 33,
+        "awayScore": 0,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeScore": 1,
+        "scoringPlayerId": 8457063,
+        "scoringPlayerTotal": 15,
+        "shotType": "snap"
+      },
+      "eventId": 10045807,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 9,
+      "timeInPeriod": "10:42",
+      "timeRemaining": "09:18",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8449740,
+        "descKey": "interference",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594284,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 10,
+      "timeInPeriod": "11:43",
+      "timeRemaining": "08:17",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8449740,
+        "descKey": "unsportsmanlike-conduct",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594285,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 11,
+      "timeInPeriod": "11:43",
+      "timeRemaining": "08:17",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 4,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 3,
+        "shootingPlayerId": 8462041,
+        "shotType": "slap"
+      },
+      "eventId": 10345928,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 12,
+      "timeInPeriod": "12:33",
+      "timeRemaining": "07:27",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 4,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 4,
+        "shootingPlayerId": 8447177,
+        "shotType": "wrist"
+      },
+      "eventId": 10345929,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 13,
+      "timeInPeriod": "13:34",
+      "timeRemaining": "06:26",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 4,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 5,
+        "shootingPlayerId": 8445730,
+        "shotType": "snap"
+      },
+      "eventId": 10345930,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 14,
+      "timeInPeriod": "13:57",
+      "timeRemaining": "06:03",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 4,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 6,
+        "shootingPlayerId": 8456887,
+        "shotType": "slap"
+      },
+      "eventId": 10345931,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 15,
+      "timeInPeriod": "14:30",
+      "timeRemaining": "05:30",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8447177,
+        "descKey": "slashing",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594286,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 16,
+      "timeInPeriod": "14:47",
+      "timeRemaining": "05:13",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 5,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 6,
+        "shootingPlayerId": 8449754,
+        "shotType": "wrist"
+      },
+      "eventId": 10345932,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 17,
+      "timeInPeriod": "15:18",
+      "timeRemaining": "04:42",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 5,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 7,
+        "shootingPlayerId": 8445730,
+        "shotType": "backhand"
+      },
+      "eventId": 10345933,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 18,
+      "timeInPeriod": "15:29",
+      "timeRemaining": "04:31",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 5,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 8,
+        "shootingPlayerId": 8457063,
+        "shotType": "slap"
+      },
+      "eventId": 10345934,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 19,
+      "timeInPeriod": "15:35",
+      "timeRemaining": "04:25",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8449902,
+        "descKey": "holding-stick-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594287,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 20,
+      "timeInPeriod": "15:36",
+      "timeRemaining": "04:24",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 6,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 8,
+        "shootingPlayerId": 8449740,
+        "shotType": "slap"
+      },
+      "eventId": 10345935,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 21,
+      "timeInPeriod": "16:28",
+      "timeRemaining": "03:32",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 6,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 9,
+        "shootingPlayerId": 8457063,
+        "shotType": "slap"
+      },
+      "eventId": 10345936,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 22,
+      "timeInPeriod": "17:48",
+      "timeRemaining": "02:12",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 6,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 10,
+        "shootingPlayerId": 8452578,
+        "shotType": "wrist"
+      },
+      "eventId": 10345937,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 23,
+      "timeInPeriod": "18:27",
+      "timeRemaining": "01:33",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446789,
+        "descKey": "hooking-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594288,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 24,
+      "timeInPeriod": "18:48",
+      "timeRemaining": "01:12",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 6,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 11,
+        "shootingPlayerId": 8446485,
+        "shotType": "wrist"
+      },
+      "eventId": 10345938,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 25,
+      "timeInPeriod": "19:19",
+      "timeRemaining": "00:41",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 6,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 12,
+        "shootingPlayerId": 8446485,
+        "shotType": "snap"
+      },
+      "eventId": 10345939,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 26,
+      "timeInPeriod": "00:10",
+      "timeRemaining": "19:50",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 7,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 12,
+        "shootingPlayerId": 8449754,
+        "shotType": "slap"
+      },
+      "eventId": 10345940,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 27,
+      "timeInPeriod": "01:49",
+      "timeRemaining": "18:11",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 7,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 13,
+        "shootingPlayerId": 8456887,
+        "shotType": "wrist"
+      },
+      "eventId": 10345941,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 28,
+      "timeInPeriod": "02:01",
+      "timeRemaining": "17:59",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 8,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 13,
+        "shootingPlayerId": 8458537,
+        "shotType": "tip-in"
+      },
+      "eventId": 10345942,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 29,
+      "timeInPeriod": "02:40",
+      "timeRemaining": "17:20",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 8,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 14,
+        "shootingPlayerId": 8445730,
+        "shotType": "slap"
+      },
+      "eventId": 10345943,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 30,
+      "timeInPeriod": "03:00",
+      "timeRemaining": "17:00",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 8,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 15,
+        "shootingPlayerId": 8446485,
+        "shotType": "tip-in"
+      },
+      "eventId": 10345944,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 31,
+      "timeInPeriod": "03:17",
+      "timeRemaining": "16:43",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 9,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 15,
+        "shootingPlayerId": 8458617,
+        "shotType": "wrist"
+      },
+      "eventId": 10345945,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 32,
+      "timeInPeriod": "06:17",
+      "timeRemaining": "13:43",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 9,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 16,
+        "shootingPlayerId": 8459443,
+        "shotType": "slap"
+      },
+      "eventId": 10345946,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 33,
+      "timeInPeriod": "06:33",
+      "timeRemaining": "13:27",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446485,
+        "descKey": "holding-stick-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594289,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 34,
+      "timeInPeriod": "07:02",
+      "timeRemaining": "12:58",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 10,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 16,
+        "shootingPlayerId": 8458537,
+        "shotType": "slap"
+      },
+      "eventId": 10345947,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 35,
+      "timeInPeriod": "07:14",
+      "timeRemaining": "12:46",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 11,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 16,
+        "shootingPlayerId": 8449754,
+        "shotType": "slap"
+      },
+      "eventId": 10345948,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 36,
+      "timeInPeriod": "08:54",
+      "timeRemaining": "11:06",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8447177,
+        "descKey": "interference-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594290,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 37,
+      "timeInPeriod": "09:12",
+      "timeRemaining": "10:48",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 16,
+        "shootingPlayerId": 8449545,
+        "shotType": "tip-in"
+      },
+      "eventId": 10345949,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 38,
+      "timeInPeriod": "09:21",
+      "timeRemaining": "10:39",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459001,
+        "descKey": "holding-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594291,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 39,
+      "timeInPeriod": "09:49",
+      "timeRemaining": "10:11",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8460492,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594292,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 40,
+      "timeInPeriod": "09:49",
+      "timeRemaining": "10:11",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 17,
+        "shootingPlayerId": 8452578,
+        "shotType": "wrist"
+      },
+      "eventId": 10345950,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 41,
+      "timeInPeriod": "10:09",
+      "timeRemaining": "09:51",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8451905,
+        "descKey": "hooking",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594293,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 42,
+      "timeInPeriod": "10:14",
+      "timeRemaining": "09:46",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 18,
+        "shootingPlayerId": 8449745,
+        "shotType": "slap"
+      },
+      "eventId": 10345951,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 43,
+      "timeInPeriod": "11:14",
+      "timeRemaining": "08:46",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8449745,
+        "assist1PlayerTotal": 34,
+        "assist2PlayerId": 8451302,
+        "assist2PlayerTotal": 23,
+        "awayScore": 0,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeScore": 2,
+        "scoringPlayerId": 8448669,
+        "scoringPlayerTotal": 7,
+        "shotType": "snap"
+      },
+      "eventId": 10045808,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 44,
+      "timeInPeriod": "11:17",
+      "timeRemaining": "08:43",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 20,
+        "shootingPlayerId": 8452578,
+        "shotType": "slap"
+      },
+      "eventId": 10345953,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 45,
+      "timeInPeriod": "13:10",
+      "timeRemaining": "06:50",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 21,
+        "shootingPlayerId": 8446485,
+        "shotType": "backhand"
+      },
+      "eventId": 10345954,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 46,
+      "timeInPeriod": "13:39",
+      "timeRemaining": "06:21",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 12,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 22,
+        "shootingPlayerId": 8448519,
+        "shotType": "backhand"
+      },
+      "eventId": 10345955,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 47,
+      "timeInPeriod": "13:55",
+      "timeRemaining": "06:05",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446789,
+        "descKey": "hooking-obstruction",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594294,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 48,
+      "timeInPeriod": "13:57",
+      "timeRemaining": "06:03",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 13,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 22,
+        "shootingPlayerId": 8459014,
+        "shotType": "slap"
+      },
+      "eventId": 10345956,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 49,
+      "timeInPeriod": "15:11",
+      "timeRemaining": "04:49",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 14,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 22,
+        "shootingPlayerId": 8449740,
+        "shotType": "wrist"
+      },
+      "eventId": 10345957,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 50,
+      "timeInPeriod": "17:19",
+      "timeRemaining": "02:41",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 14,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 23,
+        "shootingPlayerId": 8452578,
+        "shotType": "wrap-around"
+      },
+      "eventId": 10345958,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 51,
+      "timeInPeriod": "17:47",
+      "timeRemaining": "02:13",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8449902,
+        "descKey": "interference",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594295,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 52,
+      "timeInPeriod": "17:49",
+      "timeRemaining": "02:11",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 14,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 24,
+        "shootingPlayerId": 8446788,
+        "shotType": "slap"
+      },
+      "eventId": 10345959,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 53,
+      "timeInPeriod": "17:54",
+      "timeRemaining": "02:06",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 14,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 25,
+        "shootingPlayerId": 8448519,
+        "shotType": "snap"
+      },
+      "eventId": 10345960,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 54,
+      "timeInPeriod": "01:05",
+      "timeRemaining": "18:55",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 15,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 25,
+        "shootingPlayerId": 8462041,
+        "shotType": "wrist"
+      },
+      "eventId": 10345961,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 55,
+      "timeInPeriod": "01:29",
+      "timeRemaining": "18:31",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 16,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 25,
+        "shootingPlayerId": 8460517,
+        "shotType": "slap"
+      },
+      "eventId": 10345962,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 56,
+      "timeInPeriod": "01:46",
+      "timeRemaining": "18:14",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 16,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 26,
+        "shootingPlayerId": 8451302,
+        "shotType": "wrap-around"
+      },
+      "eventId": 10345963,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 57,
+      "timeInPeriod": "02:20",
+      "timeRemaining": "17:40",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 17,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 26,
+        "shootingPlayerId": 8459428,
+        "shotType": "slap"
+      },
+      "eventId": 10345964,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 58,
+      "timeInPeriod": "02:33",
+      "timeRemaining": "17:27",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 18,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 26,
+        "shootingPlayerId": 8449754,
+        "shotType": "wrist"
+      },
+      "eventId": 10345965,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 59,
+      "timeInPeriod": "03:19",
+      "timeRemaining": "16:41",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 19,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 26,
+        "shootingPlayerId": 8458617,
+        "shotType": "backhand"
+      },
+      "eventId": 10345966,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 60,
+      "timeInPeriod": "03:28",
+      "timeRemaining": "16:32",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 19,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 27,
+        "shootingPlayerId": 8446485,
+        "shotType": "slap"
+      },
+      "eventId": 10345967,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 61,
+      "timeInPeriod": "03:45",
+      "timeRemaining": "16:15",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 19,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 28,
+        "shootingPlayerId": 8458982,
+        "shotType": "snap"
+      },
+      "eventId": 10345968,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 62,
+      "timeInPeriod": "06:15",
+      "timeRemaining": "13:45",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 20,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 28,
+        "shootingPlayerId": 8449754,
+        "shotType": "slap"
+      },
+      "eventId": 10345969,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 63,
+      "timeInPeriod": "06:52",
+      "timeRemaining": "13:08",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 21,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 28,
+        "shootingPlayerId": 8458617,
+        "shotType": "tip-in"
+      },
+      "eventId": 10345970,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 64,
+      "timeInPeriod": "07:29",
+      "timeRemaining": "12:31",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8458982,
+        "descKey": "holding",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594296,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 65,
+      "timeInPeriod": "07:44",
+      "timeRemaining": "12:16",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 22,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 28,
+        "shootingPlayerId": 8459014,
+        "shotType": "slap"
+      },
+      "eventId": 10345971,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 66,
+      "timeInPeriod": "09:34",
+      "timeRemaining": "10:26",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 23,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 28,
+        "shootingPlayerId": 8449740,
+        "shotType": "snap"
+      },
+      "eventId": 10345972,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 67,
+      "timeInPeriod": "09:36",
+      "timeRemaining": "10:24",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 23,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 29,
+        "shootingPlayerId": 8459443
+      },
+      "eventId": 10345973,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 68,
+      "timeInPeriod": "10:35",
+      "timeRemaining": "09:25",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8458546,
+        "descKey": "holding",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594297,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 69,
+      "timeInPeriod": "11:04",
+      "timeRemaining": "08:56",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 24,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 29,
+        "shootingPlayerId": 8458537,
+        "shotType": "slap"
+      },
+      "eventId": 10345974,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 70,
+      "timeInPeriod": "11:28",
+      "timeRemaining": "08:32",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 25,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 29,
+        "shootingPlayerId": 8459427,
+        "shotType": "snap"
+      },
+      "eventId": 10345975,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 71,
+      "timeInPeriod": "11:38",
+      "timeRemaining": "08:22",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 26,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 29,
+        "shootingPlayerId": 8459427
+      },
+      "eventId": 10345976,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 72,
+      "timeInPeriod": "12:04",
+      "timeRemaining": "07:56",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 26,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 30,
+        "shootingPlayerId": 8448519,
+        "shotType": "wrist"
+      },
+      "eventId": 10345977,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 73,
+      "timeInPeriod": "14:11",
+      "timeRemaining": "05:49",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 26,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 31,
+        "shootingPlayerId": 8452578,
+        "shotType": "backhand"
+      },
+      "eventId": 10345978,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 74,
+      "timeInPeriod": "14:42",
+      "timeRemaining": "05:18",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 27,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 31,
+        "shootingPlayerId": 8446997,
+        "shotType": "slap"
+      },
+      "eventId": 10345979,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 75,
+      "timeInPeriod": "15:46",
+      "timeRemaining": "04:14",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8451302,
+        "assist1PlayerTotal": 24,
+        "assist2PlayerId": 8448669,
+        "assist2PlayerTotal": 29,
+        "awayScore": 0,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeScore": 3,
+        "scoringPlayerId": 8458982,
+        "scoringPlayerTotal": 11,
+        "shotType": "snap"
+      },
+      "eventId": 10045809,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 76,
+      "timeInPeriod": "16:18",
+      "timeRemaining": "03:42",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "awayScore": 1,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeScore": 3,
+        "scoringPlayerId": 8458537,
+        "scoringPlayerTotal": 22,
+        "shotType": "slap"
+      },
+      "eventId": 10045810,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 77,
+      "timeInPeriod": "17:27",
+      "timeRemaining": "02:33",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8451022,
+        "descKey": "high-sticking",
+        "duration": 2,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594298,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 78,
+      "timeInPeriod": "18:09",
+      "timeRemaining": "01:51",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459001,
+        "descKey": "misconduct",
+        "duration": 10,
+        "eventOwnerTeamId": 17,
+        "typeCode": "MIS"
+      },
+      "eventId": 11594299,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 79,
+      "timeInPeriod": "18:09",
+      "timeRemaining": "01:51",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "descKey": "abuse-of-officials",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "servedByPlayerId": 8446063,
+        "typeCode": "BEN"
+      },
+      "eventId": 11594300,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 80,
+      "timeInPeriod": "18:09",
+      "timeRemaining": "01:51",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8451905,
+        "descKey": "tripping",
+        "duration": 2,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIN"
+      },
+      "eventId": 11594301,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 81,
+      "timeInPeriod": "18:09",
+      "timeRemaining": "01:51",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459014,
+        "descKey": "misconduct",
+        "duration": 10,
+        "eventOwnerTeamId": 13,
+        "typeCode": "MIS"
+      },
+      "eventId": 11594302,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 82,
+      "timeInPeriod": "18:09",
+      "timeRemaining": "01:51",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awaySOG": 28,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 33,
+        "shootingPlayerId": 8449745,
+        "shotType": "slap"
+      },
+      "eventId": 10345982,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 83,
+      "timeInPeriod": "18:42",
+      "timeRemaining": "01:18",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 29,
+        "eventOwnerTeamId": 13,
+        "goalieInNetId": 8458568,
+        "homeSOG": 33,
+        "shootingPlayerId": 8458537,
+        "shotType": "backhand"
+      },
+      "eventId": 10345983,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 84,
+      "timeInPeriod": "18:58",
+      "timeRemaining": "01:02",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    },
+    {
+      "details": {
+        "awaySOG": 29,
+        "eventOwnerTeamId": 17,
+        "goalieInNetId": 8452157,
+        "homeSOG": 34,
+        "shootingPlayerId": 8456887,
+        "shotType": "slap"
+      },
+      "eventId": 10345984,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 85,
+      "timeInPeriod": "19:14",
+      "timeRemaining": "00:46",
+      "typeCode": 506,
+      "typeDescKey": "shot-on-goal"
+    }
+  ],
+  "regPeriods": 3,
+  "rosterSpots": [
+    {
+      "firstName": {
+        "default": "Doug"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8445730.png",
+      "lastName": {
+        "default": "Brown"
+      },
+      "playerId": 8445730,
+      "positionCode": "R",
+      "sweaterNumber": 17,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Terry"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8445920.png",
+      "lastName": {
+        "default": "Carkner"
+      },
+      "playerId": 8445920,
+      "positionCode": "D",
+      "sweaterNumber": 2,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Dino"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8446063.png",
+      "lastName": {
+        "default": "Ciccarelli"
+      },
+      "playerId": 8446063,
+      "positionCode": "R",
+      "sweaterNumber": 22,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Kris"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8446485.png",
+      "lastName": {
+        "default": "Draper"
+      },
+      "playerId": 8446485,
+      "positionCode": "C",
+      "sweaterNumber": 33,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Sergei"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8446788.png",
+      "lastName": {
+        "default": "Fedorov"
+      },
+      "playerId": 8446788,
+      "positionCode": "C",
+      "sweaterNumber": 91,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Viacheslav"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8446789.png",
+      "lastName": {
+        "default": "Fetisov"
+      },
+      "playerId": 8446789,
+      "positionCode": "D",
+      "sweaterNumber": 2,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Tom"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8446830.png",
+      "lastName": {
+        "default": "Fitzgerald"
+      },
+      "playerId": 8446830,
+      "positionCode": "R",
+      "sweaterNumber": 21,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Dave"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8446997.png",
+      "lastName": {
+        "default": "Gagner"
+      },
+      "playerId": 8446997,
+      "positionCode": "C",
+      "sweaterNumber": 15,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Johan"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8447071.png",
+      "lastName": {
+        "default": "Garpenlov",
+        "sv": "Garpenlöv"
+      },
+      "playerId": 8447071,
+      "positionCode": "L",
+      "sweaterNumber": 29,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Brent"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8447177.png",
+      "lastName": {
+        "default": "Gilchrist"
+      },
+      "playerId": 8447177,
+      "positionCode": "L",
+      "sweaterNumber": 41,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Joey"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8448519.png",
+      "lastName": {
+        "default": "Kocur"
+      },
+      "playerId": 8448519,
+      "positionCode": "R",
+      "sweaterNumber": 26,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Igor"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8448669.png",
+      "lastName": {
+        "default": "Larionov"
+      },
+      "playerId": 8448669,
+      "positionCode": "C",
+      "sweaterNumber": 8,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Scott"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8449545.png",
+      "lastName": {
+        "default": "Mellanby"
+      },
+      "playerId": 8449545,
+      "positionCode": "R",
+      "sweaterNumber": 27,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Kirk"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8449740.png",
+      "lastName": {
+        "default": "Muller"
+      },
+      "playerId": 8449740,
+      "positionCode": "L",
+      "sweaterNumber": 9,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Larry"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8449745.png",
+      "lastName": {
+        "default": "Murphy"
+      },
+      "playerId": 8449745,
+      "positionCode": "D",
+      "sweaterNumber": 55,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Gord"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8449754.png",
+      "lastName": {
+        "default": "Murphy"
+      },
+      "playerId": 8449754,
+      "positionCode": "D",
+      "sweaterNumber": 5,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Jeff"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8449902.png",
+      "lastName": {
+        "default": "Norton"
+      },
+      "playerId": 8449902,
+      "positionCode": "D",
+      "sweaterNumber": 6,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Bob"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8451022.png",
+      "lastName": {
+        "default": "Rouse"
+      },
+      "playerId": 8451022,
+      "positionCode": "D",
+      "sweaterNumber": 3,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Brendan"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8451302.png",
+      "lastName": {
+        "default": "Shanahan"
+      },
+      "playerId": 8451302,
+      "positionCode": "L",
+      "sweaterNumber": 14,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Esa"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8451905.png",
+      "lastName": {
+        "default": "Tikkanen"
+      },
+      "playerId": 8451905,
+      "positionCode": "L",
+      "sweaterNumber": 10,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "John"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8452157.png",
+      "lastName": {
+        "default": "Vanbiesbrouck"
+      },
+      "playerId": 8452157,
+      "positionCode": "G",
+      "sweaterNumber": 34,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Steve"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8452578.png",
+      "lastName": {
+        "default": "Yzerman"
+      },
+      "playerId": 8452578,
+      "positionCode": "C",
+      "sweaterNumber": 19,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Vyacheslav"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8456887.png",
+      "lastName": {
+        "default": "Kozlov"
+      },
+      "playerId": 8456887,
+      "positionCode": "L",
+      "sweaterNumber": 13,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Nicklas"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8457063.png",
+      "lastName": {
+        "default": "Lidstrom",
+        "sv": "Lidström"
+      },
+      "playerId": 8457063,
+      "positionCode": "D",
+      "sweaterNumber": 5,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Ray"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8458537.png",
+      "lastName": {
+        "default": "Whitney"
+      },
+      "playerId": 8458537,
+      "positionCode": "L",
+      "sweaterNumber": 14,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Jamie"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8458546.png",
+      "lastName": {
+        "default": "Pushor"
+      },
+      "playerId": 8458546,
+      "positionCode": "D",
+      "sweaterNumber": 4,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Chris"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8458568.png",
+      "lastName": {
+        "default": "Osgood"
+      },
+      "playerId": 8458568,
+      "positionCode": "G",
+      "sweaterNumber": 30,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Bill"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8458617.png",
+      "lastName": {
+        "default": "Lindsay"
+      },
+      "playerId": 8458617,
+      "positionCode": "L",
+      "sweaterNumber": 11,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Darren"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8458982.png",
+      "lastName": {
+        "default": "McCarty"
+      },
+      "playerId": 8458982,
+      "positionCode": "R",
+      "sweaterNumber": 25,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Kirk"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8459001.png",
+      "lastName": {
+        "default": "Maltby"
+      },
+      "playerId": 8459001,
+      "positionCode": "L",
+      "sweaterNumber": 18,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Robert"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8459014.png",
+      "lastName": {
+        "default": "Svehla"
+      },
+      "playerId": 8459014,
+      "positionCode": "D",
+      "sweaterNumber": 24,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Kevin"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8459357.png",
+      "lastName": {
+        "default": "Hodson"
+      },
+      "playerId": 8459357,
+      "positionCode": "G",
+      "sweaterNumber": 31,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Rob"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8459427.png",
+      "lastName": {
+        "default": "Niedermayer"
+      },
+      "playerId": 8459427,
+      "positionCode": "C",
+      "sweaterNumber": 44,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Viktor"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8459428.png",
+      "lastName": {
+        "default": "Kozlov"
+      },
+      "playerId": 8459428,
+      "positionCode": "C",
+      "sweaterNumber": 25,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Anders"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8459443.png",
+      "lastName": {
+        "default": "Eriksson"
+      },
+      "playerId": 8459443,
+      "positionCode": "D",
+      "sweaterNumber": 44,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Kevin"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8459463.png",
+      "lastName": {
+        "default": "Weekes"
+      },
+      "playerId": 8459463,
+      "positionCode": "G",
+      "sweaterNumber": 1,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Ed"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8460492.png",
+      "lastName": {
+        "default": "Jovanovski"
+      },
+      "playerId": 8460492,
+      "positionCode": "D",
+      "sweaterNumber": 55,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Rhett"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8460517.png",
+      "lastName": {
+        "default": "Warrener"
+      },
+      "playerId": 8460517,
+      "positionCode": "D",
+      "sweaterNumber": 7,
+      "teamId": 13
+    },
+    {
+      "firstName": {
+        "default": "Mathieu"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/DET/8460540.png",
+      "lastName": {
+        "default": "Dandenault"
+      },
+      "playerId": 8460540,
+      "positionCode": "R",
+      "sweaterNumber": 11,
+      "teamId": 17
+    },
+    {
+      "firstName": {
+        "default": "Radek"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19971998/FLA/8462041.png",
+      "lastName": {
+        "cs": "Dvořák",
+        "default": "Dvorak"
+      },
+      "playerId": 8462041,
+      "positionCode": "R",
+      "sweaterNumber": 19,
+      "teamId": 13
+    }
+  ],
+  "season": 19971998,
+  "shootoutInUse": false,
+  "startTimeUTC": "1998-02-28T00:30:00Z",
+  "summary": {},
+  "tvBroadcasts": [],
+  "venue": {
+    "default": "Joe Louis Arena"
+  },
+  "venueLocation": {
+    "default": "Detroit"
+  },
+  "venueUTCOffset": "-05:00"
+}

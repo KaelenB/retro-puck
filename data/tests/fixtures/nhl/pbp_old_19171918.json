@@ -1,0 +1,724 @@
+{
+  "awayTeam": {
+    "abbrev": "MTL",
+    "commonName": {
+      "default": "Canadiens"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_19171918-19181919_dark.svg",
+    "id": 8,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_19171918-19181919_light.svg",
+    "placeName": {
+      "default": "Montréal"
+    },
+    "placeNameWithPreposition": {
+      "default": "Montréal",
+      "fr": "de Montréal"
+    },
+    "score": 7
+  },
+  "clock": {
+    "inIntermission": false,
+    "running": false,
+    "secondsRemaining": 0,
+    "timeRemaining": "00:00"
+  },
+  "displayPeriod": 1,
+  "easternUTCOffset": "-05:00",
+  "gameDate": "1917-12-19",
+  "gameOutcome": {
+    "lastPeriodType": "REG"
+  },
+  "gameScheduleState": "OK",
+  "gameState": "OFF",
+  "gameType": 2,
+  "homeTeam": {
+    "abbrev": "SEN",
+    "commonName": {
+      "default": "Senators (1917)"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/SEN_19171918-19331934_dark.svg",
+    "id": 36,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/SEN_19171918-19331934_light.svg",
+    "placeName": {
+      "default": "Ottawa"
+    },
+    "placeNameWithPreposition": {
+      "default": "Ottawa",
+      "fr": "d'Ottawa (1917)"
+    },
+    "score": 4
+  },
+  "id": 1917020001,
+  "limitedScoring": false,
+  "maxPeriods": 4,
+  "otInUse": true,
+  "periodDescriptor": {
+    "maxRegulationPeriods": 3,
+    "number": 3,
+    "periodType": "REG"
+  },
+  "plays": [
+    {
+      "details": {
+        "committedByPlayerId": 8445071,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157525,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 1,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8445571,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157526,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 2,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446669,
+        "descKey": "major",
+        "duration": 5,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MAJ"
+      },
+      "eventId": 11157527,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 3,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446669,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157528,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 4,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446669,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157529,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 5,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446669,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157530,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 6,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8448154,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 8,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157531,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 7,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8446581,
+        "descKey": "3-minute-minor",
+        "duration": 3,
+        "eventOwnerTeamId": 36,
+        "typeCode": "MIN"
+      },
+      "eventId": 11157532,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 8,
+      "timeInPeriod": "00:00",
+      "timeRemaining": "20:00",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awayScore": 1,
+        "eventOwnerTeamId": 8,
+        "goalieInNetId": 8449817,
+        "homeScore": 0,
+        "scoringPlayerId": 8447594,
+        "scoringPlayerTotal": 1
+      },
+      "eventId": 10249363,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 9,
+      "timeInPeriod": "06:30",
+      "timeRemaining": "13:30",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "awayScore": 2,
+        "eventOwnerTeamId": 8,
+        "goalieInNetId": 8449817,
+        "homeScore": 0,
+        "scoringPlayerId": 8447289,
+        "scoringPlayerTotal": 1
+      },
+      "eventId": 10249364,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 10,
+      "timeInPeriod": "10:00",
+      "timeRemaining": "10:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8448154,
+        "assist1PlayerTotal": 1,
+        "awayScore": 3,
+        "eventOwnerTeamId": 8,
+        "goalInGame": 2,
+        "goalieInNetId": 8449817,
+        "homeScore": 0,
+        "scoringPlayerId": 8447594,
+        "scoringPlayerTotal": 2
+      },
+      "eventId": 10249365,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 11,
+      "timeInPeriod": "11:00",
+      "timeRemaining": "09:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8445874,
+        "assist1PlayerTotal": 1,
+        "awayScore": 3,
+        "eventOwnerTeamId": 36,
+        "goalieInNetId": 8450137,
+        "homeScore": 1,
+        "scoringPlayerId": 8446581,
+        "scoringPlayerTotal": 1
+      },
+      "eventId": 10249366,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 12,
+      "timeInPeriod": "04:30",
+      "timeRemaining": "15:30",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8446669,
+        "assist1PlayerTotal": 1,
+        "awayScore": 4,
+        "eventOwnerTeamId": 8,
+        "goalInGame": 3,
+        "goalieInNetId": 8449817,
+        "homeScore": 1,
+        "scoringPlayerId": 8447594,
+        "scoringPlayerTotal": 3
+      },
+      "eventId": 10249367,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 13,
+      "timeInPeriod": "06:00",
+      "timeRemaining": "14:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8446669,
+        "assist1PlayerTotal": 2,
+        "awayScore": 5,
+        "eventOwnerTeamId": 8,
+        "goalInGame": 4,
+        "goalieInNetId": 8449817,
+        "homeScore": 1,
+        "scoringPlayerId": 8447594,
+        "scoringPlayerTotal": 4
+      },
+      "eventId": 10249368,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 14,
+      "timeInPeriod": "09:00",
+      "timeRemaining": "11:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "awayScore": 5,
+        "eventOwnerTeamId": 36,
+        "goalieInNetId": 8450137,
+        "homeScore": 2,
+        "scoringPlayerId": 8445874,
+        "scoringPlayerTotal": 1
+      },
+      "eventId": 10249369,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 15,
+      "timeInPeriod": "13:00",
+      "timeRemaining": "07:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8449025,
+        "assist1PlayerTotal": 1,
+        "awayScore": 5,
+        "eventOwnerTeamId": 36,
+        "goalInGame": 2,
+        "goalieInNetId": 8450137,
+        "homeScore": 3,
+        "scoringPlayerId": 8445874,
+        "scoringPlayerTotal": 2
+      },
+      "eventId": 10249370,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 16,
+      "timeInPeriod": "18:00",
+      "timeRemaining": "02:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8447289,
+        "assist1PlayerTotal": 1,
+        "awayScore": 6,
+        "eventOwnerTeamId": 8,
+        "goalInGame": 5,
+        "goalieInNetId": 8449817,
+        "homeScore": 3,
+        "scoringPlayerId": 8447594,
+        "scoringPlayerTotal": 5
+      },
+      "eventId": 10249371,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 17,
+      "timeInPeriod": "06:00",
+      "timeRemaining": "14:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8447348,
+        "assist1PlayerTotal": 1,
+        "awayScore": 7,
+        "eventOwnerTeamId": 8,
+        "goalieInNetId": 8449817,
+        "homeScore": 3,
+        "scoringPlayerId": 8448154,
+        "scoringPlayerTotal": 1
+      },
+      "eventId": 10249372,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 18,
+      "timeInPeriod": "17:00",
+      "timeRemaining": "03:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8449025,
+        "assist1PlayerTotal": 2,
+        "awayScore": 7,
+        "eventOwnerTeamId": 36,
+        "goalInGame": 3,
+        "goalieInNetId": 8450137,
+        "homeScore": 4,
+        "scoringPlayerId": 8445874,
+        "scoringPlayerTotal": 3
+      },
+      "eventId": 10249373,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 19,
+      "timeInPeriod": "18:00",
+      "timeRemaining": "02:00",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    }
+  ],
+  "regPeriods": 3,
+  "rosterSpots": [
+    {
+      "firstName": {
+        "default": "Louis"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8445071.png",
+      "lastName": {
+        "default": "Berlinquette"
+      },
+      "playerId": 8445071,
+      "positionCode": "L",
+      "sweaterNumber": 8,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "George"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8445135.png",
+      "lastName": {
+        "default": "Boucher"
+      },
+      "playerId": 8445135,
+      "positionCode": "D",
+      "sweaterNumber": 2,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Morley"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8445191.png",
+      "lastName": {
+        "default": "Bruce"
+      },
+      "playerId": 8445191,
+      "positionCode": "D",
+      "sweaterNumber": 3,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Bert"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8445571.png",
+      "lastName": {
+        "default": "Corbeau"
+      },
+      "playerId": 8445571,
+      "positionCode": "D",
+      "sweaterNumber": 2,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Billy"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8445744.png",
+      "lastName": {
+        "default": "Coutu"
+      },
+      "playerId": 8445744,
+      "positionCode": "D",
+      "sweaterNumber": 9,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Rusty"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8445802.png",
+      "lastName": {
+        "default": "Crawford"
+      },
+      "playerId": 8445802,
+      "positionCode": "L",
+      "sweaterNumber": 5,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Jack"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8445844.png",
+      "lastName": {
+        "default": "Darragh"
+      },
+      "playerId": 8445844,
+      "positionCode": "R",
+      "sweaterNumber": 6,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Cy"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8445874.png",
+      "lastName": {
+        "default": "Denneny"
+      },
+      "playerId": 8445874,
+      "positionCode": "L",
+      "sweaterNumber": 7,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Eddie"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8446581.png",
+      "lastName": {
+        "default": "Gerard"
+      },
+      "playerId": 8446581,
+      "positionCode": "L",
+      "sweaterNumber": 8,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Joe"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8446669.png",
+      "lastName": {
+        "default": "Hall"
+      },
+      "playerId": 8446669,
+      "positionCode": "D",
+      "sweaterNumber": 3,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Newsy"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8447289.png",
+      "lastName": {
+        "default": "Lalonde"
+      },
+      "playerId": 8447289,
+      "positionCode": "C",
+      "sweaterNumber": 4,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Jack"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8447348.png",
+      "lastName": {
+        "default": "Laviolette"
+      },
+      "playerId": 8447348,
+      "positionCode": "D",
+      "sweaterNumber": 6,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Ed"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8447522.png",
+      "lastName": {
+        "default": "Lowrey"
+      },
+      "playerId": 8447522,
+      "positionCode": "C",
+      "sweaterNumber": 9,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Joe"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8447594.png",
+      "lastName": {
+        "default": "Malone"
+      },
+      "playerId": 8447594,
+      "positionCode": "C",
+      "sweaterNumber": 7,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Didier"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8448154.png",
+      "lastName": {
+        "default": "Pitre"
+      },
+      "playerId": 8448154,
+      "positionCode": "R",
+      "sweaterNumber": 5,
+      "teamId": 8
+    },
+    {
+      "firstName": {
+        "default": "Hamby"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8449025.png",
+      "lastName": {
+        "default": "Shore"
+      },
+      "playerId": 8449025,
+      "positionCode": "D",
+      "sweaterNumber": 4,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Clint"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/SEN/8449817.png",
+      "lastName": {
+        "default": "Benedict"
+      },
+      "playerId": 8449817,
+      "positionCode": "G",
+      "sweaterNumber": 1,
+      "teamId": 36
+    },
+    {
+      "firstName": {
+        "default": "Georges"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19171918/MTL/8450137.png",
+      "lastName": {
+        "default": "Vezina"
+      },
+      "playerId": 8450137,
+      "positionCode": "G",
+      "sweaterNumber": 1,
+      "teamId": 8
+    }
+  ],
+  "season": 19171918,
+  "shootoutInUse": false,
+  "startTimeUTC": "1917-12-20T01:00:00Z",
+  "summary": {},
+  "tvBroadcasts": [],
+  "venue": {
+    "default": "Laurier Avenue Arena"
+  },
+  "venueLocation": {
+    "default": "Ottawa"
+  },
+  "venueUTCOffset": "-05:00"
+}

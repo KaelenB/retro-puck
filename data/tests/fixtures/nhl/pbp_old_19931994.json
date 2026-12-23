@@ -1,0 +1,947 @@
+{
+  "awayTeam": {
+    "abbrev": "TOR",
+    "commonName": {
+      "default": "Maple Leafs"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/TOR_19871988-20152016_dark.svg",
+    "id": 10,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_19871988-20152016_light.svg",
+    "placeName": {
+      "default": "Toronto"
+    },
+    "placeNameWithPreposition": {
+      "default": "Toronto",
+      "fr": "de Toronto"
+    },
+    "score": 3,
+    "sog": 22
+  },
+  "clock": {
+    "inIntermission": false,
+    "running": false,
+    "secondsRemaining": 0,
+    "timeRemaining": "00:00"
+  },
+  "displayPeriod": 1,
+  "easternUTCOffset": "-05:00",
+  "gameDate": "1994-01-02",
+  "gameOutcome": {
+    "lastPeriodType": "OT",
+    "otPeriods": 1,
+    "tie": true
+  },
+  "gameScheduleState": "OK",
+  "gameState": "OFF",
+  "gameType": 2,
+  "homeTeam": {
+    "abbrev": "BUF",
+    "commonName": {
+      "default": "Sabres"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BUF_19701971-19951996_dark.svg",
+    "id": 7,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_19701971-19951996_light.svg",
+    "placeName": {
+      "default": "Buffalo"
+    },
+    "placeNameWithPreposition": {
+      "default": "Buffalo",
+      "fr": "de Buffalo"
+    },
+    "score": 3,
+    "sog": 22
+  },
+  "id": 1993020500,
+  "limitedScoring": false,
+  "maxPeriods": 4,
+  "otInUse": true,
+  "periodDescriptor": {
+    "maxRegulationPeriods": 3,
+    "number": 4,
+    "periodType": "OT"
+  },
+  "plays": [
+    {
+      "details": {
+        "assist1PlayerId": 8445323,
+        "assist1PlayerTotal": 2,
+        "awayScore": 1,
+        "eventOwnerTeamId": 10,
+        "goalieInNetId": 8447687,
+        "homeScore": 0,
+        "scoringPlayerId": 8444945,
+        "scoringPlayerTotal": 8
+      },
+      "eventId": 10019435,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 1,
+      "timeInPeriod": "03:14",
+      "timeRemaining": "16:46",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8457640,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 10,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531877,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 2,
+      "timeInPeriod": "05:53",
+      "timeRemaining": "14:07",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8450678,
+        "descKey": "interference-goalkeeper",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531878,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 3,
+      "timeInPeriod": "09:38",
+      "timeRemaining": "10:22",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awayScore": 1,
+        "eventOwnerTeamId": 7,
+        "goalieInNetId": 8457791,
+        "homeScore": 1,
+        "scoringPlayerId": 8449654,
+        "scoringPlayerTotal": 17
+      },
+      "eventId": 10019436,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 4,
+      "timeInPeriod": "11:47",
+      "timeRemaining": "08:13",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8447685,
+        "assist1PlayerTotal": 23,
+        "assist2PlayerId": 8449654,
+        "assist2PlayerTotal": 21,
+        "awayScore": 1,
+        "eventOwnerTeamId": 7,
+        "goalieInNetId": 8457791,
+        "homeScore": 2,
+        "scoringPlayerId": 8457261,
+        "scoringPlayerTotal": 9
+      },
+      "eventId": 10019437,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 5,
+      "timeInPeriod": "12:50",
+      "timeRemaining": "07:10",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459019,
+        "descKey": "elbowing",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531879,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 1,
+        "periodType": "REG"
+      },
+      "sortOrder": 6,
+      "timeInPeriod": "14:36",
+      "timeRemaining": "05:24",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8450073,
+        "descKey": "high-sticking",
+        "duration": 2,
+        "eventOwnerTeamId": 10,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531880,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 7,
+      "timeInPeriod": "05:08",
+      "timeRemaining": "14:52",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "awayScore": 1,
+        "eventOwnerTeamId": 7,
+        "goalieInNetId": 8457791,
+        "homeScore": 3,
+        "scoringPlayerId": 8445176,
+        "scoringPlayerTotal": 10
+      },
+      "eventId": 10019438,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 8,
+      "timeInPeriod": "07:08",
+      "timeRemaining": "12:52",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8459460,
+        "descKey": "cross-checking",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531881,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 9,
+      "timeInPeriod": "11:57",
+      "timeRemaining": "08:03",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8445176,
+        "descKey": "slashing",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531882,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 2,
+        "periodType": "REG"
+      },
+      "sortOrder": 10,
+      "timeInPeriod": "19:53",
+      "timeRemaining": "00:07",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8445424,
+        "assist1PlayerTotal": 5,
+        "awayScore": 2,
+        "eventOwnerTeamId": 10,
+        "goalieInNetId": 8447687,
+        "homeScore": 3,
+        "scoringPlayerId": 8450073,
+        "scoringPlayerTotal": 6
+      },
+      "eventId": 10019439,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 11,
+      "timeInPeriod": "03:04",
+      "timeRemaining": "16:56",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "assist1PlayerId": 8445323,
+        "assist1PlayerTotal": 3,
+        "assist2PlayerId": 8448566,
+        "assist2PlayerTotal": 6,
+        "awayScore": 3,
+        "eventOwnerTeamId": 10,
+        "goalieInNetId": 8447687,
+        "homeScore": 3,
+        "scoringPlayerId": 8458672,
+        "scoringPlayerTotal": 3
+      },
+      "eventId": 10019440,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 3,
+        "periodType": "REG"
+      },
+      "sortOrder": 12,
+      "timeInPeriod": "08:59",
+      "timeRemaining": "11:01",
+      "typeCode": 505,
+      "typeDescKey": "goal"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8452501,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531883,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 4,
+        "periodType": "OT"
+      },
+      "sortOrder": 13,
+      "timeInPeriod": "02:40",
+      "timeRemaining": "02:20",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8448770,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 10,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531884,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 4,
+        "periodType": "OT"
+      },
+      "sortOrder": 14,
+      "timeInPeriod": "02:40",
+      "timeRemaining": "02:20",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8452501,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 7,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531885,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 4,
+        "periodType": "OT"
+      },
+      "sortOrder": 15,
+      "timeInPeriod": "04:50",
+      "timeRemaining": "00:10",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    },
+    {
+      "details": {
+        "committedByPlayerId": 8448770,
+        "descKey": "roughing",
+        "duration": 2,
+        "eventOwnerTeamId": 10,
+        "typeCode": "MIN"
+      },
+      "eventId": 11531886,
+      "periodDescriptor": {
+        "maxRegulationPeriods": 3,
+        "number": 4,
+        "periodType": "OT"
+      },
+      "sortOrder": 16,
+      "timeInPeriod": "04:50",
+      "timeRemaining": "00:10",
+      "typeCode": 509,
+      "typeDescKey": "penalty"
+    }
+  ],
+  "regPeriods": 3,
+  "rosterSpots": [
+    {
+      "firstName": {
+        "default": "Glenn"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8444945.png",
+      "lastName": {
+        "default": "Anderson"
+      },
+      "playerId": 8444945,
+      "positionCode": "R",
+      "sweaterNumber": 9,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Dave"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8445000.png",
+      "lastName": {
+        "default": "Andreychuk"
+      },
+      "playerId": 8445000,
+      "positionCode": "L",
+      "sweaterNumber": 14,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Donald"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8445176.png",
+      "lastName": {
+        "default": "Audette"
+      },
+      "playerId": 8445176,
+      "positionCode": "R",
+      "sweaterNumber": 28,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Ken"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8445323.png",
+      "lastName": {
+        "default": "Baumgartner"
+      },
+      "playerId": 8445323,
+      "positionCode": "L",
+      "sweaterNumber": 22,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Drake"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8445413.png",
+      "lastName": {
+        "default": "Berehowsky"
+      },
+      "playerId": 8445413,
+      "positionCode": "D",
+      "sweaterNumber": 55,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Bill"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8445424.png",
+      "lastName": {
+        "default": "Berg"
+      },
+      "playerId": 8445424,
+      "positionCode": "L",
+      "sweaterNumber": 10,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Doug"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8445568.png",
+      "lastName": {
+        "default": "Bodger"
+      },
+      "playerId": 8445568,
+      "positionCode": "D",
+      "sweaterNumber": 8,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "John"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8446251.png",
+      "lastName": {
+        "default": "Cullen"
+      },
+      "playerId": 8446251,
+      "positionCode": "C",
+      "sweaterNumber": 19,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Todd"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8447187.png",
+      "lastName": {
+        "default": "Gill"
+      },
+      "playerId": 8447187,
+      "positionCode": "D",
+      "sweaterNumber": 23,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Doug"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8447206.png",
+      "lastName": {
+        "default": "Gilmour"
+      },
+      "playerId": 8447206,
+      "positionCode": "C",
+      "sweaterNumber": 93,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Dave"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8447515.png",
+      "lastName": {
+        "default": "Hannan"
+      },
+      "playerId": 8447515,
+      "positionCode": "C",
+      "sweaterNumber": 14,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Dale"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8447685.png",
+      "lastName": {
+        "default": "Hawerchuk"
+      },
+      "playerId": 8447685,
+      "positionCode": "C",
+      "sweaterNumber": 10,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Dominik"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8447687.png",
+      "lastName": {
+        "cs": "Hašek",
+        "default": "Hasek",
+        "sk": "Hašek"
+      },
+      "playerId": 8447687,
+      "positionCode": "G",
+      "sweaterNumber": 39,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Mike"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8448566.png",
+      "lastName": {
+        "default": "Krushelnyski"
+      },
+      "playerId": 8448566,
+      "positionCode": "C",
+      "sweaterNumber": 26,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Sylvain"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8448770.png",
+      "lastName": {
+        "default": "Lefebvre"
+      },
+      "playerId": 8448770,
+      "positionCode": "D",
+      "sweaterNumber": 2,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Jamie"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8449009.png",
+      "lastName": {
+        "default": "Macoun"
+      },
+      "playerId": 8449009,
+      "positionCode": "D",
+      "sweaterNumber": 34,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Alexander"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8449654.png",
+      "lastName": {
+        "default": "Mogilny"
+      },
+      "playerId": 8449654,
+      "positionCode": "R",
+      "sweaterNumber": 89,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Craig"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8449749.png",
+      "lastName": {
+        "default": "Muni"
+      },
+      "playerId": 8449749,
+      "positionCode": "D",
+      "sweaterNumber": 5,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Mark"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8450073.png",
+      "lastName": {
+        "default": "Osborne"
+      },
+      "playerId": 8450073,
+      "positionCode": "L",
+      "sweaterNumber": 21,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Rob"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8450678.png",
+      "lastName": {
+        "default": "Ray"
+      },
+      "playerId": 8450678,
+      "positionCode": "R",
+      "sweaterNumber": 32,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Greg"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8451570.png",
+      "lastName": {
+        "default": "Smyth"
+      },
+      "playerId": 8451570,
+      "positionCode": "D",
+      "sweaterNumber": 28,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Petr"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8451789.png",
+      "lastName": {
+        "default": "Svoboda"
+      },
+      "playerId": 8451789,
+      "positionCode": "D",
+      "sweaterNumber": 7,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Ken"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8451805.png",
+      "lastName": {
+        "default": "Sutton"
+      },
+      "playerId": 8451805,
+      "positionCode": "D",
+      "sweaterNumber": 41,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Bob"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8451820.png",
+      "lastName": {
+        "default": "Sweeney"
+      },
+      "playerId": 8451820,
+      "positionCode": "C",
+      "sweaterNumber": 20,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Randy"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8452501.png",
+      "lastName": {
+        "default": "Wood"
+      },
+      "playerId": 8452501,
+      "positionCode": "R",
+      "sweaterNumber": 19,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Brad"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8457261.png",
+      "lastName": {
+        "default": "May"
+      },
+      "playerId": 8457261,
+      "positionCode": "L",
+      "sweaterNumber": 27,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "cs": "Robert",
+        "de": "Robert",
+        "default": "Rob",
+        "fi": "Robert",
+        "sk": "Robert",
+        "sv": "Robert"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8457640.png",
+      "lastName": {
+        "default": "Pearson"
+      },
+      "playerId": 8457640,
+      "positionCode": "R",
+      "sweaterNumber": 12,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Derek"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8457686.png",
+      "lastName": {
+        "default": "Plante"
+      },
+      "playerId": 8457686,
+      "positionCode": "C",
+      "sweaterNumber": 26,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Felix"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8457714.png",
+      "lastName": {
+        "default": "Potvin"
+      },
+      "playerId": 8457714,
+      "positionCode": "G",
+      "sweaterNumber": 29,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Damian"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8457791.png",
+      "lastName": {
+        "default": "Rhodes"
+      },
+      "playerId": 8457791,
+      "positionCode": "G",
+      "sweaterNumber": 1,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Richard"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8458058.png",
+      "lastName": {
+        "cs": "Šmehlík",
+        "default": "Smehlik"
+      },
+      "playerId": 8458058,
+      "positionCode": "D",
+      "sweaterNumber": 42,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "John"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8458208.png",
+      "lastName": {
+        "default": "Thomas"
+      },
+      "playerId": 8458208,
+      "positionCode": "R",
+      "sweaterNumber": 21,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Alexei"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8458616.png",
+      "lastName": {
+        "default": "Kudashov"
+      },
+      "playerId": 8458616,
+      "positionCode": "C",
+      "sweaterNumber": 20,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Dmitri"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8458672.png",
+      "lastName": {
+        "default": "Mironov"
+      },
+      "playerId": 8458672,
+      "positionCode": "D",
+      "sweaterNumber": 15,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Nikolai"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8459013.png",
+      "lastName": {
+        "default": "Borschevsky"
+      },
+      "playerId": 8459013,
+      "positionCode": "R",
+      "sweaterNumber": 16,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Matthew"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8459019.png",
+      "lastName": {
+        "default": "Barnaby"
+      },
+      "playerId": 8459019,
+      "positionCode": "R",
+      "sweaterNumber": 36,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Markus"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8459043.png",
+      "lastName": {
+        "default": "Ketterer"
+      },
+      "playerId": 8459043,
+      "positionCode": "G",
+      "sweaterNumber": 30,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Yuri"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8459044.png",
+      "lastName": {
+        "default": "Khmylev"
+      },
+      "playerId": 8459044,
+      "positionCode": "L",
+      "sweaterNumber": 13,
+      "teamId": 7
+    },
+    {
+      "firstName": {
+        "default": "Patrik"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/TOR/8459085.png",
+      "lastName": {
+        "default": "Augusta"
+      },
+      "playerId": 8459085,
+      "positionCode": "R",
+      "sweaterNumber": 24,
+      "teamId": 10
+    },
+    {
+      "firstName": {
+        "default": "Denis"
+      },
+      "headshot": "https://assets.nhle.com/mugs/nhl/19931994/BUF/8459460.png",
+      "lastName": {
+        "default": "Tsygurov"
+      },
+      "playerId": 8459460,
+      "positionCode": "D",
+      "sweaterNumber": 29,
+      "teamId": 7
+    }
+  ],
+  "season": 19931994,
+  "shootoutInUse": false,
+  "startTimeUTC": "1994-01-03T00:05:00Z",
+  "summary": {},
+  "tvBroadcasts": [],
+  "venue": {
+    "default": "Buffalo Memorial Auditorium"
+  },
+  "venueLocation": {
+    "default": "Buffalo"
+  },
+  "venueUTCOffset": "-05:00"
+}

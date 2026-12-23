@@ -1,0 +1,643 @@
+{
+  "awayTeam": {
+    "abbrev": "BOS",
+    "commonName": {
+      "default": "Bruins"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/BOS_19341935-19471948_dark.svg",
+    "id": 6,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_19401941-19471948_light.svg",
+    "placeName": {
+      "default": "Boston"
+    },
+    "placeNameWithPreposition": {
+      "default": "Boston",
+      "fr": "de Boston"
+    },
+    "score": 7
+  },
+  "clock": {
+    "inIntermission": false,
+    "running": false,
+    "secondsRemaining": 0,
+    "timeRemaining": "00:00"
+  },
+  "easternUTCOffset": "-04:00",
+  "gameDate": "1942-12-17",
+  "gameOutcome": {
+    "lastPeriodType": "REG"
+  },
+  "gameScheduleState": "OK",
+  "gameState": "OFF",
+  "gameType": 2,
+  "homeTeam": {
+    "abbrev": "NYR",
+    "commonName": {
+      "default": "Rangers"
+    },
+    "darkLogo": "https://assets.nhle.com/logos/nhl/svg/NYR_19351936-19461947_dark.svg",
+    "id": 3,
+    "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_19351936-19461947_light.svg",
+    "placeName": {
+      "default": "New York"
+    },
+    "placeNameWithPreposition": {
+      "default": "New York",
+      "fr": "de New York"
+    },
+    "score": 3
+  },
+  "id": 1942020050,
+  "limitedScoring": false,
+  "periodDescriptor": {
+    "maxRegulationPeriods": 3,
+    "number": 3,
+    "periodType": "REG"
+  },
+  "playerByGameStats": {
+    "awayTeam": {
+      "defense": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "F. Hollett"
+          },
+          "pim": 2,
+          "playerId": 8446895,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 2,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "J. Crawford"
+          },
+          "pim": 0,
+          "playerId": 8445767,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 6,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "J. Shewchuk"
+          },
+          "pim": 0,
+          "playerId": 8449017,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 8,
+          "takeaways": 0
+        }
+      ],
+      "forwards": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "H. Cain"
+          },
+          "pim": 0,
+          "playerId": 8445307,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 4,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "D. Clapper"
+          },
+          "pim": 0,
+          "playerId": 8445474,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 5,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 2,
+          "hits": 0,
+          "name": {
+            "default": "J. Schmidt"
+          },
+          "pim": 0,
+          "playerId": 8448928,
+          "plusMinus": 0,
+          "points": 3,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 7,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 2,
+          "hits": 0,
+          "name": {
+            "default": "B. Cowley"
+          },
+          "pim": 0,
+          "playerId": 8445754,
+          "plusMinus": 0,
+          "points": 3,
+          "position": "C",
+          "powerPlayGoals": 1,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 10,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "D. Gallinger"
+          },
+          "pim": 2,
+          "playerId": 8446561,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 11,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "B. Guidolin"
+          },
+          "pim": 4,
+          "playerId": 8446656,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 12,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "B. Boll"
+          },
+          "pim": 2,
+          "playerId": 8445113,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 14,
+          "takeaways": 0
+        },
+        {
+          "assists": 2,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "A. Jackson"
+          },
+          "pim": 0,
+          "playerId": 8447023,
+          "plusMinus": 0,
+          "points": 3,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 16,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "M. Chamberlain"
+          },
+          "pim": 0,
+          "playerId": 8445358,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 19,
+          "takeaways": 0
+        }
+      ],
+      "goalies": [
+        {
+          "decision": "W",
+          "evenStrengthGoalsAgainst": 3,
+          "goalsAgainst": 3,
+          "name": {
+            "default": "F. Brimsek"
+          },
+          "pim": 0,
+          "playerId": 8449836,
+          "position": "G",
+          "powerPlayGoalsAgainst": 0,
+          "shorthandedGoalsAgainst": 0,
+          "starter": true,
+          "sweaterNumber": 1,
+          "toi": "60:00"
+        }
+      ]
+    },
+    "homeTeam": {
+      "defense": [
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "O. Heller"
+          },
+          "pim": 0,
+          "playerId": 8446766,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 3,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "G. Davidson"
+          },
+          "pim": 0,
+          "playerId": 8445847,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 4,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "R. Garrett"
+          },
+          "pim": 0,
+          "playerId": 8446568,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 15,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "V. Myles"
+          },
+          "pim": 4,
+          "playerId": 8447972,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "D",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 18,
+          "takeaways": 0
+        }
+      ],
+      "forwards": [
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "A. Pike"
+          },
+          "pim": 0,
+          "playerId": 8448151,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 2,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "B. Kirkpatrick"
+          },
+          "pim": 0,
+          "playerId": 8447200,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 6,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "P. Watson"
+          },
+          "pim": 0,
+          "playerId": 8449372,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 7,
+          "takeaways": 0
+        },
+        {
+          "assists": 1,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "G. Warwick"
+          },
+          "pim": 0,
+          "playerId": 8449363,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 8,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "L. Patrick"
+          },
+          "pim": 0,
+          "playerId": 8448096,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 9,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "C. Smith"
+          },
+          "pim": 0,
+          "playerId": 8449068,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 10,
+          "takeaways": 0
+        },
+        {
+          "assists": 2,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "H. Goldup"
+          },
+          "pim": 0,
+          "playerId": 8446610,
+          "plusMinus": 0,
+          "points": 2,
+          "position": "L",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 11,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 1,
+          "hits": 0,
+          "name": {
+            "default": "B. Hextall"
+          },
+          "pim": 0,
+          "playerId": 8446850,
+          "plusMinus": 0,
+          "points": 1,
+          "position": "R",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 12,
+          "takeaways": 0
+        },
+        {
+          "assists": 0,
+          "blockedShots": 0,
+          "faceoffWinningPctg": 0.0,
+          "giveaways": 0,
+          "goals": 0,
+          "hits": 0,
+          "name": {
+            "default": "A. Cameron"
+          },
+          "pim": 0,
+          "playerId": 8445315,
+          "plusMinus": 0,
+          "points": 0,
+          "position": "C",
+          "powerPlayGoals": 0,
+          "shifts": 0,
+          "sog": 0,
+          "sweaterNumber": 14,
+          "takeaways": 0
+        }
+      ],
+      "goalies": [
+        {
+          "decision": "L",
+          "evenStrengthGoalsAgainst": 6,
+          "goalsAgainst": 7,
+          "name": {
+            "default": "J. Franks"
+          },
+          "pim": 0,
+          "playerId": 8449923,
+          "position": "G",
+          "powerPlayGoalsAgainst": 1,
+          "shorthandedGoalsAgainst": 0,
+          "starter": true,
+          "sweaterNumber": 1,
+          "toi": "60:00"
+        }
+      ]
+    }
+  },
+  "regPeriods": 3,
+  "season": 19421943,
+  "startTimeUTC": "1942-12-18T00:45:00Z",
+  "tvBroadcasts": [],
+  "venue": {
+    "default": "Madison Square Garden III"
+  },
+  "venueLocation": {
+    "default": "New York"
+  },
+  "venueUTCOffset": "-04:00"
+}
