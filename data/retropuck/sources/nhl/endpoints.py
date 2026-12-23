@@ -57,7 +57,6 @@ ENDPOINTS: list[Endpoint] = [
     Endpoint("shifts_2020020056", "stats", "shiftcharts", {"cayenneExp": "gameId=2020020056"}),
     Endpoint("season_list", "web", "season"),
     Endpoint("schedule_date_20241008", "web", "schedule/2024-10-08"),
-    Endpoint("team_summary_20242025", "stats", "team/summary", {"cayenneExp": "seasonId=20242025"}),
 ]
 
 
