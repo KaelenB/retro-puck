@@ -5,7 +5,15 @@ from collections.abc import Callable
 
 from sqlalchemy import Connection, text
 
-VIEWS = ("skater_season", "goalie_season", "team_season")
+# In dependency order: the analytics views read the season totals.
+VIEWS = (
+    "skater_season",
+    "goalie_season",
+    "team_season",
+    "skater_analytics",
+    "goalie_analytics",
+    "team_analytics",
+)
 REFRESH_EVERY_S = 900.0  # at most every 15 minutes while games are being imported
 
 

@@ -1,10 +1,13 @@
+import type { PlayerPercentiles } from "@retro-puck/api/analytics-views";
 import type { PlayerDetail, PlayerHit } from "@retro-puck/api/views";
 import { useEffect, useState, type ReactNode } from "react";
+import { PlayerPercentileTable, PlayerProfilePanel } from "../analytics/panels";
 import { useApi } from "../data";
 import { href } from "../router";
 import {
   age,
   count,
+  DASH,
   dateLabel,
   feetInches,
   num,
@@ -16,7 +19,6 @@ import {
   seasonLabel,
   seasonSpan,
   svPct,
-  svPctFromPercent,
   toi,
   toiMinutes,
   typeQuery,
@@ -306,7 +308,9 @@ function SkaterSeasons({ p }: { p: Skater }) {
     plusMinus: { value: (s) => s.plusMinus },
     ppGoals: { value: (s) => s.ppGoals },
     shots: { value: (s) => s.shots },
+    adjPoints: { value: (s) => s.adjPoints },
   });
+  const adjusted = rows.some((s) => s.adjPoints !== null);
   const gp = sum(rows, (s) => s.gp);
   const goals = sum(rows, (s) => s.goals);
   const shots = sum(rows, (s) => s.shots);
@@ -325,6 +329,13 @@ function SkaterSeasons({ p }: { p: Skater }) {
             <th scope="col">
               <abbr title="Points per game">P/GP</abbr>
             </th>
+            {adjusted && (
+              <th scope="col">
+                <abbr title="Era-adjusted points: scaled to a season with 6 goals a game, so different eras compare fairly">
+                  ADJ P
+                </abbr>
+              </th>
+            )}
             <th scope="col">+/-</th>
             <th scope="col">PIM</th>
             <th scope="col">
@@ -353,6 +364,7 @@ function SkaterSeasons({ p }: { p: Skater }) {
                 {s.points}
               </Cell>
               <Cell best={isBest(s, "ppg")}>{perGame(s.points, s.gp)}</Cell>
+              {adjusted && <Cell best={isBest(s, "adjPoints")}>{count(s.adjPoints)}</Cell>}
               <Cell best={isBest(s, "plusMinus")}>{plusMinus(s.plusMinus)}</Cell>
               <td>{s.pim}</td>
               <Cell best={isBest(s, "ppGoals")}>{s.ppGoals}</Cell>
@@ -372,6 +384,13 @@ function SkaterSeasons({ p }: { p: Skater }) {
               <td>{sum(rows, (s) => s.assists)}</td>
               <td className="em">{points}</td>
               <td>{perGame(points, gp)}</td>
+              {adjusted && (
+                <td>
+                  {rows.every((s) => s.adjPoints !== null)
+                    ? count(sum(rows, (s) => s.adjPoints ?? 0))
+                    : DASH}
+                </td>
+              )}
               <td>{plusMinus(sum(rows, (s) => s.plusMinus))}</td>
               <td>{sum(rows, (s) => s.pim)}</td>
               <td>{sum(rows, (s) => s.ppGoals)}</td>
@@ -537,9 +556,9 @@ function GoalieNst({ rows }: { rows: Goalie["nst"] }) {
               <th scope="row">{r.label}</th>
               <td>{count(r.gp)}</td>
               <td>{toiMinutes(r.toi)}</td>
-              <td>{svPctFromPercent(r.svPct)}</td>
+              <td>{svPct(r.svPct)}</td>
               <td className="em">{num(r.gsaa, 2)}</td>
-              <td>{svPctFromPercent(r.hdsvPct)}</td>
+              <td>{svPct(r.hdsvPct)}</td>
               <td>{num(r.xgAgainst, 2)}</td>
             </tr>
           ))}
@@ -557,30 +576,48 @@ function situations(rows: { situation: string }[]): string[] {
 const situationLabel = (s: string) => (s === "all" ? "NST all situations" : `NST ${s}`);
 
 /**
- * Season-by-season box score and the Natural Stat Trick tables in one panel, with a switch
+ * Season-by-season box score, the Natural Stat Trick tables and percentiles in one panel, a switch
  * between them, so a player's career is one table on screen at a time.
  */
-function CareerPanel({ p }: { p: PlayerDetail }) {
+function CareerPanel({
+  p,
+  percentiles,
+}: {
+  p: PlayerDetail;
+  percentiles: PlayerPercentiles | null;
+}) {
   const sits = situations(p.nst);
   const hasBox = p.seasons.length > 0;
   const [view, setView] = useState(hasBox ? "box" : (sits[0] ?? "box"));
   const options: (readonly [string, string])[] = [
     ...(hasBox ? [["box", "Box score"] as const] : []),
     ...sits.map((s) => [s, situationLabel(s)] as const),
+    ...(percentiles !== null && percentiles.seasons.length > 0
+      ? [["percentiles", "Percentiles"] as const]
+      : []),
   ];
-  const shown =
-    (view === "box" && hasBox) || sits.includes(view) ? view : (options[0]?.[0] ?? "box");
+  const shown = options.some(([key]) => key === view) ? view : (options[0]?.[0] ?? "box");
   const many = p.seasons.length > 1;
   let body: ReactNode;
   if (shown === "box")
     body = p.kind === "skater" ? <SkaterSeasons p={p} /> : <GoalieSeasons p={p} />;
+  else if (shown === "percentiles" && percentiles !== null)
+    body = <PlayerPercentileTable data={percentiles} />;
   else if (p.kind === "skater")
     body = <SkaterNst rows={p.nst.filter((r) => r.situation === shown)} />;
   else body = <GoalieNst rows={p.nst.filter((r) => r.situation === shown)} />;
   return (
     <Panel
       title="Season by season"
-      note={shown === "box" ? (many ? BEST_NOTE : undefined) : "Natural Stat Trick"}
+      note={
+        shown === "box"
+          ? many
+            ? BEST_NOTE
+            : undefined
+          : shown === "percentiles"
+            ? "Each season against its own peers"
+            : "Natural Stat Trick"
+      }
       tools={
         options.length > 1 && (
           <Switch label="Table" options={options} value={shown} onChange={setView} />
@@ -594,6 +631,9 @@ function CareerPanel({ p }: { p: PlayerDetail }) {
 
 export function PlayerPage({ playerId, type }: { playerId: string; type: GameType }) {
   const state = useApi<PlayerDetail>(`/players/${playerId}${typeQuery(type)}`);
+  const percentiles = useApi<PlayerPercentiles>(
+    `/players/${playerId}/percentiles${typeQuery(type)}`,
+  );
   const p = state.data;
   usePageTitle(p?.name ?? "Player");
   const chart =
@@ -629,6 +669,7 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
       <Status state={state} what="player" />
       {p !== null && (
         <>
+          {percentiles.data !== null && <PlayerProfilePanel data={percentiles.data} />}
           {chart === null ? (
             <GameCalendar kind="player" id={playerId} />
           ) : (
@@ -638,7 +679,9 @@ export function PlayerPage({ playerId, type }: { playerId: string; type: GameTyp
             </Columns>
           )}
           {p.seasons.length === 0 && <NoSeasons type={type} />}
-          {(p.seasons.length > 0 || p.nst.length > 0) && <CareerPanel p={p} />}
+          {(p.seasons.length > 0 || p.nst.length > 0) && (
+            <CareerPanel p={p} percentiles={percentiles.data} />
+          )}
         </>
       )}
     </section>

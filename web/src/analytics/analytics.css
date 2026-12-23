@@ -1,0 +1,495 @@
+/* Percentile profile, heat tables and the league map. See "Percentiles" and "League map" in
+ * docs/design/README.md. The band classes set --pct (fill) and --pct-on (text on it). */
+
+.pct-0 {
+  --pct: var(--rp-pct-0);
+  --pct-on: var(--rp-pct-on-strong);
+}
+.pct-1 {
+  --pct: var(--rp-pct-1);
+  --pct-on: var(--rp-pct-on-soft);
+}
+.pct-2 {
+  --pct: var(--rp-pct-2);
+  --pct-on: var(--rp-pct-on-soft);
+}
+.pct-3 {
+  --pct: var(--rp-pct-3);
+  --pct-on: var(--rp-pct-on-soft);
+}
+.pct-4 {
+  --pct: var(--rp-pct-4);
+  --pct-on: var(--rp-pct-on-strong);
+}
+.pct-context {
+  --pct: var(--rp-ink-faint);
+  --pct-on: var(--rp-paper-raised);
+}
+
+.pct-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  font-size: var(--rp-text-xs);
+  color: var(--rp-ink-soft);
+}
+
+.pct-key span:first-child {
+  margin-right: var(--rp-space-1);
+}
+
+.pct-key span:last-child {
+  margin-left: var(--rp-space-1);
+}
+
+.pct-key i {
+  width: 1.25rem;
+  height: 0.625rem;
+  background: var(--pct);
+}
+
+/* Profile: groups of percentile bars. */
+
+.profile {
+  container-type: inline-size;
+  padding: var(--rp-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-3);
+}
+
+.profile-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rp-space-1) var(--rp-space-5);
+  margin: 0;
+  font-size: var(--rp-text-sm);
+}
+
+.profile-summary div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rp-space-2);
+}
+
+.profile-summary dt {
+  flex: none;
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+}
+
+.profile-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.profile-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rp-space-3) var(--rp-space-6);
+  align-items: start;
+}
+
+@container (min-width: 42rem) {
+  .profile-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 72rem) {
+  .profile-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.profile-groups h4 {
+  margin: 0;
+  padding-bottom: 2px;
+  font-size: var(--rp-text-md);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--rp-rule);
+}
+
+.profile-groups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button.pct-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 3.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--rp-space-2);
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 0 var(--rp-space-1);
+  font-family: var(--rp-font-body);
+  font-size: var(--rp-text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+button.pct-row:active:not(:disabled) {
+  transform: none;
+}
+
+@media (pointer: coarse) {
+  button.pct-row {
+    min-height: 2.25rem;
+  }
+}
+
+@container (max-width: 26rem) {
+  button.pct-row {
+    grid-template-columns: minmax(0, 9.5rem) 3.25rem minmax(0, 1fr);
+  }
+}
+
+.pct-label {
+  line-height: 1.15;
+}
+
+.pct-value {
+  font-family: var(--rp-font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The badge is centred on the bar's end; the margin keeps it inside the track at 1 and 99. */
+.pct-track {
+  position: relative;
+  height: 0.5rem;
+  margin: 0 0.8rem;
+  background: var(--rp-paper-sunk);
+}
+
+/* The middle of the scale: an average peer. */
+.pct-track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  border-left: 1px solid var(--rp-rule);
+}
+
+.pct-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--pct);
+}
+
+.pct-badge {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--rp-ink);
+  background: var(--pct);
+  color: var(--pct-on);
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.profile-foot,
+.heat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rp-space-2) var(--rp-space-4);
+  padding-top: var(--rp-space-2);
+  border-top: 1px dashed var(--rp-rule);
+}
+
+/* Two lines are kept free so a longer explanation does not move the page. */
+.profile-foot .chart-readout {
+  flex: 1 1 24rem;
+  min-height: 3em;
+  font-family: var(--rp-font-body);
+}
+
+/* Heat table: cells coloured by percentile. */
+
+/* Stat codes keep their case: xGF%, iHDCF/60. */
+table.stats.heat thead abbr {
+  text-transform: none;
+}
+
+table.stats.heat .heat-cell {
+  text-align: center;
+}
+
+table.stats.heat .heat-cell:is(.pct-0, .pct-1, .pct-2, .pct-3, .pct-4) {
+  background: var(--pct);
+  color: var(--pct-on);
+  box-shadow: inset 0 0 0 1px var(--rp-paper-raised);
+}
+
+table.stats.heat .pct-none {
+  color: var(--rp-ink-faint);
+}
+
+.heat-foot {
+  justify-content: flex-start;
+  padding: var(--rp-space-2) var(--rp-space-3);
+  border-top: var(--rp-border);
+}
+
+.heat-foot .toggle {
+  box-shadow: none;
+}
+
+.heat-foot p {
+  margin: 0;
+  font-size: var(--rp-text-xs);
+}
+
+.roster-heat + .roster-heat {
+  border-top: var(--rp-border);
+}
+
+/* League map: a scatter plot placed in percent, so dots and text keep their size. */
+
+.map {
+  margin: 0;
+  padding: var(--rp-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rp-space-2);
+}
+
+.map-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rp-space-2);
+  max-width: 100%;
+  font-size: var(--rp-text-sm);
+  font-weight: 600;
+}
+
+.map-pick select {
+  min-width: 0;
+  max-width: 18rem;
+}
+
+.map-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--rp-space-4);
+  min-height: 1.5em;
+  font-size: var(--rp-text-sm);
+}
+
+.map-readout a {
+  font-weight: 700;
+  color: var(--rp-ink);
+}
+
+.map-readout b,
+.map-readout small {
+  font-family: var(--rp-font-mono);
+}
+
+.map-frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--rp-space-1);
+}
+
+.map-y-title,
+.map-x-title {
+  margin: 0;
+  font-size: var(--rp-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-ink-soft);
+  text-align: center;
+}
+
+.map-y-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.map-x-title {
+  grid-column: 2;
+}
+
+.map-plot {
+  position: relative;
+  height: clamp(18rem, 12rem + 20vw, 28rem);
+  margin: 0 0 1.5rem 2.75rem;
+  border-left: var(--rp-border);
+  border-bottom: var(--rp-border);
+  touch-action: pan-y;
+}
+
+.map-tick,
+.map-median {
+  position: absolute;
+  pointer-events: none;
+}
+
+.map-tick.x,
+.map-median.x {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid color-mix(in srgb, var(--rp-rule) 60%, transparent);
+}
+
+.map-tick.y,
+.map-median.y {
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rp-rule) 60%, transparent);
+}
+
+.map-tick i,
+.map-median i {
+  position: absolute;
+  font-family: var(--rp-font-mono);
+  font-size: var(--rp-text-xs);
+  font-style: normal;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rp-ink-soft);
+}
+
+.map-tick.x i {
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+
+.map-tick.y i {
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+
+/* The number stays readable over dots. */
+.map-median {
+  z-index: 1;
+}
+
+.map-median i {
+  padding: 2px;
+  background: var(--rp-paper-raised);
+}
+
+.map-median.x {
+  border-left: 1.5px dashed var(--rp-ink-soft);
+}
+
+.map-median.y {
+  border-bottom: 1.5px dashed var(--rp-ink-soft);
+}
+
+.map-median.x i {
+  bottom: 4px;
+  left: 4px;
+}
+
+.map-median.y i {
+  right: 4px;
+  bottom: 4px;
+}
+
+.map-corner {
+  position: absolute;
+  padding: var(--rp-space-1);
+  font-family: var(--rp-font-display);
+  font-size: var(--rp-text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rp-ink-faint);
+  pointer-events: none;
+}
+
+.map-corner.best {
+  top: 0;
+  right: 0;
+}
+
+.map-corner.worst {
+  bottom: 0;
+  left: 0;
+}
+
+.map-dot {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.map-dot.player {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rp-series-2);
+  border: 1.5px solid var(--rp-paper-raised);
+}
+
+.map-dot.player.own {
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  background: var(--rp-series-1);
+}
+
+.map-dot.own .mark {
+  outline: 3px solid var(--rp-gold);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+
+.map-dot.team.own {
+  z-index: 1;
+}
+
+.map-dot.on {
+  z-index: 2;
+}
+
+.map-dot.player.on {
+  border-color: var(--rp-ink);
+  outline: 2px solid var(--rp-gold);
+}
+
+.map-dot.on .mark {
+  transform: scale(1.25);
+}
+
+@media (max-width: 40rem) {
+  .map-dot .mark.sm {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.5rem;
+  }
+}
+
+.map-table > summary {
+  cursor: pointer;
+  font-size: var(--rp-text-sm);
+  font-weight: 600;
+}

@@ -30,6 +30,7 @@ const skater: PlayerDetail = {
       goals: 30,
       assists: 40,
       points: 70,
+      adjPoints: 57.3,
       plusMinus: 5,
       pim: 20,
       shots: 200,
@@ -45,6 +46,7 @@ const skater: PlayerDetail = {
       goals: 40,
       assists: 50,
       points: 90,
+      adjPoints: 74.6,
       plusMinus: -3,
       pim: 10,
       shots: 160,
@@ -105,6 +107,8 @@ beforeEach(() => {
     vi.fn((url: string) => {
       // The schedule panel (games calendar) is tested in games/games.test.tsx.
       if (url.startsWith("/api/games/")) return new Promise<Response>(() => undefined);
+      // The percentile panels are tested in analytics/analytics.test.tsx.
+      if (url.includes("/percentiles")) return new Promise<Response>(() => undefined);
       const body = url.startsWith("/api/players/8400001")
         ? skater
         : url.startsWith("/api/players/8400002")
@@ -151,7 +155,7 @@ test("skater page shows career line, totals row, career highs and the chart", as
   const cells = within(career as HTMLElement)
     .getAllByRole("cell")
     .map((c) => c.textContent);
-  // Team, GP, G, A, P, P/GP, +/-, PIM, PPG, S, S%, TOI/GP (only the timed season counts).
+  // Team, GP, G, A, P, P/GP, ADJ P, +/-, PIM, PPG, S, S%, TOI/GP (only the timed season counts).
   expect(cells).toEqual([
     "HCG, NFL",
     "140",
@@ -159,6 +163,7 @@ test("skater page shows career line, totals row, career highs and the chart", as
     "90",
     "160",
     "1.14",
+    "132",
     "+2",
     "30",
     "20",
@@ -216,7 +221,7 @@ test("the season table switches between box score and each NST situation", async
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) =>
-      url.startsWith("/api/games/")
+      url.startsWith("/api/games/") || url.includes("/percentiles")
         ? new Promise<Response>(() => undefined)
         : Promise.resolve(new Response(JSON.stringify(withNst))),
     ),

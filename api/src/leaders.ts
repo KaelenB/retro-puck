@@ -12,6 +12,8 @@ import type {
 const DIGITS: Record<LeaderFormat, number> = {
   count: 0,
   signed: 0,
+  signed1: 1,
+  signed2: 2,
   rate: 3,
   pct: 1,
   perGame: 2,

@@ -21,6 +21,7 @@ import {
   percent,
   plusMinus,
   seasonLabel,
+  signed,
   svPct,
   toi,
   type GameType,
@@ -35,6 +36,10 @@ export function leaderValue(format: LeaderFormat, v: number | null | undefined):
       return count(v);
     case "signed":
       return plusMinus(v);
+    case "signed1":
+      return signed(v, 1);
+    case "signed2":
+      return signed(v, 2);
     case "rate":
       return svPct(v);
     case "pct":

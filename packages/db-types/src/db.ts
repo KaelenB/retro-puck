@@ -146,6 +146,113 @@ export interface CoverageSeasonCoverage {
   source: string;
 }
 
+export interface MartGoalieAnalytics {
+  /**
+   * Share of starts with a save percentage below .850, percent.
+   */
+  bad_start_pct: number | null;
+  /**
+   * Goals against per 60 minutes.
+   */
+  gaa: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * Goals saved above average per 60 minutes.
+   */
+  gsaa_60: number | null;
+  /**
+   * Expected goals against minus goals.
+   */
+  gsax: number | null;
+  /**
+   * GSAx per 60 minutes.
+   */
+  gsax_60: number | null;
+  /**
+   * Save % (0-1), high-danger shots.
+   */
+  hdsv_pct: number | null;
+  /**
+   * Save % (0-1), low-danger shots.
+   */
+  ldsv_pct: number | null;
+  /**
+   * Save % (0-1), medium-danger shots.
+   */
+  mdsv_pct: number | null;
+  /**
+   * Save percentage (0-1) short-handed.
+   */
+  pksv_pct: number | null;
+  /**
+   * NHL player id.
+   */
+  player_id: number | null;
+  /**
+   * Peer group for percentiles: F, D or G.
+   */
+  pos_group: string | null;
+  /**
+   * Share of starts at or above the season's league save percentage (or .885 on 20 or fewer shots), percent. Null when under half the goalie's games are loaded.
+   */
+  quality_start_pct: number | null;
+  /**
+   * Rebound attempts against/60.
+   */
+  rebounds_60: number | null;
+  /**
+   * Season.
+   */
+  season_id: number | null;
+  /**
+   * Shots against per 60 minutes.
+   */
+  shots_against_60: number | null;
+  /**
+   * Where the counts come from: nst (2007-08 on) or nhl box scores.
+   */
+  source: string | null;
+  /**
+   * Starts with a loaded box score.
+   */
+  starts: number | null;
+  /**
+   * Save percentage (0-1), all situations.
+   */
+  sv_pct: number | null;
+  /**
+   * Save percentage (0-1) at 5v5.
+   */
+  sv_pct_5v5: number | null;
+  /**
+   * Team tri-codes, e.g. 'CHI, EDM' for a traded player.
+   */
+  teams: string | null;
+  /**
+   * Ice time, minutes, all situations.
+   */
+  toi: number | null;
+  /**
+   * Ice time at 5v5, minutes.
+   */
+  toi_5v5: number | null;
+  /**
+   * Ice time while the team is short-handed, minutes.
+   */
+  toi_pk: number | null;
+  /**
+   * Expected goals against per 60 minutes.
+   */
+  xga_60: number | null;
+}
+
 export interface MartGoalieSeason {
   game_type: number | null;
   goals_against: number | null;
@@ -161,6 +268,181 @@ export interface MartGoalieSeason {
   team_id: number | null;
   toi_seconds: number | null;
   wins: number | null;
+}
+
+export interface MartSkaterAnalytics {
+  /**
+   * Assists per game.
+   */
+  assists_gp: number | null;
+  /**
+   * Blocked shots per 60, all situations.
+   */
+  blocks_60: number | null;
+  /**
+   * On-ice shot-attempt share at 5v5, percent.
+   */
+  cf_pct: number | null;
+  /**
+   * Faceoff win percentage.
+   */
+  faceoff_pct: number | null;
+  /**
+   * Faceoffs taken, all situations.
+   */
+  faceoffs: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number | null;
+  /**
+   * On-ice goal share at 5v5, percent.
+   */
+  gf_pct: number | null;
+  /**
+   * Giveaways per 60, all situations.
+   */
+  giveaways_60: number | null;
+  /**
+   * Goals per 60 minutes at 5v5.
+   */
+  goals_60: number | null;
+  /**
+   * Goals minus individual expected goals, all situations.
+   */
+  goals_above_x: number | null;
+  /**
+   * Goals per game.
+   */
+  goals_gp: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * On-ice high-danger chance share at 5v5, percent.
+   */
+  hdcf_pct: number | null;
+  /**
+   * Hits per 60, all situations.
+   */
+  hits_60: number | null;
+  /**
+   * Individual high-danger chances per 60 at 5v5.
+   */
+  ihdcf_60: number | null;
+  /**
+   * Individual expected goals per 60 minutes at 5v5.
+   */
+  ixg_60: number | null;
+  /**
+   * Offensive-zone share of non-neutral faceoff starts at 5v5, percent.
+   */
+  ozs_pct: number | null;
+  /**
+   * Penalties drawn minus taken per 60, all situations.
+   */
+  penalty_diff_60: number | null;
+  /**
+   * Penalty-kill ice time per game, seconds.
+   */
+  pk_toi_gp: number | null;
+  /**
+   * On-ice expected goals against per 60 killing.
+   */
+  pk_xga_60: number | null;
+  /**
+   * NHL player id.
+   */
+  player_id: number | null;
+  /**
+   * Points per 60 minutes at 5v5.
+   */
+  points_60: number | null;
+  /**
+   * Points per game.
+   */
+  points_gp: number | null;
+  /**
+   * Peer group for percentiles: F, D or G.
+   */
+  pos_group: string | null;
+  /**
+   * Points per 60 power-play minutes.
+   */
+  pp_points_60: number | null;
+  /**
+   * Power-play ice time per game, seconds.
+   */
+  pp_toi_gp: number | null;
+  /**
+   * Primary assists per 60 at 5v5.
+   */
+  primary_assists_60: number | null;
+  /**
+   * Season.
+   */
+  season_id: number | null;
+  /**
+   * Goals per shot on goal, percent, all situations.
+   */
+  sh_pct: number | null;
+  /**
+   * Shots on goal per 60 minutes at 5v5.
+   */
+  shots_60: number | null;
+  /**
+   * Shots on goal per game.
+   */
+  shots_gp: number | null;
+  /**
+   * Where the counts come from: nst (2007-08 on) or nhl box scores.
+   */
+  source: string | null;
+  /**
+   * Takeaways per 60, all situations.
+   */
+  takeaways_60: number | null;
+  /**
+   * Team tri-codes, e.g. 'CHI, EDM' for a traded player.
+   */
+  teams: string | null;
+  /**
+   * Ice time, minutes, all situations.
+   */
+  toi: number | null;
+  /**
+   * Ice time at 5v5, minutes.
+   */
+  toi_5v5: number | null;
+  /**
+   * Ice time per game, seconds.
+   */
+  toi_gp: number | null;
+  /**
+   * Penalty-kill ice time, minutes.
+   */
+  toi_pk: number | null;
+  /**
+   * Power-play ice time, minutes.
+   */
+  toi_pp: number | null;
+  /**
+   * On-ice expected goals against per 60 at 5v5.
+   */
+  xga_60: number | null;
+  /**
+   * On-ice expected goals for per 60 at 5v5.
+   */
+  xgf_60: number | null;
+  /**
+   * On-ice expected-goal share at 5v5, percent.
+   */
+  xgf_pct: number | null;
+  /**
+   * On-ice minus off-ice expected-goal share at 5v5, percentage points. Off-ice is the rest of the team's season, including games missed. Null for players with several teams.
+   */
+  xgf_rel: number | null;
 }
 
 export interface MartSkaterSeason {
@@ -179,6 +461,85 @@ export interface MartSkaterSeason {
   shots: number | null;
   team_id: number | null;
   toi_seconds: number | null;
+}
+
+export interface MartTeamAnalytics {
+  /**
+   * Shot-attempt share at 5v5, percent.
+   */
+  cf_pct: number | null;
+  /**
+   * Goals against per 60 at 5v5.
+   */
+  ga_60: number | null;
+  /**
+   * 2 regular season, 3 playoffs.
+   */
+  game_type: number | null;
+  /**
+   * Goals for per 60 at 5v5.
+   */
+  gf_60: number | null;
+  /**
+   * Goal share at 5v5, percent.
+   */
+  gf_pct: number | null;
+  /**
+   * Games played.
+   */
+  gp: number | null;
+  /**
+   * High-danger chance share at 5v5, percent.
+   */
+  hdcf_pct: number | null;
+  /**
+   * Shooting plus save percentage at 5v5; 1.000 is average.
+   */
+  pdo: number | null;
+  /**
+   * Goals against per 60 short-handed minutes.
+   */
+  pk_ga_60: number | null;
+  /**
+   * Expected goals against per 60 short-handed minutes.
+   */
+  pk_xga_60: number | null;
+  /**
+   * Goals for per 60 power-play minutes.
+   */
+  pp_gf_60: number | null;
+  /**
+   * Expected goals for per 60 power-play minutes.
+   */
+  pp_xgf_60: number | null;
+  /**
+   * Season.
+   */
+  season_id: number | null;
+  /**
+   * Shooting percentage at 5v5.
+   */
+  sh_pct: number | null;
+  /**
+   * Save percentage (0-1) at 5v5.
+   */
+  sv_pct: number | null;
+  /**
+   * NHL team id.
+   */
+  team_id: number | null;
+  /**
+   * Expected goals against per 60 at 5v5.
+   */
+  xga_60: number | null;
+  /**
+   * Expected goals for per 60 at 5v5.
+   */
+  xgf_60: number | null;
+  /**
+   * Expected-goal share at 5v5, percent.
+   */
+  xgf_pct: number | null;
 }
 
 export interface MartTeamSeason {
@@ -1560,8 +1921,11 @@ export interface DB {
   "acq.coverage": AcqCoverage;
   "acq.work_item": AcqWorkItem;
   "coverage.season_coverage": CoverageSeasonCoverage;
+  "mart.goalie_analytics": MartGoalieAnalytics;
   "mart.goalie_season": MartGoalieSeason;
+  "mart.skater_analytics": MartSkaterAnalytics;
   "mart.skater_season": MartSkaterSeason;
+  "mart.team_analytics": MartTeamAnalytics;
   "mart.team_season": MartTeamSeason;
   "nhl.franchise": NhlFranchise;
   "nhl.game": NhlGame;

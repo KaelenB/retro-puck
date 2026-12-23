@@ -38,20 +38,21 @@ The code lives in `web/src/styles/` (`tokens.css`, `base.css`, `components.css`)
 
 ## Colour
 
-| Token                     | Light                 | Dark                  | Use                                    |
-| ------------------------- | --------------------- | --------------------- | -------------------------------------- |
-| `--rp-paper`              | `#f4ecd8`             | `#121a2e`             | Page background (card stock)           |
-| `--rp-paper-raised`       | `#fbf6e9`             | `#1b2540`             | Cards, panels, inputs                  |
-| `--rp-paper-sunk`         | `#e9dec3`             | `#0d1323`             | Table header rows, hover               |
-| `--rp-ink`                | `#1c2541`             | `#f1e9d4`             | Text, outlines, offset shadow          |
-| `--rp-ink-soft` / `faint` | `#4a5068`             | `#c3bfb0`             | Secondary and tertiary text            |
-| `--rp-rule`               | `#cdbf9e`             | `#34405f`             | Dashed table rules, dividers           |
-| `--rp-red`                | `#c8352e`             | `#ef6a5c`             | Primary ink: panel banners, primary UI |
-| `--rp-blue`               | `#2f6f9f`             | `#7fb4dc`             | Second ink: links, secondary panels    |
-| `--rp-gold`               | `#e0a526`             | `#f0bb48`             | Highlight: meters, focus, feature text |
-| `--rp-band`               | `#1c2541`             | `#070b16`             | Masthead and ink panel titles          |
-| `--rp-ramp-0` ... `-4`    | ice ramp              | ice ramp              | Coverage grid, five steps              |
-| `--rp-series-1` / `-2`    | `#c8352e` / `#2f6f9f` | `#ef6a5c` / `#4a9ad8` | Chart series in fixed order            |
+| Token                     | Light                  | Dark                   | Use                                    |
+| ------------------------- | ---------------------- | ---------------------- | -------------------------------------- |
+| `--rp-paper`              | `#f4ecd8`              | `#121a2e`              | Page background (card stock)           |
+| `--rp-paper-raised`       | `#fbf6e9`              | `#1b2540`              | Cards, panels, inputs                  |
+| `--rp-paper-sunk`         | `#e9dec3`              | `#0d1323`              | Table header rows, hover               |
+| `--rp-ink`                | `#1c2541`              | `#f1e9d4`              | Text, outlines, offset shadow          |
+| `--rp-ink-soft` / `faint` | `#4a5068`              | `#c3bfb0`              | Secondary and tertiary text            |
+| `--rp-rule`               | `#cdbf9e`              | `#34405f`              | Dashed table rules, dividers           |
+| `--rp-red`                | `#c8352e`              | `#ef6a5c`              | Primary ink: panel banners, primary UI |
+| `--rp-blue`               | `#2f6f9f`              | `#7fb4dc`              | Second ink: links, secondary panels    |
+| `--rp-gold`               | `#e0a526`              | `#f0bb48`              | Highlight: meters, focus, feature text |
+| `--rp-band`               | `#1c2541`              | `#070b16`              | Masthead and ink panel titles          |
+| `--rp-ramp-0` ... `-4`    | ice ramp               | ice ramp               | Coverage grid, five steps              |
+| `--rp-series-1` / `-2`    | `#c8352e` / `#2f6f9f`  | `#ef6a5c` / `#4a9ad8`  | Chart series in fixed order            |
+| `--rp-pct-0` ... `-4`     | blue to neutral to red | blue to neutral to red | Percentiles, five steps of 20          |
 
 Text on `--rp-red`, `--rp-blue` and `--rp-band` uses `--rp-on-accent` / `--rp-on-band`. Body
 text on paper is above WCAG AA (ink on paper is about 13:1). Highlighted stat values use
@@ -122,18 +123,20 @@ leader panels and sliders reflow on their own between those sizes.
 Every page formats values with the helpers in `web/src/stats/format.ts`, never with `toFixed`
 or `toLocaleString` in a component, so the same kind of value reads the same everywhere.
 
-| Value                              | Format                                               | Helper                            |
-| ---------------------------------- | ---------------------------------------------------- | --------------------------------- |
-| Missing                            | `–` (en dash)                                        | `DASH`                            |
-| Counts                             | `1,234`                                              | `count`                           |
-| Ice time, game clock               | `21:43`, also past an hour (`3910:03`)               | `toi`, `toiMinutes` (NST)         |
-| Save %, points %                   | `.915`                                               | `svPct`, `svPctFromPercent` (NST) |
-| Other percentages, in a `%` column | `52.3`                                               | `percent`, `fractionPct`, `pct`   |
-| Other percentages, standing alone  | `52.3%`                                              | same, with `sign: true`           |
-| Per-game rates (P/GP, GAA, GF/GP)  | `2.87`                                               | `perGame`, `num(v, 2)`            |
-| Plus/minus, goal differential      | `+3`, `-2`, `0`                                      | `plusMinus`                       |
-| Dates (UTC, so a day never slips)  | `Nov 2`, `Nov 2, 2024`, `Saturday, November 2, 2024` | `dateLabel`                       |
-| Seasons                            | `2024-25`                                            | `seasonLabel`                     |
+| Value                               | Format                                               | Helper                          |
+| ----------------------------------- | ---------------------------------------------------- | ------------------------------- |
+| Missing                             | `–` (en dash)                                        | `DASH`                          |
+| Counts                              | `1,234`                                              | `count`                         |
+| Ice time, game clock                | `21:43`, also past an hour (`3910:03`)               | `toi`, `toiMinutes` (NST)       |
+| Save %, points %                    | `.915`                                               | `svPct`                         |
+| Other percentages, in a `%` column  | `52.3`                                               | `percent`, `fractionPct`, `pct` |
+| Other percentages, standing alone   | `52.3%`                                              | same, with `sign: true`         |
+| Per-game rates (P/GP, GAA, GF/GP)   | `2.87`                                               | `perGame`, `num(v, 2)`          |
+| Plus/minus, goal differential       | `+3`, `-2`, `0`                                      | `plusMinus`                     |
+| Rates around zero (xGF% Rel, G-ixG) | `+1.5`, `-0.42`                                      | `signed(v, digits)`             |
+| League rank                         | `12th`                                               | `ordinal`                       |
+| Dates (UTC, so a day never slips)   | `Nov 2`, `Nov 2, 2024`, `Saturday, November 2, 2024` | `dateLabel`                     |
+| Seasons                             | `2024-25`                                            | `seasonLabel`                   |
 
 ## Components
 
@@ -232,6 +235,27 @@ or `toLocaleString` in a component, so the same kind of value reads the same eve
   who, span, position, minimum games, rows). Rates need a quarter of the most games played in
   the view, which the page states. Season page: league leaders under the table and leaders;
   team page: team leaders for the season beside franchise leaders.
+- **Percentile bars** (`web/src/analytics/Profile.tsx`): one row per stat: label, value, then a
+  bar ending in a round badge, with a tick at the middle. Players show their percentile among
+  the season's forwards, defensemen or goalies; teams show their league rank, because "3rd of
+  32" says more than a percentile there. Red is always the good end and blue the weak end, also
+  for stats where lower is better. Usage and luck (ice time, zone starts, PDO) stay grey. Each
+  bar is a button whose explanation shows in the readout under the bars. Strengths and weak
+  spots above the bars name up to three stats in the top and bottom quarter.
+- **Percentile table** (`HeatTable.tsx`): the same numbers as shaded cells, one row per season
+  (player page, Percentiles view) or per player (team roster, League percentiles view), with a
+  Percentile / Value switch and the colour key under the table. The number is always in the
+  cell, so colour is never the only cue.
+- **League map** (`LeagueMap.tsx`): two stats against each other for every team, forward,
+  defenseman or goalie of a season, on the season and team pages. Dashed lines mark the medians
+  and an axis flips when lower is better, so up and to the right is always better. The page's own
+  team is drawn in red. A readout names the hovered or tapped dot, and a "Table view" carries the
+  numbers and links.
+- **Who gets a percentile** (`api/src/percentiles.ts`): players with at least a quarter of the
+  most workload at their position, measured in the stat's own situation (power-play stats need
+  power-play time). Everyone else keeps the value and shows a dash for the percentile.
+- **ADJ P** (player season table): points scaled to a season with 6 goals per game, so seasons
+  from different eras compare. It shows a dash until enough of that season's games are loaded.
 - **Standings**: a scrolling segmented switch for the views (wild card, division, conference,
   league, playoffs, splits); blue group rows for divisions and "Wild card"; a red double rule
   under the last playoff spot; small mono tags after a team for clinch marks (gold for
@@ -275,4 +299,4 @@ Rendered with mock data (fictional teams and players) at 375 x 812 and 1280 px w
 [desktop playoff picture](screens/standings-desktop-playoffs.png). Games: [desktop calendar](screens/desktop-calendar.png),
 [phone calendar](screens/mobile-calendar.png), [desktop game](screens/desktop-game.png),
 [phone game, dark](screens/mobile-game-dark.png), [desktop shift chart](screens/desktop-shift-chart.png),
-[phone shift chart, dark](screens/mobile-shift-chart-dark.png), [desktop lineup by game](screens/desktop-lineup.png). Leaders: [desktop league leaders](screens/desktop-leaders.png), [desktop full table, dark](screens/desktop-leaders-table-dark.png), [phone team leaders](screens/mobile-team-leaders.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
+[phone shift chart, dark](screens/mobile-shift-chart-dark.png), [desktop lineup by game](screens/desktop-lineup.png). Leaders: [desktop league leaders](screens/desktop-leaders.png), [desktop full table, dark](screens/desktop-leaders-table-dark.png), [phone team leaders](screens/mobile-team-leaders.png). Analytics: [desktop player](screens/desktop-percentiles.png), [desktop roster](screens/desktop-roster-percentiles.png), [desktop league map](screens/desktop-league-map.png), [phone player, dark](screens/mobile-percentiles-dark.png). Custom image source: [phone](screens/custom-mobile.png), [phone dark](screens/custom-mobile-dark.png), [desktop settings](screens/custom-desktop-settings.png), [desktop roster](screens/custom-desktop-roster.png).
