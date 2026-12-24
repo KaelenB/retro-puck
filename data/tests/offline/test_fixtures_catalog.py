@@ -1,5 +1,10 @@
 from retropuck.fixtures import FIXTURE_DIR, fixture_path
-from retropuck.sources.nhl.endpoints import ENDPOINTS, Endpoint, shootout_endpoints
+from retropuck.sources.nhl.endpoints import (
+    ENDPOINTS,
+    Endpoint,
+    season_report_params,
+    shootout_endpoints,
+)
 
 
 def test_fixture_path_for_endpoint() -> None:
@@ -31,3 +36,9 @@ def test_shootout_endpoints_pick_first_regular_season_shootout() -> None:
 
 def test_shootout_endpoints_empty_when_none() -> None:
     assert shootout_endpoints({"games": []}) == []
+
+
+def test_season_report_params_use_the_only_shape_the_stats_api_accepts() -> None:
+    params = season_report_params(20242025)
+    assert params["cayenneExp"] == ("gameTypeId=2 and seasonId<=20242025 and seasonId>=20242025")
+    assert params.keys() == {"isAggregate", "isGame", "sort", "start", "limit", "cayenneExp"}
