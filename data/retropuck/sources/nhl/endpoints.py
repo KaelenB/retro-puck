@@ -18,6 +18,23 @@ def _game(kind: str, label: str, game_id: int) -> Endpoint:
     return Endpoint(f"{kind}_{label}", "web", f"gamecenter/{game_id}/{suffix}")
 
 
+def season_report_params(season_id: int, game_type: int = 2) -> dict[str, str]:
+    """Query for a stats report (such as team/summary) covering one season and game type.
+
+    Since 2026-12-17 the stats API answers 400 "Unsupported request" unless a report query has
+    this exact shape: the season as a range, in this order, with every parameter present."""
+    return {
+        "isAggregate": "false",
+        "isGame": "false",
+        "sort": '[{"property":"teamId","direction":"ASC"}]',
+        "start": "0",
+        "limit": "100",
+        "cayenneExp": (
+            f"gameTypeId={game_type} and seasonId<={season_id} and seasonId>={season_id}"
+        ),
+    }
+
+
 SCHEDULE_FOR_SHOOTOUT = "schedule_tor_20242025"
 
 ENDPOINTS: list[Endpoint] = [
@@ -42,7 +59,7 @@ ENDPOINTS: list[Endpoint] = [
     Endpoint("shifts_2020020056", "stats", "shiftcharts", {"cayenneExp": "gameId=2020020056"}),
     Endpoint("season_list", "web", "season"),
     Endpoint("schedule_date_20241008", "web", "schedule/2024-10-08"),
-    Endpoint("team_summary_20242025", "stats", "team/summary", {"cayenneExp": "seasonId=20242025"}),
+    Endpoint("team_summary_20242025", "stats", "team/summary", season_report_params(20242025)),
 ]
 
 
